@@ -75,6 +75,10 @@ const book = defineCollection({
         claim: z.string().optional(),
         color: z.string().optional(),
         bgColor: z.string().optional(),
+        fundingGoal: z.number().positive().optional(),
+        fundingRaised: z.number().nonnegative().default(0),
+        fundingDeadline: z.date().optional(),
+        fundingUse: z.array(z.string()).optional(),
       })
       .transform((data, ctx) => {
         const photo = data.cover ?? data.coverImage
