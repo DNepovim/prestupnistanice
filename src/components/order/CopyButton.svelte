@@ -28,7 +28,7 @@
 
 <button
   type="button"
-  class="font-alt border border-black bg-transparent px-3 py-1.5 text-xs font-semibold tracking-[0.03em] text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black motion-reduce:transition-none"
+  class="font-alt min-h-11 border border-black bg-transparent px-3 py-1.5 text-xs font-semibold tracking-[0.03em] text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black motion-reduce:transition-none"
   aria-label={tp(`Kopírovat: ${label}`)}
   onclick={() => {
     void copy()
