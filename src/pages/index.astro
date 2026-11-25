@@ -9,7 +9,7 @@ import Section from '@/components/Section.astro'
 import Upcoming from '@/components/Upcoming.astro'
 import Layout from '@/layouts/Layout.astro'
 import { routes } from '@/routes'
-import { getHomeBarEventItems } from '@/utils/getHomeBarItems'
+import { getHomeBarItems } from '@/utils/getHomeBarItems'
 import { getSheetEdge } from '@/utils/getSheetEdge'
 
 const books = (await getCollection('book')).toSorted(
@@ -40,7 +40,7 @@ const upcomingEvents = (await getCollection('event'))
   .filter((e) => e.data.date >= startOfToday)
   .toSorted((a, b) => a.data.date.getTime() - b.data.date.getTime())
 
-const homeBarItems = await getHomeBarEventItems(upcomingEvents.slice(0, 2))
+const homeBarItems = await getHomeBarItems(upcomingEvents.slice(0, 2))
 
 const remainingBooks = books.filter(
   (b) =>
@@ -72,7 +72,7 @@ const philosophyBooks = remainingBooks
     <PromotedCarousel books={[...promotedBooks, ...extraListBooks]} />
   </Section>
 
-  <Upcoming books={upcomingBooks} events={upcomingEvents} />
+  <Upcoming books={upcomingBooks} />
 
   {
     recentBooks.map((book, index) => (

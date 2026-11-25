@@ -1,27 +1,24 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import { Icon } from 'astro-icon/components'
 import { isNonEmptyArray } from 'narrowland'
 
 import BookSheet from '@/components/BookSheet.astro'
-import EventCard from '@/components/EventCard.astro'
 import { getFunding } from '@/utils/getFunding'
 import { getSheetEdge } from '@/utils/getSheetEdge'
 
 type Props = {
   books: CollectionEntry<'book'>[]
-  events: CollectionEntry<'event'>[]
   class?: string
 }
 
-const { books: allBooks, events, class: className } = Astro.props
+const { books: allBooks, class: className } = Astro.props
 
 const books = allBooks.toSorted(
   (a, b) =>
     Number(getFunding(b.data) !== undefined) - Number(getFunding(a.data) !== undefined),
 )
 
-if (!isNonEmptyArray(books) && !isNonEmptyArray(events)) {
+if (!isNonEmptyArray(books)) {
   return
 }
 ---
@@ -49,23 +46,5 @@ if (!isNonEmptyArray(books) && !isNonEmptyArray(events)) {
     books.map((book, index) => (
       <BookSheet book={book} edge={getSheetEdge(index, books.length)} />
     ))
-  }
-
-  {
-    isNonEmptyArray(events) && (
-      <div class="mx-auto max-w-[56rem] px-6">
-        <div class="border-brand-first-200 mt-16 border-t pt-10">
-          <h3 class="font-alt mb-6 flex items-center gap-2 text-xs tracking-[0.2em] text-gray-800 uppercase">
-            <Icon name="ph:tilde-thin" class="size-4" aria-hidden="true" />
-            chystané akce
-          </h3>
-          <div class="grid gap-6 min-md:grid-cols-2">
-            {events.map((event) => (
-              <EventCard slug={event.data.slug} />
-            ))}
-          </div>
-        </div>
-      </div>
-    )
   }
 </section>

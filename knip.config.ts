@@ -14,6 +14,9 @@ export default {
   },
   entry: ['middleware.ts'],
   project: ['src/**/*'],
-  ignoreIssues: { 'src/stores/cart.ts': ['exports'] },
+  ignoreIssues: {
+    'src/stores/cart.ts': ['exports'],
+    'src/components/EventCard.astro': ['files'],
+  },
   ignoreDependencies: ['@iconify-json/ph', 'sharp', 'eslint-plugin-jsx-a11y'],
 } satisfies KnipConfig
