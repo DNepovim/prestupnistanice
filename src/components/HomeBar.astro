@@ -1,0 +1,112 @@
+---
+import { getEntry, type CollectionEntry } from 'astro:content'
+import { isNonEmptyArray } from 'narrowland'
+
+import Theme from '@/components/Theme.astro'
+import { routes } from '@/routes'
+import { tp } from '@/utils/tp'
+
+type Props = {
+  events: CollectionEntry<'event'>[]
+  class?: string
+}
+
+const { events, class: className } = Astro.props
+
+if (!isNonEmptyArray(events)) {
+  return
+}
+
+const TIME_ZONE = 'Europe/Prague'
+
+const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
+  weekday: 'short',
+  day: 'numeric',
+  month: 'numeric',
+  timeZone: TIME_ZONE,
+})
+
+const fullDateFormat = new Intl.DateTimeFormat('cs-CZ', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: TIME_ZONE,
+})
+
+const items = await Promise.all(
+  events.map(async ({ data }) => {
+    const book = data.book ? await getEntry(data.book) : undefined
+    return { ...data, bookEntry: book }
+  }),
+)
+---
+
+<section
+  aria-label="Dění"
+  class:list={[
+    className,
+    'border-brand-first-300/60 border-y border-dashed bg-white text-black',
+  ]}
+>
+  <div
+    class="mx-auto flex max-w-[56rem] flex-wrap items-start px-6 max-[40rem]:flex-col [&>details]:min-w-0 [&>details]:flex-1 [&>details]:basis-64 [&>div]:min-w-0 [&>div]:flex-1 [&>div]:basis-64"
+  >
+    <p
+      class="font-alt flex min-h-11 items-center pr-5 text-[0.64rem] leading-none font-semibold tracking-[0.12em] uppercase max-[40rem]:pt-2"
+    >
+      Dění
+    </p>
+    {
+      items.map((event) => {
+        const shortDate = tp(shortDateFormat.format(event.date))
+        const fullDate = tp(fullDateFormat.format(event.date))
+        const book = event.bookEntry?.data
+        return (
+          <Theme keepHue firstColor={book?.color} secondColor={book?.bgColor}>
+            <details
+              class:list={[
+                'border-brand-first-300/60 group border-l border-dashed max-[40rem]:border-t max-[40rem]:border-l-0',
+              ]}
+            >
+              <summary
+                class:list={[
+                  'font-alt flex min-h-11 cursor-pointer list-none items-center gap-3 px-4 py-2 text-[0.8rem] leading-snug font-semibold transition-colors duration-200 marker:hidden [&::-webkit-details-marker]:hidden',
+                  'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black',
+                  book ? 'hover:bg-brand-first-500/10' : 'hover:bg-black/5',
+                ]}
+              >
+                <span class="font-extrabold whitespace-nowrap [font-variant-numeric:lining-nums]">
+                  {shortDate}
+                  {event.time && ` · ${event.time}`}
+                </span>
+                <span class="min-w-0 flex-1 truncate">{tp(event.title)}</span>
+                <span
+                  aria-hidden="true"
+                  class="size-2 shrink-0 rotate-45 border-r-[1.5px] border-b-[1.5px] border-black transition-transform duration-300 group-open:-rotate-135 motion-reduce:transition-none"
+                />
+              </summary>
+              <div class="grid gap-2 px-4 pt-1 pb-5">
+                <p class="font-head text-xl leading-tight font-bold">{tp(event.title)}</p>
+                <p class="font-alt text-sm leading-relaxed">
+                  {fullDate}
+                  {event.time && ` · ${event.time}`}
+                  <br />
+                  {tp(event.place)}
+                </p>
+                {book && (
+                  <a
+                    href={routes.books.detail(book.slug)}
+                    class="font-alt inline-flex min-h-11 items-center self-start text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                  >
+                    {tp(book.title)}
+                  </a>
+                )}
+              </div>
+            </details>
+          </Theme>
+        )
+      })
+    }
+  </div>
+</section>

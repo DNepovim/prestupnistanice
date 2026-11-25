@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content'
 
 import ArrowLink from '@/components/ArrowLink.astro'
 import BookSheet from '@/components/BookSheet.astro'
+import HomeBar from '@/components/HomeBar.astro'
 import PromotedCarousel from '@/components/PromotedCarousel.astro'
 import Section from '@/components/Section.astro'
 import Upcoming from '@/components/Upcoming.astro'
@@ -61,6 +62,8 @@ const philosophyBooks = remainingBooks
   siteDescription="Přestupní stanice je roddinné knižní nakladatelství, které se ve své ediční činnosti soustředí na kvalitní nekomerční tituly."
 >
   <h1 class="sr-only">Přestupní stanice — rodinné knižní nakladatelství</h1>
+
+  <HomeBar events={upcomingEvents.slice(0, 2)} />
 
   <Section isFull>
     <PromotedCarousel books={[...promotedBooks, ...extraListBooks]} />
