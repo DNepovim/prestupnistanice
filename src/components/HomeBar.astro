@@ -1,6 +1,9 @@
 ---
+import { Image } from 'astro:assets'
+import { Icon } from 'astro-icon/components'
 import { isNonEmptyArray } from 'narrowland'
 
+import Markdown from '@/components/Markdown.astro'
 import Theme from '@/components/Theme.astro'
 import { routes } from '@/routes'
 import type { HomeBarItem } from '@/utils/getHomeBarItems'
@@ -19,83 +22,313 @@ if (!isNonEmptyArray(items)) {
 
 const TIME_ZONE = 'Europe/Prague'
 
+const dayFormat = new Intl.DateTimeFormat('cs-CZ', {
+  day: 'numeric',
+  timeZone: TIME_ZONE,
+})
+
+const monthFormat = new Intl.DateTimeFormat('cs-CZ', {
+  month: 'long',
+  timeZone: TIME_ZONE,
+})
+
+const yearFormat = new Intl.DateTimeFormat('cs-CZ', {
+  year: 'numeric',
+  timeZone: TIME_ZONE,
+})
+
+const newsDateFormat = new Intl.DateTimeFormat('cs-CZ', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: TIME_ZONE,
+})
+
+const CELL_CLASS =
+  'min-w-0 max-[40rem]:w-full min-[40rem]:flex-1 min-[40rem]:basis-48 [&>div]:min-w-0 [&>div]:w-full'
+
+const PANEL_CLASS =
+  'invisible col-start-1 row-start-1 min-w-0 opacity-0 transition-[opacity,visibility] duration-300 motion-reduce:transition-none data-open:visible data-open:opacity-100'
+
+const FOCUS_CLASS =
+  'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black'
+
 const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
   weekday: 'short',
   day: 'numeric',
   month: 'numeric',
   timeZone: TIME_ZONE,
 })
-
-const fullDateFormat = new Intl.DateTimeFormat('cs-CZ', {
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: TIME_ZONE,
-})
 ---
 
 <section
   aria-label="Dění"
+  data-home-bar
   class:list={[
     className,
-    'border-brand-first-300/60 border-y border-dashed bg-white text-black',
+    'border-brand-first-300/60 my-8 border-y border-dashed bg-white text-black',
   ]}
 >
+  <div class="mx-auto max-w-[56rem] px-6">
+    <div class="flex flex-wrap items-stretch max-[40rem]:flex-col">
+      <p
+        class="font-alt flex min-h-11 items-center pr-5 text-xs leading-none font-semibold tracking-[0.12em] uppercase max-[40rem]:pt-2"
+      >
+        Dění
+      </p>
+      {
+        items.map((item, index) => {
+          const book = item.kind === 'event' ? item.book : undefined
+          return (
+            <div class={CELL_CLASS}>
+              <Theme keepHue firstColor={book?.color} secondColor={book?.bgColor}>
+                <button
+                  type="button"
+                  id={`home-bar-tab-${String(index)}`}
+                  aria-expanded="false"
+                  aria-controls={`home-bar-panel-${String(index)}`}
+                  data-home-bar-toggle
+                  class:list={[
+                    'font-alt border-brand-first-300/60 group flex min-h-11 w-full cursor-pointer items-center gap-3 border-l border-dashed px-4 py-2 text-left text-[0.8rem] leading-snug font-semibold transition-colors duration-200 motion-reduce:transition-none max-[40rem]:border-t max-[40rem]:border-l-0',
+                    'aria-expanded:bg-brand-first-100 aria-expanded:shadow-[inset_0_-3px_0_0_black]',
+                    book ? 'hover:bg-brand-first-500/10' : 'hover:bg-black/5',
+                    FOCUS_CLASS,
+                  ]}
+                >
+                  {item.kind === 'event' ? (
+                    <span class="font-extrabold whitespace-nowrap [font-variant-numeric:lining-nums]">
+                      {tp(shortDateFormat.format(item.date))}
+                      {item.time && ` · ${item.time}`}
+                    </span>
+                  ) : (
+                    <span class="font-extrabold tracking-[0.1em] whitespace-nowrap uppercase">
+                      Novinka
+                    </span>
+                  )}
+                  <span class="min-w-0 flex-1 truncate">{tp(item.title)}</span>
+                  <span
+                    aria-hidden="true"
+                    class="mb-0.5 size-2 shrink-0 rotate-45 border-r-[1.5px] border-b-[1.5px] border-black transition-transform duration-300 group-aria-expanded:mt-1 group-aria-expanded:-rotate-135 motion-reduce:transition-none"
+                  />
+                </button>
+              </Theme>
+            </div>
+          )
+        })
+      }
+    </div>
+  </div>
   <div
-    class="mx-auto flex max-w-[56rem] flex-wrap items-start px-6 max-[40rem]:flex-col [&>details]:min-w-0 max-[40rem]:[&>details]:w-full min-[40rem]:[&>details]:flex-1 min-[40rem]:[&>details]:basis-64 [&>div]:min-w-0 max-[40rem]:[&>div]:w-full min-[40rem]:[&>div]:flex-1 min-[40rem]:[&>div]:basis-64"
+    data-home-bar-drawer
+    class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 data-open:grid-rows-[1fr] motion-reduce:transition-none"
   >
-    <p
-      class="font-alt flex min-h-11 items-center pr-5 text-xs leading-none font-semibold tracking-[0.12em] uppercase max-[40rem]:pt-2"
-    >
-      Dění
-    </p>
-    {
-      items.map((event) => {
-        const shortDate = tp(shortDateFormat.format(event.date))
-        const fullDate = tp(fullDateFormat.format(event.date))
-        const book = event.book
-        return (
-          <Theme keepHue firstColor={book?.color} secondColor={book?.bgColor}>
-            <details class="border-brand-first-300/60 group border-l border-dashed max-[40rem]:border-t max-[40rem]:border-l-0">
-              <summary
-                class:list={[
-                  'font-alt flex min-h-11 cursor-pointer list-none items-center gap-3 px-4 py-2 text-[0.8rem] leading-snug font-semibold transition-colors duration-200 marker:hidden [&::-webkit-details-marker]:hidden',
-                  'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black',
-                  book ? 'hover:bg-brand-first-500/10' : 'hover:bg-black/5',
-                ]}
-              >
-                <span class="font-extrabold whitespace-nowrap [font-variant-numeric:lining-nums]">
-                  {shortDate}
-                  {event.time && ` · ${event.time}`}
-                </span>
-                <span class="min-w-0 flex-1 truncate">{tp(event.title)}</span>
-                <span
-                  aria-hidden="true"
-                  class="size-2 shrink-0 rotate-45 border-r-[1.5px] border-b-[1.5px] border-black transition-transform duration-300 group-open:-rotate-135 motion-reduce:transition-none"
-                />
-              </summary>
-              <div class="grid gap-2 px-4 pt-1 pb-5">
-                <p class="font-head text-xl leading-tight font-bold">{tp(event.title)}</p>
-                <p class="font-alt text-sm leading-relaxed">
-                  {fullDate}
-                  {event.time && ` · ${event.time}`}
-                  <br />
-                  {tp(event.place)}
-                </p>
-                {book && (
-                  <a
-                    href={routes.books.detail(book.slug)}
-                    class="font-alt inline-flex min-h-11 items-center self-start text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+    <div class="min-h-0 overflow-hidden">
+      <div
+        class="border-brand-first-300/60 mx-auto max-w-[56rem] border-t border-dashed px-6"
+      >
+        <div class="grid [&>*]:col-start-1 [&>*]:row-start-1">
+          {
+            items.map((item, index) => {
+              const book = item.kind === 'event' ? item.book : undefined
+              return (
+                <Theme keepHue firstColor={book?.color} secondColor={book?.bgColor}>
+                  <div
+                    id={`home-bar-panel-${String(index)}`}
+                    role="region"
+                    aria-labelledby={`home-bar-tab-${String(index)}`}
+                    data-home-bar-panel
+                    inert
+                    class={PANEL_CLASS}
                   >
-                    {tp(book.title)}
-                  </a>
-                )}
-              </div>
-            </details>
-          </Theme>
-        )
-      })
-    }
+                    {item.kind === 'event' ? (
+                      <div class="grid gap-x-10 gap-y-6 py-8 min-md:grid-cols-[11rem_minmax(0,1fr)] min-md:items-center">
+                        <div class="border-brand-first-300/60 relative mx-auto w-full max-w-[11rem] border border-dashed px-4 pt-5 pb-4 text-center">
+                          <span
+                            aria-hidden="true"
+                            class="border-brand-first-500 pointer-events-none absolute -top-1.5 -left-1.5 size-3 border-t border-l"
+                          />
+                          <span
+                            aria-hidden="true"
+                            class="border-brand-first-500 pointer-events-none absolute -top-1.5 -right-1.5 size-3 border-t border-r"
+                          />
+                          <span
+                            aria-hidden="true"
+                            class="border-brand-first-500 pointer-events-none absolute -bottom-1.5 -left-1.5 size-3 border-b border-l"
+                          />
+                          <span
+                            aria-hidden="true"
+                            class="border-brand-first-500 pointer-events-none absolute -right-1.5 -bottom-1.5 size-3 border-r border-b"
+                          />
+                          <p class="font-head text-[5rem] leading-[0.9] font-extrabold [font-variant-numeric:lining-nums]">
+                            {dayFormat.format(item.date)}
+                          </p>
+                          <p class="font-alt mt-2 text-xs leading-tight font-semibold tracking-[0.12em] uppercase">
+                            {monthFormat.format(item.date)}
+                            <br />
+                            <span class="[font-variant-numeric:lining-nums]">
+                              {yearFormat.format(item.date)}
+                            </span>
+                          </p>
+                          {item.time && (
+                            <p class="font-alt border-brand-first-300/60 mt-3 border-t border-dashed pt-2 text-lg font-extrabold [font-variant-numeric:lining-nums]">
+                              {item.time}
+                            </p>
+                          )}
+                          <span
+                            aria-hidden="true"
+                            class="home-bar-stamp font-alt absolute -top-3 -right-4 border-2 border-black bg-white px-2 py-0.5 text-[0.62rem] leading-none font-bold tracking-[0.14em] uppercase"
+                          >
+                            Zveme vás
+                          </span>
+                        </div>
+                        <div class="flex min-w-0 flex-col gap-3">
+                          <p class="font-head text-3xl leading-[1.1] font-extrabold">
+                            {tp(item.title)}
+                          </p>
+                          <p class="font-alt flex items-start gap-2 text-sm leading-relaxed">
+                            <Icon
+                              name="ph:map-pin-light"
+                              class="mt-0.5 size-4 shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>{tp(item.place)}</span>
+                          </p>
+                          {item.book && (
+                            <a
+                              href={routes.books.detail(item.book.slug)}
+                              class="text-brand-first-500 group/book font-alt flex min-h-11 items-center gap-3 self-start text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                            >
+                              <Image
+                                src={item.book.cover}
+                                alt=""
+                                width={96}
+                                class="h-14 w-auto shrink-0 shadow-[0.2rem_0.9rem_0.9rem_-0.6rem_rgba(0,0,0,0.3)] transition-transform duration-300 group-hover/book:-rotate-3 motion-reduce:transition-none"
+                              />
+                              <span class="underline underline-offset-4">
+                                {tp(item.book.title)}
+                              </span>
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    ) : (
+                      <div
+                        class:list={[
+                          'grid gap-x-10 gap-y-6 py-8',
+                          item.image && 'min-md:grid-cols-[minmax(0,1fr)_15rem]',
+                        ]}
+                      >
+                        <div class="flex min-w-0 flex-col gap-3">
+                          <p class="font-alt text-xs leading-none font-semibold tracking-[0.12em] uppercase">
+                            Novinka ·{' '}
+                            <span class="[font-variant-numeric:lining-nums]">
+                              {newsDateFormat.format(item.date)}
+                            </span>
+                          </p>
+                          <p class="font-head text-3xl leading-[1.1] font-extrabold">
+                            {tp(item.title)}
+                          </p>
+                          <Markdown text={item.text} />
+                        </div>
+                        {item.image && (
+                          <div class="border-brand-first-300/60 home-bar-photo relative mx-auto w-full max-w-[15rem] border border-dashed p-2 min-md:mx-0">
+                            <Image
+                              src={item.image}
+                              alt={item.imageAlt ?? ''}
+                              width={480}
+                              class="aspect-[4/3] w-full object-cover"
+                            />
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </Theme>
+              )
+            })
+          }
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    [data-open] .home-bar-stamp {
+      animation: home-bar-stamp 0.5s 0.15s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+    }
+
+    [data-open] .home-bar-photo {
+      animation: home-bar-photo 0.6s 0.1s ease-out both;
+    }
+  }
+
+  .home-bar-stamp {
+    transform: rotate(-7deg);
+  }
+
+  @keyframes home-bar-stamp {
+    from {
+      opacity: 0;
+      transform: rotate(-16deg) scale(1.6);
+    }
+  }
+
+  @keyframes home-bar-photo {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem) rotate(1.5deg);
+    }
+  }
+</style>
+
+<script>
+  const setupBar = (bar: HTMLElement) => {
+    const toggles = [...bar.querySelectorAll<HTMLButtonElement>('[data-home-bar-toggle]')]
+    const panels = [...bar.querySelectorAll<HTMLElement>('[data-home-bar-panel]')]
+    const drawer = bar.querySelector<HTMLElement>('[data-home-bar-drawer]')
+
+    const select = (selected: number | undefined) => {
+      toggles.forEach((toggle, index) => {
+        toggle.setAttribute('aria-expanded', String(index === selected))
+      })
+      panels.forEach((panel, index) => {
+        panel.toggleAttribute('data-open', index === selected)
+        panel.toggleAttribute('inert', index !== selected)
+      })
+      drawer?.toggleAttribute('data-open', selected !== undefined)
+    }
+
+    toggles.forEach((toggle, index) => {
+      toggle.addEventListener('click', () => {
+        select(toggle.getAttribute('aria-expanded') === 'true' ? undefined : index)
+      })
+      toggle.addEventListener('keydown', (event) => {
+        const targets: Record<string, number> = {
+          ArrowRight: (index + 1) % toggles.length,
+          ArrowLeft: (index - 1 + toggles.length) % toggles.length,
+          Home: 0,
+          End: toggles.length - 1,
+        }
+        const target = targets[event.key]
+        if (target !== undefined) {
+          event.preventDefault()
+          toggles[target]?.focus()
+        }
+      })
+    })
+
+    bar.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        const openIndex = toggles.findIndex(
+          (t) => t.getAttribute('aria-expanded') === 'true',
+        )
+        select(undefined)
+        toggles[openIndex]?.focus()
+      }
+    })
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-home-bar]').forEach(setupBar)
+</script>

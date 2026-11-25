@@ -121,6 +121,18 @@ const event = defineCollection({
     }),
 })
 
+const news = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
+  schema: ({ image }) =>
+    z.object({
+      slug: z.string(),
+      title: z.string(),
+      date: z.date(),
+      image: image().optional(),
+      imageAlt: z.string().optional(),
+    }),
+})
+
 const page = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({
@@ -130,4 +142,4 @@ const page = defineCollection({
     validFrom: z.coerce.date().optional(),
   }),
 })
-export const collections = { book, author, event, page, review }
+export const collections = { book, author, event, news, page, review }
