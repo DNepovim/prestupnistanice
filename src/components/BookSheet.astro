@@ -6,11 +6,15 @@ import ArrowLink from '@/components/ArrowLink.astro'
 import BookBuy from '@/components/BookBuy.svelte'
 import ColorBar from '@/components/ColorBar.astro'
 import FloatingImage from '@/components/FloatingImage.svelte'
+import FundingCover from '@/components/funding/FundingCover.svelte'
+import FundingModal from '@/components/funding/FundingModal.svelte'
 import PrintSheet from '@/components/PrintSheet.astro'
 import Theme from '@/components/Theme.astro'
 import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND, SOFT_TINT_ALPHA } from '@/consts'
 import { CATEGORIES, routes } from '@/routes'
 import { getExcerptText } from '@/utils/getExcerptText'
+import { getFunding } from '@/utils/getFunding'
+import { getFundingCover } from '@/utils/getFundingCover'
 import type { SheetEdge } from '@/utils/getSheetEdge'
 import { joinWords } from '@/utils/joinWords'
 import { getTitleFit } from '@/utils/titleFit'
@@ -30,6 +34,9 @@ const { book: entry, edge, viewTransition = false } = Astro.props
 const { data: b } = entry
 
 const link = routes.books.detail(b.slug)
+
+const funding = getFunding(b)
+const fundingCover = funding ? await getFundingCover(b.cover) : undefined
 
 const titleFit = getTitleFit(tp(b.title), {
   maxFontRem: TITLE_MAX_REM,
@@ -61,21 +68,35 @@ const sideSlug = `${String(b.date)} · ${CATEGORIES[b.category].name}`
         style={`--scope-tint-alpha:${String(SOFT_TINT_ALPHA)}%`}
         class="group/book relative grid grid-cols-1 gap-x-[1.8rem] gap-y-[1.4rem] [background-color:color-mix(in_srgb,var(--tint-bg,white)_var(--scope-tint-alpha),white)] px-(--sheet-px) py-(--sheet-py) [--sheet-px:0.9rem] [--sheet-py:2.2rem] min-sm:grid-cols-[auto_minmax(0,1fr)] min-md:grid-cols-[auto_minmax(0,1fr)_12rem] min-md:[--sheet-px:2.6rem] min-md:[--sheet-py:2.5rem]"
       >
-        <a
-          href={link}
-          class="-mt-[calc(var(--sheet-py)+3mm)] -ml-[calc(var(--sheet-px)+3mm)] block justify-self-start"
-          tabindex="-1"
-          aria-hidden="true"
-        >
-          <Image
-            alt=""
-            src={b.cover}
-            width={240}
-            widths={[240, 480, 720]}
-            sizes="11rem"
-            class="h-auto max-h-[16rem] w-auto max-w-[11rem] shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.18)]"
-          />
-        </a>
+        {
+          funding && fundingCover ? (
+            <div class="-mt-[calc(var(--sheet-py)+3mm)] -ml-[calc(var(--sheet-px)+3mm)] block justify-self-start">
+              <FundingCover
+                {...fundingCover}
+                title={b.title}
+                funding={funding}
+                imageClass="h-auto max-h-[16rem] w-auto max-w-[11rem]"
+                showTag
+              />
+            </div>
+          ) : (
+            <a
+              href={link}
+              class="-mt-[calc(var(--sheet-py)+3mm)] -ml-[calc(var(--sheet-px)+3mm)] block justify-self-start"
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              <Image
+                alt=""
+                src={b.cover}
+                width={240}
+                widths={[240, 480, 720]}
+                sizes="11rem"
+                class="h-auto max-h-[16rem] w-auto max-w-[11rem] shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.18)]"
+              />
+            </a>
+          )
+        }
 
         <div class="flex min-w-0 flex-col gap-3">
           <div class="[container-type:inline-size]">
@@ -139,15 +160,31 @@ const sideSlug = `${String(b.date)} · ${CATEGORIES[b.category].name}`
         </div>
 
         <div class="flex shrink-0 flex-col items-start pt-3 min-sm:max-md:col-span-full">
-          <BookBuy
-            client:visible
-            slug={b.slug}
-            title={b.title}
-            kosmasUrl={b.kosmasUrl}
-            price={b.price}
-            isUpcoming={b.isUpcoming}
-            releaseNote={b.releaseNote}
-          />
+          {
+            funding && fundingCover ? (
+              <FundingModal
+                client:visible
+                slug={b.slug}
+                title={b.title}
+                funding={funding}
+                cover={fundingCover}
+              >
+                <ArrowLink tone="first" class="mr-7 whitespace-nowrap" href={link}>
+                  Přejít na detail knihy
+                </ArrowLink>
+              </FundingModal>
+            ) : (
+              <BookBuy
+                client:visible
+                slug={b.slug}
+                title={b.title}
+                kosmasUrl={b.kosmasUrl}
+                price={b.price}
+                isUpcoming={b.isUpcoming}
+                releaseNote={b.releaseNote}
+              />
+            )
+          }
         </div>
 
         <ColorBar

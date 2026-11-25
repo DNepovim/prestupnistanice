@@ -5,6 +5,7 @@ import { isNonEmptyArray } from 'narrowland'
 
 import BookSheet from '@/components/BookSheet.astro'
 import EventCard from '@/components/EventCard.astro'
+import { getFunding } from '@/utils/getFunding'
 import { getSheetEdge } from '@/utils/getSheetEdge'
 
 type Props = {
@@ -13,7 +14,12 @@ type Props = {
   class?: string
 }
 
-const { books, events, class: className } = Astro.props
+const { books: allBooks, events, class: className } = Astro.props
+
+const books = allBooks.toSorted(
+  (a, b) =>
+    Number(getFunding(b.data) !== undefined) - Number(getFunding(a.data) !== undefined),
+)
 
 if (!isNonEmptyArray(books) && !isNonEmptyArray(events)) {
   return
