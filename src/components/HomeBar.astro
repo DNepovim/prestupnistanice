@@ -1,19 +1,19 @@
 ---
-import { getEntry, type CollectionEntry } from 'astro:content'
 import { isNonEmptyArray } from 'narrowland'
 
 import Theme from '@/components/Theme.astro'
 import { routes } from '@/routes'
+import type { HomeBarItem } from '@/utils/getHomeBarItems'
 import { tp } from '@/utils/tp'
 
 type Props = {
-  events: CollectionEntry<'event'>[]
+  items: HomeBarItem[]
   class?: string
 }
 
-const { events, class: className } = Astro.props
+const { items, class: className } = Astro.props
 
-if (!isNonEmptyArray(events)) {
+if (!isNonEmptyArray(items)) {
   return
 }
 
@@ -33,13 +33,6 @@ const fullDateFormat = new Intl.DateTimeFormat('cs-CZ', {
   year: 'numeric',
   timeZone: TIME_ZONE,
 })
-
-const items = await Promise.all(
-  events.map(async ({ data }) => {
-    const book = data.book ? await getEntry(data.book) : undefined
-    return { ...data, bookEntry: book }
-  }),
-)
 ---
 
 <section
@@ -50,10 +43,10 @@ const items = await Promise.all(
   ]}
 >
   <div
-    class="mx-auto flex max-w-[56rem] flex-wrap items-start px-6 max-[40rem]:flex-col [&>details]:min-w-0 [&>details]:flex-1 [&>details]:basis-64 [&>div]:min-w-0 [&>div]:flex-1 [&>div]:basis-64"
+    class="mx-auto flex max-w-[56rem] flex-wrap items-start px-6 max-[40rem]:flex-col [&>details]:min-w-0 max-[40rem]:[&>details]:w-full min-[40rem]:[&>details]:flex-1 min-[40rem]:[&>details]:basis-64 [&>div]:min-w-0 max-[40rem]:[&>div]:w-full min-[40rem]:[&>div]:flex-1 min-[40rem]:[&>div]:basis-64"
   >
     <p
-      class="font-alt flex min-h-11 items-center pr-5 text-[0.64rem] leading-none font-semibold tracking-[0.12em] uppercase max-[40rem]:pt-2"
+      class="font-alt flex min-h-11 items-center pr-5 text-xs leading-none font-semibold tracking-[0.12em] uppercase max-[40rem]:pt-2"
     >
       Dění
     </p>
@@ -61,14 +54,10 @@ const items = await Promise.all(
       items.map((event) => {
         const shortDate = tp(shortDateFormat.format(event.date))
         const fullDate = tp(fullDateFormat.format(event.date))
-        const book = event.bookEntry?.data
+        const book = event.book
         return (
           <Theme keepHue firstColor={book?.color} secondColor={book?.bgColor}>
-            <details
-              class:list={[
-                'border-brand-first-300/60 group border-l border-dashed max-[40rem]:border-t max-[40rem]:border-l-0',
-              ]}
-            >
+            <details class="border-brand-first-300/60 group border-l border-dashed max-[40rem]:border-t max-[40rem]:border-l-0">
               <summary
                 class:list={[
                   'font-alt flex min-h-11 cursor-pointer list-none items-center gap-3 px-4 py-2 text-[0.8rem] leading-snug font-semibold transition-colors duration-200 marker:hidden [&::-webkit-details-marker]:hidden',

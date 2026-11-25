@@ -9,6 +9,7 @@ import Section from '@/components/Section.astro'
 import Upcoming from '@/components/Upcoming.astro'
 import Layout from '@/layouts/Layout.astro'
 import { routes } from '@/routes'
+import { getHomeBarEventItems } from '@/utils/getHomeBarItems'
 import { getSheetEdge } from '@/utils/getSheetEdge'
 
 const books = (await getCollection('book')).toSorted(
@@ -39,6 +40,8 @@ const upcomingEvents = (await getCollection('event'))
   .filter((e) => e.data.date >= startOfToday)
   .toSorted((a, b) => a.data.date.getTime() - b.data.date.getTime())
 
+const homeBarItems = await getHomeBarEventItems(upcomingEvents.slice(0, 2))
+
 const remainingBooks = books.filter(
   (b) =>
     !promotedBooks.some((p) => p.data.slug === b.data.slug) &&
@@ -63,7 +66,7 @@ const philosophyBooks = remainingBooks
 >
   <h1 class="sr-only">Přestupní stanice — rodinné knižní nakladatelství</h1>
 
-  <HomeBar events={upcomingEvents.slice(0, 2)} />
+  <HomeBar items={homeBarItems} />
 
   <Section isFull>
     <PromotedCarousel books={[...promotedBooks, ...extraListBooks]} />
