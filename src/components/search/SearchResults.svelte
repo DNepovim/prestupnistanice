@@ -90,9 +90,7 @@
               <span class="font-head text-black text-xl leading-tight font-bold italic">
                 <SearchHighlight text={entity.author.name} {terms} />
               </span>
-              <span
-                class="font-alt text-brand-first-700 mt-0.5 text-[0.75rem] tracking-[0.06em]"
-              >
+              <span class="font-alt text-black mt-0.5 text-[0.75rem] tracking-[0.06em]">
                 {entity.author.life ? `${entity.author.life} · ` : ''}{pluralize(
                   authorBooks.length,
                   ['kniha', 'knihy', 'knih'],
