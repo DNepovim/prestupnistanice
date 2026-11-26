@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { routes } from '@/routes'
   import { order, updateCustomer, type Customer } from '@/stores/order'
   import { formatPostcode } from '@/utils/order/format'
   import { requiresAddress, type FieldKey } from '@/utils/order/validation'
@@ -165,8 +166,10 @@
         />
         <span
           >{tp('Souhlasím s')}
-          <a href="#obchodni-podminky" class={CONSENT_LINK}
-            >{tp('obchodními podmínkami')}</a
+          <a href={routes.terms()} target="_blank" rel="noopener" class={CONSENT_LINK}
+            >{tp('obchodními podmínkami')}<span class="sr-only"
+              >, {tp('otevře se v novém okně')}</span
+            ></a
           ></span
         >
       </label>
@@ -194,8 +197,10 @@
         />
         <span
           >{tp('Souhlasím se')}
-          <a href="#zpracovani-udaju" class={CONSENT_LINK}
-            >{tp('zpracováním osobních údajů')}</a
+          <a href={routes.privacy()} target="_blank" rel="noopener" class={CONSENT_LINK}
+            >{tp('zpracováním osobních údajů')}<span class="sr-only"
+              >, {tp('otevře se v novém okně')}</span
+            ></a
           ></span
         >
       </label>
