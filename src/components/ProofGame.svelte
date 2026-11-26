@@ -26,7 +26,7 @@
   } as const satisfies Record<(typeof PAGE_SIDES)[number], string>
 
   const LINE_KIND_CLASSES = {
-    h: 'text-center [text-align-last:center] font-head text-[1.5em] font-extrabold text-gray-800',
+    h: 'text-center [text-align-last:center] font-head text-[1.5em] font-extrabold text-black',
     g: 'h-[1.34em]',
     f: 'text-justify [text-align-last:justify] indent-[1.4em]',
     m: 'text-justify [text-align-last:justify]',
@@ -35,7 +35,7 @@
   } as const satisfies Record<LineKind, string>
 
   const OUTCOME_CLASSES = {
-    hit: 'after:text-gray-700',
+    hit: 'after:text-black',
     miss: 'bg-brand-second-700/15 shadow-[0_0.1em_0_var(--color-brand-second-700)] after:text-brand-second-700',
     falsePositive: 'line-through decoration-brand-second-700 decoration-[0.12em]',
     none: '',
@@ -239,7 +239,7 @@
         >
           <ProofCropMarks {side} />
           <div
-            class="font-head flex flex-1 touch-pan-y flex-col px-[calc(var(--pad)*1cqw)] pt-[7cqw] pb-[5cqw] text-[length:calc(var(--text)*1cqw/26.2)] leading-[1.34] text-gray-900 select-none [-webkit-touch-callout:none]"
+            class="font-head flex flex-1 touch-pan-y flex-col px-[calc(var(--pad)*1cqw)] pt-[7cqw] pb-[5cqw] text-[length:calc(var(--text)*1cqw/26.2)] leading-[1.34] text-black select-none [-webkit-touch-callout:none]"
           >
             <div>
               {#each page.lines as line (line.number)}
@@ -307,7 +307,7 @@
             </div>
             <div
               aria-hidden="true"
-              class="font-head mt-auto pt-[1.3em] text-center text-[0.95em] leading-none font-semibold text-gray-700 [font-feature-settings:'lnum']"
+              class="font-head mt-auto pt-[1.3em] text-center text-[0.95em] leading-none font-semibold text-black [font-feature-settings:'lnum']"
             >
               {page.number}
             </div>

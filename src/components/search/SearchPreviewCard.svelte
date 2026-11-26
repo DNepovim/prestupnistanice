@@ -8,9 +8,9 @@
   export let index: SearchIndex
 
   const KICKER_CLASS =
-    'font-alt text-brand-first-700 block text-[0.6rem] tracking-[0.12em] uppercase'
+    'font-alt text-brand-first-700 block text-[0.75rem] tracking-[0.12em] uppercase'
   const TITLE_CLASS = 'font-head m-0 text-2xl leading-[1.1] font-extrabold'
-  const BYLINE_CLASS = 'font-alt m-0 mt-1 text-sm text-gray-800 italic'
+  const BYLINE_CLASS = 'font-alt m-0 mt-1 text-sm text-black italic'
 </script>
 
 {#if entity.kind === 'book'}

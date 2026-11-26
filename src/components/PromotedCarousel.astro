@@ -109,7 +109,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                   </svg>
                 ))}
                 <div class="relative opacity-30 transition-opacity duration-500 group-[.is-snapped]:opacity-100 motion-reduce:transition-none">
-                  <div class="font-alt absolute inset-x-6 -top-[2.6rem] hidden h-[2.6rem] items-center justify-between gap-6 text-[0.64rem] leading-none font-semibold tracking-[0.1em] whitespace-nowrap text-gray-500 uppercase sm:flex">
+                  <div class="font-alt absolute inset-x-6 -top-[2.6rem] hidden h-[2.6rem] items-center justify-between gap-6 text-[0.75rem] leading-none font-semibold tracking-[0.1em] whitespace-nowrap text-black uppercase sm:flex">
                     <span class="truncate">{book.data.title}</span>
                     <span class="flex min-w-0 gap-x-3 truncate">
                       {bookAuthors[index]?.map((author, authorIndex) => (
@@ -222,7 +222,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
             inert={index !== 0}
           >
             {cleanClaim && (
-              <p class="font-alt text-base leading-relaxed text-gray-700 italic">
+              <p class="font-alt text-base leading-relaxed text-black italic">
                 {cleanClaim}
               </p>
             )}
@@ -275,7 +275,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
               />
               <span
                 aria-hidden="true"
-                class="font-alt absolute top-0 left-0 -translate-y-full pb-0.5 text-[0.56rem] leading-none font-semibold tracking-[0.1em] text-gray-500"
+                class="font-alt absolute top-0 left-0 -translate-y-full pb-0.5 text-[0.75rem] leading-none font-semibold tracking-[0.1em] text-black"
               >
                 {String(index + 1).padStart(2, '0')}
               </span>
@@ -286,7 +286,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
       <div>
         <h2
           id="newest-books"
-          class="font-alt mb-3 text-[0.7rem] leading-none tracking-[0.1em] text-gray-500 uppercase"
+          class="font-alt mb-3 text-[0.75rem] leading-none tracking-[0.1em] text-black uppercase"
         >
           Nejnovější knihy
         </h2>
@@ -302,20 +302,20 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                 data-book-item={index}
                 style={getRowStyle(book)}
               >
-                <span class="font-head text-right text-base text-gray-500 oldstyle-nums">
+                <span class="font-head text-right text-base text-black oldstyle-nums">
                   {index + 1}
                 </span>
                 <div class="min-w-0">
                   <button
                     type="button"
-                    class="font-head block cursor-pointer text-left text-xl leading-[1.15] font-extrabold text-gray-800 transition-colors duration-300 group-has-[[aria-current]]/row:text-[color-mix(in_srgb,var(--book-color)_62%,black)] group-[.is-hovered]/row:text-[color-mix(in_srgb,var(--book-color)_62%,black)] after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-gray-500"
+                    class="font-head block cursor-pointer text-left text-xl leading-[1.15] font-extrabold text-black transition-colors duration-300 group-has-[[aria-current]]/row:text-[color-mix(in_srgb,var(--book-color)_62%,black)] group-[.is-hovered]/row:text-[color-mix(in_srgb,var(--book-color)_62%,black)] after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-gray-500"
                     data-carousel-step
                     data-carousel-sync
                     data-index={index}
                   >
                     {book.data.title}
                   </button>
-                  <span class="font-alt pointer-events-none relative z-10 mt-1 block text-sm text-gray-700 italic">
+                  <span class="font-alt pointer-events-none relative z-10 mt-1 block text-sm text-black italic">
                     {bookAuthors[index]?.map((author, authorIndex) => (
                       <>
                         {authorIndex > 0 && ', '}
@@ -337,7 +337,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                 </div>
                 <ArrowLink
                   tone="current"
-                  class="relative z-10 mr-7 text-gray-700 hover:text-[color-mix(in_srgb,var(--book-color)_62%,black)] max-sm:col-start-2 max-sm:mt-2"
+                  class="relative z-10 mr-7 text-black hover:text-[color-mix(in_srgb,var(--book-color)_62%,black)] max-sm:col-start-2 max-sm:mt-2"
                   href={routes.books.detail(book.data.slug)}
                 >
                   Více o knize

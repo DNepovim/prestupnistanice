@@ -225,7 +225,7 @@ const sideSlug = [
                 roleRows.length > 0) && (
                 <div class="grid w-full gap-4">
                   {isNonEmptyString(author.aboutRole) && (
-                    <p class="font-alt text-[0.8rem] leading-[1.35] text-gray-800 italic">
+                    <p class="font-alt text-[0.8rem] leading-[1.35] text-black italic">
                       {tp(author.aboutRole)}
                     </p>
                   )}
@@ -250,7 +250,7 @@ const sideSlug = [
           <header class="[container-type:inline-size]">
             <h1
               style={`--title-w:${titleFit.widthEm.toFixed(3)}`}
-              class="font-head text-brand-first-500 [font-size:min(8rem,calc(100cqw/var(--title-w)))] leading-[1.04] font-extrabold tracking-[-0.02em]"
+              class="font-head [font-size:min(8rem,calc(100cqw/var(--title-w)))] leading-[1.04] font-extrabold tracking-[-0.02em] text-black"
             >
               {
                 titleFit.lines.map((line, index) => (
@@ -271,7 +271,7 @@ const sideSlug = [
           </header>
           {
             author.claim && (
-              <blockquote class="font-alt first-letter:text-brand-first-500 mt-[1.4rem] mb-8 text-[1rem] leading-[1.45] text-gray-800 italic first-letter:float-left first-letter:pt-[0.06em] first-letter:pr-[0.1em] first-letter:text-[3.1em] first-letter:leading-[0.82] first-letter:font-bold min-lg:text-[1.15rem]">
+              <blockquote class="font-alt first-letter:text-brand-first-500 mt-[1.4rem] mb-8 text-[1rem] leading-[1.45] text-black italic first-letter:float-left first-letter:pt-[0.06em] first-letter:pr-[0.1em] first-letter:text-[3.1em] first-letter:leading-[0.82] first-letter:font-bold min-lg:text-[1.15rem]">
                 {tp(author.claim)}
                 <span
                   aria-hidden="true"

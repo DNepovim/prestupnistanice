@@ -23,7 +23,10 @@ const pages = [
 ]
 ---
 
-<InternalLayout siteTitle="Interní stránky" siteDescription="Rozcestník interních stránek">
+<InternalLayout
+  siteTitle="Interní stránky"
+  siteDescription="Rozcestník interních stránek"
+>
   <Section>
     <PageTitle>Interní stránky</PageTitle>
     <ul class="mt-8 grid gap-4 min-md:grid-cols-2">
@@ -34,7 +37,7 @@ const pages = [
               href={href}
               class="border-brand-first-100 hover:bg-brand-first-50/50 block h-full border p-5 transition-colors"
             >
-              <h2 class="font-head text-xl text-gray-800">{title}</h2>
+              <h2 class="font-head text-xl text-black">{title}</h2>
               <p class="text-brand-first-700 mt-2 text-sm">{description}</p>
             </a>
           </li>

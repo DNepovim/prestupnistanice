@@ -59,7 +59,7 @@
       }
     }}
   />
-  <span class="mr-2 text-[0.75rem] text-gray-700">{tp('ks')}</span>
+  <span class="mr-2 text-[0.75rem] text-black">{tp('ks')}</span>
   <button
     type="button"
     class={BUTTON}

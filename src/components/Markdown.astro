@@ -29,7 +29,7 @@ const HEADINGS = {
     classes:
       'font-head mt-8 mb-3 text-[1.35rem] leading-[1.2] font-extrabold tracking-[-0.01em] text-black',
   },
-  3: { tag: 'h3', classes: 'font-liga font-head mt-4 text-4xl text-gray-800' },
+  3: { tag: 'h3', classes: 'font-liga font-head mt-4 text-4xl text-black' },
   4: {
     tag: 'h4',
     classes:
@@ -72,11 +72,11 @@ marked.use({
         href="${href}"
         ${linkPreviews.has(href) ? `data-preview="${linkPreviews.get(href) ?? ''}"` : ''}
         target="${isLinkExternal(href) ? '_blank' : '_self'}"
-        class="font-alt text-brand-first-500 hover:border-brand-second-500 border-b border-transparent"
+        class="font-alt text-brand-first-500 hover:border-brand-second-500 border-b border-current"
         >${isLiteralLink(text) ? text : parseInline(tp(text))}</a
       >`,
     blockquote: ({ text }) =>
-      html`<blockquote class="font-alt text-brand-first-500 mb-4 pl-2 text-2xl italic">
+      html`<blockquote class="font-alt mb-4 pl-2 text-2xl text-black italic">
         ${tp(text)}
       </blockquote>`,
   },

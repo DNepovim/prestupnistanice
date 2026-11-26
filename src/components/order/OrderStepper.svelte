@@ -41,8 +41,8 @@
         >
           <span
             class={[
-              'font-alt flex min-h-0 items-baseline gap-2 overflow-hidden text-[0.72rem] leading-none tracking-[0.05em] whitespace-nowrap uppercase min-md:[writing-mode:vertical-rl]',
-              step === active ? 'font-bold text-(--step-ink)' : 'text-gray-600',
+              'font-alt flex min-h-0 items-baseline gap-2 overflow-hidden text-[0.75rem] leading-none tracking-[0.05em] whitespace-nowrap uppercase min-md:[writing-mode:vertical-rl]',
+              step === active ? 'font-bold text-(--step-ink)' : 'text-black',
             ]}
           >
             <span

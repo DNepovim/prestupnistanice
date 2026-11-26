@@ -107,7 +107,7 @@ const items = await Promise.all(
                 </a>
               </b>
               {isNonEmptyArray(coAuthorLinks) && (
-                <span class="font-alt pointer-events-none relative z-10 block text-[0.9rem] leading-[1.3] text-gray-800 italic">
+                <span class="font-alt pointer-events-none relative z-10 block text-[0.9rem] leading-[1.3] text-black italic">
                   {coAuthorLinks.map((coAuthor, index) => (
                     <>
                       {index === 0
@@ -132,7 +132,7 @@ const items = await Promise.all(
                 </span>
               )}
               {(book.data.isUpcoming === true || !authorSlug) && (
-                <small class="font-alt text-brand-first-700 text-[0.7rem] leading-[1.3] tracking-[0.06em] uppercase">
+                <small class="font-alt text-brand-first-700 text-[0.75rem] leading-[1.3] tracking-[0.06em] uppercase">
                   {book.data.isUpcoming
                     ? (book.data.releaseNote ?? 'připravujeme')
                     : book.data.date}

@@ -42,7 +42,7 @@
     aria-activedescendant={activeDescendant}
     autocomplete="off"
     placeholder={category ? 'hledat v kategorii…' : 'najděte si svou knihu…'}
-    class="font-alt text-brand-first-500 placeholder:text-brand-first-500/80 min-w-0 flex-1 bg-transparent pt-3 pb-1 text-3xl leading-[1.2] outline-none max-md:text-xl"
+    class="font-alt text-brand-first-500 min-w-0 flex-1 bg-transparent pt-3 pb-1 text-3xl leading-[1.2] outline-none max-md:text-xl"
   />
   <iconify-icon
     icon="ph:magnifying-glass"

@@ -46,7 +46,7 @@
   <label class={FIELD_LABEL} for={`f-${name}`}>
     {tp(label)}
     {#if optional}
-      <span class="text-gray-600 normal-case">({tp('nepovinné')})</span>
+      <span class="text-black normal-case">({tp('nepovinné')})</span>
     {/if}
   </label>
   <input

@@ -17,7 +17,7 @@
   const { errorOf, touch }: Props = $props()
 
   const CHECKBOX_ROW =
-    'font-alt flex cursor-pointer items-start gap-3 text-[0.95rem] leading-snug text-gray-900'
+    'font-alt flex cursor-pointer items-start gap-3 text-[0.95rem] leading-snug text-black'
   const CHECKBOX = 'accent-(--step) mt-0.5 size-4 shrink-0'
   const CONSENT_LINK =
     'text-(--step-ink) hover:text-black underline underline-offset-2 transition-colors'
@@ -133,7 +133,7 @@
   <div class="flex flex-col gap-2 pt-4">
     <label class={FIELD_LABEL} for="f-note">
       {tp('Poznámka k objednávce')}
-      <span class="text-gray-600 normal-case">({tp('nepovinné')})</span>
+      <span class="text-black normal-case">({tp('nepovinné')})</span>
     </label>
     <textarea
       id="f-note"

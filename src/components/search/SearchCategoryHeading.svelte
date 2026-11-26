@@ -11,11 +11,11 @@
 
 <span class="flex flex-wrap items-baseline gap-x-5 gap-y-1">
   <span
-    class="font-head text-brand-first-500 text-3xl leading-none font-extrabold tracking-[-0.02em] max-md:text-2xl"
+    class="font-head text-black text-3xl leading-none font-extrabold tracking-[-0.02em] max-md:text-2xl"
   >
     {getCategoryLabel(category)}
   </span>
-  <span class="font-alt text-sm text-gray-800 italic"
+  <span class="font-alt text-sm text-black italic"
     >{getCategoryStats(category, index)}</span
   >
   {#if showLink}

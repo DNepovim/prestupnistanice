@@ -29,7 +29,7 @@
   } as const satisfies Record<PaymentId, string>
 
   const LABEL =
-    'font-alt text-[0.7rem] leading-none tracking-[0.1em] text-black uppercase'
+    'font-alt text-[0.75rem] leading-none tracking-[0.1em] text-black uppercase'
   const LEADER =
     'border-brand-first-300/60 min-w-2 flex-1 -translate-y-[0.2em] self-end border-b border-dotted'
   const PRICE =
@@ -64,7 +64,7 @@
         class="border-ink-red text-ink-red -rotate-12 animate-rotate-on-load border-2 px-4 py-2 text-center motion-reduce:animate-none"
       >
         <p
-          class="font-alt text-[0.7rem] leading-none font-bold tracking-[0.2em] uppercase"
+          class="font-alt text-[0.75rem] leading-none font-bold tracking-[0.2em] uppercase"
         >
           {tp('Vytištěno')}
         </p>

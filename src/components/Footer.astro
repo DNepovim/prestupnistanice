@@ -7,7 +7,7 @@ import { routes } from '@/routes'
 import { tp } from '@/utils/tp'
 
 const EYEBROW =
-  'font-alt text-brand-second-200 mb-5 text-[0.7rem] leading-none tracking-[0.1em] uppercase'
+  'font-alt text-white mb-5 text-[0.75rem] leading-none tracking-[0.1em] uppercase'
 const LINK = 'focus-visible:outline-2 focus-visible:outline-brand-second-200'
 const CREDIT_LINK =
   'text-white text-[1em]! focus-visible:outline-2 focus-visible:outline-brand-second-200'
@@ -56,7 +56,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
             required
             autocomplete="email"
             placeholder={tp('váš e-mail')}
-            class="border-brand-second-300 w-[min(100%,8.5em)] border-b-2 border-dashed bg-transparent px-[0.1em] font-[inherit] text-white outline-none placeholder:text-white/50 focus:border-solid"
+            class="border-brand-second-300 w-[min(100%,8.5em)] border-b-2 border-dashed bg-transparent px-[0.1em] font-[inherit] text-white outline-none placeholder:text-white focus:border-solid"
           />
           <button
             type="submit"
@@ -66,9 +66,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
             <Icon name="ph:arrow-right-bold" class="size-[55%]" aria-hidden="true" />
           </button>
         </p>
-        <p
-          class="mt-5 text-[0.7rem] leading-none tracking-[0.1em] text-white/70 uppercase"
-        >
+        <p class="mt-5 text-[0.75rem] leading-none tracking-[0.1em] text-white uppercase">
           Dozvíte se o každé nové knize. Odhlásit se můžete kdykoli.
         </p>
       </form>
@@ -103,11 +101,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
         <div>
           <h2 class={EYEBROW}>Kontakty</h2>
           <p class="mb-3 flex items-center gap-3 text-[1rem] leading-tight">
-            <Icon
-              name="ph:envelope-light"
-              class="text-brand-second-200 size-5"
-              aria-hidden="true"
-            />
+            <Icon name="ph:envelope-light" class="size-5 text-white" aria-hidden="true" />
             <ArrowLink
               tone="current"
               isUppercase={false}
@@ -118,7 +112,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
           <p class="flex items-center gap-3 text-[1rem] leading-tight">
             <Icon
               name="ph:facebook-logo-light"
-              class="text-brand-second-200 size-5"
+              class="size-5 text-white"
               aria-hidden="true"
             />
             <ArrowLink
@@ -157,14 +151,14 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
 
         <div>
           <h2 class={EYEBROW}>Tiráž</h2>
-          <p class="text-[0.8rem] leading-[1.6] text-white/80">
+          <p class="text-[0.8rem] leading-[1.6] text-white">
             Naše knihy jsou dostupné v distribuci <HeaderLink
               class={CREDIT_LINK}
               href="https://www.kosmas.cz/nakladatelstvi/877130/prestupni-stanice/"
               >Kosmas</HeaderLink
             >.
           </p>
-          <p class="mt-3 text-[0.8rem] leading-[1.6] text-white/80">
+          <p class="mt-3 text-[0.8rem] leading-[1.6] text-white">
             Web písmy <HeaderLink
               class={CREDIT_LINK}
               href="https://fonts.google.com/specimen/Alegreya"

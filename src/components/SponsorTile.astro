@@ -21,7 +21,18 @@ const TONE_CLASSES = {
   second: 'bg-brand-second-100 group-hover:bg-brand-second-200',
 } as const satisfies Record<Props['tone'], string>
 
-const { title, tone, link, logo, prefix, color, pantone, plain, monogram, class: className } = Astro.props
+const {
+  title,
+  tone,
+  link,
+  logo,
+  prefix,
+  color,
+  pantone,
+  plain,
+  monogram,
+  class: className,
+} = Astro.props
 
 const Tag = link ? 'a' : 'div'
 const linkProps = link ? { href: link, target: '_blank', rel: 'noopener noreferrer' } : {}
@@ -44,13 +55,7 @@ const swatchCode = [pantone ? `Pantone ${pantone}` : undefined, color?.toUpperCa
   .join(' · ')
 ---
 
-<Tag
-  {...linkProps}
-  class:list={[
-    'group block bg-white',
-    className,
-  ]}
->
+<Tag {...linkProps} class:list={['group block bg-white', className]}>
   <span
     style={color && !plain ? `background-color:${color}` : undefined}
     class:list={[
@@ -101,7 +106,7 @@ const swatchCode = [pantone ? `Pantone ${pantone}` : undefined, color?.toUpperCa
       ) : (
         <span class="font-head text-brand-first-700 text-center text-[1.5rem] leading-none font-extrabold">
           {prefix && (
-            <span class="font-alt mb-1 block text-[0.7rem] leading-none font-medium tracking-[0.1em] uppercase">
+            <span class="font-alt mb-1 block text-[0.75rem] leading-none font-medium tracking-[0.1em] uppercase">
               {prefix}
             </span>
           )}
@@ -111,7 +116,7 @@ const swatchCode = [pantone ? `Pantone ${pantone}` : undefined, color?.toUpperCa
     }
   </span>
   <span class="block px-3 pt-2 pb-3">
-    <span class="font-alt block text-[0.8rem] leading-[1.25] font-semibold text-gray-800">
+    <span class="font-alt block text-[0.8rem] leading-[1.25] font-semibold text-black">
       {prefix ? `${prefix} ${title}` : title}
       {link && <span class="sr-only">(otevře se v novém okně)</span>}
     </span>
@@ -119,7 +124,7 @@ const swatchCode = [pantone ? `Pantone ${pantone}` : undefined, color?.toUpperCa
       swatchCode && (
         <span
           aria-hidden="true"
-          class="font-alt text-brand-first-700/70 mt-1.5 block text-[0.55rem] leading-none tracking-[0.08em] uppercase [font-variant-numeric:lining-nums]"
+          class="font-alt mt-1.5 block text-[0.75rem] leading-none tracking-[0.08em] text-black uppercase [font-variant-numeric:lining-nums]"
         >
           {swatchCode}
         </span>

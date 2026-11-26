@@ -15,7 +15,14 @@
     releaseNote?: string
   }
 
-  const { slug, title, kosmasUrl, price, isUpcoming = false, releaseNote }: Props = $props()
+  const {
+    slug,
+    title,
+    kosmasUrl,
+    price,
+    isUpcoming = false,
+    releaseNote,
+  }: Props = $props()
 
   const KOSMAS_STATUSES = ['available', 'outOfStock', 'soldOut'] as const
 
@@ -63,11 +70,11 @@
     {/if}
     <AddToCart {slug} {title} />
   {:else if kosmasUrl && kosmasHasIt}
-    <p class="text-[0.75rem] leading-snug text-gray-700">U nás není v prodeji.</p>
+    <p class="text-[0.75rem] leading-snug text-black">U nás není v prodeji.</p>
     {#if kosmasPrice !== undefined}
       <p class="font-head text-[2.1rem] leading-none font-extrabold text-black">
         {formatPrice(kosmasPrice)}
-        <span class="font-alt text-[0.7rem] font-normal text-gray-500">na Kosmasu</span>
+        <span class="font-alt text-[0.75rem] font-normal text-black">na Kosmasu</span>
       </p>
     {/if}
     <a
@@ -91,7 +98,7 @@
       <span class="sr-only">(otevře se v novém okně)</span>
     </a>
   {:else}
-    <p class="text-[0.75rem] leading-snug text-gray-700">
+    <p class="text-[0.75rem] leading-snug text-black">
       {kosmasUrl ? 'Kniha není v prodeji u nás ani na Kosmasu.' : 'Kniha není v prodeji.'}
     </p>
     {#if kosmasUrl}
@@ -99,7 +106,7 @@
         href={kosmasUrl}
         target="_blank"
         rel="noopener"
-        class="text-brand-first-700 text-[0.7rem] leading-none underline underline-offset-2"
+        class="text-brand-first-700 text-[0.75rem] leading-none underline underline-offset-2"
       >
         Zobrazit na Kosmasu
         <span class="sr-only">(otevře se v novém okně)</span>

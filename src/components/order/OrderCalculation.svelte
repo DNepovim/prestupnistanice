@@ -77,7 +77,7 @@
   <h2
     id="h-summary"
     class={[
-      'font-head text-[1.5rem] leading-[1.05] font-extrabold text-(--step)',
+      'font-head text-[1.5rem] leading-[1.05] font-extrabold text-black',
       COLOR_TRANSITION,
     ]}
   >
@@ -102,9 +102,9 @@
           {formatPrice(totals.deliveryPrice)}
         </dd>
       </div>
-      <p class="text-[0.75rem] text-gray-700">{tp(deliveryName)}</p>
+      <p class="text-[0.75rem] text-black">{tp(deliveryName)}</p>
       {#if handover !== undefined}
-        <p class="text-[0.75rem] text-gray-700">{tp(handover)}</p>
+        <p class="text-[0.75rem] text-black">{tp(handover)}</p>
       {/if}
     </div>
     <div class="flex flex-col gap-1">
@@ -115,7 +115,7 @@
           {formatPrice(totals.paymentPrice)}
         </dd>
       </div>
-      <p class="text-[0.75rem] text-gray-700">{tp(paymentName)}</p>
+      <p class="text-[0.75rem] text-black">{tp(paymentName)}</p>
     </div>
     <div
       class={[
@@ -135,7 +135,7 @@
   </dl>
 
   {#if contactLines.length > 0}
-    <p class="font-display text-[0.78rem] leading-[1.5] text-gray-800">
+    <p class="font-display text-[0.78rem] leading-[1.5] text-black">
       {#each contactLines as line (line)}
         {tp(line)}<br />
       {/each}
@@ -145,7 +145,7 @@
   {#if issues.length > 0}
     <div role="alert" class="border-error border-l-2 pl-3">
       <p
-        class="font-alt text-error mb-2 text-[0.7rem] leading-none font-bold tracking-[0.1em] uppercase"
+        class="font-alt text-error mb-2 text-[0.75rem] leading-none font-bold tracking-[0.1em] uppercase"
       >
         {tp('K opravě')} ({issues.length})
       </p>

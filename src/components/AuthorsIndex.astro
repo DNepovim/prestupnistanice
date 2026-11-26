@@ -12,7 +12,7 @@ type Props = {
 
 const ALPHABET = Array.from('ABCČDEFGHIJKLMNOPQRŘSŠTUVWXYZŽ')
 const TAB =
-  'block h-[1.8rem] pl-2 font-alt text-[0.72rem] leading-[1.8rem] font-bold bg-[radial-gradient(circle_at_100%_50%,white_0.68rem,transparent_0.7rem)]'
+  'block h-[1.8rem] pl-2 font-alt text-[0.75rem] leading-[1.8rem] font-bold bg-[radial-gradient(circle_at_100%_50%,white_0.68rem,transparent_0.7rem)]'
 
 const { groups, class: className } = Astro.props
 
@@ -30,9 +30,9 @@ const presentLetters = new Set(groups.map((group) => group.letter))
     {
       groups.map(({ letter, entries }) => (
         <section id={`autori-${letter}`} class="mb-8 break-inside-avoid">
-          <h2 class="font-head border-brand-first-300/60 flex scroll-mt-24 items-baseline gap-3 border-b border-dashed pb-2 text-[3rem] leading-[0.95] font-extrabold text-gray-800 oldstyle-nums">
+          <h2 class="font-head border-brand-first-300/60 flex scroll-mt-24 items-baseline gap-3 border-b border-dashed pb-2 text-[3rem] leading-[0.95] font-extrabold text-black oldstyle-nums">
             {letter}
-            <span class="font-alt text-[0.6rem] leading-none font-medium tracking-[0.1em] text-gray-500 uppercase [font-variant-numeric:lining-nums]">
+            <span class="font-alt text-[0.75rem] leading-none font-medium tracking-[0.1em] text-black uppercase [font-variant-numeric:lining-nums]">
               {pluralize(entries.length, ['záznam', 'záznamy', 'záznamů'])}
             </span>
           </h2>
@@ -46,13 +46,13 @@ const presentLetters = new Set(groups.map((group) => group.letter))
                   <a
                     href={routes.authors.detail(entry.slug)}
                     data-preview={entry.preview}
-                    class="font-head text-[1.25rem] leading-[1.1] font-extrabold text-gray-800 transition-colors group-hover/row:text-(--c1) after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-(--c1)"
+                    class="font-head text-[1.25rem] leading-[1.1] font-extrabold text-black transition-colors group-hover/row:text-(--c1) after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-(--c1)"
                   >
                     {tp(entry.surname)},
                     <span class="font-normal">{tp(entry.firstname)}</span>
                   </a>
                   {entry.life && (
-                    <span class="font-head text-[0.82rem] text-gray-500 [font-variant-numeric:lining-nums]">
+                    <span class="font-head text-[0.82rem] text-black [font-variant-numeric:lining-nums]">
                       {entry.life}
                     </span>
                   )}
@@ -60,11 +60,11 @@ const presentLetters = new Set(groups.map((group) => group.letter))
                     aria-hidden="true"
                     class="border-brand-first-300/60 min-w-4 flex-1 -translate-y-1 border-b-2 border-dotted"
                   />
-                  <span class="font-alt text-brand-first-700 text-[0.6rem] tracking-[0.1em] whitespace-nowrap uppercase [font-variant-numeric:lining-nums]">
+                  <span class="font-alt text-brand-first-700 text-[0.75rem] tracking-[0.1em] whitespace-nowrap uppercase [font-variant-numeric:lining-nums]">
                     {pluralize(entry.books.length, ['kniha', 'knihy', 'knih'])}
                   </span>
                 </p>
-                <p class="font-alt pointer-events-none mt-1 text-[0.8rem] leading-[1.4] text-gray-700 italic">
+                <p class="font-alt pointer-events-none mt-1 text-[0.8rem] leading-[1.4] text-black italic">
                   {entry.books.map((book, index) => (
                     <>
                       {index > 0 && ' · '}

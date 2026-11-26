@@ -69,7 +69,7 @@
       />
     {/each}
   </svg>
-  <figcaption class="font-alt max-w-40 text-[0.7rem] leading-[1.3] text-black">
+  <figcaption class="font-alt max-w-40 text-[0.75rem] leading-[1.3] text-black">
     {tp('Ukázkový QR kód, platba zatím nefunguje.')}
   </figcaption>
 </figure>

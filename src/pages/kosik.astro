@@ -12,12 +12,12 @@ const books = await getCartIndex()
   <PrintSheet edge="only" wide slug="Objednávka · souhrn" regs={['r']}>
     <div class="px-[0.9rem] py-[2.2rem] min-md:px-[2.6rem] min-md:py-[2.5rem]">
       <h1
-        class="font-head text-brand-first-500 mb-8 text-[2.6rem] leading-[1.04] font-extrabold tracking-[-0.02em] min-md:text-[3.4rem]"
+        class="font-head mb-8 text-[2.6rem] leading-[1.04] font-extrabold tracking-[-0.02em] text-black min-md:text-[3.4rem]"
       >
         {tp('Objednávka')}
       </h1>
       <OrderFlow client:only="svelte" books={books}>
-        <p slot="fallback" class="font-alt text-gray-700">{tp('Načítám košík…')}</p>
+        <p slot="fallback" class="font-alt text-black">{tp('Načítám košík…')}</p>
       </OrderFlow>
     </div>
   </PrintSheet>

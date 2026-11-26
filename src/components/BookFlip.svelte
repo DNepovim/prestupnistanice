@@ -224,10 +224,7 @@
         <span aria-hidden="true">→</span>
       </button>
     </div>
-    <span
-      class="font-alt text-white text-[0.65rem] font-medium"
-      aria-live="polite"
-    >
+    <span class="font-alt text-white text-[0.75rem] font-medium" aria-live="polite">
       {label}
     </span>
   </div>

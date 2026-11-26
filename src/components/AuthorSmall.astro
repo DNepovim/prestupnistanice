@@ -56,7 +56,7 @@ const hasRole = isNonEmptyArray(roles ?? []) || isNonEmptyString(role)
   <div>
     {
       !imperfect && hasRole && (
-        <div class="text-sm text-gray-500">
+        <div class="text-sm text-black">
           {joinWords([
             ...(roles ?? [])
               .map((r) => rolesMap[r]?.perfect[author.gender])
@@ -84,7 +84,7 @@ const hasRole = isNonEmptyArray(roles ?? []) || isNonEmptyString(role)
     </p>
     {
       imperfect && hasRole && (
-        <div class="text-sm text-gray-500">
+        <div class="text-sm text-black">
           {joinWords([
             ...(roles ?? [])
               .map((r) => rolesMap[r]?.imperfect[author.gender])
@@ -96,7 +96,7 @@ const hasRole = isNonEmptyArray(roles ?? []) || isNonEmptyString(role)
     }
     {
       isNonEmptyString(description) && (
-        <div class="mt-1 text-sm text-gray-500">{tp(description)}</div>
+        <div class="mt-1 text-sm text-black">{tp(description)}</div>
       )
     }
   </div>

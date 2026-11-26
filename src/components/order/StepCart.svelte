@@ -35,7 +35,7 @@
         >
           {tp(book.title)}
         </h3>
-        <p class="font-alt text-[0.95rem] text-gray-800 italic">{tp(book.author)}</p>
+        <p class="font-alt text-[0.95rem] text-black italic">{tp(book.author)}</p>
       </div>
       <div
         class="font-alt col-start-2 flex flex-wrap items-end justify-between gap-x-5 gap-y-2 min-sm:col-start-3 min-sm:h-full min-sm:flex-col min-sm:items-end min-sm:justify-between"
@@ -47,7 +47,7 @@
           >
             {formatPrice(total)}
           </p>
-          <p class="text-[0.7rem] leading-none text-gray-600 lining-nums">
+          <p class="text-[0.75rem] leading-none text-black lining-nums">
             {formatPrice(book.price)}
             {tp('za kus')}
           </p>
@@ -55,7 +55,7 @@
       </div>
       <button
         type="button"
-        class="border-gray-300 text-gray-500 hover:border-error hover:bg-error focus-visible:border-error focus-visible:bg-error focus-visible:outline-error absolute top-0 right-0 z-10 flex size-6 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border bg-white text-[0.8rem] transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
+        class="border-gray-300 text-black hover:border-error hover:bg-error focus-visible:border-error focus-visible:bg-error focus-visible:outline-error absolute top-0 right-0 z-10 flex size-6 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border bg-white text-[0.8rem] transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
         aria-label={`${tp('Odebrat')}: ${book.title}`}
         onclick={() => {
           removeFromCart(book.slug)

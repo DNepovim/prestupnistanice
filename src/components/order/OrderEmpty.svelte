@@ -5,16 +5,16 @@
 
 <div class="flex flex-col items-start gap-5 py-8">
   <p
-    class="font-alt text-brand-first-700 text-[0.7rem] leading-none tracking-[0.1em] uppercase"
+    class="font-alt text-brand-first-700 text-[0.75rem] leading-none tracking-[0.1em] uppercase"
   >
     {tp('Košík · 0 ks')}
   </p>
   <h2
-    class="font-head text-brand-first-500 text-[2.4rem] leading-[1.05] font-extrabold tracking-[-0.02em]"
+    class="font-head text-black text-[2.4rem] leading-[1.05] font-extrabold tracking-[-0.02em]"
   >
     {tp('Košík je prázdný')}
   </h2>
-  <p class="font-alt max-w-[34rem] text-base leading-[1.5] text-gray-800 italic">
+  <p class="font-alt max-w-[34rem] text-base leading-[1.5] text-black italic">
     {tp('Zatím jste do něj nevložili žádnou knihu. Vyberte si z naší nabídky.')}
   </p>
   <a

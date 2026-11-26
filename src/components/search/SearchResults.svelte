@@ -93,7 +93,7 @@
                 <SearchHighlight text={entity.author.name} {terms} />
               </span>
               <span
-                class="font-alt text-brand-first-700 mt-0.5 text-[0.66rem] tracking-[0.06em]"
+                class="font-alt text-brand-first-700 mt-0.5 text-[0.75rem] tracking-[0.06em]"
               >
                 {entity.author.life ? `${entity.author.life} · ` : ''}{pluralize(
                   authorBooks.length,
@@ -139,7 +139,7 @@
               <span class="font-head text-lg leading-tight font-extrabold text-black">
                 <SearchHighlight text={entity.book.title} {terms} />
               </span>
-              <span class="font-alt mt-0.5 text-sm text-gray-800 italic">
+              <span class="font-alt mt-0.5 text-sm text-black italic">
                 <SearchHighlight text={entity.book.authorsLabel} {terms} />
               </span>
             </span>

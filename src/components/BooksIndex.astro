@@ -66,7 +66,7 @@ const items = await Promise.all(
           >
             {tp(book.data.title)}
           </a>
-          <span class="font-alt relative z-10 mt-1 block text-[0.95rem] leading-tight text-gray-700 italic">
+          <span class="font-alt relative z-10 mt-1 block text-[0.95rem] leading-tight text-black italic">
             {authors.map((author, index) => (
               <>
                 {getSeparator(index, authors.length)}
@@ -101,11 +101,7 @@ const items = await Promise.all(
             </span>
           )}
           {isOnSale(book) && (
-            <AddToCart
-              client:visible
-              slug={book.data.slug}
-              title={book.data.title}
-            />
+            <AddToCart client:visible slug={book.data.slug} title={book.data.title} />
           )}
           {!book.data.isUpcoming && !isOnSale(book) && book.data.kosmasUrl && (
             <a
@@ -130,7 +126,7 @@ const items = await Promise.all(
             </a>
           )}
           {!book.data.isUpcoming && !isOnSale(book) && !book.data.kosmasUrl && (
-            <span class="text-[0.75rem] leading-snug text-gray-700">Není v prodeji</span>
+            <span class="text-[0.75rem] leading-snug text-black">Není v prodeji</span>
           )}
         </span>
       </li>

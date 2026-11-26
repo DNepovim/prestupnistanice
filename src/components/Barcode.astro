@@ -24,7 +24,7 @@ const bars = [...(modules ?? '').matchAll(/1+/g)].map((match) => ({
       viewBox={`0 0 ${String(modules.length)} 20`}
       preserveAspectRatio="none"
       shape-rendering="crispEdges"
-      class:list={['h-6 w-28 text-gray-900', className]}
+      class:list={['h-6 w-28 text-black', className]}
     >
       {bars.map((bar) => (
         <rect x={bar.x} y="0" width={bar.width} height="20" fill="currentColor" />

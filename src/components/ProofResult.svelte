@@ -23,13 +23,13 @@
         {stat.value}
       </b>
       <span
-        class="font-alt text-[0.7rem] leading-[1.2] font-semibold tracking-[0.06em] text-gray-700 uppercase [overflow-wrap:anywhere]"
+        class="font-alt text-[0.75rem] leading-[1.2] font-semibold tracking-[0.06em] text-black uppercase [overflow-wrap:anywhere]"
       >
         {stat.label}
       </span>
     </li>
   {/each}
 </ul>
-<p class="font-alt text-center text-base leading-[1.4] font-semibold text-gray-900">
+<p class="font-alt text-center text-base leading-[1.4] font-semibold text-black">
   {getVerdict(result, PROOF_ERRORS.length)}
 </p>

@@ -27,7 +27,6 @@ const CORNER_CLASSES = {
 } as const
 
 const allBooks = await getCollection('book')
-
 ---
 
 <Section>
@@ -52,7 +51,7 @@ const allBooks = await getCollection('book')
             data-filter
             class:list={[
               'font-alt group relative px-3 py-1 text-xl transition-colors duration-300 [--mk-g:0.3rem] [--mk-l:0.6rem] [--mk-s:calc(var(--mk-g)+var(--mk-l))]',
-              isActive ? 'font-semibold text-black' : 'text-gray-500 hover:text-black',
+              isActive ? 'font-semibold text-black' : 'text-black hover:text-black',
             ]}
             aria-current={isActive ? 'page' : undefined}
             href={routes.books.category(key as keyof typeof CATEGORIES)}
@@ -73,10 +72,7 @@ const allBooks = await getCollection('book')
               {isActive ? uppercaseFirstLetter(values.name) : values.name}
               <sup
                 aria-hidden="true"
-                class:list={[
-                  'font-alt ml-1 align-top text-[0.55rem] font-normal tracking-[0.1em] [font-variant-numeric:lining-nums]',
-                  isActive ? 'text-gray-500' : 'text-gray-400',
-                ]}
+                class="font-alt ml-1 align-top text-[0.55rem] font-normal tracking-[0.1em] text-black [font-variant-numeric:lining-nums]"
               >
                 {String(count).padStart(2, '0')}
               </sup>
@@ -152,7 +148,9 @@ const allBooks = await getCollection('book')
   const applyDocument = (next: Document) => {
     document.title = next.title
     document.querySelectorAll<HTMLElement>('[data-swap]').forEach((current) => {
-      const replacement = next.querySelector(`[data-swap="${current.dataset.swap ?? ''}"]`)
+      const replacement = next.querySelector(
+        `[data-swap="${current.dataset.swap ?? ''}"]`,
+      )
       if (replacement) {
         current.replaceWith(document.importNode(replacement, true))
       }

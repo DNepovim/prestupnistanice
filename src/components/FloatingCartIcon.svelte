@@ -6,7 +6,13 @@
   import { fade, fly } from 'svelte/transition'
 
   import { routes } from '@/routes'
-  import { cart, cartCount, emptyCart, removeFromCart, updateQuantity } from '@/stores/cart'
+  import {
+    cart,
+    cartCount,
+    emptyCart,
+    removeFromCart,
+    updateQuantity,
+  } from '@/stores/cart'
   import type { CartIndex } from '@/utils/cart/types'
   import { formatPrice } from '@/utils/formatPrice'
   import { pluralize } from '@/utils/pluralize'
@@ -43,9 +49,14 @@
   const items = $derived(liveItems.length > 0 ? liveItems : lastItems)
   const totalCount = $derived(items.reduce((total, { count }) => total + count, 0))
   const totalPrice = $derived(
-    items.reduce((total, { slug, count }) => total + (books[slug]?.price ?? 0) * count, 0),
+    items.reduce(
+      (total, { slug, count }) => total + (books[slug]?.price ?? 0) * count,
+      0,
+    ),
   )
-  const badge = $derived(totalCount > MAX_BADGE ? `${String(MAX_BADGE)}+` : String(totalCount))
+  const badge = $derived(
+    totalCount > MAX_BADGE ? `${String(MAX_BADGE)}+` : String(totalCount),
+  )
   const isCartPage = $derived(pathname.replace(/\/$/, '') === routes.cart())
   const isHidden = $derived(!isRendered || isCartPage)
   const duration = (value: number) => (reducedMotion.current ? 0 : value)
@@ -53,7 +64,9 @@
   let footerFrame = 0
   const readFooterProgress = () => {
     const progress = Number.parseFloat(
-      window.getComputedStyle(document.documentElement).getPropertyValue('--footer-progress'),
+      window
+        .getComputedStyle(document.documentElement)
+        .getPropertyValue('--footer-progress'),
     )
     isFooterRevealed = progress > FOOTER_REVEAL_THRESHOLD
   }
@@ -170,13 +183,13 @@
       <div
         class="absolute right-0 bottom-0 z-10 flex h-14 w-(--w) items-center justify-between gap-3 pr-0 pl-4"
       >
-        <div class={[
+        <div
+          class={[
             'min-w-0 shrink whitespace-nowrap text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-hover:delay-300 group-hover:duration-500 group-focus-within:opacity-100 group-focus-within:delay-300 group-focus-within:duration-500 motion-reduce:transition-none',
             isLeaving && 'opacity-0!',
-          ]}>
-          <p
-            class="font-alt text-[0.62rem] leading-none tracking-[0.1em] uppercase"
-          >
+          ]}
+        >
+          <p class="font-alt text-[0.75rem] leading-none tracking-[0.1em] uppercase">
             {tp(`Celkem · ${String(totalCount)} ks`)}
           </p>
           <p
@@ -193,10 +206,7 @@
             aria-hidden="true"
             class="bg-brand-second-500 group-hover/btn:bg-brand-second-700 group-focus-visible/btn:bg-brand-second-700 pointer-events-none absolute inset-0 opacity-0 transition-[opacity,background-color] duration-250 group-hover:opacity-100 group-hover:[transition-delay:1000ms,0ms] group-focus-within:opacity-100 group-focus-within:[transition-delay:850ms,0ms] motion-reduce:transition-none"
           ></span>
-          <svg
-            aria-hidden="true"
-            class="pointer-events-none absolute inset-0 size-full"
-          >
+          <svg aria-hidden="true" class="pointer-events-none absolute inset-0 size-full">
             <rect
               x="0.5"
               y="0.5"
@@ -208,10 +218,9 @@
           </svg>
           <span
             class={[
-            'relative text-[0.75rem] leading-none font-semibold tracking-[0.03em] whitespace-nowrap opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-hover:delay-300 group-hover:duration-500 group-focus-within:opacity-100 group-focus-within:delay-300 group-focus-within:duration-500 motion-reduce:transition-none',
-            isLeaving && 'opacity-0!',
-          ]}
-            >{tp('Dokončit nákup')}</span
+              'relative text-[0.75rem] leading-none font-semibold tracking-[0.03em] whitespace-nowrap opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-hover:delay-300 group-hover:duration-500 group-focus-within:opacity-100 group-focus-within:delay-300 group-focus-within:duration-500 motion-reduce:transition-none',
+              isLeaving && 'opacity-0!',
+            ]}>{tp('Dokončit nákup')}</span
           >
           <span class="relative flex w-10 shrink-0 items-center justify-center">
             <iconify-icon
@@ -226,149 +235,151 @@
 
       <div
         class={[
-            'bg-paper border-brand-first-300/60 invisible absolute inset-x-0 top-0 bottom-14 border transition-[visibility,opacity] duration-300 group-hover:visible group-hover:delay-150 group-hover:duration-[600ms] group-focus-within:visible group-focus-within:delay-0 group-focus-within:duration-[600ms] motion-reduce:transition-none',
-            isLeaving && 'opacity-0!',
-          ]}
+          'bg-paper border-brand-first-300/60 invisible absolute inset-x-0 top-0 bottom-14 border transition-[visibility,opacity] duration-300 group-hover:visible group-hover:delay-150 group-hover:duration-[600ms] group-focus-within:visible group-focus-within:delay-0 group-focus-within:duration-[600ms] motion-reduce:transition-none',
+          isLeaving && 'opacity-0!',
+        ]}
       >
         <div
           class="absolute inset-0 overflow-x-hidden overflow-y-auto opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-hover:delay-300 group-hover:duration-500 group-focus-within:opacity-100 group-focus-within:delay-300 group-focus-within:duration-500 motion-reduce:transition-none"
         >
-        <div class="w-full px-4 pt-6 pb-3" bind:clientHeight={contentHeight}>
-          <p
-            class="font-alt text-brand-first-700 mb-1 text-[0.7rem] leading-none tracking-[0.1em] uppercase"
-          >
-            {tp('Košík')}
-          </p>
-          <ul class="flex flex-col">
-            {#each items as { slug, count } (slug)}
-              {@const book = books[slug]}
-              <li
-                class="group/row border-brand-first-300/60 relative grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 border-t border-dashed px-1 py-3 transition-colors hover:bg-[color-mix(in_srgb,var(--color-brand-first-500)_9%,transparent)] motion-reduce:transition-none"
-              >
-                {#if book}
-                  <img
-                    src={book.cover}
-                    alt=""
-                    class="row-span-2 h-14 w-10 object-cover shadow-[0_0.2rem_0.5rem_rgba(0,0,0,0.18)]"
-                  />
-                {:else}
-                  <div
-                    class="bg-brand-first-100 row-span-2 h-14 w-10"
-                    aria-hidden="true"
-                  ></div>
-                {/if}
-
-                <div class="min-w-0">
-                  {#if book}
-                    <a
-                      href={routes.books.detail(slug)}
-                      class="font-head group-hover/row:text-brand-first-700 line-clamp-2 text-[1.05rem] leading-[1.1] font-extrabold text-gray-900 transition-colors after:absolute after:inset-0 focus-visible:after:-outline-offset-2 focus-visible:after:outline-2 focus-visible:after:outline-brand-first-500 motion-reduce:transition-none"
-                    >
-                      {tp(book.title)}
-                    </a>
-                  {:else}
-                    <p
-                      class="font-head line-clamp-2 text-[1.05rem] leading-[1.1] font-extrabold text-gray-900"
-                    >
-                      {tp('Kniha není v nabídce')}
-                    </p>
-                  {/if}
-                  {#if book}
-                    <p class="font-alt mt-1 truncate text-[0.7rem] text-gray-800 italic">
-                      {tp(book.author)}
-                    </p>
-                  {/if}
-                </div>
-
-                <button
-                  type="button"
-                  onclick={() => {
-                    removeFromCart(slug)
-                  }}
-                  class="text-brand-first-700 focus-visible:outline-brand-first-500 relative z-10 -mt-2 flex size-[2.2rem] cursor-pointer items-center justify-center transition-colors hover:bg-red-700 hover:text-white focus-visible:bg-red-700 focus-visible:text-white focus-visible:outline-2 motion-reduce:transition-none"
-                  aria-label={`Odebrat z košíku: ${book?.title ?? slug}`}
-                >
-                  <iconify-icon
-                    icon="ph:trash"
-                    class="text-base"
-                    noobserver
-                    aria-hidden="true"
-                  ></iconify-icon>
-                </button>
-
-                <div class="col-span-2 flex items-center justify-between gap-3">
-                  {#if book}
-                    <p
-                      class="font-head text-base leading-none font-extrabold text-black [font-variant-numeric:lining-nums_tabular-nums]"
-                    >
-                      {formatPrice(book.price)}
-                    </p>
-                  {:else}
-                    <p
-                      class="font-alt text-brand-first-700 text-[0.62rem] leading-[1.2] tracking-[0.1em] uppercase"
-                    >
-                      {tp('Nepočítá se do ceny')}
-                    </p>
-                  {/if}
-                  <div class="pointer-events-none relative z-10 flex shrink-0 items-center">
-                    <button
-                      type="button"
-                      onclick={() => {
-                        updateQuantity(slug, count - 1)
-                      }}
-                      class="text-brand-first-700 hover:bg-brand-first-700 focus-visible:outline-brand-first-500 pointer-events-auto flex size-[2.2rem] cursor-pointer items-center justify-center transition-colors hover:text-white focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-brand-first-700 motion-reduce:transition-none"
-                      disabled={count <= 1}
-                      aria-label={`Snížit počet: ${book?.title ?? slug}`}
-                    >
-                      <iconify-icon
-                        icon="ph:minus"
-                        class="text-base"
-                        noobserver
-                        aria-hidden="true"
-                      ></iconify-icon>
-                    </button>
-                    <span
-                      class="font-alt w-6 text-center text-sm font-semibold text-gray-900 [font-variant-numeric:lining-nums_tabular-nums]"
-                      >{count}</span
-                    >
-                    <button
-                      type="button"
-                      onclick={() => {
-                        updateQuantity(slug, count + 1)
-                      }}
-                      class="text-brand-first-700 hover:bg-brand-first-700 focus-visible:outline-brand-first-500 pointer-events-auto flex size-[2.2rem] cursor-pointer items-center justify-center transition-colors hover:text-white focus-visible:outline-2 motion-reduce:transition-none"
-                      aria-label={`Zvýšit počet: ${book?.title ?? slug}`}
-                    >
-                      <iconify-icon
-                        icon="ph:plus"
-                        class="text-base"
-                        noobserver
-                        aria-hidden="true"
-                      ></iconify-icon>
-                    </button>
-                  </div>
-                </div>
-              </li>
-            {/each}
-          </ul>
-          <div
-            class="border-brand-first-300/60 flex justify-center border-t border-dashed pt-1"
-          >
-            <button
-              type="button"
-              onclick={emptyCart}
-              class="font-alt focus-visible:outline-red-700 inline-flex min-h-[2.2rem] cursor-pointer items-center gap-2 px-2 text-[0.7rem] leading-none tracking-[0.1em] whitespace-nowrap text-red-700 uppercase transition-colors hover:bg-red-700 hover:text-white focus-visible:bg-red-700 focus-visible:text-white focus-visible:outline-2 motion-reduce:transition-none"
+          <div class="w-full px-4 pt-6 pb-3" bind:clientHeight={contentHeight}>
+            <p
+              class="font-alt text-brand-first-700 mb-1 text-[0.75rem] leading-none tracking-[0.1em] uppercase"
             >
-              <iconify-icon
-                icon="ph:trash"
-                class="text-base"
-                noobserver
-                aria-hidden="true"
-              ></iconify-icon>
-              {tp('Vyprázdnit košík')}
-            </button>
+              {tp('Košík')}
+            </p>
+            <ul class="flex flex-col">
+              {#each items as { slug, count } (slug)}
+                {@const book = books[slug]}
+                <li
+                  class="group/row border-brand-first-300/60 relative grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 border-t border-dashed px-1 py-3 transition-colors hover:bg-[color-mix(in_srgb,var(--color-brand-first-500)_9%,transparent)] motion-reduce:transition-none"
+                >
+                  {#if book}
+                    <img
+                      src={book.cover}
+                      alt=""
+                      class="row-span-2 h-14 w-10 object-cover shadow-[0_0.2rem_0.5rem_rgba(0,0,0,0.18)]"
+                    />
+                  {:else}
+                    <div
+                      class="bg-brand-first-100 row-span-2 h-14 w-10"
+                      aria-hidden="true"
+                    ></div>
+                  {/if}
+
+                  <div class="min-w-0">
+                    {#if book}
+                      <a
+                        href={routes.books.detail(slug)}
+                        class="font-head group-hover/row:text-brand-first-700 line-clamp-2 text-[1.05rem] leading-[1.1] font-extrabold text-black transition-colors after:absolute after:inset-0 focus-visible:after:-outline-offset-2 focus-visible:after:outline-2 focus-visible:after:outline-brand-first-500 motion-reduce:transition-none"
+                      >
+                        {tp(book.title)}
+                      </a>
+                    {:else}
+                      <p
+                        class="font-head line-clamp-2 text-[1.05rem] leading-[1.1] font-extrabold text-black"
+                      >
+                        {tp('Kniha není v nabídce')}
+                      </p>
+                    {/if}
+                    {#if book}
+                      <p class="font-alt mt-1 truncate text-[0.75rem] text-black italic">
+                        {tp(book.author)}
+                      </p>
+                    {/if}
+                  </div>
+
+                  <button
+                    type="button"
+                    onclick={() => {
+                      removeFromCart(slug)
+                    }}
+                    class="text-brand-first-700 focus-visible:outline-brand-first-500 relative z-10 -mt-2 flex size-[2.2rem] cursor-pointer items-center justify-center transition-colors hover:bg-red-700 hover:text-white focus-visible:bg-red-700 focus-visible:text-white focus-visible:outline-2 motion-reduce:transition-none"
+                    aria-label={`Odebrat z košíku: ${book?.title ?? slug}`}
+                  >
+                    <iconify-icon
+                      icon="ph:trash"
+                      class="text-base"
+                      noobserver
+                      aria-hidden="true"
+                    ></iconify-icon>
+                  </button>
+
+                  <div class="col-span-2 flex items-center justify-between gap-3">
+                    {#if book}
+                      <p
+                        class="font-head text-base leading-none font-extrabold text-black [font-variant-numeric:lining-nums_tabular-nums]"
+                      >
+                        {formatPrice(book.price)}
+                      </p>
+                    {:else}
+                      <p
+                        class="font-alt text-brand-first-700 text-[0.75rem] leading-[1.2] tracking-[0.1em] uppercase"
+                      >
+                        {tp('Nepočítá se do ceny')}
+                      </p>
+                    {/if}
+                    <div
+                      class="pointer-events-none relative z-10 flex shrink-0 items-center"
+                    >
+                      <button
+                        type="button"
+                        onclick={() => {
+                          updateQuantity(slug, count - 1)
+                        }}
+                        class="text-brand-first-700 hover:bg-brand-first-700 focus-visible:outline-brand-first-500 pointer-events-auto flex size-[2.2rem] cursor-pointer items-center justify-center transition-colors hover:text-white focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-brand-first-700 motion-reduce:transition-none"
+                        disabled={count <= 1}
+                        aria-label={`Snížit počet: ${book?.title ?? slug}`}
+                      >
+                        <iconify-icon
+                          icon="ph:minus"
+                          class="text-base"
+                          noobserver
+                          aria-hidden="true"
+                        ></iconify-icon>
+                      </button>
+                      <span
+                        class="font-alt w-6 text-center text-sm font-semibold text-black [font-variant-numeric:lining-nums_tabular-nums]"
+                        >{count}</span
+                      >
+                      <button
+                        type="button"
+                        onclick={() => {
+                          updateQuantity(slug, count + 1)
+                        }}
+                        class="text-brand-first-700 hover:bg-brand-first-700 focus-visible:outline-brand-first-500 pointer-events-auto flex size-[2.2rem] cursor-pointer items-center justify-center transition-colors hover:text-white focus-visible:outline-2 motion-reduce:transition-none"
+                        aria-label={`Zvýšit počet: ${book?.title ?? slug}`}
+                      >
+                        <iconify-icon
+                          icon="ph:plus"
+                          class="text-base"
+                          noobserver
+                          aria-hidden="true"
+                        ></iconify-icon>
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              {/each}
+            </ul>
+            <div
+              class="border-brand-first-300/60 flex justify-center border-t border-dashed pt-1"
+            >
+              <button
+                type="button"
+                onclick={emptyCart}
+                class="font-alt focus-visible:outline-red-700 inline-flex min-h-[2.2rem] cursor-pointer items-center gap-2 px-2 text-[0.75rem] leading-none tracking-[0.1em] whitespace-nowrap text-red-700 uppercase transition-colors hover:bg-red-700 hover:text-white focus-visible:bg-red-700 focus-visible:text-white focus-visible:outline-2 motion-reduce:transition-none"
+              >
+                <iconify-icon
+                  icon="ph:trash"
+                  class="text-base"
+                  noobserver
+                  aria-hidden="true"
+                ></iconify-icon>
+                {tp('Vyprázdnit košík')}
+              </button>
+            </div>
           </div>
-        </div>
         </div>
       </div>
     </div>

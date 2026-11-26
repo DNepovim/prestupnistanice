@@ -44,7 +44,7 @@
     'border-(--step)/40 has-checked:bg-[color-mix(in_srgb,var(--step),white_90%)] has-focus-visible:outline-2 has-focus-visible:outline-(--step) grid cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-x-3 border-t border-dashed px-2 py-3 transition-colors first:border-t-0 has-disabled:cursor-not-allowed has-disabled:text-gray-600 motion-reduce:transition-none'
 
   const PICKUP_TILE =
-    'font-alt group/tile border-(--tile) has-checked:bg-[color-mix(in_srgb,var(--tile),white_88%)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--tile) flex cursor-pointer items-center gap-2 border bg-white px-3 py-2 text-base text-gray-900 transition-colors motion-reduce:transition-none'
+    'font-alt group/tile border-(--tile) has-checked:bg-[color-mix(in_srgb,var(--tile),white_88%)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--tile) flex cursor-pointer items-center gap-2 border bg-white px-3 py-2 text-base text-black transition-colors motion-reduce:transition-none'
 
   const PICKUP_COLORS = {
     'praha-kralin': '[--tile:var(--color-ink-cyan)]',
@@ -115,10 +115,10 @@
           }}
         />
         <span class="flex flex-col gap-1">
-          <span class="font-alt text-base font-semibold text-gray-900"
+          <span class="font-alt text-base font-semibold text-black"
             >{tp(option.name)}</span
           >
-          <span class="text-[0.8rem] leading-snug text-gray-700"
+          <span class="text-[0.8rem] leading-snug text-black"
             >{tp(option.description)}</span
           >
         </span>
@@ -141,16 +141,16 @@
                 class="font-alt flex min-w-0 flex-col outline-none"
               >
                 {#if $order.balikovnaPoint}
-                  <span class="text-base font-bold text-gray-900">
+                  <span class="text-base font-bold text-black">
                     {tp($order.balikovnaPoint.name)}
                   </span>
                   {#if $order.balikovnaPoint.address !== undefined}
-                    <span class="text-[0.85rem] leading-snug text-gray-700">
+                    <span class="text-[0.85rem] leading-snug text-black">
                       {tp($order.balikovnaPoint.address)}
                     </span>
                   {/if}
                 {:else}
-                  <span class="text-[0.9rem] text-gray-700">
+                  <span class="text-[0.9rem] text-black">
                     {tp('Výdejna zatím není vybrána.')}
                   </span>
                 {/if}
@@ -220,7 +220,7 @@
                 </label>
               {/each}
             </div>
-            <p class="font-alt text-[0.8rem] leading-snug text-gray-700 italic">
+            <p class="font-alt text-[0.8rem] leading-snug text-black italic">
               {tp('Na termínu předání se domluvíme po odeslání objednávky.')}
             </p>
           </fieldset>
@@ -242,7 +242,7 @@
       </p>
     </Reveal>
     {#if $order.delivery === null}
-      <p class="font-alt mb-3 text-[0.8rem] leading-snug text-gray-700">
+      <p class="font-alt mb-3 text-[0.8rem] leading-snug text-black">
         {tp('Nabídka plateb závisí na dopravě, nejdřív proto vyberte způsob doručení.')}
       </p>
     {/if}
@@ -263,7 +263,7 @@
         />
         <span class="flex flex-col gap-1">
           <span class="font-alt text-base font-semibold">{tp(option.name)}</span>
-          <span class="text-[0.8rem] leading-snug text-gray-700">
+          <span class="text-[0.8rem] leading-snug text-black">
             {tp(
               isAvailable || $order.delivery === null
                 ? option.description
@@ -282,7 +282,7 @@
 <dialog
   bind:this={dialogEl}
   aria-labelledby="balikovna-title"
-  class="border-(--step) m-auto w-[min(56rem,calc(100vw-2rem))] max-w-none overflow-visible border bg-white p-0 text-gray-900 backdrop:bg-black/50"
+  class="border-(--step) m-auto w-[min(56rem,calc(100vw-2rem))] max-w-none overflow-visible border bg-white p-0 text-black backdrop:bg-black/50"
   onclose={() => {
     isWidgetOpen = false
   }}
@@ -307,10 +307,7 @@
       <path d="M3 3L13 13M13 3L3 13" />
     </svg>
   </button>
-  <h2
-    id="balikovna-title"
-    class="font-head px-4 py-3 text-xl font-extrabold text-(--step)"
-  >
+  <h2 id="balikovna-title" class="font-head px-4 py-3 text-xl font-extrabold text-black">
     {tp('Výběr výdejního místa Balíkovny')}
   </h2>
   {#if isWidgetOpen}
