@@ -174,12 +174,6 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
                               {item.time}
                             </p>
                           )}
-                          <span
-                            aria-hidden="true"
-                            class="home-bar-stamp font-alt absolute -top-3 -right-4 border-2 border-black bg-white px-2 py-0.5 text-[0.62rem] leading-none font-bold tracking-[0.14em] uppercase"
-                          >
-                            Zveme vás
-                          </span>
                         </div>
                         <div class="flex min-w-0 flex-col gap-3">
                           <p class="font-head text-3xl leading-[1.1] font-extrabold">
@@ -236,7 +230,7 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
                               src={item.image}
                               alt={item.imageAlt ?? ''}
                               width={480}
-                              class="aspect-[4/3] w-full object-cover"
+                              class="h-auto w-full"
                             />
                           </div>
                         )}
@@ -255,23 +249,8 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
 
 <style>
   @media (prefers-reduced-motion: no-preference) {
-    [data-open] .home-bar-stamp {
-      animation: home-bar-stamp 0.5s 0.15s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
-    }
-
     [data-open] .home-bar-photo {
       animation: home-bar-photo 0.6s 0.1s ease-out both;
-    }
-  }
-
-  .home-bar-stamp {
-    transform: rotate(-7deg);
-  }
-
-  @keyframes home-bar-stamp {
-    from {
-      opacity: 0;
-      transform: rotate(-16deg) scale(1.6);
     }
   }
 
