@@ -97,7 +97,7 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
                 >
                   {item.kind === 'event' ? (
                     <span class="font-extrabold whitespace-nowrap [font-variant-numeric:lining-nums]">
-                      {tp(shortDateFormat.format(item.date))}
+                      {shortDateFormat.format(item.date)}
                       {item.time && ` · ${item.time}`}
                     </span>
                   ) : (
@@ -285,6 +285,10 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
 
 <script>
   const setupBar = (bar: HTMLElement) => {
+    if (bar.dataset.ready) {
+      return
+    }
+    bar.dataset.ready = 'true'
     const toggles = [...bar.querySelectorAll<HTMLButtonElement>('[data-home-bar-toggle]')]
     const panels = [...bar.querySelectorAll<HTMLElement>('[data-home-bar-panel]')]
     const drawer = bar.querySelector<HTMLElement>('[data-home-bar-drawer]')
@@ -330,5 +334,7 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
     })
   }
 
-  document.querySelectorAll<HTMLElement>('[data-home-bar]').forEach(setupBar)
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-home-bar]').forEach(setupBar)
+  })
 </script>
