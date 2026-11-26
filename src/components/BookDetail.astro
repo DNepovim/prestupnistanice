@@ -513,7 +513,7 @@ const sideSlug = [
           slug={`od-autora_${mainAuthor.data.slug}.pdf`}
         >
           <div class="px-[0.9rem] py-8 min-md:px-[2.6rem]">
-            <h2 class="font-head mb-7 text-[1.9rem] leading-[1.1] font-extrabold text-balance">
+            <h2 class="font-head mb-7 text-[1.9rem] leading-[1.1] font-extrabold text-balance text-black">
               Další knihy od {getAuthorsSecondName(mainAuthor.data)}
             </h2>
             <BooksContactSheet books={authorsBooks} />
@@ -529,7 +529,7 @@ const sideSlug = [
           slug={`kategorie_${book.category}.pdf`}
         >
           <div class="px-[0.9rem] py-8 min-md:px-[2.6rem]">
-            <h2 class="font-head mb-7 text-[1.9rem] leading-[1.1] font-extrabold text-balance">
+            <h2 class="font-head mb-7 text-[1.9rem] leading-[1.1] font-extrabold text-balance text-black">
               Další knihy {CATEGORIES[book.category].name}
             </h2>
             <BooksIndex books={otherCategoryBooks} />

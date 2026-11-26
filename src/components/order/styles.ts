@@ -1,10 +1,10 @@
 export const FIELD_LABEL =
-  'font-alt text-(--step-ink) text-[0.75rem] leading-none tracking-[0.1em] uppercase'
+  'font-alt text-black text-[0.75rem] leading-none tracking-[0.1em] uppercase'
 
 export const FIELD_INPUT =
   'font-display border-(--step) aria-invalid:border-error aria-invalid:bg-[color-mix(in_srgb,var(--color-error),white_92%)] w-full border bg-white px-3 py-1.5 text-base text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--step)'
 
-export const FIELD_ERROR = 'font-alt text-error text-[0.78rem] leading-snug'
+export const FIELD_ERROR = 'font-alt text-error text-[0.8rem] leading-snug'
 
 export const PRIMARY_BUTTON =
   'font-alt bg-(--step-ink) hover:bg-[color-mix(in_srgb,var(--step),black_45%)] px-5 py-3 text-sm font-semibold tracking-[0.03em] text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--step) motion-reduce:transition-none'

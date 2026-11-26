@@ -83,7 +83,7 @@
     {/each}
   </div>
   <div
-    class="font-alt text-brand-first-700 mt-1.5 grid grid-cols-(--columns) gap-x-0.5 text-[0.5rem] tracking-[0.06em]"
+    class="font-alt text-black mt-1.5 grid grid-cols-(--columns) gap-x-0.5 text-[0.75rem] tracking-[0.06em]"
   >
     {#each layout.groups as group (group.category)}
       <button

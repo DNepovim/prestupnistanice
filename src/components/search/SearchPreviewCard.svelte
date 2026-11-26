@@ -29,7 +29,7 @@
 {:else if entity.kind === 'category'}
   {@const categoryBooks = getCategoryBooks(entity.key, index.books)}
   <div class="min-w-0">
-    <p class={[TITLE_CLASS, 'text-brand-first-500']}>{getCategoryLabel(entity.key)}</p>
+    <p class={[TITLE_CLASS, 'text-black']}>{getCategoryLabel(entity.key)}</p>
     <p class={BYLINE_CLASS}>{getCategoryStats(entity.key, index)}</p>
     <SearchCoverStack books={categoryBooks.slice(0, 7)} class="mt-2 h-11" />
   </div>

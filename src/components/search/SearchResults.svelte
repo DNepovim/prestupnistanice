@@ -87,9 +87,7 @@
               class="size-14 text-lg"
             />
             <span class="flex min-w-0 flex-col">
-              <span
-                class="font-head text-brand-first-500 text-xl leading-tight font-bold italic"
-              >
+              <span class="font-head text-black text-xl leading-tight font-bold italic">
                 <SearchHighlight text={entity.author.name} {terms} />
               </span>
               <span

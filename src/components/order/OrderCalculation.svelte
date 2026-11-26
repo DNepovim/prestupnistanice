@@ -135,7 +135,7 @@
   </dl>
 
   {#if contactLines.length > 0}
-    <p class="font-display text-[0.78rem] leading-[1.5] text-black">
+    <p class="font-display text-[0.8rem] leading-[1.5] text-black">
       {#each contactLines as line (line)}
         {tp(line)}<br />
       {/each}
