@@ -14,4 +14,4 @@ claim: Jsem Kryštof a je mi 8 let.
 ---
 
 
-Chodím do 3. C. ZŠ J. Matějky
+Je mi už 9 let. Chodím do 4. C ZŠ J. Matiegky
