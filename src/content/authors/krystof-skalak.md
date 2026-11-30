@@ -10,8 +10,8 @@ surnameSeventh: Skalákem
 birthDate: 2017-02-17T23:00:00.000Z
 gender: male
 image: ../images/authors/krystofSkalak.png
-claim: Jsem Kryštof a je mi 8 let.
+claim: Jsem Kryštof a je mi 9 let.
 ---
 
 
-Je mi už 9 let. Chodím do 4. C ZŠ J. Matiegky
+Chodím do 4. C ZŠ J. Matiegky
