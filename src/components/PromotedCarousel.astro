@@ -357,6 +357,8 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
 
   import '@/utils/colorTint'
 
+  import { setupCurl } from '@/utils/setupCurl'
+
   const instances = new WeakMap<HTMLElement, ReturnType<typeof EmblaCarousel>>()
 
   const isColorScale = (value: unknown): value is Record<string, string> =>
@@ -437,6 +439,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
 
     embla.on('select', onSelect).on('reInit', onSelect)
     onSelect()
+    setupCurl(embla, viewport)
 
     const resizeObserver = new ResizeObserver(placeIndicators)
     if (list) resizeObserver.observe(list)
@@ -485,3 +488,22 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
   document.addEventListener('astro:page-load', setupAll)
   document.addEventListener('astro:before-swap', teardownAll)
 </script>
+
+<style>
+  [data-carousel-slide][data-curled] {
+    transform-origin: var(--curl-origin) 50%;
+    rotate: 0 1 0 calc(var(--curl) * var(--curl-angle));
+  }
+
+  [data-carousel-slide][data-curled]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      var(--curl-direction),
+      transparent,
+      rgb(0 0 0 / calc(var(--curl-abs) * var(--curl-shade)))
+    );
+  }
+</style>
