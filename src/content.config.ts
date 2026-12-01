@@ -116,6 +116,7 @@ const event = defineCollection({
       time: z.string().optional(),
       place: z.string(),
       book: reference('book').optional(),
+      authors: z.array(reference('author')).optional(),
       images: z.array(image()).optional(),
       description: z.string().optional(),
     }),

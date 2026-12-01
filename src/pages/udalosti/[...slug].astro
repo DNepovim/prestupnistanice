@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content'
+
+import EventDetail from '@/components/EventDetail.astro'
+
+export async function getStaticPaths() {
+  const events = await getCollection('event')
+
+  return events.map(({ data }) => ({
+    params: { slug: data.slug },
+  }))
+}
+
+const { slug } = Astro.params
+---
+
+<EventDetail slug={slug} />

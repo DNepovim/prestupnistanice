@@ -3,8 +3,12 @@ import { Image } from 'astro:assets'
 import { Icon } from 'astro-icon/components'
 import { isNonEmptyArray } from 'narrowland'
 
+import EventDate from '@/components/EventDate.astro'
+import EventTicket from '@/components/EventTicket.astro'
+import EventTitle from '@/components/EventTitle.astro'
 import Markdown from '@/components/Markdown.astro'
 import Theme from '@/components/Theme.astro'
+import { TIME_ZONE } from '@/consts'
 import { routes } from '@/routes'
 import type { HomeBarItem } from '@/utils/getHomeBarItems'
 import { tp } from '@/utils/tp'
@@ -19,23 +23,6 @@ const { items, class: className } = Astro.props
 if (!isNonEmptyArray(items)) {
   return
 }
-
-const TIME_ZONE = 'Europe/Prague'
-
-const dayFormat = new Intl.DateTimeFormat('cs-CZ', {
-  day: 'numeric',
-  timeZone: TIME_ZONE,
-})
-
-const monthFormat = new Intl.DateTimeFormat('cs-CZ', {
-  month: 'long',
-  timeZone: TIME_ZONE,
-})
-
-const yearFormat = new Intl.DateTimeFormat('cs-CZ', {
-  year: 'numeric',
-  timeZone: TIME_ZONE,
-})
 
 const newsDateFormat = new Intl.DateTimeFormat('cs-CZ', {
   day: 'numeric',
@@ -141,70 +128,55 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
                     class={PANEL_CLASS}
                   >
                     {item.kind === 'event' ? (
-                      <div class="grid gap-x-10 gap-y-6 py-8 min-md:grid-cols-[11rem_minmax(0,1fr)] min-md:items-center">
-                        <div class="border-brand-first-300/60 relative mx-auto w-full max-w-[11rem] border border-dashed px-4 pt-5 pb-4 text-center">
-                          <span
-                            aria-hidden="true"
-                            class="border-brand-first-500 pointer-events-none absolute -top-1.5 -left-1.5 size-3 border-t border-l"
+                      <EventTicket class="my-6 px-4 py-6 min-md:px-8 min-md:py-8">
+                        <div class="grid gap-x-8 gap-y-6 min-md:grid-cols-[11rem_minmax(0,1fr)] min-md:items-center">
+                          <EventDate
+                            date={item.date}
+                            time={item.time}
+                            ink={item.book?.bgColor ?? 'var(--color-brand-second-500)'}
+                            class="mx-auto"
                           />
-                          <span
-                            aria-hidden="true"
-                            class="border-brand-first-500 pointer-events-none absolute -top-1.5 -right-1.5 size-3 border-t border-r"
-                          />
-                          <span
-                            aria-hidden="true"
-                            class="border-brand-first-500 pointer-events-none absolute -bottom-1.5 -left-1.5 size-3 border-b border-l"
-                          />
-                          <span
-                            aria-hidden="true"
-                            class="border-brand-first-500 pointer-events-none absolute -right-1.5 -bottom-1.5 size-3 border-r border-b"
-                          />
-                          <p class="font-head text-[5rem] leading-[0.9] font-extrabold [font-variant-numeric:lining-nums]">
-                            {dayFormat.format(item.date)}
-                          </p>
-                          <p class="font-alt mt-2 text-xs leading-tight font-semibold tracking-[0.12em] uppercase">
-                            {monthFormat.format(item.date)}
-                            <br />
-                            <span class="[font-variant-numeric:lining-nums]">
-                              {yearFormat.format(item.date)}
-                            </span>
-                          </p>
-                          {item.time && (
-                            <p class="font-alt border-brand-first-300/60 mt-3 border-t border-dashed pt-2 text-lg font-extrabold [font-variant-numeric:lining-nums]">
-                              {item.time}
-                            </p>
-                          )}
-                        </div>
-                        <div class="flex min-w-0 flex-col gap-3">
-                          <p class="font-head text-3xl leading-[1.1] font-extrabold">
-                            {tp(item.title)}
-                          </p>
-                          <p class="font-alt flex items-start gap-2 text-sm leading-relaxed">
-                            <Icon
-                              name="ph:map-pin-light"
-                              class="mt-0.5 size-4 shrink-0"
-                              aria-hidden="true"
+                          <div class="flex min-w-0 flex-col gap-3">
+                            <EventTitle
+                              as="p"
+                              title={item.title}
+                              secondColor={item.book?.bgColor}
+                              class="mb-3 text-[2rem] leading-[1.05] min-md:text-[2.6rem]"
                             />
-                            <span>{tp(item.place)}</span>
-                          </p>
-                          {item.book && (
-                            <a
-                              href={routes.books.detail(item.book.slug)}
-                              class="text-brand-first-500 group/book font-alt flex min-h-11 items-center gap-3 self-start text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
-                            >
-                              <Image
-                                src={item.book.cover}
-                                alt=""
-                                width={96}
-                                class="h-14 w-auto shrink-0 shadow-[0.2rem_0.9rem_0.9rem_-0.6rem_rgba(0,0,0,0.3)] transition-transform duration-300 group-hover/book:-rotate-3 motion-reduce:transition-none"
+                            <p class="font-alt flex items-start gap-2 text-sm leading-relaxed">
+                              <Icon
+                                name="ph:map-pin-light"
+                                class="mt-0.5 size-4 shrink-0"
+                                aria-hidden="true"
                               />
-                              <span class="underline underline-offset-4">
-                                {tp(item.book.title)}
-                              </span>
+                              <span>{tp(item.place)}</span>
+                            </p>
+                            <a
+                              href={routes.events.detail(item.slug)}
+                              aria-label={`Více o události ${item.title}`}
+                              class="font-alt flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-black underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                            >
+                              Více o události
                             </a>
-                          )}
+                            {item.book && (
+                              <a
+                                href={routes.books.detail(item.book.slug)}
+                                class="text-brand-first-500 group/book font-alt flex min-h-11 items-center gap-3 self-start text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                              >
+                                <Image
+                                  src={item.book.cover}
+                                  alt=""
+                                  width={96}
+                                  class="h-14 w-auto shrink-0 shadow-[0.2rem_0.9rem_0.9rem_-0.6rem_rgba(0,0,0,0.3)] transition-transform duration-300 group-hover/book:-rotate-3 motion-reduce:transition-none"
+                                />
+                                <span class="underline underline-offset-4">
+                                  {tp(item.book.title)}
+                                </span>
+                              </a>
+                            )}
+                          </div>
                         </div>
-                      </div>
+                      </EventTicket>
                     ) : (
                       <div
                         class:list={[

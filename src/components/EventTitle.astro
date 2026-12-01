@@ -1,0 +1,46 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+import { tp } from '@/utils/tp'
+
+type Props = {
+  title: string
+  as?: 'h1' | 'p'
+  secondColor?: string
+  class?: HTMLAttributes<'div'>['class']
+}
+
+const {
+  title,
+  as: Tag = 'p',
+  secondColor = 'var(--color-brand-second-500)',
+  class: className,
+} = Astro.props
+
+const COPY =
+  'pointer-events-none absolute inset-x-0 top-0 block break-words mix-blend-multiply [translate:var(--dx)_var(--dy)]'
+
+const text = tp(title)
+---
+
+<Tag
+  class:list={[
+    'font-head relative max-w-[12em] font-extrabold tracking-[-0.025em] break-words text-black',
+    className,
+  ]}
+  style={`--title-ink:var(--tint-bg,${secondColor});--title-ink-soft:color-mix(in srgb,var(--tint-bg,${secondColor}) 45%,white)`}
+>
+  <span
+    aria-hidden="true"
+    class:list={[COPY, 'text-(--title-ink) [--dx:0.07em] [--dy:0.05em]']}
+  >
+    {text}
+  </span>
+  <span
+    aria-hidden="true"
+    class:list={[COPY, 'text-(--title-ink-soft) [--dx:-0.055em] [--dy:0.065em]']}
+  >
+    {text}
+  </span>
+  <span class="relative block text-black">{text}</span>
+</Tag>

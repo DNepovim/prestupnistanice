@@ -5,6 +5,7 @@ const HOME_BAR_LIMIT = 3
 
 export type HomeBarEventItem = {
   kind: 'event'
+  slug: string
   title: string
   date: Date
   time?: string
@@ -27,6 +28,7 @@ const toEventItem = async ({ data }: CollectionEntry<'event'>): Promise<HomeBarI
   const book = data.book ? await getEntry(data.book) : undefined
   return {
     kind: 'event',
+    slug: data.slug,
     title: data.title,
     date: data.date,
     time: data.time,

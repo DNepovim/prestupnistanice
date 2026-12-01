@@ -1,0 +1,64 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+import { getEventDateParts } from '@/utils/eventDate'
+
+type Props = {
+  date: Date
+  time?: string
+  ink?: string
+  class?: HTMLAttributes<'div'>['class']
+}
+
+const CORNERS = [
+  '-top-1.5 -left-1.5 border-t border-l',
+  '-top-1.5 -right-1.5 border-t border-r',
+  '-bottom-1.5 -left-1.5 border-b border-l',
+  '-right-1.5 -bottom-1.5 border-r border-b',
+] as const
+
+const { date, time, ink, class: className } = Astro.props
+
+const { day, month, year } = getEventDateParts(date)
+---
+
+<div
+  style={ink
+    ? `background-color:color-mix(in srgb,var(--tint-bg,${ink}) var(--scope-tint-alpha,40%),white)`
+    : undefined}
+  class:list={[
+    'border-brand-first-300/60 relative w-full max-w-[11rem] border border-dashed px-4 pt-5 pb-4 text-center',
+    className,
+  ]}
+>
+  {
+    CORNERS.map((corner) => (
+      <span
+        aria-hidden="true"
+        class:list={[
+          'border-brand-first-500 pointer-events-none absolute size-3',
+          corner,
+        ]}
+      />
+    ))
+  }
+  <p
+    class="font-head text-[5rem] leading-[0.9] font-extrabold text-black [font-variant-numeric:lining-nums]"
+  >
+    {day}
+  </p>
+  <p
+    class="font-alt mt-2 text-xs leading-tight font-semibold tracking-[0.12em] text-black uppercase"
+  >
+    {month}
+    <br />
+    <span class="[font-variant-numeric:lining-nums]">{year}</span>
+  </p>
+  {
+    time && (
+      <p class="font-alt border-brand-first-300/60 mt-3 border-t border-dashed pt-2 text-lg font-extrabold text-black [font-variant-numeric:lining-nums]">
+        {time}
+      </p>
+    )
+  }
+</div>

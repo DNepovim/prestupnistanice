@@ -9,6 +9,7 @@ import Section from '@/components/Section.astro'
 import Upcoming from '@/components/Upcoming.astro'
 import Layout from '@/layouts/Layout.astro'
 import { routes } from '@/routes'
+import { isPastEvent } from '@/utils/eventDate'
 import { getHomeBarItems } from '@/utils/getHomeBarItems'
 import { getSheetEdge } from '@/utils/getSheetEdge'
 
@@ -33,11 +34,8 @@ const extraListBooks = books
 
 const upcomingBooks = books.filter((b) => b.data.isUpcoming)
 
-const now = new Date()
-const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate())
-
 const upcomingEvents = (await getCollection('event'))
-  .filter((e) => e.data.date >= startOfToday)
+  .filter((e) => !isPastEvent(e.data.date))
   .toSorted((a, b) => a.data.date.getTime() - b.data.date.getTime())
 
 const homeBarItems = await getHomeBarItems(upcomingEvents, await getCollection('news'))

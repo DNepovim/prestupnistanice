@@ -6,21 +6,22 @@ import { WAVE_ORIGIN_CLASSES, WAVE_STEP_CLASS } from '@/utils/waveStepClass'
 type Props = {
   variant?: keyof typeof VARIANTS
   grow?: keyof typeof WAVE_ORIGIN_CLASSES
+  interactive?: boolean
   class?: HTMLAttributes<'div'>['class']
 }
 
 const SWATCHES = [
-  'bg-[#fff23d]',
-  'bg-ink-magenta',
-  'bg-ink-cyan',
-  'bg-ink-blue',
-  'bg-ink-green',
-  'bg-ink-red',
-  'bg-[#1a1a1a]',
-  'bg-[#fff7a0]',
-  'bg-[#e09ab8]',
-  'bg-[#8ac8e6]',
-  'bg-[#8c8c8c]',
+  { name: 'žlutá', bg: 'bg-[#fff23d]' },
+  { name: 'purpurová', bg: 'bg-ink-magenta' },
+  { name: 'azurová', bg: 'bg-ink-cyan' },
+  { name: 'modrá', bg: 'bg-ink-blue' },
+  { name: 'zelená', bg: 'bg-ink-green' },
+  { name: 'červená', bg: 'bg-ink-red' },
+  { name: 'černá', bg: 'bg-[#1a1a1a]' },
+  { name: 'světle žlutá', bg: 'bg-[#fff7a0]' },
+  { name: 'růžová', bg: 'bg-[#e09ab8]' },
+  { name: 'světle modrá', bg: 'bg-[#8ac8e6]' },
+  { name: 'šedá', bg: 'bg-[#8c8c8c]' },
 ] as const
 
 const VARIANTS = {
@@ -28,22 +29,42 @@ const VARIANTS = {
   wave: { bar: 'group/bar', step: WAVE_STEP_CLASS, isInteractive: true },
 } as const satisfies Record<string, { bar: string; step: string; isInteractive: boolean }>
 
-const { variant = 'inline', grow = 'down', class: className } = Astro.props
+const {
+  variant = 'inline',
+  grow = 'down',
+  interactive = false,
+  class: className,
+} = Astro.props
 const { bar, step: variantStep, isInteractive } = VARIANTS[variant]
 ---
 
-<div aria-hidden="true" class:list={['flex opacity-50', bar, className]}>
+<div
+  aria-hidden={interactive ? undefined : 'true'}
+  role={interactive ? 'group' : undefined}
+  aria-label={interactive ? 'Soutisk: tiskové barvy' : undefined}
+  class:list={['flex opacity-50', bar, className]}
+>
   {
-    SWATCHES.map((swatch) => (
-      <span
-        data-color-step={isInteractive ? '' : undefined}
-        class:list={[
-          'block h-[1.1rem] w-[1.9rem]',
-          swatch,
-          variantStep,
-          variant === 'wave' && WAVE_ORIGIN_CLASSES[grow],
-        ]}
-      />
-    ))
+    SWATCHES.map(({ name, bg }) => {
+      const classes = [
+        'block h-[1.1rem] w-[1.9rem]',
+        bg,
+        variantStep,
+        variant === 'wave' && WAVE_ORIGIN_CLASSES[grow],
+      ]
+      return interactive ? (
+        <button
+          type="button"
+          data-color-step=""
+          aria-label={`Soutisk: ${name}`}
+          class:list={[
+            ...classes,
+            'relative before:absolute before:inset-x-0 before:-inset-y-3 before:content-[""] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black',
+          ]}
+        />
+      ) : (
+        <span data-color-step={isInteractive ? '' : undefined} class:list={classes} />
+      )
+    })
   }
 </div>

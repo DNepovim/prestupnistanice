@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: className, ...props } = Astro.props
+---
+
+<div
+  {...props}
+  class:list={[
+    'border-brand-first-300 bg-brand-first-50 relative overflow-hidden border',
+    className,
+  ]}
+>
+  <span
+    aria-hidden="true"
+    class="border-brand-first-300 before:bg-brand-first-300 after:bg-brand-first-300 pointer-events-none absolute top-[0.7rem] right-[0.7rem] size-6 rounded-full border before:absolute before:inset-x-[-0.4rem] before:top-1/2 before:h-px after:absolute after:inset-y-[-0.4rem] after:left-1/2 after:w-px"
+  ></span>
+  <slot />
+</div>

@@ -8,6 +8,7 @@ type Props = {
   to: string
   variant?: keyof typeof VARIANTS
   grow?: keyof typeof WAVE_ORIGIN_CLASSES
+  interactive?: boolean
   class?: HTMLAttributes<'div'>['class']
 }
 
@@ -61,27 +62,46 @@ const VARIANTS = {
   { bar: string; step: string; isGrowing: boolean; isInteractive: boolean }
 >
 
-const { from, to, variant = 'inline', grow = 'down', class: className } = Astro.props
+const {
+  from,
+  to,
+  variant = 'inline',
+  grow = 'down',
+  interactive = false,
+  class: className,
+} = Astro.props
 const { bar, step: variantStep, isGrowing, isInteractive } = VARIANTS[variant]
 ---
 
 <div
-  aria-hidden="true"
+  aria-hidden={interactive ? undefined : 'true'}
+  role={interactive ? 'group' : undefined}
+  aria-label={interactive ? 'Soutisk: odstíny barev knihy' : undefined}
   style={`--from:${from};--to:${to}`}
   class:list={['flex', bar, className]}
 >
   {
-    STEPS.map((step, index) => (
-      <span
-        data-color-step={isInteractive ? '' : undefined}
-        class:list={[
-          'block flex-1',
-          step,
-          variantStep,
-          variant === 'wave' && WAVE_ORIGIN_CLASSES[grow],
-          isGrowing && ['cursor-pointer', GROW_DELAYS[index]],
-        ]}
-      />
-    ))
+    STEPS.map((step, index) => {
+      const classes = [
+        'block flex-1',
+        step,
+        variantStep,
+        variant === 'wave' && WAVE_ORIGIN_CLASSES[grow],
+        isGrowing && ['cursor-pointer', GROW_DELAYS[index]],
+      ]
+      return interactive ? (
+        <button
+          type="button"
+          data-color-step=""
+          aria-label={`Soutisk: odstín knihy ${String(index + 1)} z ${String(STEPS.length)}`}
+          class:list={[
+            ...classes,
+            'relative before:absolute before:inset-x-0 before:-inset-y-3 before:content-[""] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black',
+          ]}
+        />
+      ) : (
+        <span data-color-step={isInteractive ? '' : undefined} class:list={classes} />
+      )
+    })
   }
 </div>
