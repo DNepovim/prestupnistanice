@@ -1,0 +1,34 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = Omit<HTMLAttributes<'a'>, 'href'> & {
+  href: string
+  isBack?: boolean
+}
+
+const { href, isBack = false, class: className, ...props } = Astro.props
+---
+
+<a
+  href={href}
+  class:list={[
+    'font-alt focus-visible:outline-brand-first-500 inline-flex min-h-11 items-center gap-2 text-[0.7rem] font-semibold tracking-[0.1em] text-black uppercase hover:line-through focus-visible:outline-3 focus-visible:outline-offset-4',
+    isBack && 'flex-row-reverse',
+    className,
+  ]}
+  {...props}
+>
+  <span><slot /></span>
+  <svg
+    aria-hidden="true"
+    width="18"
+    height="12"
+    viewBox="0 0 18 12"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    class:list={[isBack && '-scale-x-100']}
+  >
+    <path d="M1 6h16M13 1l4 5-4 5"></path>
+  </svg>
+</a>

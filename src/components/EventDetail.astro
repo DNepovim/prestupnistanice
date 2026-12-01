@@ -7,13 +7,17 @@ import BookCard from '@/components/BookCard.astro'
 import CmykBar from '@/components/CmykBar.astro'
 import ColorBar from '@/components/ColorBar.astro'
 import EventDate from '@/components/EventDate.astro'
+import EventLink from '@/components/EventLink.astro'
 import EventTicket from '@/components/EventTicket.astro'
 import EventTitle from '@/components/EventTitle.astro'
 import PrintSheet from '@/components/PrintSheet.astro'
 import Theme from '@/components/Theme.astro'
 import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
+import { routes } from '@/routes'
+import { EVENT_LABEL_CLASS } from '@/utils/eventClasses'
 import { isPastEvent } from '@/utils/eventDate'
+import { splitEventPlace } from '@/utils/splitEventPlace'
 import { tp } from '@/utils/tp'
 
 type Props = {
@@ -22,8 +26,7 @@ type Props = {
 
 const EVENT_TINT_ALPHA = 40
 
-const LABEL =
-  'font-alt m-0 text-[0.7rem] leading-tight font-semibold tracking-[0.1em] text-black uppercase'
+const LABEL = EVENT_LABEL_CLASS
 
 const { slug } = Astro.props
 
@@ -45,13 +48,15 @@ const isPast = isPastEvent(e.date)
 const firstColor = book?.color ?? FALLBACK_COLOR_FIRST
 const secondColor = book?.bgColor ?? FALLBACK_COLOR_SECOND
 
-const [placeName = e.place, ...placeRest] = e.place.split(/,\s*/)
-const placeAddress = placeRest.join(', ').replace(/ (\S+)$/, '\u00a0$1')
+const { name: placeName, address: placeAddress } = splitEventPlace(e.place)
 ---
 
 <Layout siteTitle={e.title} siteDescription={e.description ?? e.place}>
   <Theme keepHue firstColor={firstColor} secondColor={secondColor}>
     <div class="overflow-x-clip pt-4">
+      <div class="mx-auto w-full max-w-[64rem] px-[5rem] max-md:px-9">
+        <EventLink href={routes.events.list()} isBack>Všechny události</EventLink>
+      </div>
       <PrintSheet
         edge="only"
         bare

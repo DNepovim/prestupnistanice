@@ -47,6 +47,7 @@ export const routes = {
     detail: (slug: string) => `/${SLUGS.auhtors}/${slug}`,
   },
   events: {
+    list: () => `/${SLUGS.events}`,
     detail: (slug: string) => `/${SLUGS.events}/${slug}`,
   },
   news: {

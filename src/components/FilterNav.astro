@@ -1,0 +1,62 @@
+---
+type Props = {
+  label: string
+  items: {
+    href: string
+    label: string
+    count: number
+    isActive: boolean
+  }[]
+}
+
+const CORNERS = {
+  tl: '-top-(--mk-s) -left-(--mk-s)',
+  tr: '-top-(--mk-s) -right-(--mk-s) -scale-x-100',
+  bl: '-bottom-(--mk-s) -left-(--mk-s) -scale-y-100',
+  br: '-right-(--mk-s) -bottom-(--mk-s) -scale-100',
+} as const
+
+const { label, items } = Astro.props
+---
+
+<nav
+  data-swap="nav"
+  aria-label={label}
+  class="text-brand-second mb-4 flex items-center justify-center gap-6 text-center text-xl max-md:flex-col max-md:gap-4 min-md:mb-16"
+>
+  {
+    items.map(({ href, label: itemLabel, count, isActive }) => (
+      <a
+        data-filter
+        class:list={[
+          'font-alt group relative px-3 py-1 text-xl transition-colors duration-300 [--mk-g:0.3rem] [--mk-l:0.6rem] [--mk-s:calc(var(--mk-g)+var(--mk-l))]',
+          isActive ? 'font-semibold text-black' : 'text-black',
+        ]}
+        aria-current={isActive ? 'page' : undefined}
+        href={href}
+      >
+        {isActive &&
+          Object.values(CORNERS).map((corner) => (
+            <span
+              aria-hidden="true"
+              class:list={[
+                'pointer-events-none absolute size-(--mk-s) text-gray-400',
+                'before:absolute before:bottom-0 before:left-0 before:w-(--mk-l) before:border-t',
+                'after:absolute after:top-0 after:right-0 after:h-(--mk-l) after:border-l',
+                corner,
+              ]}
+            />
+          ))}
+        <span class="relative z-10">
+          {itemLabel}
+          <sup
+            aria-hidden="true"
+            class="font-alt ml-1 align-top text-[0.75rem] font-normal tracking-[0.1em] text-black [font-variant-numeric:lining-nums]"
+          >
+            {String(count).padStart(2, '0')}
+          </sup>
+        </span>
+      </a>
+    ))
+  }
+</nav>

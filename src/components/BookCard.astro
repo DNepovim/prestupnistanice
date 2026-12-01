@@ -3,6 +3,7 @@ import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
 import type { HTMLAttributes } from 'astro/types'
 
+import EventLink from '@/components/EventLink.astro'
 import { routes } from '@/routes'
 import { tp } from '@/utils/tp'
 
@@ -11,9 +12,6 @@ type Props = {
   hideCover?: boolean
   class?: HTMLAttributes<'section'>['class']
 }
-
-const TEXT_LINK =
-  'font-alt focus-visible:outline-brand-first-500 inline-flex min-h-11 items-center gap-2 text-[0.7rem] font-semibold tracking-[0.1em] text-black uppercase hover:line-through focus-visible:outline-3 focus-visible:outline-offset-4'
 
 const { book, hideCover = false, class: className } = Astro.props
 ---
@@ -48,19 +46,6 @@ const { book, hideCover = false, class: className } = Astro.props
         </p>
       )
     }
-    <a href={routes.books.detail(book.slug)} class={TEXT_LINK}>
-      <span>Více o knize</span>
-      <svg
-        aria-hidden="true"
-        width="18"
-        height="12"
-        viewBox="0 0 18 12"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-      >
-        <path d="M1 6h16M13 1l4 5-4 5"></path>
-      </svg>
-    </a>
+    <EventLink href={routes.books.detail(book.slug)}>Více o knize</EventLink>
   </div>
 </section>

@@ -7,6 +7,7 @@ type Props = {
   date: Date
   time?: string
   ink?: string
+  isCompact?: boolean
   class?: HTMLAttributes<'div'>['class']
 }
 
@@ -17,7 +18,7 @@ const CORNERS = [
   '-right-1.5 -bottom-1.5 border-r border-b',
 ] as const
 
-const { date, time, ink, class: className } = Astro.props
+const { date, time, ink, isCompact = false, class: className } = Astro.props
 
 const { day, month, year } = getEventDateParts(date)
 ---
@@ -43,7 +44,10 @@ const { day, month, year } = getEventDateParts(date)
     ))
   }
   <p
-    class="font-head text-[5rem] leading-[0.9] font-extrabold text-black [font-variant-numeric:lining-nums]"
+    class:list={[
+      'font-head leading-[0.9] font-extrabold text-black [font-variant-numeric:lining-nums]',
+      isCompact ? 'text-[3.9rem]' : 'text-[5rem]',
+    ]}
   >
     {day}
   </p>

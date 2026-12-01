@@ -4,6 +4,7 @@ import { Icon } from 'astro-icon/components'
 import { isNonEmptyArray } from 'narrowland'
 
 import EventDate from '@/components/EventDate.astro'
+import EventLink from '@/components/EventLink.astro'
 import EventTicket from '@/components/EventTicket.astro'
 import EventTitle from '@/components/EventTitle.astro'
 import Markdown from '@/components/Markdown.astro'
@@ -103,6 +104,13 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
           )
         })
       }
+      <div
+        class="border-brand-first-300/60 flex min-w-0 items-center border-l border-dashed max-[40rem]:border-t max-[40rem]:border-l-0"
+      >
+        <EventLink href={routes.events.list()} class="px-4 max-[40rem]:w-full">
+          Všechny události
+        </EventLink>
+      </div>
     </div>
   </div>
   <div

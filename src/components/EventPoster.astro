@@ -1,0 +1,168 @@
+---
+import { Image } from 'astro:assets'
+import { getEntry, type CollectionEntry } from 'astro:content'
+
+import ColorBar from '@/components/ColorBar.astro'
+import CropMarks from '@/components/CropMarks.astro'
+import EventDate from '@/components/EventDate.astro'
+import EventLink from '@/components/EventLink.astro'
+import EventTicket from '@/components/EventTicket.astro'
+import EventTitle from '@/components/EventTitle.astro'
+import Theme from '@/components/Theme.astro'
+import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND } from '@/consts'
+import { routes } from '@/routes'
+import { EVENT_LABEL_CLASS } from '@/utils/eventClasses'
+import { splitEventPlace } from '@/utils/splitEventPlace'
+import { tp } from '@/utils/tp'
+
+type Props = {
+  event: CollectionEntry<'event'>
+  isNext?: boolean
+  isPast?: boolean
+}
+
+const PAST_TICKET_CLASS =
+  'border-2 border-black shadow-[inset_0_0_0_4px_var(--color-brand-first-50),inset_0_0_0_5px_black]'
+const PAST_THEME_CLASS =
+  '[--color-brand-first-50:#fcf9f2] [--color-brand-first-300:#000] [--color-brand-first-500:#000]'
+
+const { event, isNext = false, isPast = false } = Astro.props
+
+const { data: e } = event
+
+const bookEntry = e.book ? await getEntry(e.book) : undefined
+const book = bookEntry?.data
+
+const firstColor = isPast ? '#000000' : (book?.color ?? FALLBACK_COLOR_FIRST)
+const secondColor = isPast ? '#000000' : (book?.bgColor ?? FALLBACK_COLOR_SECOND)
+
+const { name: placeName, address: placeAddress } = splitEventPlace(e.place)
+
+const detailLink = routes.events.detail(e.slug)
+---
+
+<li class:list={['@container min-w-0', isNext && 'min-md:col-span-2']}>
+  <article class:list={[isPast && PAST_THEME_CLASS]}>
+    <Theme
+      keepHue={!isPast}
+      firstColor={isPast ? undefined : firstColor}
+      secondColor={isPast ? undefined : secondColor}
+    >
+      <div class="relative">
+        <EventTicket
+          class:list={[
+            isNext
+              ? 'px-[1.1rem] py-6 @[34rem]:px-[1.8rem] @[34rem]:py-[1.8rem]'
+              : 'px-[1.1rem] py-6',
+            isPast && PAST_TICKET_CLASS,
+          ]}
+        >
+          <EventTitle
+            as="h2"
+            title={e.title}
+            href={detailLink}
+            secondColor={secondColor}
+            isPlain={isPast}
+            class:list={[
+              'mb-6 pr-8',
+              isNext
+                ? 'text-[clamp(2rem,3cqw+1.2rem,3.2rem)] leading-[1.08]'
+                : 'text-[1.95rem] leading-[1.08]',
+            ]}
+          />
+          <div
+            class:list={[
+              'grid grid-cols-1 items-start gap-[1.2rem]',
+              isNext
+                ? '@[34rem]:grid-cols-[11rem_minmax(0,1fr)] @[34rem]:gap-8'
+                : '@[23rem]:grid-cols-[9rem_minmax(0,1fr)] @[23rem]:gap-[1.4rem]',
+            ]}
+          >
+            <EventDate
+              date={e.date}
+              time={e.time}
+              ink={isPast ? undefined : secondColor}
+              isCompact={!isNext}
+            />
+            <div
+              class:list={[
+                'grid min-w-0 items-start gap-x-8 gap-y-4',
+                isNext && '@[34rem]:grid-cols-2',
+              ]}
+            >
+              <dl class="m-0">
+                <dt class={EVENT_LABEL_CLASS}>Kde</dt>
+                <dd
+                  class:list={[
+                    'font-head m-0 mt-[0.3rem] leading-[1.15] font-extrabold text-black',
+                    isNext ? 'text-[1.45rem]' : 'text-[1.2rem]',
+                  ]}
+                >
+                  {tp(placeName)}
+                  {
+                    placeAddress && (
+                      <small class="font-alt mt-[0.2rem] block text-[0.85rem] leading-snug font-semibold">
+                        {tp(placeAddress)}
+                      </small>
+                    )
+                  }
+                </dd>
+              </dl>
+              {
+                book && (
+                  <div class="flex items-start gap-3">
+                    <a
+                      href={routes.books.detail(book.slug)}
+                      class="focus-visible:outline-brand-first-500 relative block w-14 flex-none focus-visible:outline-3 focus-visible:outline-offset-4"
+                    >
+                      <Image
+                        src={book.cover}
+                        alt={`Obálka knihy ${book.title}`}
+                        width={isNext ? 240 : 180}
+                        class:list={[
+                          'block h-auto w-full shadow-[0_0.2rem_0.9rem_rgba(0,0,0,0.25)]',
+                          isNext && '@[34rem]:w-[5.2rem]',
+                        ]}
+                      />
+                    </a>
+                    <div class="min-w-0">
+                      <p class={EVENT_LABEL_CLASS}>Ke knize</p>
+                      <a
+                        href={routes.books.detail(book.slug)}
+                        class:list={[
+                          'font-head focus-visible:outline-brand-first-500 mt-1 inline-block leading-[1.1] font-extrabold text-black hover:underline focus-visible:outline-3 focus-visible:outline-offset-4',
+                          isNext ? 'text-[1.3rem]' : 'text-[1.05rem]',
+                        ]}
+                      >
+                        {tp(book.title)}
+                      </a>
+                    </div>
+                  </div>
+                )
+              }
+              <div
+                class:list={[
+                  'border-brand-first-300/60 border-t border-dashed pt-1',
+                  isNext && '@[34rem]:col-span-2',
+                ]}
+              >
+                <EventLink
+                  href={detailLink}
+                  aria-label={`Podrobnosti o události ${e.title}`}
+                >
+                  Podrobnosti o události
+                </EventLink>
+              </div>
+            </div>
+          </div>
+          {
+            book && !isPast && (
+              <ColorBar variant="wave" from={firstColor} to={secondColor} class="mt-6" />
+            )
+          }
+        </EventTicket>
+        <CropMarks />
+      </div>
+    </Theme>
+  </article>
+</li>

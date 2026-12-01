@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content'
 
 import BookSheet from '@/components/BookSheet.astro'
+import FilterNav from '@/components/FilterNav.astro'
 import PageTitle from '@/components/PageTitle.astro'
 import Section from '@/components/Section.astro'
 import { CATEGORIES, categoriesSlugToKey, routes, type CategorySlug } from '@/routes'
@@ -19,13 +20,6 @@ const categoryKey = slug ? categoriesSlugToKey[slug] : 'all'
 
 const categoryName = CATEGORIES[categoryKey].name
 
-const CORNER_CLASSES = {
-  tl: '-top-(--mk-s) -left-(--mk-s)',
-  tr: '-top-(--mk-s) -right-(--mk-s) -scale-x-100',
-  bl: '-bottom-(--mk-s) -left-(--mk-s) -scale-y-100',
-  br: '-right-(--mk-s) -bottom-(--mk-s) -scale-100',
-} as const
-
 const allBooks = await getCollection('book')
 ---
 
@@ -37,51 +31,15 @@ const allBooks = await getCollection('book')
   >
     {slug && categoryName}
   </p>
-  <nav
-    data-swap="nav"
-    aria-label="Kategorie knih"
-    class="text-brand-second mb-4 flex items-center justify-center gap-6 text-center text-xl max-md:flex-col max-md:gap-4 min-md:mb-16"
-  >
-    {
-      Object.entries(CATEGORIES).map(([key, values]) => {
-        const isActive = slug === values.slug
-        const count = allBooks.filter((b) => b.data.category === key).length
-        return (
-          <a
-            data-filter
-            class:list={[
-              'font-alt group relative px-3 py-1 text-xl transition-colors duration-300 [--mk-g:0.3rem] [--mk-l:0.6rem] [--mk-s:calc(var(--mk-g)+var(--mk-l))]',
-              isActive ? 'font-semibold text-black' : 'text-black',
-            ]}
-            aria-current={isActive ? 'page' : undefined}
-            href={routes.books.category(key as keyof typeof CATEGORIES)}
-          >
-            {isActive &&
-              Object.values(CORNER_CLASSES).map((corner) => (
-                <span
-                  aria-hidden="true"
-                  class:list={[
-                    'pointer-events-none absolute size-(--mk-s) text-gray-400',
-                    'before:absolute before:bottom-0 before:left-0 before:w-(--mk-l) before:border-t',
-                    'after:absolute after:top-0 after:right-0 after:h-(--mk-l) after:border-l',
-                    corner,
-                  ]}
-                />
-              ))}
-            <span class="relative z-10">
-              {isActive ? uppercaseFirstLetter(values.name) : values.name}
-              <sup
-                aria-hidden="true"
-                class="font-alt ml-1 align-top text-[0.75rem] font-normal tracking-[0.1em] text-black [font-variant-numeric:lining-nums]"
-              >
-                {String(count).padStart(2, '0')}
-              </sup>
-            </span>
-          </a>
-        )
-      })
-    }
-  </nav>
+  <FilterNav
+    label="Kategorie knih"
+    items={Object.entries(CATEGORIES).map(([key, values]) => ({
+      href: routes.books.category(key as keyof typeof CATEGORIES),
+      label: slug === values.slug ? uppercaseFirstLetter(values.name) : values.name,
+      count: allBooks.filter((b) => b.data.category === key).length,
+      isActive: slug === values.slug,
+    }))}
+  />
 </Section>
 
 <div data-swap="list">
@@ -127,81 +85,5 @@ const allBooks = await getCollection('book')
 </style>
 
 <script>
-  const pageCache = new Map<string, Promise<Document>>()
-
-  const loadDocument = (url: string) => {
-    const cached = pageCache.get(url)
-    if (cached) {
-      return cached
-    }
-    const request = fetch(url)
-      .then((response) => response.text())
-      .then((html) => new DOMParser().parseFromString(html, 'text/html'))
-      .catch((error: unknown) => {
-        pageCache.delete(url)
-        throw error
-      })
-    pageCache.set(url, request)
-    return request
-  }
-
-  const applyDocument = (next: Document) => {
-    document.title = next.title
-    document.querySelectorAll<HTMLElement>('[data-swap]').forEach((current) => {
-      const replacement = next.querySelector(
-        `[data-swap="${current.dataset.swap ?? ''}"]`,
-      )
-      if (replacement) {
-        current.replaceWith(document.importNode(replacement, true))
-      }
-    })
-  }
-
-  const navigate = async (url: string, shouldPush: boolean) => {
-    const next = await loadDocument(url)
-    const update = () => {
-      applyDocument(next)
-      if (shouldPush) {
-        history.pushState(null, '', url)
-      }
-    }
-    const canAnimate =
-      typeof document.startViewTransition === 'function' &&
-      !matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (canAnimate) {
-      await document.startViewTransition(update).finished
-    } else {
-      update()
-    }
-  }
-
-  const getFilterLink = (target: EventTarget | null) =>
-    target instanceof Element ? target.closest<HTMLAnchorElement>('a[data-filter]') : null
-
-  document.addEventListener('click', (event) => {
-    const link = getFilterLink(event.target)
-    const isModified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
-    if (!link || event.defaultPrevented || event.button !== 0 || isModified) {
-      return
-    }
-    event.preventDefault()
-    if (link.href !== location.href) {
-      navigate(link.href, true).catch(() => {
-        location.assign(link.href)
-      })
-    }
-  })
-
-  document.addEventListener('pointerover', (event) => {
-    const link = getFilterLink(event.target)
-    if (link) {
-      loadDocument(link.href).catch(() => undefined)
-    }
-  })
-
-  window.addEventListener('popstate', () => {
-    navigate(location.href, false).catch(() => {
-      location.reload()
-    })
-  })
+  import '@/utils/filterNavigation'
 </script>

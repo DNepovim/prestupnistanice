@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content'
+
+import EventLink from '@/components/EventLink.astro'
+import EventPoster from '@/components/EventPoster.astro'
+import EventTicket from '@/components/EventTicket.astro'
+import PageTitle from '@/components/PageTitle.astro'
+import PrintSheet from '@/components/PrintSheet.astro'
+import Section from '@/components/Section.astro'
+import { routes } from '@/routes'
+import { splitEventsByTime } from '@/utils/splitEventsByTime'
+
+const HEADING =
+  'font-head m-0 text-[clamp(1.6rem,5vw,2.4rem)] leading-[1.1] font-extrabold text-black'
+const GRID =
+  'm-0 mt-8 grid list-none grid-cols-1 gap-x-12 gap-y-14 p-0 min-md:grid-cols-2'
+
+const { upcoming, past } = splitEventsByTime(await getCollection('event'))
+---
+
+<Section>
+  <PageTitle>Události</PageTitle>
+</Section>
+
+<PrintSheet edge="only" bare regs={['t']} slug="Přestupní stanice · Plakáty">
+  {
+    upcoming.length > 0 ? (
+      <section aria-labelledby="events-upcoming">
+        <h2 id="events-upcoming" class={HEADING}>
+          Nadcházející události
+        </h2>
+        <ol class={GRID}>
+          {upcoming.map((event, index) => (
+            <EventPoster event={event} isNext={index === 0} />
+          ))}
+        </ol>
+      </section>
+    ) : (
+      <EventTicket class="px-[1.1rem] py-8 min-md:px-[2.2rem] min-md:py-[2.6rem]">
+        <h2 class="font-head m-0 max-w-[12em] text-[clamp(1.9rem,6vw,3rem)] leading-[1.08] font-extrabold tracking-[-0.02em] text-black">
+          Na nástěnce je zatím volno
+        </h2>
+        <p class="my-4 max-w-[34rem] text-base leading-relaxed text-black">
+          Žádné nadcházející události teď nechystáme. Další setkání s autory sem
+          připíšeme, jakmile budeme znát termíny. Zatím se můžete podívat, co se u nás už
+          událo, nebo si prolistovat naše knihy.
+        </p>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+          {past.length > 0 && (
+            <EventLink href="#events-past">Proběhlé události ({past.length})</EventLink>
+          )}
+          <EventLink href={routes.books.list()}>Naše knihy</EventLink>
+        </div>
+      </EventTicket>
+    )
+  }
+  {
+    past.length > 0 && (
+      <section
+        id="events-past"
+        aria-labelledby="events-past-heading"
+        class:list={[upcoming.length > 0 && 'mt-20', 'scroll-mt-8']}
+      >
+        <h2 id="events-past-heading" class={HEADING}>
+          Proběhlé události
+        </h2>
+        <ol class={GRID}>
+          {past.map((event) => (
+            <EventPoster event={event} isPast />
+          ))}
+        </ol>
+      </section>
+    )
+  }
+</PrintSheet>

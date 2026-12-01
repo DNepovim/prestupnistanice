@@ -5,7 +5,9 @@ import { tp } from '@/utils/tp'
 
 type Props = {
   title: string
-  as?: 'h1' | 'p'
+  as?: 'h1' | 'h2' | 'p'
+  href?: string
+  isPlain?: boolean
   secondColor?: string
   class?: HTMLAttributes<'div'>['class']
 }
@@ -13,6 +15,8 @@ type Props = {
 const {
   title,
   as: Tag = 'p',
+  href,
+  isPlain = false,
   secondColor = 'var(--color-brand-second-500)',
   class: className,
 } = Astro.props
@@ -21,6 +25,8 @@ const COPY =
   'pointer-events-none absolute inset-x-0 top-0 block break-words mix-blend-multiply [translate:var(--dx)_var(--dy)]'
 
 const text = tp(title)
+
+const Front = href ? 'a' : 'span'
 ---
 
 <Tag
@@ -30,17 +36,30 @@ const text = tp(title)
   ]}
   style={`--title-ink:var(--tint-bg,${secondColor});--title-ink-soft:color-mix(in srgb,var(--tint-bg,${secondColor}) 45%,white)`}
 >
-  <span
-    aria-hidden="true"
-    class:list={[COPY, 'text-(--title-ink) [--dx:0.07em] [--dy:0.05em]']}
+  {
+    !isPlain && (
+      <>
+        <span
+          aria-hidden="true"
+          class:list={[COPY, 'text-(--title-ink) [--dx:0.07em] [--dy:0.05em]']}
+        >
+          {text}
+        </span>
+        <span
+          aria-hidden="true"
+          class:list={[COPY, 'text-(--title-ink-soft) [--dx:-0.055em] [--dy:0.065em]']}
+        >
+          {text}
+        </span>
+      </>
+    )
+  }
+  <Front
+    href={href}
+    class:list={[
+      'relative block text-black',
+      href &&
+        'hover:decoration-brand-first-500 focus-visible:outline-brand-first-500 underline-offset-[0.12em] hover:underline hover:decoration-2 focus-visible:outline-3 focus-visible:outline-offset-4',
+    ]}>{text}</Front
   >
-    {text}
-  </span>
-  <span
-    aria-hidden="true"
-    class:list={[COPY, 'text-(--title-ink-soft) [--dx:-0.055em] [--dy:0.065em]']}
-  >
-    {text}
-  </span>
-  <span class="relative block text-black">{text}</span>
 </Tag>
