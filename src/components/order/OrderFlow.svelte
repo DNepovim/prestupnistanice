@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount, tick } from 'svelte'
+  import { onMount, tick, type Snippet } from 'svelte'
   import { MediaQuery } from 'svelte/reactivity'
 
   import { cart } from '@/stores/cart'
@@ -24,9 +24,11 @@
 
   type Props = {
     books: CartIndex
+    newBooks?: Snippet
+    marks?: Snippet
   }
 
-  const { books }: Props = $props()
+  const { books, newBooks, marks }: Props = $props()
 
   const NEXT_LABELS = {
     1: 'Pokračovat k dopravě',
@@ -154,7 +156,16 @@
 </script>
 
 {#if lines.length === 0}
-  <OrderEmpty />
+  <div
+    class="flex flex-col gap-x-8 gap-y-8 min-md:grid min-md:grid-cols-[3.8rem_minmax(0,1fr)]"
+  >
+    <OrderStepper active={1} disabledSteps={[2, 3]} onselect={() => undefined} />
+    <div class="flex min-w-0 flex-col gap-10">
+      <OrderEmpty />
+      {@render newBooks?.()}
+    </div>
+  </div>
+  {@render marks?.()}
 {:else}
   <div
     class="flex flex-col gap-x-8 gap-y-8 min-md:grid min-md:grid-cols-[3.8rem_minmax(0,1fr)] min-lg:grid-cols-[3.8rem_minmax(0,1fr)_16rem]"

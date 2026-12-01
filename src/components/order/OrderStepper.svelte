@@ -8,9 +8,10 @@
   type Props = {
     active: OrderStep
     onselect: (step: OrderStep) => void
+    disabledSteps?: readonly OrderStep[]
   }
 
-  const { active, onselect }: Props = $props()
+  const { active, onselect, disabledSteps = [] }: Props = $props()
 
   const STEP_COLORS = {
     1: 'bg-ink-blue',
@@ -33,8 +34,9 @@
       <li class={['relative min-h-0', RULER, STEP_VARS[step]]}>
         <button
           type="button"
-          class="flex size-full min-h-0 items-center gap-2 py-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-black max-md:justify-center min-md:flex-col min-md:items-start min-md:py-1 min-md:pl-6"
+          class="flex size-full min-h-0 items-center gap-2 py-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-black disabled:cursor-default max-md:justify-center min-md:flex-col min-md:items-start min-md:py-1 min-md:pl-6"
           aria-current={step === active ? 'step' : undefined}
+          disabled={disabledSteps.includes(step)}
           onclick={() => {
             onselect(step)
           }}
