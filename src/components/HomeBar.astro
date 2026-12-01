@@ -195,6 +195,13 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
                             {tp(item.title)}
                           </p>
                           <Markdown text={item.text} />
+                          <a
+                            href={routes.news.detail(item.slug)}
+                            aria-label={`Celá novinka ${item.title}`}
+                            class="font-alt flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-black underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                          >
+                            Celá novinka
+                          </a>
                         </div>
                         {item.image && (
                           <div class="border-brand-first-300/60 home-bar-photo relative mx-auto w-full max-w-[15rem] border border-dashed p-2 min-md:mx-0">

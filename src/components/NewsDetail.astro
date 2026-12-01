@@ -1,0 +1,139 @@
+---
+import { Image } from 'astro:assets'
+import { getCollection, getEntry } from 'astro:content'
+import { isNonEmptyArray } from 'narrowland'
+
+import AuthorSmall from '@/components/AuthorSmall.astro'
+import BookCard from '@/components/BookCard.astro'
+import Markdown from '@/components/Markdown.astro'
+import PrintSheet from '@/components/PrintSheet.astro'
+import Theme from '@/components/Theme.astro'
+import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND, TIME_ZONE } from '@/consts'
+import Layout from '@/layouts/Layout.astro'
+import { tp } from '@/utils/tp'
+
+type Props = {
+  slug: string
+}
+
+const LABEL =
+  'font-alt m-0 text-[0.7rem] leading-tight font-semibold tracking-[0.1em] text-black uppercase'
+
+const dateFormat = new Intl.DateTimeFormat('cs-CZ', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: TIME_ZONE,
+})
+
+const isoDayFormat = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE })
+
+const { slug } = Astro.props
+
+const news = await getCollection('news')
+const entry = news.find(({ data }) => data.slug === slug)
+
+if (!entry) {
+  return
+}
+
+const { data: n, body = '' } = entry
+
+const bookEntry = n.book ? await getEntry(n.book) : undefined
+const book = bookEntry?.data
+const authorEntries = await Promise.all((n.authors ?? []).map((ref) => getEntry(ref)))
+const authorSlugs = authorEntries.map((author) => author.data.slug)
+
+const hasAuthors = isNonEmptyArray(authorSlugs)
+
+const isPhotoCover = n.image !== undefined && n.image.src === book?.cover.src
+
+const firstColor = book?.color ?? FALLBACK_COLOR_FIRST
+const secondColor = book?.bgColor ?? FALLBACK_COLOR_SECOND
+
+const dateText = dateFormat.format(n.date).replace(/ (\d{4})$/, ' $1')
+const description = body
+  .replace(/[*_#>[\]]/g, '')
+  .split(/\n\s*\n/)[0]
+  ?.trim()
+---
+
+<Layout siteTitle={n.title} siteDescription={description}>
+  <Theme keepHue firstColor={firstColor} secondColor={secondColor}>
+    <div class="overflow-x-clip pt-4">
+      <PrintSheet edge="only" regs={['t']} slug="Přestupní stanice · Novinky">
+        <article
+          class="@container px-4 py-5 @[48rem]:px-9 @[48rem]:py-8"
+          style={`--c2:${secondColor}`}
+        >
+          <header>
+            <div
+              aria-hidden="true"
+              class="font-head relative border-t-4 border-b border-black pt-[0.9rem] pb-[0.6rem] text-center text-[clamp(2rem,8.4cqw,5.4rem)] leading-none font-extrabold tracking-[-0.02em] text-black before:absolute before:inset-x-0 before:-top-[9px] before:border-t before:border-black before:content-['']"
+            >
+              <span class="inline-block whitespace-nowrap">Přestupní&nbsp;stanice</span>
+              <span class="inline-block whitespace-nowrap">·&nbsp;Novinky</span>
+            </div>
+            <p
+              class:list={[
+                LABEL,
+                'mb-6 border-b-[3px] border-double border-black py-2 text-center',
+              ]}
+            >
+              <time
+                datetime={isoDayFormat.format(n.date)}
+                class="[font-variant-numeric:lining-nums]">{dateText}</time
+              >
+            </p>
+            <h1
+              class="font-head m-0 mb-5 max-w-[14em] text-[clamp(2.3rem,8.6cqw,5.2rem)] leading-[1.02] font-extrabold tracking-[-0.025em] text-balance break-words text-black"
+            >
+              {tp(n.title)}
+            </h1>
+            <hr class="mb-6 h-0 border-0 border-t border-black" />
+          </header>
+          <div
+            class="grid grid-cols-1 items-start gap-8 @[48rem]:grid-cols-[minmax(0,1fr)_17rem]"
+          >
+            <Markdown
+              text={body}
+              class="[&_p:first-of-type]:first-letter:font-head gap-x-9 [column-rule:1px_solid_var(--color-brand-first-300)] @[36rem]:columns-2 [&_a]:text-black [&_a]:underline [&_a]:underline-offset-[0.18em] [&_h2]:mt-6 [&_h2]:break-after-avoid [&_p]:mb-4 [&_p]:text-left [&_p]:indent-0 [&_p]:text-[1.02rem] [&_p]:leading-[1.65] [&_p:first-of-type]:first-letter:float-left [&_p:first-of-type]:first-letter:mt-[0.08em] [&_p:first-of-type]:first-letter:mr-[0.1em] [&_p:first-of-type]:first-letter:text-[3.6em] [&_p:first-of-type]:first-letter:leading-[0.8] [&_p:first-of-type]:first-letter:font-extrabold"
+            />
+            {
+              n.image && (
+                <figure class="m-0">
+                  <Image
+                    src={n.image}
+                    alt={n.imageAlt ?? ''}
+                    width={720}
+                    class="block h-auto w-full"
+                  />
+                  {n.imageAlt && (
+                    <figcaption class="font-alt mt-2 border-t border-black pt-[0.4rem] text-[0.8rem] leading-[1.4] text-black">
+                      {tp(n.imageAlt)}
+                    </figcaption>
+                  )}
+                </figure>
+              )
+            }
+          </div>
+          {book && <BookCard book={book} hideCover={isPhotoCover} class="mt-12" />}
+          {
+            hasAuthors && (
+              <section aria-label="Tiráž" class="mt-12 border-t border-black pt-[0.6rem]">
+                <p class={LABEL}>Tiráž · autoři</p>
+                <ul class="m-0 mt-1 list-none p-0">
+                  {authorSlugs.map((authorSlug) => (
+                    <li>
+                      <AuthorSmall slug={authorSlug} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+        </article>
+      </PrintSheet>
+    </div>
+  </Theme>
+</Layout>

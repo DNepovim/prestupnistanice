@@ -2,6 +2,7 @@ const SLUGS = {
   books: 'knihy',
   auhtors: 'autori',
   events: 'udalosti',
+  news: 'novinky',
   cart: 'kosik',
   thanks: 'dekujeme',
   terms: 'obchodni-podminky',
@@ -47,6 +48,9 @@ export const routes = {
   },
   events: {
     detail: (slug: string) => `/${SLUGS.events}/${slug}`,
+  },
+  news: {
+    detail: (slug: string) => `/${SLUGS.news}/${slug}`,
   },
   cart: () => `/${SLUGS.cart}`,
   thanks: () => `/${SLUGS.thanks}`,

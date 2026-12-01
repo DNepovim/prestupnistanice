@@ -15,6 +15,7 @@ export type HomeBarEventItem = {
 
 export type HomeBarNewsItem = {
   kind: 'news'
+  slug: string
   title: string
   date: Date
   text: string
@@ -39,6 +40,7 @@ const toEventItem = async ({ data }: CollectionEntry<'event'>): Promise<HomeBarI
 
 const toNewsItem = ({ data, body }: CollectionEntry<'news'>): HomeBarItem => ({
   kind: 'news',
+  slug: data.slug,
   title: data.title,
   date: data.date,
   text: body ?? '',

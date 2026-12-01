@@ -131,6 +131,8 @@ const news = defineCollection({
       date: z.date(),
       image: image().optional(),
       imageAlt: z.string().optional(),
+      book: reference('book').optional(),
+      authors: z.array(reference('author')).optional(),
     }),
 })
 

@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content'
+
+import NewsDetail from '@/components/NewsDetail.astro'
+
+export async function getStaticPaths() {
+  const news = await getCollection('news')
+
+  return news.map(({ data }) => ({
+    params: { slug: data.slug },
+  }))
+}
+
+const { slug } = Astro.params
+---
+
+<NewsDetail slug={slug} />
