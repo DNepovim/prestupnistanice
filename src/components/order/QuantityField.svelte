@@ -25,7 +25,7 @@
   }
 
   const BUTTON =
-    'border-(--step) text-(--step-ink) hover:bg-[color-mix(in_srgb,var(--step),white_90%)] flex size-6 items-center justify-center border bg-white text-sm leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--step) disabled:cursor-not-allowed disabled:border-(--step)/40 disabled:text-gray-500 disabled:hover:bg-white motion-reduce:transition-none'
+    'border-(--step) text-(--step-ink) hover:bg-[color-mix(in_srgb,var(--step),white_90%)] flex size-6 max-xl:size-11 items-center justify-center border bg-white text-sm leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--step) disabled:cursor-not-allowed disabled:border-(--step)/40 disabled:text-gray-500 disabled:hover:bg-white motion-reduce:transition-none'
 </script>
 
 <div role="group" aria-label={tp('Počet kusů')} class="flex items-center">
@@ -44,7 +44,7 @@
     autocomplete="off"
     maxlength="2"
     aria-label={`${tp('Počet kusů')}: ${title}`}
-    class="mx-1 w-8 bg-transparent text-right text-sm text-black lining-nums focus-visible:outline-2 focus-visible:outline-(--step)"
+    class="mx-1 w-8 bg-transparent text-right text-sm max-xl:h-11 max-xl:w-7 text-black lining-nums focus-visible:outline-2 focus-visible:outline-(--step)"
     value={draft}
     oninput={(event) => {
       draft = event.currentTarget.value.replace(/\D/g, '')

@@ -38,7 +38,11 @@ const HEADINGS = {
 } as const
 
 const TAB_MARK = html`<span aria-hidden="true" class="${NP_BASE} mr-2">⇥</span>`
-const PILCROW_MARK = html`<span aria-hidden="true" class="${NP_BASE} ml-1.5">¶</span>`
+const PILCROW_MARK = html`<span
+  aria-hidden="true"
+  class="${NP_BASE} absolute translate-x-1.5"
+  >¶</span
+>`
 
 marked.use({
   renderer: {

@@ -22,14 +22,14 @@ const { label, items } = Astro.props
 <nav
   data-swap="nav"
   aria-label={label}
-  class="text-brand-second mb-4 flex items-center justify-center gap-6 text-center text-xl max-md:flex-col max-md:gap-4 min-md:mb-16"
+  class="text-brand-second mb-4 flex items-center justify-center gap-6 text-center text-xl max-md:flex-wrap max-md:gap-x-1 max-md:gap-y-0 min-md:mb-16 min-md:max-lg:flex-wrap min-md:max-lg:gap-x-3 min-md:max-lg:gap-y-2"
 >
   {
     items.map(({ href, label: itemLabel, count, isActive }) => (
       <a
         data-filter
         class:list={[
-          'font-alt group relative px-3 py-1 text-xl transition-colors duration-300 [--mk-g:0.3rem] [--mk-l:0.6rem] [--mk-s:calc(var(--mk-g)+var(--mk-l))]',
+          'font-alt group relative px-3 py-1 text-xl transition-colors duration-300 [--mk-g:0.3rem] [--mk-l:0.6rem] [--mk-s:calc(var(--mk-g)+var(--mk-l))] max-xl:inline-flex max-xl:min-h-11 max-xl:items-center max-xl:whitespace-nowrap max-xl:[--mk-g:0.15rem] max-xl:[--mk-l:0.35rem] max-md:px-2 max-md:text-base',
           isActive ? 'font-semibold text-black' : 'text-black',
         ]}
         aria-current={isActive ? 'page' : undefined}

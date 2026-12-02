@@ -128,7 +128,9 @@
       </label>
       {#if id === 'balikovna'}
         <Reveal open={$order.delivery === 'balikovna'}>
-          <div class="flex items-center gap-4 py-4 pl-9">
+          <div
+            class="flex items-center gap-4 py-4 pl-9 max-xs:flex-col max-xs:items-stretch"
+          >
             <div class="flex min-w-0 flex-1 items-start gap-3">
               <iconify-icon
                 icon="ph:map-pin-fill"
@@ -156,7 +158,7 @@
                 {/if}
               </p>
             </div>
-            <div class="flex shrink-0 flex-col items-end gap-2">
+            <div class="flex shrink-0 flex-col items-end gap-2 max-xs:items-start">
               <button
                 type="button"
                 class={[
@@ -289,7 +291,7 @@
 >
   <button
     type="button"
-    class="border-(--step) text-(--step-ink) hover:bg-(--step-ink) focus-visible:bg-(--step-ink) absolute top-0 right-0 z-10 flex size-6 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border bg-white transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--step) motion-reduce:transition-none"
+    class="border-(--step) text-(--step-ink) hover:bg-(--step-ink) focus-visible:bg-(--step-ink) absolute top-0 right-0 z-10 flex size-6 max-xl:tap-area -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border bg-white transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--step) motion-reduce:transition-none"
     aria-label={tp('Zavřít')}
     onclick={() => {
       dialogEl?.close()

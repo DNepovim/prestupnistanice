@@ -47,7 +47,7 @@ const bookAuthors = await Promise.all(
 )
 
 const SLUG_LINK =
-  'hover:text-black focus-visible:outline-2 focus-visible:outline-gray-500'
+  'hover:text-black focus-visible:outline-2 focus-visible:outline-gray-500 max-xl:py-3'
 const REGISTRATION_MARKS = [
   'top-2 left-0 -translate-x-1/2 [clip-path:inset(0_0_0_50%)]',
   'top-2 right-0 translate-x-1/2 [clip-path:inset(0_50%_0_0)]',
@@ -65,7 +65,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
   data-color-scales={JSON.stringify(bookColorScales)}
 >
   <div
-    class="relative mt-8"
+    class="relative mt-8 scroll-mt-16 max-xl:mt-1"
     role="group"
     aria-roledescription="carousel"
     aria-label="Vybrané knihy"
@@ -155,17 +155,19 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                     )}
                     <CropMarks class="hidden sm:block" />
                   </a>
-                  <div class="mt-[2.1rem] hidden flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 sm:flex">
-                    <ColorBar
-                      variant="wave"
-                      from={book.data.color ?? FALLBACK_COLOR_FIRST}
-                      to={book.data.bgColor ?? FALLBACK_COLOR_SECOND}
-                    />
-                    <div class="flex gap-0.5">
+                  <div class="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-6 max-sm:px-0 sm:mt-[2.1rem] sm:justify-between">
+                    <div class="max-sm:hidden">
+                      <ColorBar
+                        variant="wave"
+                        from={book.data.color ?? FALLBACK_COLOR_FIRST}
+                        to={book.data.bgColor ?? FALLBACK_COLOR_SECOND}
+                      />
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-0.5">
                       {books.map((dot, dotIndex) => (
                         <button
                           type="button"
-                          class="group/dot cursor-pointer p-1 text-gray-400 transition-colors duration-300 hover:text-[color-mix(in_srgb,var(--book-color)_62%,black)] focus-visible:outline-2 focus-visible:outline-gray-500 [&.is-active]:text-gray-800"
+                          class="group/dot cursor-pointer p-1 text-gray-400 transition-colors duration-300 hover:text-[color-mix(in_srgb,var(--book-color)_62%,black)] focus-visible:outline-2 focus-visible:outline-gray-500 max-xl:p-[0.85rem] [&.is-active]:text-gray-800"
                           style={`--book-color:${dot.data.color ?? FALLBACK_COLOR_FIRST}`}
                           data-carousel-step
                           data-carousel-sync
@@ -195,7 +197,9 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                         </button>
                       ))}
                     </div>
-                    <CmykBar variant="wave" />
+                    <div class="max-sm:hidden">
+                      <CmykBar variant="wave" />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -206,7 +210,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
     </div>
   </div>
   <div
-    class="mt-6 grid px-[calc((100%-var(--slide-size))/2+var(--slide-spacing)/2)] sm:hidden"
+    class="relative mx-(--pad) mt-6 grid [--pad:calc((100%-var(--slide-size))/2+var(--slide-spacing)/2)] max-xl:mt-4 sm:hidden"
   >
     {
       books.map((book, index) => {
@@ -216,7 +220,10 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
           : null
         return (
           <div
-            class="pointer-events-none flex flex-col gap-4 opacity-0 transition-opacity duration-500 [grid-area:1/1] [&.is-active]:pointer-events-auto [&.is-active]:opacity-100"
+            class:list={[
+              'pointer-events-none flex flex-col gap-4 opacity-0 transition-opacity duration-500 [grid-area:1/1] [&.is-active]:pointer-events-auto [&.is-active]:opacity-100 [&:not(.is-active)]:absolute [&:not(.is-active)]:inset-x-0 [&:not(.is-active)]:top-0',
+              index === 0 && 'is-active',
+            ]}
             data-carousel-sync
             data-index={index}
             inert={index !== 0}
@@ -227,7 +234,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
               </p>
             )}
             {mainAuthors.length > 0 && (
-              <div class="-ml-4 flex flex-wrap gap-2">
+              <div class="-ml-4 flex flex-wrap gap-2 max-sm:-ml-3">
                 {mainAuthors.map((a) => (
                   <AuthorSmall slug={a.slug.id} roles={a.role} />
                 ))}
@@ -239,12 +246,12 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
     }
   </div>
   <section
-    class="mx-auto mt-16 w-[calc(var(--slide-size)-var(--slide-spacing))]"
-    aria-labelledby="newest-books"
+    class="mx-auto mt-16 w-[calc(var(--slide-size)-var(--slide-spacing))] max-xl:mt-8"
+    aria-label="Nejnovější knihy"
   >
-    <div class="grid items-start gap-x-10 gap-y-6 sm:grid-cols-[auto_minmax(0,1fr)]">
+    <div class="grid items-start gap-x-10 gap-y-6 lg:grid-cols-[auto_minmax(0,1fr)]">
       <div
-        class="relative hidden grid-cols-[repeat(3,4.6rem)] gap-6 p-6 sm:grid"
+        class="relative grid grid-cols-[repeat(3,minmax(0,4.6rem))] justify-center gap-4 p-4 min-sm:gap-6 min-sm:p-6 lg:justify-start"
         data-book-thumbs
       >
         <span
@@ -283,13 +290,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
           ))
         }
       </div>
-      <div>
-        <h2
-          id="newest-books"
-          class="font-alt mb-3 text-[0.75rem] leading-none tracking-[0.1em] text-black uppercase"
-        >
-          Nejnovější knihy
-        </h2>
+      <div class="max-lg:hidden">
         <div class="relative border-t border-dashed border-gray-300" data-book-list>
           <span
             aria-hidden="true"
@@ -325,7 +326,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                           alt={author.name}
                         >
                           <a
-                            class="pointer-events-auto transition-colors hover:text-black"
+                            class="pointer-events-auto transition-colors hover:text-black max-xl:py-1"
                             href={author.href}
                           >
                             {author.name}
@@ -375,6 +376,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
     const viewport = root.querySelector<HTMLElement>('[data-carousel-viewport]')
     if (!viewport || instances.has(viewport)) return
 
+    const carouselRegion = viewport.parentElement
     const colorScales = parseColorScales(root.dataset.colorScales ?? '[]')
     const synced = [...root.querySelectorAll<HTMLElement>('[data-carousel-sync]')]
     const covers = [...root.querySelectorAll<HTMLAnchorElement>('[data-carousel-cover]')]
@@ -468,7 +470,18 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
     })
 
     root.querySelectorAll<HTMLElement>('[data-carousel-step]').forEach((btn) => {
-      btn.addEventListener('click', () => embla.scrollTo(Number(btn.dataset.index)))
+      btn.addEventListener('click', () => {
+        embla.scrollTo(Number(btn.dataset.index))
+        if (thumbs?.contains(btn) && window.matchMedia('(max-width: 1023px)').matches) {
+          const reduceMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)',
+          ).matches
+          carouselRegion?.scrollIntoView({
+            behavior: reduceMotion ? 'auto' : 'smooth',
+            block: 'start',
+          })
+        }
+      })
     })
   }
 

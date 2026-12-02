@@ -29,9 +29,11 @@ const validFrom = page.validFrom?.toLocaleDateString('cs-CZ', {
 
 <Layout siteTitle={page.title} siteDescription={tp(page.title)}>
   <PrintSheet edge="only" regs={['r']}>
-    <div class="px-[0.9rem] py-[2.2rem] min-md:px-[2.6rem] min-md:py-[2.5rem]">
+    <div
+      class="px-[0.9rem] py-[2.2rem] max-md:px-[0.5rem] min-md:px-[2.6rem] min-md:py-[2.5rem]"
+    >
       <h1
-        class="font-head text-[clamp(1.1rem,5vw,2.6rem)] leading-[1.1] font-extrabold tracking-[-0.02em] whitespace-nowrap text-black"
+        class="font-head text-[clamp(1.75rem,8vw,2.6rem)] leading-[1.1] font-extrabold tracking-[-0.02em] text-balance text-black"
       >
         {tp(page.title)}
       </h1>

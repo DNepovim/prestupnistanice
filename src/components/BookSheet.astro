@@ -66,11 +66,11 @@ const sideSlug = `${String(b.date)} · ${CATEGORIES[b.category].name}`
       <article
         data-tint-scope
         style={`--scope-tint-alpha:${String(SOFT_TINT_ALPHA)}%`}
-        class="group/book relative grid grid-cols-1 gap-x-[1.8rem] gap-y-[1.4rem] [background-color:color-mix(in_srgb,var(--tint-bg,white)_var(--scope-tint-alpha),white)] px-(--sheet-px) py-(--sheet-py) [--sheet-px:0.9rem] [--sheet-py:2.2rem] min-sm:grid-cols-[auto_minmax(0,1fr)] min-md:grid-cols-[auto_minmax(0,1fr)_12rem] min-md:[--sheet-px:2.6rem] min-md:[--sheet-py:2.5rem]"
+        class="group/book relative grid grid-cols-1 gap-x-[1.8rem] gap-y-[1.4rem] [background-color:color-mix(in_srgb,var(--tint-bg,white)_var(--scope-tint-alpha),white)] px-(--sheet-px) py-(--sheet-py) [--sheet-px:0.9rem] [--sheet-py:2.2rem] max-md:[--sheet-px:0.5rem] min-sm:grid-cols-[auto_minmax(0,1fr)] min-md:[--sheet-px:2.6rem] min-md:[--sheet-py:2.5rem] min-lg:grid-cols-[auto_minmax(0,1fr)_12rem]"
       >
         {
           funding && fundingCover ? (
-            <div class="-mt-[calc(var(--sheet-py)+3mm)] -ml-[calc(var(--sheet-px)+3mm)] block justify-self-start">
+            <div class="-mt-[calc(var(--sheet-py)+3mm)] -ml-[calc(var(--sheet-px)+3mm)] block justify-self-start max-xl:mt-0 max-xl:ml-0">
               <FundingCover
                 {...fundingCover}
                 title={b.title}
@@ -82,7 +82,7 @@ const sideSlug = `${String(b.date)} · ${CATEGORIES[b.category].name}`
           ) : (
             <a
               href={link}
-              class="-mt-[calc(var(--sheet-py)+3mm)] -ml-[calc(var(--sheet-px)+3mm)] block justify-self-start"
+              class="-mt-[calc(var(--sheet-py)+3mm)] -ml-[calc(var(--sheet-px)+3mm)] block justify-self-start max-xl:mt-0 max-xl:ml-0"
               tabindex="-1"
               aria-hidden="true"
             >
@@ -104,7 +104,7 @@ const sideSlug = `${String(b.date)} · ${CATEGORIES[b.category].name}`
               style={`--title-w:${titleFit.widthEm.toFixed(3)};--title-max:${String(TITLE_MAX_REM)}rem`}
               class="font-head font-liga relative [font-size:min(var(--title-max),calc(100cqw/var(--title-w)))] leading-[1.04] font-extrabold tracking-[-0.02em] text-black"
             >
-              <a href={link} class="block w-fit">
+              <a href={link} class="block w-fit max-xl:min-h-11">
                 {
                   titleFit.lines.map((line, index) => (
                     <span class="block whitespace-nowrap">
@@ -112,7 +112,7 @@ const sideSlug = `${String(b.date)} · ${CATEGORIES[b.category].name}`
                       {index === titleFit.lines.length - 1 && (
                         <span
                           aria-hidden="true"
-                          class="font-alt text-brand-first-700/45 ml-[0.25em] align-baseline text-[0.3em] font-normal select-none"
+                          class="font-alt text-brand-first-700/45 absolute translate-x-[0.25em] align-baseline text-[0.3em] font-normal select-none"
                         >
                           ↵
                         </span>
@@ -135,7 +135,7 @@ const sideSlug = `${String(b.date)} · ${CATEGORIES[b.category].name}`
                     alt={`${a.firstname} ${a.surname}`}
                   >
                     <a
-                      class="transition-colors hover:text-black"
+                      class="transition-colors hover:text-black max-xl:py-1"
                       href={routes.authors.detail(a.slug)}
                     >
                       {a.firstname} {a.surname}
@@ -146,7 +146,7 @@ const sideSlug = `${String(b.date)} · ${CATEGORIES[b.category].name}`
             }
             <span
               aria-hidden="true"
-              class="font-alt text-brand-first-700/45 ml-1.5 text-[0.7em] font-normal not-italic select-none"
+              class="font-alt text-brand-first-700/45 absolute translate-x-1.5 text-[0.7em] font-normal not-italic select-none"
               >¶</span
             >
           </div>
@@ -159,7 +159,7 @@ const sideSlug = `${String(b.date)} · ${CATEGORIES[b.category].name}`
           </div>
         </div>
 
-        <div class="flex shrink-0 flex-col items-start pt-3 min-sm:max-md:col-span-full">
+        <div class="flex shrink-0 flex-col items-start pt-3 min-sm:max-lg:col-span-full">
           {
             funding && fundingCover ? (
               <FundingModal

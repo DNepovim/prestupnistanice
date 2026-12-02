@@ -39,14 +39,7 @@ type Props = {
 }
 
 type SheetKey =
-  | 'hero'
-  | 'text'
-  | 'funding'
-  | 'sample'
-  | 'gallery'
-  | 'meta'
-  | 'author'
-  | 'category'
+  'hero' | 'text' | 'funding' | 'sample' | 'gallery' | 'meta' | 'author' | 'category'
 type Category = CollectionEntry<'book'>['data']['category']
 type Role = CollectionEntry<'book'>['data']['authors'][number]['role'][number]
 type Contributor = { slug: string; isMain: boolean; col?: string; roles: Role[] }
@@ -283,7 +276,10 @@ const sideSlug = [
             to={book.bgColor ?? FALLBACK_COLOR_SECOND}
             class="absolute top-[calc(100%+3mm+0.5rem)] left-0"
           />
-          <CmykBar variant="wave" class="absolute top-[calc(100%+3mm+0.5rem)] right-0" />
+          <CmykBar
+            variant="wave"
+            class="absolute top-[calc(100%+3mm+0.5rem)] right-0 max-lg:hidden"
+          />
           <HeroNeighbour side="prev" book={prevBook} slug={prevSlug} />
           <HeroNeighbour side="next" book={nextBook} slug={nextSlug} />
         </PrintSheet>
@@ -305,7 +301,7 @@ const sideSlug = [
         )
       }
       <div
-        class="relative grid grid-cols-[minmax(0,1fr)] gap-x-[2.6rem] px-[0.9rem] py-[2.2rem] min-md:grid-cols-[minmax(0,1fr)_10rem] min-md:px-[2.6rem] min-md:py-[2.5rem] min-lg:grid-cols-[minmax(0,1fr)_15.5rem]"
+        class="relative grid grid-cols-[minmax(0,1fr)] gap-x-[2.6rem] px-[0.9rem] py-[2.2rem] max-md:px-[0.5rem] max-md:pt-[1rem] min-md:grid-cols-[minmax(0,1fr)_10rem] min-md:px-[2.6rem] min-md:py-[2.5rem] min-lg:grid-cols-[minmax(0,1fr)_15.5rem]"
       >
         {
           book.coverTop && (
@@ -318,7 +314,7 @@ const sideSlug = [
         }
         <header class="[container-type:inline-size] min-md:col-start-1">
           <p
-            class="font-alt text-brand-first-700 mb-[1.3rem] text-[0.75rem] leading-[1.2] tracking-[0.1em] uppercase"
+            class="font-alt text-brand-first-700 mb-[1.3rem] text-[0.75rem] leading-[1.2] tracking-[0.1em] uppercase max-md:mb-[0.5rem]"
           >
             {getCategoryLabel(book.category)}
           </p>
@@ -333,7 +329,10 @@ const sideSlug = [
                   {index === titleFit.lines.length - 1 && (
                     <span
                       aria-hidden="true"
-                      class:list={[NON_PRINTING_MARK, 'ml-[0.25em] text-[0.3em]']}
+                      class:list={[
+                        NON_PRINTING_MARK,
+                        'absolute translate-x-[0.25em] text-[0.3em]',
+                      ]}
                     >
                       ↵
                     </span>
@@ -350,7 +349,7 @@ const sideSlug = [
                     {getSeparator(index, mainAuthors.length)}
                     <FloatingImage client:visible src={a.image?.src} alt={getFullName(a)}>
                       <a
-                        class="transition-colors hover:text-black"
+                        class="transition-colors hover:text-black max-xl:py-1"
                         href={routes.authors.detail(a.slug)}
                       >
                         {getFullName(a)}
@@ -414,7 +413,10 @@ const sideSlug = [
                 {tp(book.claim)}
                 <span
                   aria-hidden="true"
-                  class:list={[NON_PRINTING_MARK, 'ml-1.5 text-[0.6em]']}
+                  class:list={[
+                    NON_PRINTING_MARK,
+                    'absolute translate-x-1.5 text-[0.6em]',
+                  ]}
                 >
                   ¶
                 </span>
@@ -462,7 +464,7 @@ const sideSlug = [
     {
       isNonEmptyArray(samplePages) && (
         <PrintSheet edge={getEdge('sample')} regs={['r']} bare>
-          <div class="px-[0.9rem] py-[2.2rem] min-md:px-[2.6rem] min-md:py-[2.5rem]">
+          <div class="px-[0.9rem] py-[2.2rem] max-md:px-[0.5rem] min-md:px-[2.6rem] min-md:py-[2.5rem]">
             <BookSample
               pages={samplePages}
               title={book.title}
@@ -475,7 +477,7 @@ const sideSlug = [
     {
       isNonEmptyArray(galleryImages) && (
         <PrintSheet edge={getEdge('gallery')} regs={['r']} bare>
-          <div class="px-[0.9rem] py-[2.2rem] min-md:px-[2.6rem] min-md:py-[2.5rem]">
+          <div class="px-[0.9rem] py-[2.2rem] max-md:px-[0.5rem] max-md:py-[0.75rem] min-md:px-[2.6rem] min-md:py-[2.5rem]">
             <BookGallery images={galleryImages} title={book.title} />
           </div>
         </PrintSheet>
@@ -484,12 +486,12 @@ const sideSlug = [
     {
       sheetKeys.includes('meta') && (
         <PrintSheet edge={getEdge('meta')} regs={['r', 'b']}>
-          <div class="grid gap-10 px-[0.9rem] py-[2.2rem] min-md:grid-cols-[minmax(0,1fr)_auto] min-md:px-[2.6rem] min-md:py-[2.5rem]">
-            <div class="max-md:order-2">
+          <div class="grid gap-10 px-[0.9rem] py-[2.2rem] max-md:px-[0.5rem] min-md:px-[2.6rem] min-md:py-[2.5rem] min-lg:grid-cols-[minmax(0,1fr)_auto]">
+            <div class="max-lg:order-2">
               <BookCrew people={people} />
             </div>
             {hasMeta && (
-              <div class="max-md:order-1">
+              <div class="max-lg:order-1">
                 <BookMeta
                   cover={book.coverImage}
                   year={book.date}
@@ -512,7 +514,7 @@ const sideSlug = [
           edge={getEdge('author')}
           slug={`od-autora_${mainAuthor.data.slug}.pdf`}
         >
-          <div class="px-[0.9rem] py-8 min-md:px-[2.6rem]">
+          <div class="px-[0.9rem] py-8 max-md:px-[0.5rem] min-md:px-[2.6rem]">
             <h2 class="font-head mb-7 text-[1.9rem] leading-[1.1] font-extrabold text-balance text-black">
               Další knihy od {getAuthorsSecondName(mainAuthor.data)}
             </h2>
@@ -528,7 +530,7 @@ const sideSlug = [
           regs={['b']}
           slug={`kategorie_${book.category}.pdf`}
         >
-          <div class="px-[0.9rem] py-8 min-md:px-[2.6rem]">
+          <div class="px-[0.9rem] py-8 max-md:px-[0.5rem] min-md:px-[2.6rem]">
             <h2 class="font-head mb-7 text-[1.9rem] leading-[1.1] font-extrabold text-balance text-black">
               Další knihy {CATEGORIES[book.category].name}
             </h2>

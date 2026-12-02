@@ -92,7 +92,12 @@ const VALUE =
   </dl>
   {
     isbn && (
-      <div class="col-span-2 mt-8 flex flex-col gap-1.5 min-md:hidden">
+      <div
+        class:list={[
+          'col-span-2 mt-8 flex flex-col gap-1.5 min-md:hidden',
+          hasDimensions && 'ml-[2.5rem]',
+        ]}
+      >
         <p class={LABEL}>ISBN</p>
         <p class:list={[VALUE, 'text-[0.9rem]']}>{isbn}</p>
         <Barcode isbn={isbn} class="mt-1 h-[1.4rem] w-[6.5rem]" />

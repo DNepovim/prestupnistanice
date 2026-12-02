@@ -55,7 +55,7 @@
       </div>
       <button
         type="button"
-        class="border-gray-300 text-black hover:border-error hover:bg-error focus-visible:border-error focus-visible:bg-error focus-visible:outline-error absolute top-0 right-0 z-10 flex size-6 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border bg-white text-[0.8rem] transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
+        class="border-gray-300 text-black hover:border-error hover:bg-error focus-visible:border-error focus-visible:bg-error focus-visible:outline-error absolute top-0 right-0 z-10 flex size-6 max-xl:tap-area -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border bg-white text-[0.8rem] transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
         aria-label={`${tp('Odebrat')}: ${book.title}`}
         onclick={() => {
           removeFromCart(book.slug)

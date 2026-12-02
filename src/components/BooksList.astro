@@ -27,7 +27,7 @@ const allBooks = await getCollection('book')
   <PageTitle><a href={routes.books.list()} data-filter>Naše knihy</a></PageTitle>
   <p
     data-swap="label"
-    class="font-alt text-brand-second-500 mb-4 h-[1.2em] text-[5vw] min-md:mb-16 min-md:ml-110 min-md:text-4xl"
+    class="font-alt text-brand-second-500 mb-4 h-[1.2em] text-[5vw] max-md:hidden min-md:mb-16 min-md:ml-110 min-md:text-4xl"
   >
     {slug && categoryName}
   </p>

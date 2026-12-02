@@ -77,16 +77,18 @@ const {
   class:list={[
     'mx-auto',
     wide
-      ? 'w-[calc(var(--slide-size)-var(--slide-spacing))]'
-      : 'w-full max-w-[64rem] px-[5rem] max-md:px-9',
+      ? 'w-[calc(var(--slide-size)-var(--slide-spacing))] max-md:w-[calc(100%-0.875rem)]'
+      : 'w-full max-w-[64rem] px-[5rem] max-xl:px-[3rem] max-md:px-[0.55rem]',
   ]}
 >
   <section
     class:list={[
       'text-brand-second-300/60 relative',
-      '[--mk-g:0.8rem] [--mk-l:1.25rem] md:[--mk-g:0.9rem] md:[--mk-l:2rem]',
+      '[--mk-g:0.8rem] [--mk-l:1.25rem] max-xl:[--mk-g:0.3rem] max-xl:[--mk-l:0.65rem] max-md:[--mk-g:0.15rem] max-md:[--mk-l:0.4rem] md:[--mk-g:0.9rem] md:[--mk-l:2rem] md:max-xl:[--mk-g:0.3rem] md:max-xl:[--mk-l:0.65rem]',
       '[--mk-h:calc(var(--mk-g)+var(--mk-l)/2)] [--mk-s:calc(var(--mk-g)+var(--mk-l))]',
-      EDGE_HAS_TOP[edge] && 'mt-[calc(var(--mk-s)+1.2rem)]',
+      wide && 'max-md:[--mk-g:0.1rem] max-md:[--mk-l:0.3rem]',
+      EDGE_HAS_TOP[edge] &&
+        'mt-[calc(var(--mk-s)+1.2rem)] max-md:mt-[calc(var(--mk-s)+0.5rem)]',
       EDGE_MARGIN[edge],
       className,
     ]}
@@ -113,8 +115,9 @@ const {
           stroke="currentColor"
           stroke-width="0.12"
           class:list={[
-            'pointer-events-none absolute size-[1.7rem] md:size-[2.4rem]',
+            'pointer-events-none absolute size-[1.7rem] max-xl:size-[1rem] md:size-[2.4rem] md:max-xl:size-[1.1rem]',
             REGISTRATION_CLASSES[reg],
+            wide && (reg === 'l' || reg === 'r') && 'max-md:hidden',
           ]}
         >
           <circle cx="2" cy="2" r="0.95" />
@@ -127,7 +130,7 @@ const {
       slug && (
         <span
           aria-hidden="true"
-          class="font-alt text-brand-second-200 pointer-events-none absolute -top-(--mk-s) left-4 flex h-(--mk-l) max-w-[calc(50%-2rem)] items-center overflow-hidden text-[0.62rem] tracking-[0.06em] text-ellipsis whitespace-nowrap"
+          class="font-alt text-brand-second-200 pointer-events-none absolute -top-(--mk-s) left-4 flex h-(--mk-l) max-w-[calc(50%-2rem)] items-center overflow-hidden text-[0.62rem] tracking-[0.06em] text-ellipsis whitespace-nowrap max-md:h-(--mk-s) max-md:text-[0.5rem] max-md:leading-none"
         >
           {slug}
         </span>

@@ -8,34 +8,20 @@
   export let activeDescendant: string | undefined
   export let inputElement: HTMLInputElement | undefined = undefined
   export let onkeydown: (event: KeyboardEvent) => void
-  export let onclearcategory: () => void
 </script>
 
 <div
   class="border-brand-first-900 relative flex items-center gap-3 border-b-2 border-dotted pr-12 focus-within:border-solid max-md:pr-9"
 >
-  {#if category}
-    <span
-      class="bg-brand-first-700 font-alt flex shrink-0 items-center gap-1 py-1 pr-1 pl-3 text-xs font-bold tracking-[0.08em] text-white uppercase"
-    >
-      {getCategoryLabel(category)}
-      <button
-        type="button"
-        class="cursor-pointer px-1.5 text-base leading-none"
-        aria-label={`Zrušit kategorii ${getCategoryLabel(category)}`}
-        onclick={onclearcategory}
-      >
-        ×
-      </button>
-    </span>
-  {/if}
   <input
     bind:this={inputElement}
     bind:value
     {onkeydown}
     type="text"
     role="combobox"
-    aria-label="Hledat knihy, autory a kategorie"
+    aria-label={category
+      ? `Hledat v kategorii ${getCategoryLabel(category)}`
+      : 'Hledat knihy, autory a kategorie'}
     aria-autocomplete="list"
     aria-expanded="true"
     aria-controls={listId}

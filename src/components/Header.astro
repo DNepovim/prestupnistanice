@@ -39,10 +39,10 @@ const navigations = [
     <p
       class="font-liga font-head m-0 whitespace-nowrap text-inherit max-md:text-[4.3vw] min-md:text-3xl"
     >
-      <a class="no-underline" href="/">Přestupní stanice</a>
+      <a class="max-xl:tap-area relative no-underline" href="/">Přestupní stanice</a>
     </p>
     <div class="flex items-center gap-3 min-md:gap-4">
-      <nav aria-label="Hlavní navigace" class="flex items-center gap-4 max-md:hidden">
+      <nav aria-label="Hlavní navigace" class="flex items-center gap-4 max-lg:hidden">
         {
           navigations.map(({ link, label }, index) => (
             <>
@@ -52,17 +52,19 @@ const navigations = [
                   class="mr-2 inline-block h-[1px] w-8 bg-current opacity-30"
                 />
               )}
-              <HeaderLink href={link}>{label}</HeaderLink>
+              <HeaderLink href={link} class="max-xl:tap-area">
+                {label}
+              </HeaderLink>
             </>
           ))
         }
       </nav>
-      <div class="min-md:hidden">
+      <div class="min-lg:hidden">
         <MobileMenu client:idle navigations={navigations} />
       </div>
       <span
         aria-hidden="true"
-        class="mr-2 inline-block h-[1px] w-8 bg-current opacity-30 max-md:hidden"></span>
+        class="mr-2 inline-block h-[1px] w-8 bg-current opacity-30 max-lg:hidden"></span>
       <SearchButton client:idle data={searchIndex} />
     </div>
   </div>

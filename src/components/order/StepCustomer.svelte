@@ -17,7 +17,7 @@
   const { errorOf, touch }: Props = $props()
 
   const CHECKBOX_ROW =
-    'font-alt flex cursor-pointer items-start gap-3 text-[0.95rem] leading-snug text-black'
+    'font-alt flex cursor-pointer items-start gap-3 text-[0.95rem] leading-snug text-black max-xl:py-3'
   const CHECKBOX = 'accent-(--step) mt-0.5 size-4 shrink-0'
   const CONSENT_LINK =
     'text-(--step-ink) hover:text-black underline underline-offset-2 transition-colors'

@@ -239,8 +239,8 @@
   ></div>
   <button
     type="button"
-    class="text-brand-first-500 absolute top-4 right-4 flex size-12 cursor-pointer items-center justify-center transition-transform hover:rotate-90"
-    aria-label="Zavřít vyhledávání"
+    class="text-brand-first-500 absolute top-4 right-4 z-10 flex size-12 cursor-pointer items-center justify-center transition-transform hover:rotate-90"
+    aria-label="Zavřít"
     onclick={() => {
       toggle(false)
     }}
@@ -257,10 +257,6 @@
       listId={LIST_ID}
       activeDescendant={selectedId ? getOptionId(selectedId) : undefined}
       onkeydown={handleInputKeydown}
-      onclearcategory={() => {
-        category = null
-        inputElement?.focus()
-      }}
     />
     <SearchQuickCategories activeKeys={highlightedCategories} onselect={toggleCategory} />
     <div class="max-md:hidden">

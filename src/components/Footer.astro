@@ -7,7 +7,7 @@ import { routes } from '@/routes'
 import { tp } from '@/utils/tp'
 
 const EYEBROW =
-  'font-alt text-white mb-5 text-[0.75rem] leading-none tracking-[0.1em] uppercase'
+  'font-alt text-white mb-5 max-xl:mb-3 text-[0.75rem] leading-none tracking-[0.1em] uppercase'
 const LINK = 'focus-visible:outline-2 focus-visible:outline-brand-second-200'
 const CREDIT_LINK =
   'text-white text-[1em]! focus-visible:outline-2 focus-visible:outline-brand-second-200'
@@ -27,52 +27,58 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
   >
     <span
       aria-hidden="true"
-      class="border-brand-second-300/60 absolute top-4 left-4 size-5 border-t border-l"
+      class="border-brand-second-300/60 absolute top-4 left-4 size-5 border-t border-l max-md:left-[0.5rem]"
     ></span>
     <span
       aria-hidden="true"
-      class="border-brand-second-300/60 absolute top-4 right-4 size-5 border-t border-r"
+      class="border-brand-second-300/60 absolute top-4 right-4 size-5 border-t border-r max-md:right-[0.5rem]"
     ></span>
     <span
       aria-hidden="true"
-      class="border-brand-second-300/60 absolute bottom-4 left-4 size-5 border-b border-l"
+      class="border-brand-second-300/60 absolute bottom-4 left-4 size-5 border-b border-l max-md:left-[0.5rem]"
     ></span>
     <span
       aria-hidden="true"
-      class="border-brand-second-300/60 absolute right-4 bottom-4 size-5 border-r border-b"
+      class="border-brand-second-300/60 absolute right-4 bottom-4 size-5 border-r border-b max-md:right-[0.5rem]"
     ></span>
 
-    <div class="px-[0.9rem] pt-16 min-[1100px]:px-[5rem] min-md:px-[2.6rem] min-md:pt-20">
+    <div
+      class="px-[0.9rem] pt-16 max-md:px-[0.5rem] min-[1100px]:px-[5rem] min-md:px-[2.6rem] min-md:pt-20"
+    >
       <form class="max-w-[64rem]">
         <label for="newsletter-email" class="sr-only">E-mail pro odběr novinek</label>
         <p
           class="font-head max-w-[21em] text-[clamp(1.9rem,6.2cqw,3.7rem)] leading-[1.15] font-extrabold tracking-[-0.01em] text-balance"
         >
           {tp('Posílejte mi novinky z nakladatelství na')}
-          <input
-            id="newsletter-email"
-            type="email"
-            name="email"
-            required
-            autocomplete="email"
-            placeholder={tp('váš e-mail')}
-            class="border-brand-second-300 w-[min(100%,8.5em)] border-b-2 border-dashed bg-transparent px-[0.1em] font-[inherit] text-white outline-none placeholder:text-white focus:border-solid"
-          />
-          <button
-            type="submit"
-            aria-label="Odeslat"
-            class="text-brand-first-900 ml-[0.2em] inline-grid size-[1.1em] cursor-pointer place-items-center bg-white align-[-0.12em] transition-colors hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+          <span class="max-xl:whitespace-nowrap"
+            ><input
+              id="newsletter-email"
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder={tp('váš e-mail')}
+              class="border-brand-second-300 w-[min(100%,8.5em)] border-b-2 border-dashed bg-transparent px-[0.1em] font-[inherit] text-white outline-none placeholder:text-white focus:border-solid max-xl:min-h-11 max-xl:w-[min(calc(100%-4rem),8.5em)]"
+            />
+            <button
+              type="submit"
+              aria-label="Odeslat"
+              class="text-brand-first-900 ml-[0.2em] inline-grid size-[1.1em] cursor-pointer place-items-center bg-white align-[-0.12em] transition-colors hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none max-xl:size-11"
+            >
+              <Icon name="ph:arrow-right-bold" class="size-[55%]" aria-hidden="true" />
+            </button></span
           >
-            <Icon name="ph:arrow-right-bold" class="size-[55%]" aria-hidden="true" />
-          </button>
         </p>
-        <p class="mt-5 text-[0.75rem] leading-none tracking-[0.1em] text-white uppercase">
+        <p
+          class="mt-5 text-[0.75rem] leading-none tracking-[0.1em] text-white uppercase max-xl:leading-[1.7]"
+        >
           Dozvíte se o každé nové knize. Odhlásit se můžete kdykoli.
         </p>
       </form>
 
       <div
-        class="border-brand-second-300/60 mt-14 grid max-w-[64rem] gap-10 border-t border-dashed pt-8 min-md:grid-cols-[2fr_3fr_2fr_3fr]"
+        class="border-brand-second-300/60 mt-14 grid max-w-[64rem] gap-10 border-t border-dashed pt-8 max-xl:mt-10 max-xl:gap-7 min-md:grid-cols-[2fr_3fr_2fr_3fr]"
       >
         <nav aria-label="Obsah webu">
           <h2 class={EYEBROW}>Obsah</h2>
@@ -100,7 +106,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
 
         <div>
           <h2 class={EYEBROW}>Kontakty</h2>
-          <p class="mb-3 flex items-center gap-3 text-[1rem] leading-tight">
+          <p class="mb-3 flex items-center gap-3 text-[1rem] leading-tight max-xl:mb-2">
             <Icon name="ph:envelope-light" class="size-5 text-white" aria-hidden="true" />
             <ArrowLink
               tone="current"
@@ -186,7 +192,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
     <span
       data-wordmark
       aria-hidden="true"
-      class="font-display mt-14 block h-[1.02em] px-[0.9rem] pt-[0.1em] text-[8.4cqw] leading-[0.8] font-extrabold tracking-[-0.02em] whitespace-nowrap text-transparent select-none [-webkit-text-stroke:2px_var(--color-second-300)] min-[1100px]:px-[5rem] min-md:px-[2.6rem]"
+      class="font-display mt-14 block h-[1.02em] px-[0.9rem] pt-[0.1em] text-[8.4cqw] leading-[0.8] font-extrabold tracking-[-0.02em] whitespace-nowrap text-transparent select-none [-webkit-text-stroke:2px_var(--color-second-300)] max-md:px-[0.5rem] min-[1100px]:px-[5rem] min-md:px-[2.6rem]"
     >
       {
         WORDMARK_LETTERS.map((char, index) => (

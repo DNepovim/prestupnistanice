@@ -82,7 +82,7 @@
       target="_blank"
       rel="noopener"
       data-arrow-link
-      class="group font-head text-brand-first-700 relative inline-block pr-9 text-[1.2rem] leading-none font-extrabold whitespace-nowrap"
+      class="group font-head text-brand-first-700 relative inline-block pr-9 text-[1.2rem] leading-none font-extrabold whitespace-nowrap max-xl:tap-area"
     >
       Kup na Kosmasu
       <span
@@ -106,7 +106,7 @@
         href={kosmasUrl}
         target="_blank"
         rel="noopener"
-        class="text-brand-first-700 text-[0.75rem] leading-none underline underline-offset-2"
+        class="text-brand-first-700 relative text-[0.75rem] leading-none underline underline-offset-2 max-xl:tap-area"
       >
         Zobrazit na Kosmasu
         <span class="sr-only">(otevře se v novém okně)</span>

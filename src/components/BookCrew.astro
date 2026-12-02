@@ -34,7 +34,9 @@ const { people } = Astro.props
                 {person.roles}
               </p>
               <p class="mt-1 inline-flex items-center gap-2 text-[1rem] leading-tight">
-                <a href={routes.authors.detail(person.slug)}>{person.name}</a>
+                <a class="max-xl:py-1" href={routes.authors.detail(person.slug)}>
+                  {person.name}
+                </a>
                 {isNonEmptyString(person.col) && (
                   <Tooltip label={person.col}>
                     <Icon name="ph:info" class="text-brand-first-700 size-4" />

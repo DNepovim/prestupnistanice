@@ -24,7 +24,7 @@
   onclick={() => {
     toggle(true)
   }}
-  class="font-liga font-head cursor-pointer relative text-2xl text-inherit no-underline"
+  class="font-liga font-head relative cursor-pointer text-2xl text-inherit no-underline max-xl:tap-area"
   aria-label="Vyhledávání"
   aria-haspopup="dialog"
   aria-expanded={isOpen}

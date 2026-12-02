@@ -102,7 +102,7 @@ const config = {
     class:list={[
       'font-display flex min-h-screen min-w-full flex-col',
       'selection:bg-brand-second-100 selection:decoration-brand-second-400 selection:underline',
-      '[--slide-size:min(calc(100%-2rem),70rem)] [--slide-spacing:1rem] sm:[--slide-size:min(calc(100%-5rem),70rem)] sm:[--slide-spacing:3rem]',
+      '[--slide-size:min(calc(100%-1.25rem),70rem)] [--slide-spacing:0.5rem] sm:[--slide-size:min(calc(100%-5rem),70rem)] sm:[--slide-spacing:3rem]',
       tintedBackground &&
         '[background-color:color-mix(in_srgb,var(--tint-bg,var(--color-brand-first-500))_var(--page-tint-alpha),transparent)] bg-none',
       isDev && 'debug-screens',
@@ -117,7 +117,9 @@ const config = {
 
     {!isBare && <Footer />}
 
-    <div class="relative z-0 flex flex-1 flex-col">
+    <div
+      class="relative z-0 flex flex-1 flex-col has-[[aria-expanded=true]]:z-20 has-[[role=dialog]]:z-20"
+    >
       {!isBare && <Header tinted={tintedHeader} />}
 
       <main id="obsah" class="flex-1 pb-16">

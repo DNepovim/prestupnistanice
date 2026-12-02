@@ -13,7 +13,11 @@ const { title, link, isWide, isFull, className } = Astro.props
 <section
   class:list={[
     'mx-auto mb-12',
-    isWide ? 'max-w-[70rem] px-6' : isFull ? 'max-w-full' : 'max-w-[56rem] px-6',
+    isWide
+      ? 'max-w-[70rem] px-6 max-md:px-3'
+      : isFull
+        ? 'max-w-full'
+        : 'max-w-[56rem] px-6 max-md:px-3',
     className,
   ]}
 >
@@ -24,7 +28,7 @@ const { title, link, isWide, isFull, className } = Astro.props
           <a
             class:list={[
               className,
-              'font-alt group text-md relative tracking-wider text-black',
+              'font-alt group text-md max-xl:tap-area relative tracking-wider text-black',
             ]}
             href={link}
             data-arrow-link

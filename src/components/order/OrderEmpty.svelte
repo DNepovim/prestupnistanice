@@ -20,7 +20,7 @@
   <a
     href={routes.books.list()}
     data-arrow-link
-    class="group font-alt text-brand-first-700 relative mr-7 inline-block text-[0.8rem] tracking-[0.1em] uppercase"
+    class="group font-alt text-brand-first-700 relative mr-7 inline-block text-[0.8rem] tracking-[0.1em] uppercase max-xl:tap-area"
   >
     {tp('Naše knihy')}
     <span

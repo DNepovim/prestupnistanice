@@ -161,7 +161,7 @@ const sideSlug = [
     >
       <div
         class:list={[
-          'grid grid-cols-[minmax(0,1fr)] gap-x-[2.6rem] gap-y-8 px-[0.9rem] py-[2.2rem] min-md:px-[2.6rem] min-md:py-[2.5rem]',
+          'grid grid-cols-[minmax(0,1fr)] gap-x-[2.6rem] gap-y-8 px-[0.9rem] py-[2.2rem] max-md:px-[0.5rem] min-md:px-[2.6rem] min-md:py-[2.5rem]',
           'min-md:grid-cols-[15.5rem_minmax(0,1fr)]',
         ]}
       >
@@ -246,8 +246,8 @@ const sideSlug = [
             </aside>
           )
         }
-        <div class="min-w-0">
-          <header class="[container-type:inline-size]">
+        <div class="min-w-0 max-md:contents">
+          <header class="[container-type:inline-size] max-md:order-first">
             <h1
               style={`--title-w:${titleFit.widthEm.toFixed(3)}`}
               class="font-head [font-size:min(8rem,calc(100cqw/var(--title-w)))] leading-[1.04] font-extrabold tracking-[-0.02em] text-black"
@@ -259,7 +259,10 @@ const sideSlug = [
                     {index === titleFit.lines.length - 1 && (
                       <span
                         aria-hidden="true"
-                        class:list={[NON_PRINTING_MARK, 'ml-[0.25em] text-[0.3em]']}
+                        class:list={[
+                          NON_PRINTING_MARK,
+                          'absolute translate-x-[0.25em] text-[0.3em]',
+                        ]}
                       >
                         ↵
                       </span>
@@ -271,11 +274,14 @@ const sideSlug = [
           </header>
           {
             author.claim && (
-              <blockquote class="font-alt first-letter:text-brand-first-500 mt-[1.4rem] mb-8 text-[1rem] leading-[1.45] text-black italic first-letter:float-left first-letter:pt-[0.06em] first-letter:pr-[0.1em] first-letter:text-[3.1em] first-letter:leading-[0.82] first-letter:font-bold min-lg:text-[1.15rem]">
+              <blockquote class="font-alt first-letter:text-brand-first-500 mt-[1.4rem] mb-8 text-[1rem] leading-[1.45] text-black italic first-letter:float-left first-letter:pt-[0.06em] first-letter:pr-[0.1em] first-letter:text-[3.1em] first-letter:leading-[0.82] first-letter:font-bold max-md:my-0 min-lg:text-[1.15rem]">
                 {tp(author.claim)}
                 <span
                   aria-hidden="true"
-                  class:list={[NON_PRINTING_MARK, 'ml-1.5 text-[0.6em]']}
+                  class:list={[
+                    NON_PRINTING_MARK,
+                    'absolute translate-x-1.5 text-[0.6em]',
+                  ]}
                 >
                   ¶
                 </span>
@@ -289,7 +295,7 @@ const sideSlug = [
     {
       newestBook && (
         <PrintSheet edge="last" regs={['b']}>
-          <div class="px-[0.9rem] py-8 min-md:px-[2.6rem]">
+          <div class="px-[0.9rem] py-8 max-md:px-[0.5rem] min-md:px-[2.6rem]">
             <h2 class="font-head mb-7 text-[1.9rem] leading-[1.1] font-extrabold text-balance">
               Knihy {getAuthorsSecondName(author)}
             </h2>

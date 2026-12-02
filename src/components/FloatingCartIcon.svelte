@@ -294,7 +294,7 @@
                     onclick={() => {
                       removeFromCart(slug)
                     }}
-                    class="text-brand-first-700 focus-visible:outline-brand-first-500 relative z-10 -mt-2 flex size-[2.2rem] cursor-pointer items-center justify-center transition-colors hover:bg-red-700 hover:text-white focus-visible:bg-red-700 focus-visible:text-white focus-visible:outline-2 motion-reduce:transition-none"
+                    class="text-brand-first-700 focus-visible:outline-brand-first-500 relative z-10 -mt-2 flex size-[2.2rem] max-xl:size-11 cursor-pointer items-center justify-center transition-colors hover:bg-red-700 hover:text-white focus-visible:bg-red-700 focus-visible:text-white focus-visible:outline-2 motion-reduce:transition-none"
                     aria-label={`Odebrat z košíku: ${book?.title ?? slug}`}
                   >
                     <iconify-icon
@@ -327,7 +327,7 @@
                         onclick={() => {
                           updateQuantity(slug, count - 1)
                         }}
-                        class="text-brand-first-700 hover:bg-brand-first-700 focus-visible:outline-brand-first-500 pointer-events-auto flex size-[2.2rem] cursor-pointer items-center justify-center transition-colors hover:text-white focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-brand-first-700 motion-reduce:transition-none"
+                        class="text-brand-first-700 hover:bg-brand-first-700 focus-visible:outline-brand-first-500 pointer-events-auto flex size-[2.2rem] max-xl:size-11 cursor-pointer items-center justify-center transition-colors hover:text-white focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-brand-first-700 motion-reduce:transition-none"
                         disabled={count <= 1}
                         aria-label={`Snížit počet: ${book?.title ?? slug}`}
                       >
@@ -347,7 +347,7 @@
                         onclick={() => {
                           updateQuantity(slug, count + 1)
                         }}
-                        class="text-brand-first-700 hover:bg-brand-first-700 focus-visible:outline-brand-first-500 pointer-events-auto flex size-[2.2rem] cursor-pointer items-center justify-center transition-colors hover:text-white focus-visible:outline-2 motion-reduce:transition-none"
+                        class="text-brand-first-700 hover:bg-brand-first-700 focus-visible:outline-brand-first-500 pointer-events-auto flex size-[2.2rem] max-xl:size-11 cursor-pointer items-center justify-center transition-colors hover:text-white focus-visible:outline-2 motion-reduce:transition-none"
                         aria-label={`Zvýšit počet: ${book?.title ?? slug}`}
                       >
                         <iconify-icon
@@ -368,7 +368,7 @@
               <button
                 type="button"
                 onclick={emptyCart}
-                class="font-alt focus-visible:outline-red-700 inline-flex min-h-[2.2rem] cursor-pointer items-center gap-2 px-2 text-[0.75rem] leading-none tracking-[0.1em] whitespace-nowrap text-red-700 uppercase transition-colors hover:bg-red-700 hover:text-white focus-visible:bg-red-700 focus-visible:text-white focus-visible:outline-2 motion-reduce:transition-none"
+                class="font-alt focus-visible:outline-red-700 inline-flex min-h-[2.2rem] max-xl:min-h-11 cursor-pointer items-center gap-2 px-2 text-[0.75rem] leading-none tracking-[0.1em] whitespace-nowrap text-red-700 uppercase transition-colors hover:bg-red-700 hover:text-white focus-visible:bg-red-700 focus-visible:text-white focus-visible:outline-2 motion-reduce:transition-none"
               >
                 <iconify-icon
                   icon="ph:trash"

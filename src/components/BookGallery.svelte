@@ -153,15 +153,18 @@
     ? `${String(items.length * MAX_FRAME_WIDTH_REM)}rem`
     : undefined}
   class={[
-    'flex items-start gap-5 py-4 min-md:gap-7',
+    'flex items-start gap-5 py-4 max-md:gap-0 max-md:py-2 min-md:gap-7',
     !fitsInRow &&
-      '-mx-[0.9rem] snap-x overflow-x-auto px-[0.9rem] min-md:-mx-[2.6rem] min-md:px-[2.6rem]',
+      '-mx-[0.9rem] max-md:-mx-[0.5rem] snap-x overflow-x-auto px-[0.9rem] max-md:px-[0.5rem] min-md:-mx-[2.6rem] min-md:px-[2.6rem]',
   ]}
 >
   {#each items as entry, index (entry.thumb)}
     <li
       style:flex={fitsInRow ? `${entry.ratio.toFixed(4)} 1 0` : undefined}
-      class={fitsInRow ? 'min-w-0' : 'shrink-0 snap-center'}
+      class={[
+        'relative max-md:not-first:-ml-10 focus-within:z-10',
+        fitsInRow ? 'min-w-0' : 'shrink-0 snap-center',
+      ]}
     >
       <button
         type="button"

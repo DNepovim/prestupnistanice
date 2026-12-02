@@ -22,7 +22,7 @@ const presentLetters = new Set(groups.map((group) => group.letter))
 <div
   data-authors-index
   class:list={[
-    'grid grid-cols-[minmax(0,1fr)_0.8rem] px-[0.9rem] py-[2.2rem] min-md:grid-cols-[minmax(0,1fr)_0] min-md:px-[2.6rem] min-md:py-[2.5rem]',
+    'grid grid-cols-[minmax(0,1fr)] px-[0.9rem] py-[2.2rem] max-md:px-[0.5rem] min-md:grid-cols-[minmax(0,1fr)_0] min-md:px-[2.6rem] min-md:py-[2.5rem]',
     className,
   ]}
 >
@@ -71,7 +71,7 @@ const presentLetters = new Set(groups.map((group) => group.letter))
                       <a
                         href={routes.books.detail(book.slug)}
                         data-preview={book.preview}
-                        class="pointer-events-auto relative z-10 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-(--c1)"
+                        class="pointer-events-auto relative z-10 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-(--c1) max-xl:py-1"
                       >
                         {tp(book.title)}
                       </a>
@@ -87,7 +87,7 @@ const presentLetters = new Set(groups.map((group) => group.letter))
   </div>
   <nav
     aria-label="Rejstřík podle písmen"
-    class="sticky top-24 w-[1.7rem] self-start min-md:w-[2.6rem]"
+    class="sticky top-24 w-[1.7rem] self-start max-xl:max-h-[calc(100svh-7rem)] max-xl:[scrollbar-width:none] max-xl:overflow-y-auto max-md:hidden min-md:w-[2.6rem]"
   >
     <ul class="grid gap-[3px]">
       {

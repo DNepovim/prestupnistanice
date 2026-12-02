@@ -31,7 +31,9 @@ const roleText = joinWords(
 const bio = author.claim ?? entry.body?.replace(/[*>#]/g, '').trim()
 ---
 
-<div class="group/person flex max-w-[30rem] items-start gap-6 max-sm:gap-4">
+<div
+  class="group/person flex max-w-[30rem] items-start gap-6 max-sm:gap-4 min-md:max-lg:gap-4"
+>
   <a
     href={routes.authors.detail(author.slug)}
     tabindex="-1"
@@ -42,7 +44,7 @@ const bio = author.claim ?? entry.body?.replace(/[*>#]/g, '').trim()
       image={author.image}
       size={240}
       revealOnHover
-      class="w-[7.2rem] shadow-[0_0.15rem_0.7rem_rgba(0,0,0,0.14)] max-sm:w-[5.2rem]"
+      class="w-[7.2rem] shadow-[0_0.15rem_0.7rem_rgba(0,0,0,0.14)] max-sm:w-[5.2rem] min-md:max-lg:w-[5.2rem]"
     />
   </a>
   <div class="min-w-0 flex-1">
@@ -53,7 +55,9 @@ const bio = author.claim ?? entry.body?.replace(/[*>#]/g, '').trim()
         </p>
       )
     }
-    <p class="font-alt mt-1 text-[1.6rem] leading-[1.2] italic max-sm:text-[1.2rem]">
+    <p
+      class="font-alt mt-1 text-[1.6rem] leading-[1.2] italic max-sm:text-[1.2rem] min-md:max-lg:text-[1.2rem]"
+    >
       <a href={routes.authors.detail(author.slug)}>{author.firstname} {author.surname}</a>
     </p>
     {

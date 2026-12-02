@@ -26,7 +26,8 @@ type SheetKey = 'text' | 'people' | 'sponsors'
 const NON_PRINTING_MARK =
   'font-alt text-brand-first-700/45 align-baseline font-normal select-none'
 
-const SHEET_PADDING = 'px-[0.9rem] py-[2.2rem] min-md:px-[2.6rem] min-md:py-[2.5rem]'
+const SHEET_PADDING =
+  'px-[0.9rem] max-md:px-[0.5rem] py-[2.2rem] min-md:px-[2.6rem] min-md:py-[2.5rem]'
 
 const SECTION_LABEL =
   'font-alt mb-7 text-[0.75rem] text-black leading-none tracking-[0.1em] uppercase'
@@ -209,7 +210,7 @@ const sideSlug = [
       class:list={[
         'relative grid grid-cols-[minmax(0,1fr)] gap-x-[2.6rem]',
         SHEET_PADDING,
-        'min-md:grid-cols-[minmax(0,1fr)_11rem] min-lg:grid-cols-[minmax(0,1fr)_15.5rem]',
+        'min-lg:grid-cols-[minmax(0,1fr)_15.5rem]',
       ]}
     >
       <header class="[container-type:inline-size] min-md:col-start-1">
@@ -224,7 +225,10 @@ const sideSlug = [
                 {index === titleFit.lines.length - 1 && (
                   <span
                     aria-hidden="true"
-                    class:list={[NON_PRINTING_MARK, 'ml-[0.25em] text-[0.3em]']}
+                    class:list={[
+                      NON_PRINTING_MARK,
+                      'absolute translate-x-[0.25em] text-[0.3em]',
+                    ]}
                   >
                     ↵
                   </span>
@@ -236,7 +240,7 @@ const sideSlug = [
       </header>
       <Timeline
         items={timelineItems.map((item) => ({ ...item, text: tp(item.text) }))}
-        class="max-md:order-last max-md:mt-12 min-md:sticky min-md:top-6 min-md:col-start-2 min-md:row-span-3 min-md:row-start-1 min-md:self-start min-md:pt-[1.7rem]"
+        class="max-lg:order-last max-lg:mt-12 min-lg:sticky min-lg:top-6 min-lg:col-start-2 min-lg:row-span-3 min-lg:row-start-1 min-lg:self-start min-lg:pt-[1.7rem]"
       />
       <div class="mt-[1.4rem] min-md:col-start-1">
         {

@@ -31,7 +31,7 @@
     class="text-brand-first-500 grid grid-cols-3 min-md:h-[min(36rem,calc(100svh-3rem))] min-md:grid-cols-1 min-md:grid-rows-3"
   >
     {#each ORDER_STEPS as step (step)}
-      <li class={['relative min-h-0', RULER, STEP_VARS[step]]}>
+      <li class={['relative min-h-0 max-md:min-h-11', RULER, STEP_VARS[step]]}>
         <button
           type="button"
           class="flex size-full min-h-0 items-center gap-2 py-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-black disabled:cursor-default max-md:justify-center min-md:flex-col min-md:items-start min-md:py-1 min-md:pl-6"

@@ -98,7 +98,7 @@ const items = await Promise.all(
                   </span>
                 </span>
               </span>
-              <b class="font-head text-[1.3rem] leading-[1.12] font-extrabold text-balance">
+              <b class="font-head text-[1.3rem] leading-[1.12] font-extrabold text-balance max-md:[overflow-wrap:anywhere] max-md:hyphens-auto max-sm:text-[1.1rem]">
                 <a
                   href={routes.books.detail(book.data.slug)}
                   class="after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-(--c1)"
@@ -121,7 +121,7 @@ const items = await Promise.all(
                         alt={coAuthor.name}
                       >
                         <a
-                          class="pointer-events-auto transition-colors hover:text-black"
+                          class="pointer-events-auto transition-colors hover:text-black max-xl:py-1"
                           href={coAuthor.href}
                         >
                           {coAuthor.name}
