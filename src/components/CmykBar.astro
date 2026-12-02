@@ -47,7 +47,7 @@ const { bar, step: variantStep, isInteractive } = VARIANTS[variant]
   {
     SWATCHES.map(({ name, bg }) => {
       const classes = [
-        'block h-[1.1rem] w-[1.9rem]',
+        'block h-(--bar-step-h) w-[1.9rem]',
         bg,
         variantStep,
         variant === 'wave' && WAVE_ORIGIN_CLASSES[grow],

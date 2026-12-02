@@ -161,6 +161,22 @@
   }
 }
 
+@layer base {
+  :root {
+    --bar-step-h: 1.1rem;
+  }
+
+  @media (width < 40rem) {
+    :root {
+      --bar-step-h: 0.55rem;
+    }
+  }
+}
+
+@utility animate-step-pop {
+  animation: step-pop 0.5s ease-out;
+}
+
 @utility animate-cart-fall {
   animation: cart-fall 0.7s ease-out forwards;
 }
@@ -266,6 +282,16 @@
     }
     to {
       transform: translateY(0);
+    }
+  }
+
+  @keyframes step-pop {
+    0%,
+    100% {
+      scale: 1 var(--step-rest, 1);
+    }
+    40% {
+      scale: 1 var(--step-peak);
     }
   }
 

@@ -301,7 +301,7 @@ const sideSlug = [
             variant="wave"
             from={book.color ?? FALLBACK_COLOR_FIRST}
             to={book.bgColor ?? FALLBACK_COLOR_SECOND}
-            class="absolute top-[calc(100%+3mm+0.5rem)] left-0"
+            class="absolute top-[calc(100%+3mm+0.5rem)] left-0 max-sm:top-[calc(100%+(4rem+3mm-var(--bar-step-h))/2)]"
           />
           <CmykBar
             variant="wave"
@@ -416,7 +416,7 @@ const sideSlug = [
                       variant="wave"
                       from={book.color ?? FALLBACK_COLOR_FIRST}
                       to={book.bgColor ?? FALLBACK_COLOR_SECOND}
-                      class="mt-4"
+                      class="mt-4 max-sm:mt-7"
                     />
                   )
                 }

@@ -12,6 +12,8 @@ const FALLBACK_PAGE_TINT_ALPHA = 0.7
 const PAGE_CONTENT_SELECTOR = 'section, header, footer, nav, aside, article'
 const FOREGROUND_ON_LIGHT = { color: '#101828', bookHuePercent: 28 }
 const FOREGROUND_ON_DARK = { color: '#ffffff', bookHuePercent: 12 }
+const MOBILE_QUERY = '(max-width: 639.98px)'
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 const RIPPLE_NAME = 'tile-ripple'
 const RIPPLE_DURATION_MS = 750
 const RIPPLE_EASING = 'cubic-bezier(0.33, 0, 0.2, 1)'
@@ -153,7 +155,7 @@ const toggleTint = (scope: HTMLElement, step: HTMLElement, stepIndex: number) =>
 
 const canAnimate = () =>
   typeof document.startViewTransition === 'function' &&
-  !matchMedia('(prefers-reduced-motion: reduce)').matches
+  !matchMedia(REDUCED_MOTION_QUERY).matches
 
 const getRippleKeyframes = (scope: HTMLElement, origin: Point): Keyframe[] => {
   const { left, top, width, height } = isPageScope(scope)
@@ -214,6 +216,15 @@ const rippleThrough = async (scope: HTMLElement, origin: Point, update: () => vo
   }
 }
 
+const popStep = (step: HTMLElement) => {
+  if (!matchMedia(MOBILE_QUERY).matches || matchMedia(REDUCED_MOTION_QUERY).matches) {
+    return
+  }
+  delete step.dataset.popped
+  step.getAnimations()
+  step.dataset.popped = ''
+}
+
 const isTinted = (scope: HTMLElement) => scope.dataset.tintStep !== undefined
 
 const handleClick = (target: Element, origin: Point) => {
@@ -234,6 +245,7 @@ const handleClick = (target: Element, origin: Point) => {
     return
   }
   const stepIndex = Array.from(step.parentElement?.children ?? []).indexOf(step)
+  popStep(step)
   rippleThrough(scope, origin, () => {
     toggleTint(scope, step, stepIndex)
   }).catch(() => {
@@ -259,5 +271,11 @@ document.addEventListener('click', (event) => {
   }
   if (event.target instanceof Element) {
     handleClick(event.target, origin)
+  }
+})
+
+document.addEventListener('animationend', (event) => {
+  if (event.target instanceof HTMLElement) {
+    delete event.target.dataset.popped
   }
 })
