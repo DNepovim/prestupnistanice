@@ -23,13 +23,13 @@ const place = splitEventPlace(data.place).name
 
 <a
   href={routes.events.detail(data.slug)}
-  aria-label={`Nejbližší událost: ${data.title}`}
   style={`--c1:${book.data.color ?? FALLBACK_COLOR_FIRST}`}
   class:list={[
     'border-brand-first-300/60 group/event relative z-10 flex min-h-11 flex-wrap items-center gap-x-4 gap-y-2 border-t border-dashed bg-[color-mix(in_srgb,var(--c1)_9%,white)] px-4 py-4 text-black focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-(--c1) min-sm:flex-nowrap min-sm:gap-x-5',
     className,
   ]}
 >
+  <span class="sr-only">Nejbližší událost:</span>
   <EventDate
     date={data.date}
     time={data.time}

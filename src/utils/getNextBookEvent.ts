@@ -12,7 +12,7 @@ const loadNextEventByBook = async () => {
   }, new Map<string, BookEvent>())
 }
 
-const nextEventByBook = loadNextEventByBook()
+const buildTimeNextEventByBook = import.meta.env.PROD ? loadNextEventByBook() : undefined
 
 export const getNextBookEvent = async (bookId: string) =>
-  (await nextEventByBook).get(bookId)
+  (await (buildTimeNextEventByBook ?? loadNextEventByBook())).get(bookId)
