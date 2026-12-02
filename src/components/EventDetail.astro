@@ -12,7 +12,7 @@ import EventTicket from '@/components/EventTicket.astro'
 import EventTitle from '@/components/EventTitle.astro'
 import PrintSheet from '@/components/PrintSheet.astro'
 import Theme from '@/components/Theme.astro'
-import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND } from '@/consts'
+import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND, NEW_WINDOW_NOTE } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
 import { routes } from '@/routes'
 import { EVENT_LABEL_CLASS } from '@/utils/eventClasses'
@@ -110,6 +110,19 @@ const { name: placeName, address: placeAddress } = splitEventPlace(e.place)
                         <p class="font-alt m-0 text-[0.95rem] italic">
                           Událost už proběhla.
                         </p>
+                      )
+                    }
+                    {
+                      e.facebookUrl && (
+                        <EventLink
+                          href={e.facebookUrl}
+                          target="_blank"
+                          rel="noopener"
+                          aria-label={`Událost na Facebooku: ${e.title} ${NEW_WINDOW_NOTE}`}
+                          class="mt-[0.6rem]"
+                        >
+                          Událost na Facebooku
+                        </EventLink>
                       )
                     }
                   </div>
