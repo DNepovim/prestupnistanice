@@ -1,0 +1,62 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import type { HTMLAttributes } from 'astro/types'
+
+import EventDate from '@/components/EventDate.astro'
+import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND } from '@/consts'
+import { routes } from '@/routes'
+import { splitEventPlace } from '@/utils/splitEventPlace'
+import { tp } from '@/utils/tp'
+
+type Props = {
+  event: CollectionEntry<'event'>
+  book: CollectionEntry<'book'>
+  class?: HTMLAttributes<'a'>['class']
+}
+
+const { event, book, class: className } = Astro.props
+
+const { data } = event
+
+const place = splitEventPlace(data.place).name
+---
+
+<a
+  href={routes.events.detail(data.slug)}
+  aria-label={`Nejbližší událost: ${data.title}`}
+  style={`--c1:${book.data.color ?? FALLBACK_COLOR_FIRST}`}
+  class:list={[
+    'border-brand-first-300/60 group/event relative z-10 flex min-h-11 flex-wrap items-center gap-x-4 gap-y-2 border-t border-dashed bg-[color-mix(in_srgb,var(--c1)_9%,white)] px-4 py-4 text-black focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-(--c1) min-sm:flex-nowrap min-sm:gap-x-5',
+    className,
+  ]}
+>
+  <EventDate
+    date={data.date}
+    time={data.time}
+    ink={book.data.bgColor ?? FALLBACK_COLOR_SECOND}
+    isMini
+    class="shrink-0"
+  />
+  <span class="min-w-0 flex-1 basis-40">
+    <span
+      class="font-head block text-[1.1rem] leading-[1.15] font-extrabold group-hover/event:underline group-hover/event:decoration-(--c1) group-hover/event:decoration-2 group-hover/event:underline-offset-[0.12em]"
+    >
+      {tp(data.title)}
+    </span>
+    <span class="font-alt mt-1 block text-[0.82rem] leading-snug font-semibold">
+      {tp(place)}
+    </span>
+  </span>
+  <svg
+    aria-hidden="true"
+    width="18"
+    height="12"
+    viewBox="0 0 18 12"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    class="ml-auto shrink-0 text-(--c1) transition-transform duration-300 group-hover/event:translate-x-1 motion-reduce:transition-none"
+  >
+    <path d="M1 6h16M13 1l4 5-4 5"></path>
+  </svg>
+</a>

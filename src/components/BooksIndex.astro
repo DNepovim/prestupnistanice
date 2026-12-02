@@ -4,11 +4,13 @@ import type { CollectionEntry } from 'astro:content'
 import { getEntries } from 'astro:content'
 
 import AddToCart from '@/components/AddToCart.svelte'
+import BookEventRow from '@/components/BookEventRow.astro'
 import FloatingImage from '@/components/FloatingImage.svelte'
 import LinkPreviewScript from '@/components/LinkPreviewScript.astro'
 import { FALLBACK_COLOR_FIRST } from '@/consts'
 import { routes } from '@/routes'
 import { formatPrice } from '@/utils/formatPrice'
+import { getNextBookEvent } from '@/utils/getNextBookEvent'
 import { isOnSale } from '@/utils/isOnSale'
 import { tp } from '@/utils/tp'
 
@@ -44,16 +46,18 @@ const books = unsortedBooks.toSorted((a, b) => b.data.order - a.data.order)
 
 const items = await Promise.all(
   books.map(async (b) => {
-    const [authors, preview, cover, wide] = await Promise.all([
+    const [authors, preview, cover, wide, nextEvent] = await Promise.all([
       getEntries(b.data.authors.filter((a) => a.isMain).map((a) => a.slug)),
       getImage({ src: b.data.cover, width: PREVIEW_WIDTH }),
       getImage({ src: b.data.cover, width: COVER_WIDTH }),
       b.data.coverTop
         ? getImage({ src: b.data.coverTop, width: WIDE_WIDTH, height: WIDE_HEIGHT })
         : undefined,
+      getNextBookEvent(b.id),
     ])
     return {
       book: b,
+      nextEvent,
       preview: preview.src,
       cover: toImageProps(cover),
       wide: wide && toImageProps(wide),
@@ -69,7 +73,7 @@ const items = await Promise.all(
 
 <ul class="border-brand-first-300/60 border-t border-dashed">
   {
-    items.map(({ book, preview, cover, wide, authors }) => (
+    items.map(({ book, nextEvent, preview, cover, wide, authors }) => (
       <li
         style={`--c1:${book.data.color ?? FALLBACK_COLOR_FIRST}`}
         class:list={[
@@ -185,6 +189,16 @@ const items = await Promise.all(
             <span class="text-[0.75rem] leading-snug text-black">Není v prodeji</span>
           )}
         </span>
+        {nextEvent && (
+          <BookEventRow
+            event={nextEvent}
+            book={book}
+            class:list={[
+              'col-span-full -mx-1 mt-3 -mb-3',
+              wide ? 'max-sm:row-start-4' : 'max-sm:row-start-3',
+            ]}
+          />
+        )}
       </li>
     ))
   }

@@ -8,6 +8,7 @@ type Props = {
   time?: string
   ink?: string
   isCompact?: boolean
+  isMini?: boolean
   class?: HTMLAttributes<'div'>['class']
 }
 
@@ -18,7 +19,14 @@ const CORNERS = [
   '-right-1.5 -bottom-1.5 border-r border-b',
 ] as const
 
-const { date, time, ink, isCompact = false, class: className } = Astro.props
+const {
+  date,
+  time,
+  ink,
+  isCompact = false,
+  isMini = false,
+  class: className,
+} = Astro.props
 
 const { day, month, year } = getEventDateParts(date)
 ---
@@ -28,7 +36,10 @@ const { day, month, year } = getEventDateParts(date)
     ? `background-color:color-mix(in srgb,var(--tint-bg,${ink}) var(--scope-tint-alpha,40%),white)`
     : undefined}
   class:list={[
-    'border-brand-first-300/60 relative w-full max-w-[11rem] border border-dashed px-4 pt-5 pb-4 text-center',
+    'border-brand-first-300/60 relative border border-dashed',
+    isMini
+      ? 'flex w-fit items-center gap-2 px-3 py-2'
+      : 'w-full max-w-[11rem] px-4 pt-5 pb-4 text-center',
     className,
   ]}
 >
@@ -46,13 +57,16 @@ const { day, month, year } = getEventDateParts(date)
   <p
     class:list={[
       'font-head leading-[0.9] font-extrabold text-black [font-variant-numeric:lining-nums]',
-      isCompact ? 'text-[3.9rem]' : 'text-[5rem]',
+      isMini ? 'text-[1.7rem]' : isCompact ? 'text-[3.9rem]' : 'text-[5rem]',
     ]}
   >
     {day}
   </p>
   <p
-    class="font-alt mt-2 text-xs leading-tight font-semibold tracking-[0.12em] text-black uppercase"
+    class:list={[
+      'font-alt leading-tight font-semibold tracking-[0.12em] text-black uppercase',
+      isMini ? 'text-left text-[0.65rem]' : 'mt-2 text-xs',
+    ]}
   >
     {month}
     <br />
@@ -60,7 +74,12 @@ const { day, month, year } = getEventDateParts(date)
   </p>
   {
     time && (
-      <p class="font-alt border-brand-first-300/60 mt-3 border-t border-dashed pt-2 text-lg font-extrabold text-black [font-variant-numeric:lining-nums]">
+      <p
+        class:list={[
+          'font-alt border-brand-first-300/60 border-dashed font-extrabold text-black [font-variant-numeric:lining-nums]',
+          isMini ? 'border-l pl-2 text-[0.8rem]' : 'mt-3 border-t pt-2 text-lg',
+        ]}
+      >
         {time}
       </p>
     )

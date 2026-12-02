@@ -4,6 +4,7 @@ import { getEntries, type CollectionEntry } from 'astro:content'
 
 import ArrowLink from '@/components/ArrowLink.astro'
 import BookBuy from '@/components/BookBuy.svelte'
+import BookEventRow from '@/components/BookEventRow.astro'
 import ColorBar from '@/components/ColorBar.astro'
 import FloatingImage from '@/components/FloatingImage.svelte'
 import FundingCover from '@/components/funding/FundingCover.svelte'
@@ -15,6 +16,7 @@ import { CATEGORIES, routes } from '@/routes'
 import { getExcerptText } from '@/utils/getExcerptText'
 import { getFunding } from '@/utils/getFunding'
 import { getFundingCover } from '@/utils/getFundingCover'
+import { getNextBookEvent } from '@/utils/getNextBookEvent'
 import type { SheetEdge } from '@/utils/getSheetEdge'
 import { joinWords } from '@/utils/joinWords'
 import { getTitleFit } from '@/utils/titleFit'
@@ -42,6 +44,8 @@ const titleFit = getTitleFit(tp(b.title), {
   maxFontRem: TITLE_MAX_REM,
   referenceWidthRem: TITLE_REFERENCE_WIDTH_REM,
 })
+
+const nextEvent = await getNextBookEvent(entry.id)
 
 const claim = b.claim ?? (entry.body ? getExcerptText(entry.body, 260) : undefined)
 
@@ -201,6 +205,16 @@ const sideSlug = `${String(b.date)} · ${CATEGORIES[b.category].name}`
             )
           }
         </div>
+
+        {
+          nextEvent && (
+            <BookEventRow
+              event={nextEvent}
+              book={entry}
+              class="col-span-full -mx-(--sheet-px) border-b border-dashed"
+            />
+          )
+        }
 
         <ColorBar
           variant="strip"
