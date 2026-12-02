@@ -86,13 +86,28 @@ const sideSlug = `${String(b.date)} · ${CATEGORIES[b.category].name}`
               tabindex="-1"
               aria-hidden="true"
             >
+              {b.coverTop && (
+                <Image
+                  alt=""
+                  src={b.coverTop}
+                  width={1024}
+                  height={410}
+                  widths={[640, 1024]}
+                  sizes="100vw"
+                  loading="lazy"
+                  class="aspect-[5/2] w-full object-cover shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.18)] min-sm:hidden"
+                />
+              )}
               <Image
                 alt=""
                 src={b.cover}
                 width={240}
                 widths={[240, 480, 720]}
                 sizes="11rem"
-                class="h-auto max-h-[16rem] w-auto max-w-[11rem] shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.18)]"
+                class:list={[
+                  'h-auto max-h-[16rem] w-auto max-w-[11rem] shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.18)]',
+                  b.coverTop && 'max-sm:hidden',
+                ]}
               />
             </a>
           )

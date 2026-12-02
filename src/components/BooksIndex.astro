@@ -17,6 +17,19 @@ type Props = {
 }
 
 const PREVIEW_WIDTH = 336
+const COVER_WIDTH = 176
+const WIDE_WIDTH = 800
+const WIDE_HEIGHT = 320
+
+const getDimension = (value: unknown) => (typeof value === 'number' ? value : undefined)
+
+type ResolvedImage = Awaited<ReturnType<typeof getImage>>
+
+const toImageProps = (image: ResolvedImage) => ({
+  src: image.src,
+  width: getDimension(image.attributes.width),
+  height: getDimension(image.attributes.height),
+})
 
 const getSeparator = (index: number, total: number) => {
   if (index === 0) {
@@ -31,13 +44,19 @@ const books = unsortedBooks.toSorted((a, b) => b.data.order - a.data.order)
 
 const items = await Promise.all(
   books.map(async (b) => {
-    const [authors, preview] = await Promise.all([
+    const [authors, preview, cover, wide] = await Promise.all([
       getEntries(b.data.authors.filter((a) => a.isMain).map((a) => a.slug)),
       getImage({ src: b.data.cover, width: PREVIEW_WIDTH }),
+      getImage({ src: b.data.cover, width: COVER_WIDTH }),
+      b.data.coverTop
+        ? getImage({ src: b.data.coverTop, width: WIDE_WIDTH, height: WIDE_HEIGHT })
+        : undefined,
     ])
     return {
       book: b,
       preview: preview.src,
+      cover: toImageProps(cover),
+      wide: wide && toImageProps(wide),
       authors: authors.map((a) => ({
         slug: a.data.slug,
         name: `${a.data.firstname} ${a.data.surname}`,
@@ -50,15 +69,47 @@ const items = await Promise.all(
 
 <ul class="border-brand-first-300/60 border-t border-dashed">
   {
-    items.map(({ book, preview, authors }) => (
+    items.map(({ book, preview, cover, wide, authors }) => (
       <li
         style={`--c1:${book.data.color ?? FALLBACK_COLOR_FIRST}`}
-        class="group/row border-brand-first-300/60 relative grid grid-cols-[2.4rem_minmax(0,1fr)_auto] items-start gap-x-4 border-b border-dashed px-1 py-3 transition-colors hover:bg-[color-mix(in_srgb,var(--c1)_9%,transparent)] max-sm:grid-cols-[1.8rem_minmax(0,1fr)]"
+        class:list={[
+          'group/row border-brand-first-300/60 relative grid grid-cols-[2.4rem_minmax(0,1fr)_auto] items-start gap-x-4 border-b border-dashed px-1 py-3 transition-colors hover:bg-[color-mix(in_srgb,var(--c1)_9%,transparent)]',
+          wide
+            ? 'max-sm:grid-cols-1'
+            : 'max-sm:grid-cols-[4.4rem_minmax(0,1fr)] max-sm:gap-x-3',
+        ]}
       >
-        <span class="font-head text-brand-first-700 text-right text-[1.3rem] leading-[1.1] font-extrabold oldstyle-nums">
+        {wide && (
+          <img
+            src={wide.src}
+            width={wide.width}
+            height={wide.height}
+            alt={`Fotka knihy ${book.data.title}`}
+            loading="lazy"
+            decoding="async"
+            class="mb-3 hidden aspect-5/2 w-full object-cover shadow-[0_0.2rem_0.5rem_rgba(0,0,0,0.18)] max-sm:col-start-1 max-sm:row-start-1 max-sm:block"
+          />
+        )}
+        {!wide && (
+          <img
+            src={cover.src}
+            width={cover.width}
+            height={cover.height}
+            alt={`Obálka knihy ${book.data.title}`}
+            loading="lazy"
+            decoding="async"
+            class="hidden h-auto w-full self-start shadow-[0_0.2rem_0.5rem_rgba(0,0,0,0.18)] max-sm:col-start-1 max-sm:row-span-2 max-sm:row-start-1 max-sm:block"
+          />
+        )}
+        <span class="font-head text-brand-first-700 text-right text-[1.3rem] leading-[1.1] font-extrabold oldstyle-nums max-sm:hidden">
           {book.data.order}.
         </span>
-        <span class="min-w-0">
+        <span
+          class:list={[
+            'min-w-0',
+            wide ? 'max-sm:row-start-2' : 'max-sm:col-start-2 max-sm:row-start-1',
+          ]}
+        >
           <a
             href={routes.books.detail(book.data.slug)}
             data-preview={preview}
@@ -72,7 +123,7 @@ const items = await Promise.all(
                 {getSeparator(index, authors.length)}
                 <FloatingImage client:visible src={author.image} alt={author.name}>
                   <a
-                    class="transition-colors hover:text-black max-xl:py-1"
+                    class="transition-colors hover:text-black max-xl:py-1 max-sm:-my-3 max-sm:inline-block max-sm:py-3"
                     href={routes.authors.detail(author.slug)}
                   >
                     {author.name}
@@ -82,7 +133,12 @@ const items = await Promise.all(
             ))}
           </span>
         </span>
-        <span class="font-alt flex flex-col items-end gap-2 max-sm:col-start-2 max-sm:mt-2 max-sm:flex-row max-sm:flex-wrap max-sm:items-center max-sm:gap-x-4">
+        <span
+          class:list={[
+            'font-alt flex flex-col items-end gap-2 max-sm:mt-2 max-sm:flex-row max-sm:flex-wrap max-sm:items-center max-sm:gap-x-4',
+            wide ? 'max-sm:row-start-3' : 'max-sm:col-start-2 max-sm:row-start-2',
+          ]}
+        >
           {book.data.isUpcoming && (
             <>
               <span class="font-head text-[1.2rem] leading-none font-extrabold text-black">
