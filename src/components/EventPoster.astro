@@ -19,6 +19,7 @@ type Props = {
   event: CollectionEntry<'event'>
   isNext?: boolean
   isPast?: boolean
+  variant?: 'poster' | 'tile'
 }
 
 const PAST_TICKET_CLASS =
@@ -26,7 +27,9 @@ const PAST_TICKET_CLASS =
 const PAST_THEME_CLASS =
   '[--color-brand-first-50:#fcf9f2] [--color-brand-first-300:#000] [--color-brand-first-500:#000]'
 
-const { event, isNext = false, isPast = false } = Astro.props
+const { event, isNext = false, isPast = false, variant = 'poster' } = Astro.props
+
+const isTile = variant === 'tile'
 
 const { data: e } = event
 
@@ -50,11 +53,13 @@ const detailLink = routes.events.detail(e.slug)
     >
       <div class="relative">
         <EventTicket
+          hasMark={!isTile}
           class:list={[
             isNext
               ? 'px-[1.1rem] py-6 @[34rem]:px-[1.8rem] @[34rem]:py-[1.8rem]'
               : 'px-[1.1rem] py-6',
-            isPast && PAST_TICKET_CLASS,
+            isPast && !isTile && PAST_TICKET_CLASS,
+            isTile && 'bg-white!',
           ]}
         >
           <EventTitle
@@ -62,7 +67,7 @@ const detailLink = routes.events.detail(e.slug)
             title={e.title}
             href={detailLink}
             secondColor={secondColor}
-            isPlain={isPast}
+            isPlain={isPast || isTile}
             class:list={[
               'mb-6 pr-8',
               isNext
@@ -81,7 +86,7 @@ const detailLink = routes.events.detail(e.slug)
             <EventDate
               date={e.date}
               time={e.time}
-              ink={isPast ? undefined : secondColor}
+              ink={isPast || isTile ? undefined : secondColor}
               isCompact={!isNext}
             />
             <div
@@ -156,12 +161,12 @@ const detailLink = routes.events.detail(e.slug)
             </div>
           </div>
           {
-            book && !isPast && (
+            book && !isPast && !isTile && (
               <ColorBar variant="wave" from={firstColor} to={secondColor} class="mt-6" />
             )
           }
         </EventTicket>
-        <CropMarks />
+        {!isTile && <CropMarks />}
       </div>
     </Theme>
   </article>

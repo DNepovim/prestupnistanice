@@ -9,12 +9,11 @@ import PrintSheet from '@/components/PrintSheet.astro'
 import Section from '@/components/Section.astro'
 import { FACEBOOK_PAGE_URL, NEW_WINDOW_NOTE } from '@/consts'
 import { routes } from '@/routes'
+import { EVENT_GRID_CLASS } from '@/utils/eventClasses'
 import { splitEventsByTime } from '@/utils/splitEventsByTime'
 
 const HEADING =
   'font-head m-0 text-[clamp(1.6rem,5vw,2.4rem)] leading-[1.1] font-extrabold text-black'
-const GRID =
-  'm-0 mt-8 grid list-none grid-cols-1 gap-x-12 gap-y-14 p-0 min-md:grid-cols-2'
 
 const { upcoming, past } = splitEventsByTime(await getCollection('event'))
 ---
@@ -30,7 +29,7 @@ const { upcoming, past } = splitEventsByTime(await getCollection('event'))
         <h2 id="events-upcoming" class={HEADING}>
           Nadcházející události
         </h2>
-        <ol class={GRID}>
+        <ol class:list={[EVENT_GRID_CLASS, 'mt-8']}>
           {upcoming.map((event, index) => (
             <EventPoster event={event} isNext={index === 0} />
           ))}
@@ -65,7 +64,7 @@ const { upcoming, past } = splitEventsByTime(await getCollection('event'))
         <h2 id="events-past-heading" class={HEADING}>
           Proběhlé události
         </h2>
-        <ol class={GRID}>
+        <ol class:list={[EVENT_GRID_CLASS, 'mt-8']}>
           {past.map((event) => (
             <EventPoster event={event} isPast />
           ))}

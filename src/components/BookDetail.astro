@@ -17,6 +17,10 @@ import BooksContactSheet from '@/components/BooksContactSheet.astro'
 import BooksIndex from '@/components/BooksIndex.astro'
 import CmykBar from '@/components/CmykBar.astro'
 import ColorBar from '@/components/ColorBar.astro'
+import EventDate from '@/components/EventDate.astro'
+import EventLink from '@/components/EventLink.astro'
+import EventPoster from '@/components/EventPoster.astro'
+import EventTitle from '@/components/EventTitle.astro'
 import FloatingImage from '@/components/FloatingImage.svelte'
 import FundingPanel from '@/components/funding/FundingPanel.svelte'
 import HeroNeighbour from '@/components/HeroNeighbour.astro'
@@ -25,12 +29,15 @@ import PrintSheet from '@/components/PrintSheet.astro'
 import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND, SOFT_TINT_ALPHA } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
 import { CATEGORIES, routes } from '@/routes'
+import { EVENT_GRID_CLASS, EVENT_LABEL_CLASS } from '@/utils/eventClasses'
 import { getAuthorsSecondName } from '@/utils/getAuthorSecondName'
+import { getBookEvents } from '@/utils/getBookEvents'
 import { getFunding } from '@/utils/getFunding'
 import { getFundingCover } from '@/utils/getFundingCover'
 import { getSheetEdge } from '@/utils/getSheetEdge'
 import { joinWords } from '@/utils/joinWords'
 import { ROLE_ORDER, rolesMap } from '@/utils/rolesMap'
+import { splitEventPlace } from '@/utils/splitEventPlace'
 import { getTitleFit } from '@/utils/titleFit'
 import { tp } from '@/utils/tp'
 
@@ -39,10 +46,21 @@ type Props = {
 }
 
 type SheetKey =
-  'hero' | 'text' | 'funding' | 'sample' | 'gallery' | 'meta' | 'author' | 'category'
+  | 'hero'
+  | 'text'
+  | 'funding'
+  | 'sample'
+  | 'gallery'
+  | 'meta'
+  | 'author'
+  | 'events'
+  | 'category'
 type Category = CollectionEntry<'book'>['data']['category']
 type Role = CollectionEntry<'book'>['data']['authors'][number]['role'][number]
 type Contributor = { slug: string; isMain: boolean; col?: string; roles: Role[] }
+
+const MAX_UPCOMING_EVENTS = 3
+const MAX_PAST_EVENTS = 2
 
 const getCategoryLabel = (category: Category) =>
   CATEGORIES[category].name.charAt(0).toUpperCase() + CATEGORIES[category].name.slice(1)
@@ -159,6 +177,14 @@ const galleryImages = Object.entries(galleryModules)
 const funding = getFunding(book)
 const fundingCover = funding ? await getFundingCover(asideCover) : undefined
 
+const { upcoming: allUpcomingEvents, past: allPastEvents } = await getBookEvents(entry.id)
+
+const upcomingEvents = allUpcomingEvents.slice(0, MAX_UPCOMING_EVENTS)
+const pastEvents = allPastEvents.slice(0, MAX_PAST_EVENTS)
+
+const nextEvent = upcomingEvents[0]
+const nextEventPlace = nextEvent ? splitEventPlace(nextEvent.data.place).name : undefined
+
 const samplePages = book.samplePages ?? []
 
 const hasMeta = [
@@ -178,6 +204,7 @@ const candidateSheetKeys: (SheetKey | undefined)[] = [
   isNonEmptyArray(galleryImages) ? 'gallery' : undefined,
   hasMeta || isNonEmptyArray(people) ? 'meta' : undefined,
   mainAuthor && isNonEmptyArray(authorsBooks) ? 'author' : undefined,
+  isNonEmptyArray(upcomingEvents) || isNonEmptyArray(pastEvents) ? 'events' : undefined,
   isNonEmptyArray(otherCategoryBooks) ? 'category' : undefined,
 ]
 
@@ -405,6 +432,44 @@ const sideSlug = [
             isUpcoming={book.isUpcoming}
             releaseNote={book.releaseNote}
           />
+          {
+            nextEvent && (
+              <section
+                aria-label="Nejbližší událost ke knize"
+                class="border-brand-first-300/60 mt-6 w-full max-w-[16rem] border-t border-dashed pt-5"
+              >
+                <p class={EVENT_LABEL_CLASS}>Nejbližší událost</p>
+                <div class="mt-3 grid grid-cols-[7.5rem_minmax(0,1fr)] items-start gap-3">
+                  <EventDate
+                    date={nextEvent.data.date}
+                    time={nextEvent.data.time}
+                    ink={book.bgColor ?? FALLBACK_COLOR_SECOND}
+                    isCompact
+                  />
+                  <div class="min-w-0">
+                    <EventTitle
+                      as="p"
+                      title={nextEvent.data.title}
+                      href={routes.events.detail(nextEvent.data.slug)}
+                      secondColor={book.bgColor ?? FALLBACK_COLOR_SECOND}
+                      class="text-[1.15rem] leading-[1.1]"
+                    />
+                    {nextEventPlace && (
+                      <p class="font-alt mt-2 text-[0.85rem] leading-snug font-semibold text-black">
+                        {tp(nextEventPlace)}
+                      </p>
+                    )}
+                    <EventLink
+                      href={routes.events.detail(nextEvent.data.slug)}
+                      aria-label={`Podrobnosti o události ${nextEvent.data.title}`}
+                    >
+                      Podrobnosti
+                    </EventLink>
+                  </div>
+                </div>
+              </section>
+            )
+          }
         </aside>
         <div class="mt-[1.4rem] min-md:col-start-1">
           {
@@ -520,6 +585,31 @@ const sideSlug = [
             </h2>
             <BooksContactSheet books={authorsBooks} />
           </div>
+        </PrintSheet>
+      )
+    }
+    {
+      sheetKeys.includes('events') && (
+        <PrintSheet edge={getEdge('events')} slug={`udalosti_${book.slug}.pdf`}>
+          <section
+            aria-label={`Události ke knize ${book.title}`}
+            class="flex flex-col gap-14 px-[0.9rem] py-8 max-md:px-[0.5rem] min-md:px-[2.6rem]"
+          >
+            {isNonEmptyArray(upcomingEvents) && (
+              <ol class={EVENT_GRID_CLASS}>
+                {upcomingEvents.map((event, index) => (
+                  <EventPoster event={event} isNext={index === 0} variant="tile" />
+                ))}
+              </ol>
+            )}
+            {isNonEmptyArray(pastEvents) && (
+              <ol class={EVENT_GRID_CLASS}>
+                {pastEvents.map((event) => (
+                  <EventPoster event={event} isPast variant="tile" />
+                ))}
+              </ol>
+            )}
+          </section>
         </PrintSheet>
       )
     }
