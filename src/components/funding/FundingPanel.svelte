@@ -6,7 +6,7 @@
     FUNDING_DEFAULT_AMOUNT,
     FUNDING_MESSAGE_PREFIX,
   } from '@/configs/funding'
-  import { BANK_ACCOUNT } from '@/configs/order'
+  import { BANK_ACCOUNT } from '@/consts'
   import { formatPrice } from '@/utils/formatPrice'
   import type { Funding } from '@/utils/getFunding'
   import { tp } from '@/utils/tp'

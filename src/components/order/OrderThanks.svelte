@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { BANK_ACCOUNT, ORDER_STORAGE_KEY } from '@/configs/order'
+  import { ORDER_STORAGE_KEY } from '@/configs/order'
   import type { PaymentId } from '@/configs/shipping'
+  import { BANK_ACCOUNT } from '@/consts'
   import { routes } from '@/routes'
   import { formatPrice } from '@/utils/formatPrice'
   import { orderResultSchema, type OrderResult } from '@/utils/order/orderSchema'

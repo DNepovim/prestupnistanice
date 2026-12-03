@@ -3,7 +3,7 @@ import { Icon } from 'astro-icon/components'
 
 import ArrowLink from '@/components/ArrowLink.astro'
 import HeaderLink from '@/components/HeaderLink.astro'
-import { FACEBOOK_PAGE_URL, NEW_WINDOW_NOTE } from '@/consts'
+import { BANK_ACCOUNT, BILLING, FACEBOOK_PAGE_URL, NEW_WINDOW_NOTE } from '@/consts'
 import { routes } from '@/routes'
 import { tp } from '@/utils/tp'
 
@@ -11,7 +11,7 @@ const EYEBROW =
   'font-alt text-white mb-5 max-xl:mb-3 text-[0.75rem] leading-none tracking-[0.1em] uppercase'
 const LINK = 'focus-visible:outline-2 focus-visible:outline-brand-second-200'
 const CREDIT_LINK =
-  'text-white text-[1em]! focus-visible:outline-2 focus-visible:outline-brand-second-200'
+  'max-xl:tap-area text-white text-[1em]! focus-visible:outline-2 focus-visible:outline-brand-second-200'
 const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
   char === ' ' ? '\u00a0' : char,
 )
@@ -78,35 +78,67 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
       </form>
 
       <div
-        class="border-brand-second-300/60 mt-14 grid max-w-[64rem] gap-10 border-t border-dashed pt-8 max-xl:mt-10 max-xl:gap-7 min-md:grid-cols-[2fr_3fr_2fr_3fr]"
+        class="border-brand-second-300/60 mt-14 grid max-w-[64rem] gap-10 border-t border-dashed pt-8 max-xl:mt-10 max-xl:gap-7 min-md:grid-cols-[auto_1fr] min-md:gap-x-12 min-lg:grid-cols-[auto_auto_1fr] min-xl:grid-cols-3 min-xl:gap-x-10"
       >
-        <nav aria-label="Obsah webu">
-          <h2 class={EYEBROW}>Obsah</h2>
-          <menu class="flex flex-col gap-2 text-[1rem] leading-tight">
-            <li>
-              <ArrowLink tone="current" isUppercase={false} class={LINK} href="/knihy"
-                >Naše knihy</ArrowLink
-              >
-            </li>
-            <li>
-              <ArrowLink tone="current" isUppercase={false} class={LINK} href="/autori"
-                >Autoři</ArrowLink
-              >
-            </li>
-            <li>
-              <ArrowLink
-                tone="current"
-                isUppercase={false}
-                class={LINK}
-                href="/o-nakladatelstvi">O nakladatelství</ArrowLink
-              >
-            </li>
-          </menu>
-        </nav>
+        <div class="flex flex-col gap-10 max-xl:gap-7">
+          <nav aria-label="Obsah webu">
+            <h2 class={EYEBROW}>Obsah</h2>
+            <menu class="flex flex-col gap-2 text-[1rem] leading-tight max-xl:gap-5">
+              <li>
+                <ArrowLink tone="current" isUppercase={false} class={LINK} href="/knihy"
+                  >Naše knihy</ArrowLink
+                >
+              </li>
+              <li>
+                <ArrowLink tone="current" isUppercase={false} class={LINK} href="/autori"
+                  >Autoři</ArrowLink
+                >
+              </li>
+              <li>
+                <ArrowLink
+                  tone="current"
+                  isUppercase={false}
+                  class={LINK}
+                  href="/o-nakladatelstvi">O nakladatelství</ArrowLink
+                >
+              </li>
+              <li>
+                <ArrowLink
+                  tone="current"
+                  isUppercase={false}
+                  class={LINK}
+                  href={routes.events.list()}>Události</ArrowLink
+                >
+              </li>
+            </menu>
+          </nav>
+
+          <nav aria-label="Podmínky">
+            <h2 class={EYEBROW}>Podmínky</h2>
+            <menu class="flex flex-col gap-2 text-[1rem] leading-tight max-xl:gap-5">
+              <li>
+                <ArrowLink
+                  tone="current"
+                  isUppercase={false}
+                  class={LINK}
+                  href={routes.terms()}>Obchodní podmínky</ArrowLink
+                >
+              </li>
+              <li>
+                <ArrowLink
+                  tone="current"
+                  isUppercase={false}
+                  class={LINK}
+                  href={routes.privacy()}>Zásady ochrany osobních údajů</ArrowLink
+                >
+              </li>
+            </menu>
+          </nav>
+        </div>
 
         <div>
           <h2 class={EYEBROW}>Kontakty</h2>
-          <p class="mb-3 flex items-center gap-3 text-[1rem] leading-tight max-xl:mb-2">
+          <p class="mb-3 flex items-center gap-3 text-[1rem] leading-tight max-xl:mb-5">
             <Icon name="ph:envelope-light" class="size-5 text-white" aria-hidden="true" />
             <ArrowLink
               tone="current"
@@ -132,31 +164,18 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
               ></ArrowLink
             >
           </p>
+
+          <h2 class={`${EYEBROW} mt-10 max-xl:mt-7`}>Fakturační údaje</h2>
+          <address class="text-[1rem] leading-[1.6] text-white not-italic">
+            {BILLING.name}<br />
+            IČO {BILLING.ico}<br />
+            {BILLING.street}<br />
+            {BILLING.city}<br />
+            Účet <span class="whitespace-nowrap">{BANK_ACCOUNT}</span>
+          </address>
         </div>
 
-        <nav aria-label="Podmínky">
-          <h2 class={EYEBROW}>Podmínky</h2>
-          <menu class="flex flex-col gap-2 text-[1rem] leading-tight">
-            <li>
-              <ArrowLink
-                tone="current"
-                isUppercase={false}
-                class={LINK}
-                href={routes.terms()}>Obchodní podmínky</ArrowLink
-              >
-            </li>
-            <li>
-              <ArrowLink
-                tone="current"
-                isUppercase={false}
-                class={LINK}
-                href={routes.privacy()}>Zásady ochrany osobních údajů</ArrowLink
-              >
-            </li>
-          </menu>
-        </nav>
-
-        <div>
+        <div class="min-md:col-span-2 min-lg:col-span-1">
           <h2 class={EYEBROW}>Tiráž</h2>
           <p class="text-[0.8rem] leading-[1.6] text-white">
             Naše knihy jsou dostupné v distribuci <HeaderLink
@@ -180,10 +199,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
               >Montserrat<span class="sr-only">{NEW_WINDOW_NOTE}</span></HeaderLink
             ><br />vysázel <HeaderLink
               class:list={[CREDIT_LINK, 'whitespace-nowrap']}
-              href="https://www.dominikblaha.cz"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Dominik Bláha<span class="sr-only">{NEW_WINDOW_NOTE}</span></HeaderLink
+              href={routes.authors.detail('dominik-blaha')}>Dominik Bláha</HeaderLink
             >.
           </p>
         </div>

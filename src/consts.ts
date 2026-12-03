@@ -5,3 +5,10 @@ export const FALLBACK_COLOR_SECOND = '#e7d14c'
 export const TIME_ZONE = 'Europe/Prague'
 export const FACEBOOK_PAGE_URL = 'https://www.facebook.com/knihyprestupnistanice'
 export const NEW_WINDOW_NOTE = '(otevře se v novém okně)'
+export const BANK_ACCOUNT = '311384478/0300'
+export const BILLING = {
+  name: 'Jakub Skalák',
+  ico: '04569555',
+  street: 'Slovany 2754/5',
+  city: '276 01 Mělník',
+} as const
