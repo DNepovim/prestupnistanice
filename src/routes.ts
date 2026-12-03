@@ -51,6 +51,8 @@ export const routes = {
     detail: (slug: string) => `/${SLUGS.events}/${slug}`,
   },
   news: {
+    list: (page = 1) =>
+      page > 1 ? `/${SLUGS.news}/strana/${String(page)}` : `/${SLUGS.news}`,
     detail: (slug: string) => `/${SLUGS.news}/${slug}`,
   },
   cart: () => `/${SLUGS.cart}`,

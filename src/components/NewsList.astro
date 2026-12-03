@@ -1,0 +1,191 @@
+---
+import { Image } from 'astro:assets'
+import { getEntry } from 'astro:content'
+import { isNonEmptyArray } from 'narrowland'
+
+import ArrowLink from '@/components/ArrowLink.astro'
+import PrintSheet from '@/components/PrintSheet.astro'
+import Theme from '@/components/Theme.astro'
+import { TIME_ZONE } from '@/consts'
+import { routes } from '@/routes'
+import { getNewsExcerpt } from '@/utils/newsExcerpt'
+import { getNewsPageCount, getSortedNews, NEWS_PAGE_SIZE } from '@/utils/newsPaging'
+import { tp } from '@/utils/tp'
+
+type Props = {
+  page: number
+}
+
+const LABEL =
+  'font-alt m-0 text-[0.7rem] leading-tight font-semibold tracking-[0.1em] text-black uppercase'
+
+const dateFormat = new Intl.DateTimeFormat('cs-CZ', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: TIME_ZONE,
+})
+
+const isoDayFormat = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE })
+
+const { page } = Astro.props
+
+const pageCount = await getNewsPageCount()
+const pageEntries = (await getSortedNews()).slice(
+  (page - 1) * NEWS_PAGE_SIZE,
+  page * NEWS_PAGE_SIZE,
+)
+
+const items = await Promise.all(
+  pageEntries.map(async ({ data, body = '' }) => {
+    const book = data.book ? await getEntry(data.book) : undefined
+    const authors = await Promise.all((data.authors ?? []).map((ref) => getEntry(ref)))
+    return {
+      data,
+      excerpt: getNewsExcerpt(body),
+      book: book?.data,
+      authors: authors.map((author) => author.data),
+    }
+  }),
+)
+---
+
+<div class="overflow-x-clip pt-4">
+  <PrintSheet edge="only" regs={['t']} slug="Přestupní stanice · Novinky">
+    <div class="@container px-4 py-5 @[48rem]:px-9 @[48rem]:py-8">
+      <header class="mb-8">
+        <div
+          aria-hidden="true"
+          class="font-head relative border-t-4 border-b border-black pt-[0.9rem] pb-[0.6rem] text-center text-[clamp(2rem,8.4cqw,5.4rem)] leading-none font-extrabold tracking-[-0.02em] text-black before:absolute before:inset-x-0 before:-top-[9px] before:border-t before:border-black before:content-['']"
+        >
+          <span class="inline-block whitespace-nowrap">Přestupní&nbsp;stanice</span>
+          <span class="inline-block whitespace-nowrap">·&nbsp;Novinky</span>
+        </div>
+        <h1
+          class="font-head m-0 border-b-[3px] border-double border-black py-3 text-center text-[clamp(1.4rem,4cqw,2.2rem)] leading-tight font-extrabold text-black"
+        >
+          Novinky
+          {page > 1 && <span class="font-alt text-base"> · strana {page}</span>}
+        </h1>
+      </header>
+      {
+        isNonEmptyArray(items) ? (
+          <ul class="m-0 list-none gap-x-9 p-0 [column-rule:1px_solid_var(--color-brand-first-300)] @[40rem]:columns-2 @[64rem]:columns-3">
+            {items.map(({ data, excerpt, book, authors }) => (
+              <li class="mb-8 break-inside-avoid">
+                <Theme
+                  keepHue
+                  firstColor={book?.color ?? undefined}
+                  secondColor={book?.bgColor ?? undefined}
+                >
+                  <article class="relative">
+                    <p class={LABEL}>
+                      <time
+                        datetime={isoDayFormat.format(data.date)}
+                        class="[font-variant-numeric:lining-nums]"
+                      >
+                        {dateFormat.format(data.date)}
+                      </time>
+                    </p>
+                    <h2 class="font-head m-0 my-2 text-[1.7rem] leading-[1.1] font-extrabold tracking-[-0.02em] text-balance break-words text-black">
+                      <a
+                        href={routes.news.detail(data.slug)}
+                        class="underline-offset-[0.18em] hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                      >
+                        {tp(data.title)}
+                      </a>
+                    </h2>
+                    {data.image && (
+                      <figure class="m-0 mb-3">
+                        <Image
+                          src={data.image}
+                          alt={data.imageAlt ?? ''}
+                          width={480}
+                          class="block h-auto w-full"
+                        />
+                        {data.imageAlt && (
+                          <figcaption class="font-alt mt-2 border-t border-black pt-[0.4rem] text-[0.8rem] leading-[1.4] text-black">
+                            {tp(data.imageAlt)}
+                          </figcaption>
+                        )}
+                      </figure>
+                    )}
+                    <p class="hyphenate m-0 text-[1.02rem] leading-[1.65] text-black">
+                      {tp(excerpt)}
+                    </p>
+                    {(book ?? isNonEmptyArray(authors)) && (
+                      <p class="font-alt m-0 mt-3 border-t border-black pt-2 text-[0.8rem] leading-[1.5] text-black">
+                        {book && (
+                          <span class="block">
+                            Kniha:{' '}
+                            <a
+                              href={routes.books.detail(book.slug)}
+                              class="relative z-10 underline underline-offset-[0.18em]"
+                            >
+                              {tp(book.title)}
+                            </a>
+                          </span>
+                        )}
+                        {isNonEmptyArray(authors) && (
+                          <span class="block">
+                            {authors.length > 1 ? 'Autoři' : 'Autor'}:{' '}
+                            {authors.map((author, index) => (
+                              <>
+                                {index > 0 && ', '}
+                                <a
+                                  href={routes.authors.detail(author.slug)}
+                                  class="relative z-10 underline underline-offset-[0.18em]"
+                                >
+                                  {author.firstname} {author.surname}
+                                </a>
+                              </>
+                            ))}
+                          </span>
+                        )}
+                      </p>
+                    )}
+                  </article>
+                </Theme>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="font-head my-12 text-center text-2xl text-black">
+            {tp('Zatím tu nejsou žádné novinky.')}
+          </p>
+        )
+      }
+      {
+        pageCount > 1 && (
+          <nav
+            aria-label="Stránkování novinek"
+            class="mt-6 flex flex-wrap items-center justify-between gap-x-12 gap-y-4 border-t-[3px] border-double border-black pt-5"
+          >
+            <div class="min-w-[8rem] pl-8">
+              {page > 1 && (
+                <ArrowLink
+                  tone="current"
+                  hasArrowLeft
+                  href={routes.news.list(page - 1)}
+                  rel="prev"
+                >
+                  Novější
+                </ArrowLink>
+              )}
+            </div>
+            <p class={LABEL}>
+              Strana {page} z {pageCount}
+            </p>
+            <div class="min-w-[8rem] pr-8 text-right">
+              {page < pageCount && (
+                <ArrowLink tone="current" href={routes.news.list(page + 1)} rel="next">
+                  Starší
+                </ArrowLink>
+              )}
+            </div>
+          </nav>
+        )
+      }
+    </div>
+  </PrintSheet>
+</div>

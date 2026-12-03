@@ -5,11 +5,13 @@ import { isNonEmptyArray } from 'narrowland'
 
 import AuthorSmall from '@/components/AuthorSmall.astro'
 import BookCard from '@/components/BookCard.astro'
+import EventLink from '@/components/EventLink.astro'
 import Markdown from '@/components/Markdown.astro'
 import PrintSheet from '@/components/PrintSheet.astro'
 import Theme from '@/components/Theme.astro'
 import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND, TIME_ZONE } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
+import { routes } from '@/routes'
 import { tp } from '@/utils/tp'
 
 type Props = {
@@ -132,6 +134,9 @@ const description = body
               </section>
             )
           }
+          <EventLink href={routes.news.list()} isBack class="mt-10">
+            Všechny novinky
+          </EventLink>
         </article>
       </PrintSheet>
     </div>

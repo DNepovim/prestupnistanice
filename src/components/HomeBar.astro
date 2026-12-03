@@ -110,6 +110,13 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
         <EventLink href={routes.events.list()} class="px-4 max-[40rem]:w-full">
           Všechny události
         </EventLink>
+        {
+          items.some(({ kind }) => kind === 'news') && (
+            <EventLink href={routes.news.list()} class="px-4 max-[40rem]:w-full">
+              Všechny novinky
+            </EventLink>
+          )
+        }
       </div>
     </div>
   </div>
