@@ -11,7 +11,7 @@ const { hasMark = true, class: className, ...props } = Astro.props
 <div
   {...props}
   class:list={[
-    'border-brand-first-300 bg-brand-first-50 relative overflow-hidden border',
+    'border-brand-first-300 relative overflow-hidden border bg-[color-mix(in_srgb,var(--color-brand-first-50)_50%,white)]',
     className,
   ]}
 >

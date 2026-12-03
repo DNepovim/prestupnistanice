@@ -7,13 +7,9 @@ import EventTicket from '@/components/EventTicket.astro'
 import PageTitle from '@/components/PageTitle.astro'
 import PrintSheet from '@/components/PrintSheet.astro'
 import Section from '@/components/Section.astro'
-import { FACEBOOK_PAGE_URL, NEW_WINDOW_NOTE } from '@/consts'
 import { routes } from '@/routes'
-import { EVENT_GRID_CLASS } from '@/utils/eventClasses'
+import { EVENT_LABEL_CLASS, EVENT_MASONRY_CLASS } from '@/utils/eventClasses'
 import { splitEventsByTime } from '@/utils/splitEventsByTime'
-
-const HEADING =
-  'font-head m-0 text-[clamp(1.6rem,5vw,2.4rem)] leading-[1.1] font-extrabold text-black'
 
 const { upcoming, past } = splitEventsByTime(await getCollection('event'))
 ---
@@ -22,14 +18,14 @@ const { upcoming, past } = splitEventsByTime(await getCollection('event'))
   <PageTitle>Události</PageTitle>
 </Section>
 
-<PrintSheet edge="only" bare regs={['t']} slug="Přestupní stanice · Plakáty">
+<PrintSheet edge="only" bare unmarked>
   {
     upcoming.length > 0 ? (
       <section aria-labelledby="events-upcoming">
-        <h2 id="events-upcoming" class={HEADING}>
-          Nadcházející události
+        <h2 id="events-upcoming" class={EVENT_LABEL_CLASS}>
+          Nadcházející
         </h2>
-        <ol class:list={[EVENT_GRID_CLASS, 'mt-8']}>
+        <ol class:list={[EVENT_MASONRY_CLASS, 'mt-8']}>
           {upcoming.map((event, index) => (
             <EventPoster event={event} isNext={index === 0} />
           ))}
@@ -61,10 +57,10 @@ const { upcoming, past } = splitEventsByTime(await getCollection('event'))
         aria-labelledby="events-past-heading"
         class:list={[upcoming.length > 0 && 'mt-20', 'scroll-mt-8']}
       >
-        <h2 id="events-past-heading" class={HEADING}>
-          Proběhlé události
+        <h2 id="events-past-heading" class={EVENT_LABEL_CLASS}>
+          Proběhlé
         </h2>
-        <ol class:list={[EVENT_GRID_CLASS, 'mt-8']}>
+        <ol class:list={[EVENT_MASONRY_CLASS, 'mt-8']}>
           {past.map((event) => (
             <EventPoster event={event} isPast />
           ))}
@@ -72,10 +68,4 @@ const { upcoming, past } = splitEventsByTime(await getCollection('event'))
       </section>
     )
   }
-  <div class="mt-14">
-    <EventLink href={FACEBOOK_PAGE_URL} target="_blank" rel="noopener"
-      >Další události na Facebooku <span class="sr-only">{NEW_WINDOW_NOTE}</span
-      ></EventLink
-    >
-  </div>
 </PrintSheet>

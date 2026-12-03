@@ -14,6 +14,7 @@ type Props = {
   revealSideSlugOnScroll?: boolean
   cutAtBottom?: boolean
   bare?: boolean
+  unmarked?: boolean
   wide?: boolean
   class?: HTMLAttributes<'section'>['class']
 }
@@ -68,6 +69,7 @@ const {
   revealSideSlugOnScroll = false,
   cutAtBottom = false,
   bare = false,
+  unmarked = false,
   wide = false,
   class: className,
 } = Astro.props
@@ -94,7 +96,7 @@ const {
     ]}
   >
     {
-      EDGE_CORNERS[edge].map((corner) => (
+      (unmarked ? [] : EDGE_CORNERS[edge]).map((corner) => (
         <span
           aria-hidden="true"
           class:list={[
