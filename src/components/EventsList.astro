@@ -25,7 +25,7 @@ const { upcoming, past } = splitEventsByTime(await getCollection('event'))
         <h2 id="events-upcoming" class={EVENT_LABEL_CLASS}>
           Nadcházející
         </h2>
-        <ol class:list={[EVENT_MASONRY_CLASS, 'mt-8']}>
+        <ol class={EVENT_MASONRY_CLASS}>
           {upcoming.map((event, index) => (
             <EventPoster event={event} isNext={index === 0} />
           ))}
@@ -60,7 +60,7 @@ const { upcoming, past } = splitEventsByTime(await getCollection('event'))
         <h2 id="events-past-heading" class={EVENT_LABEL_CLASS}>
           Proběhlé
         </h2>
-        <ol class:list={[EVENT_MASONRY_CLASS, 'mt-8']}>
+        <ol class={EVENT_MASONRY_CLASS}>
           {past.map((event) => (
             <EventPoster event={event} isPast />
           ))}
