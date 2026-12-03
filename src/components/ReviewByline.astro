@@ -2,11 +2,10 @@
 import type { CollectionEntry } from 'astro:content'
 
 type Props = {
-  review: CollectionEntry<'review'>
+  data: Extract<CollectionEntry<'review'>['data'], { type: 'text' }>
 }
 
-const { review } = Astro.props
-const { data } = review
+const { data } = Astro.props
 
 const formatDate = (date: Date) =>
   date.toLocaleDateString('cs-CZ', {

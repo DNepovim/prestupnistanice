@@ -2,7 +2,10 @@
 import type { CollectionEntry } from 'astro:content'
 import { isNonEmptyArray } from 'narrowland'
 
+import ArrowLink from '@/components/ArrowLink.astro'
 import ReviewByline from '@/components/ReviewByline.astro'
+import { NEW_WINDOW_NOTE } from '@/consts'
+import { tp } from '@/utils/tp'
 
 type Props = {
   reviews: CollectionEntry<'review'>[]
@@ -36,6 +39,36 @@ const toParagraphs = (body: string | undefined) =>
     <ul class="flex flex-col gap-11">
       {reviews.map((review) => {
         const { data } = review
+
+        if (data.type === 'link') {
+          return (
+            <li class="border-brand-first-500 relative border border-dashed px-8 pt-9 pb-6 max-sm:px-5">
+              <span class="font-alt text-brand-first-700 bg-paper-fixed absolute -top-[0.6rem] left-6 px-3 text-[0.75rem] leading-snug font-semibold tracking-[0.08em] uppercase">
+                {SOURCE_LABELS[data.source]}
+              </span>
+              <p class="font-alt text-brand-first-700 text-[0.75rem] leading-[1.4] font-semibold tracking-[0.06em] uppercase">
+                {tp(data.siteName)}
+              </p>
+              <h3 class="font-head mt-2 text-[1.4rem] leading-[1.2] font-bold">
+                {tp(data.title)}
+              </h3>
+              <p class="mt-3 text-[1rem] leading-[1.5]">{tp(data.description)}</p>
+              <p class="mt-5 mr-8">
+                <ArrowLink
+                  href={data.url}
+                  target="_blank"
+                  rel="noopener"
+                  tone="first"
+                  class="focus-visible:outline-brand-first-500 after:absolute after:inset-0 focus-visible:outline-2"
+                >
+                  {tp(`Číst recenzi na ${data.siteName}`)}
+                  <span class="sr-only">{NEW_WINDOW_NOTE}</span>
+                </ArrowLink>
+              </p>
+            </li>
+          )
+        }
+
         const paragraphs = toParagraphs(review.body)
         const isLong =
           paragraphs.length > 1 || (paragraphs[0]?.length ?? 0) > LONG_REVIEW_LENGTH
@@ -77,7 +110,7 @@ const toParagraphs = (body: string | undefined) =>
                 )}
               </div>
             )}
-            <ReviewByline review={review} />
+            <ReviewByline data={data} />
             {isLong && (
               <dialog
                 id={dialogId}
@@ -103,7 +136,7 @@ const toParagraphs = (body: string | undefined) =>
                       <p class="whitespace-pre-line">{p}</p>
                     ))}
                   </div>
-                  <ReviewByline review={review} />
+                  <ReviewByline data={data} />
                 </div>
               </dialog>
             )}

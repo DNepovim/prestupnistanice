@@ -93,17 +93,39 @@ const book = defineCollection({
       }),
 })
 
+const reviewBase = {
+  book: z.string(),
+  source: z.enum(['kosmas', 'databazeknih', 'press', 'web']),
+  date: z.date().optional(),
+}
+
+const textReview = z.object({
+  ...reviewBase,
+  type: z.literal('text'),
+  url: z.string().url().optional(),
+  reviewer: z.string(),
+  rating: z.number().min(1).max(5).optional(),
+  permission: z.enum(['consent', 'quote', 'own']),
+})
+
+const linkReview = z.object({
+  ...reviewBase,
+  type: z.literal('link'),
+  url: z.string().url(),
+  title: z.string(),
+  description: z.string(),
+  siteName: z.string(),
+})
+
 const review = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/reviews' }),
-  schema: z.object({
-    book: z.string(),
-    source: z.enum(['kosmas', 'databazeknih', 'press', 'web']),
-    url: z.string().url().optional(),
-    reviewer: z.string(),
-    date: z.date().optional(),
-    rating: z.number().min(1).max(5).optional(),
-    permission: z.enum(['consent', 'quote', 'own']),
-  }),
+  schema: z.preprocess(
+    (data) =>
+      typeof data === 'object' && data !== null && !('type' in data)
+        ? { ...data, type: 'text' }
+        : data,
+    z.discriminatedUnion('type', [textReview, linkReview]),
+  ),
 })
 
 const event = defineCollection({
