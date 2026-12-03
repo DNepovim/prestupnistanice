@@ -354,14 +354,16 @@ const sideSlug = [
                 <span class="block whitespace-nowrap">
                   {line}
                   {index === titleFit.lines.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      class:list={[
-                        NON_PRINTING_MARK,
-                        'absolute translate-x-[0.25em] text-[0.3em]',
-                      ]}
-                    >
-                      ↵
+                    <span class="relative">
+                      <span
+                        aria-hidden="true"
+                        class:list={[
+                          NON_PRINTING_MARK,
+                          'absolute top-1/2 mt-[0.44em] translate-x-[0.25em] -translate-y-1/2 text-[0.3em]',
+                        ]}
+                      >
+                        ↵
+                      </span>
                     </span>
                   )}
                 </span>
@@ -384,6 +386,17 @@ const sideSlug = [
                     </FloatingImage>
                   </>
                 ))}
+                <span class="relative">
+                  <span
+                    aria-hidden="true"
+                    class:list={[
+                      NON_PRINTING_MARK,
+                      'absolute top-1/2 mt-[0.08em] translate-x-[0.25em] -translate-y-1/2 text-[0.7em]',
+                    ]}
+                  >
+                    ↵
+                  </span>
+                </span>
               </div>
             )
           }
