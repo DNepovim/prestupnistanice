@@ -7,8 +7,8 @@ import { BANK_ACCOUNT, BILLING, FACEBOOK_PAGE_URL, NEW_WINDOW_NOTE } from '@/con
 import { routes } from '@/routes'
 import { tp } from '@/utils/tp'
 
-const EYEBROW =
-  'font-alt text-white mb-5 max-xl:mb-3 text-[0.75rem] leading-none tracking-[0.1em] uppercase'
+const HEADING =
+  'font-display mb-5 max-xl:mb-3 text-[1rem] leading-none font-extrabold text-transparent [-webkit-text-stroke:1px_var(--color-second-300)]'
 const LINK = 'focus-visible:outline-2 focus-visible:outline-brand-second-200'
 const CREDIT_LINK =
   'max-xl:tap-area text-white text-[1em]! focus-visible:outline-2 focus-visible:outline-brand-second-200'
@@ -82,7 +82,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
       >
         <div class="flex flex-col gap-10 max-xl:gap-7">
           <nav aria-label="Obsah webu">
-            <h2 class={EYEBROW}>Obsah</h2>
+            <h2 class={HEADING}>Obsah</h2>
             <menu class="flex flex-col gap-2 text-[1rem] leading-tight max-xl:gap-5">
               <li>
                 <ArrowLink tone="current" isUppercase={false} class={LINK} href="/knihy"
@@ -114,7 +114,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
           </nav>
 
           <nav aria-label="Podmínky">
-            <h2 class={EYEBROW}>Podmínky</h2>
+            <h2 class={HEADING}>Podmínky</h2>
             <menu class="flex flex-col gap-2 text-[1rem] leading-tight max-xl:gap-5">
               <li>
                 <ArrowLink
@@ -137,7 +137,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
         </div>
 
         <div>
-          <h2 class={EYEBROW}>Kontakty</h2>
+          <h2 class={HEADING}>Kontakty</h2>
           <p class="mb-3 flex items-center gap-3 text-[1rem] leading-tight max-xl:mb-5">
             <Icon name="ph:envelope-light" class="size-5 text-white" aria-hidden="true" />
             <ArrowLink
@@ -165,18 +165,23 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
             >
           </p>
 
-          <h2 class={`${EYEBROW} mt-10 max-xl:mt-7`}>Fakturační údaje</h2>
-          <address class="text-[1rem] leading-[1.6] text-white not-italic">
-            {BILLING.name}<br />
-            IČO {BILLING.ico}<br />
-            {BILLING.street}<br />
-            {BILLING.city}<br />
-            Účet <span class="whitespace-nowrap">{BANK_ACCOUNT}</span>
-          </address>
+          <h2 class={`${HEADING} mt-10 max-xl:mt-7`}>Fakturační údaje</h2>
+          <dl
+            class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[0.875rem] leading-[1.45] text-white tabular-nums"
+          >
+            <dt class="text-[0.75rem] leading-[1.9]">Jméno</dt>
+            <dd>{BILLING.name}</dd>
+            <dt class="text-[0.75rem] leading-[1.9]">IČO</dt>
+            <dd>{BILLING.ico}</dd>
+            <dt class="text-[0.75rem] leading-[1.9]">Sídlo</dt>
+            <dd>{BILLING.street}<br />{BILLING.city}</dd>
+            <dt class="text-[0.75rem] leading-[1.9]">Účet</dt>
+            <dd class="whitespace-nowrap">{BANK_ACCOUNT}</dd>
+          </dl>
         </div>
 
         <div class="min-md:col-span-2 min-lg:col-span-1">
-          <h2 class={EYEBROW}>Tiráž</h2>
+          <h2 class={HEADING}>Tiráž</h2>
           <p class="text-[0.8rem] leading-[1.6] text-white">
             Naše knihy jsou dostupné v distribuci <HeaderLink
               class={CREDIT_LINK}
