@@ -71,7 +71,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
     aria-label="Vybrané knihy"
   >
     <div
-      class="overflow-hidden"
+      class="overflow-hidden [&:not([data-initialized])]:invisible"
       style={`--scope-tint-alpha:${String(SOFT_TINT_ALPHA)}%`}
       data-carousel-viewport
       data-tint-scope
@@ -352,6 +352,14 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
   </section>
 </div>
 
+<noscript>
+  <style is:inline>
+    [data-carousel-viewport] {
+      visibility: visible !important;
+    }
+  </style>
+</noscript>
+
 <script>
   import EmblaCarousel from 'embla-carousel'
   import ClassNames from 'embla-carousel-class-names'
@@ -372,10 +380,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
     return Array.isArray(parsed) ? parsed.filter(isColorScale) : []
   }
 
-  function setupCarousel(root: HTMLElement) {
-    const viewport = root.querySelector<HTMLElement>('[data-carousel-viewport]')
-    if (!viewport || instances.has(viewport)) return
-
+  function initCarousel(root: HTMLElement, viewport: HTMLElement) {
     const carouselRegion = viewport.parentElement
     const colorScales = parseColorScales(root.dataset.colorScales ?? '[]')
     const synced = [...root.querySelectorAll<HTMLElement>('[data-carousel-sync]')]
@@ -483,6 +488,17 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
         }
       })
     })
+  }
+
+  function setupCarousel(root: HTMLElement) {
+    const viewport = root.querySelector<HTMLElement>('[data-carousel-viewport]')
+    if (!viewport || instances.has(viewport)) return
+
+    try {
+      initCarousel(root, viewport)
+    } finally {
+      viewport.setAttribute('data-initialized', '')
+    }
   }
 
   function teardownAll() {
