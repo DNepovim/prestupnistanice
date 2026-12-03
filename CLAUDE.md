@@ -109,7 +109,7 @@ round: 2
 ### Kolo 2 · uživatel · changes
 ```
 
-Frontmatter jsou jen řádky `klíč: hodnota` (bez uvozovek, prázdná hodnota = klíč vynech). Povinné `id`, `title`, `status`; volitelné `epic`, `blocked`, `branch`, `worktree`, `round`. Nový ticket: `id` = nejvyšší existující + 1, `status: queued`, uživatelova slova do `## Kontext`. `round` je číslo kola buildu: při `ready → building` se nastaví na 0, při každém `building → review` se zvýší o 1.
+Frontmatter jsou jen řádky `klíč: hodnota` (bez uvozovek, prázdná hodnota = klíč vynech). Povinné `id`, `title`, `status`; volitelné `epic`, `blocked`, `branch`, `worktree`, `round`, `size` (`size: small` = drobná úprava, viz „Drobné úpravy“; chybí = plný postup). Nový ticket: `id` = nejvyšší existující + 1, `status: queued`, uživatelova slova do `## Kontext`. `round` je číslo kola buildu: při `ready → building` se nastaví na 0, při každém `building → review` se zvýší o 1.
 
 ### Manažerská role hlavního chatu
 
@@ -137,9 +137,22 @@ Každý požadavek od uživatele, i drobný a napsaný mimochodem, zapiš hned j
 | `shipping` | `done`, `building` | `ticket-ship`; konflikt nebo selhání kontrol vrací do `building` |
 | `done` | nic | |
 
+`size: small` smí `queued → spec` (přeskakuje `shaping`) a k `accept` stačí blok `· kód · pass` pro aktuální `round`; zkrácený postup viz „Drobné úpravy“.
+
 Před každou změnou `status:` ověř, že přechod v tabulce je (nic se to nevynucuje automaticky, hlídáš to ty). `blocked: true` nastav, když práce stojí na rozhodnutí uživatele (důvod do `## Poznámka`); stav se tím nemění.
 
 Skilly: `ticket-shape` (queued → spec → ready), `ticket-build` (ready/building → review), `ticket-review` (review → accept/building, příprava schválení), `ticket-ship` (shipping → done), `ticket-standup` (přehled). Nejsou to skilly `commit` a `ship` projektu; ty slouží k ručnímu commitu a PR.
+
+### Drobné úpravy (zkrácený postup)
+
+Drobná úprava (barva nadpisu, text, odkaz) má menší režii, ale schvalování uživatelem zůstává. Příznak je `size: small` ve frontmatteru; chybí-li, platí plný postup. Drobná je úprava, jen když platí **všechno**: nejvýše 3 soubory a přibližně 30 řádků; jde o třídy, text, odkaz, hodnotu v konfiguraci nebo obsahu; žádná nová komponenta, prop, utilita, schéma obsahu, závislost, stránka, změna routování, dat ani chování (logiky); žádná změna přístupnosti nebo sémantiky (nadpisy, landmarky, popisky); žádný nový design (vzhled dají uživatelova slova, nevybírá se z variant). Drobnost určuje hlavní chat při zápisu ticketu; uživatel ji může kdykoli přebít na plný postup.
+
+- **Cyklus:** `queued → spec → ready → building → review → accept → shipping → done`, fáze `shaping` odpadá (`queued → spec`). Hlavní chat napíše `## Kontext` sám z uživatelových slov (krátký „Cíl“ a číslovaná akceptační kritéria, bez průzkumu agentem a bez návrhů designu). Vrácení ze `spec` s komentářem: zadání se opraví rovnou ve `spec` a předloží znovu.
+- **Schvalování:** zadání (stručně: věta a kritéria) i hotová práce se uživateli předkládají ke schválení jako jindy; za uživatele se neschvaluje.
+- **Review:** jen jeden agent `ticket-code-reviewer`, produktový reviewer odpadá, v `## Review` je jen blok `· kód`. Do jeho promptu přibude pokyn „ověř v diffu také každé akceptační kritérium zadání a nesplněné uveď jako blocker“ (agent sám se zadáním neřeší). Po `changes` se review neopakuje: builder opraví, hlavní chat zkontroluje diff a sám zapíše `### Kolo N · kód · pass` s poznámkou „zkontrolováno hlavním chatem v diffu“ (N = nový `round`); stav jde `building → review → accept`. Druhé review jen při větší změně, než bylo zamýšleno. Pravidlo „po třetím vráceném kole `blocked`“ (`ticket-review`, krok 4) platí dál.
+- **Build a ship:** beze změny (`ticket-builder`, `ticket-shipper`, worktree, základní větev, `check`, bez pushe), commit `fix` / `style` / `content` podle povahy.
+- **Eskalace:** zjistí-li builder nebo reviewer, že úprava kritéria drobnosti překračuje, hlavní chat smaže `size` a ticket vrátí do `shaping`, a řekne to uživateli. Přechody podle tabulky: ze `spec`, `ready` a `building` rovnou do `shaping`; z `review`, `accept` a `shipping` nejdřív do `building` a odtud do `shaping`.
+- Beze změny platí nové požadavky do backlogu, předávání do subagentů (základní větev, izolace kontextu) i `#<id>` v `description` agenta.
 
 ### Schvalování
 

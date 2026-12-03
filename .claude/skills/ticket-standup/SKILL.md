@@ -13,6 +13,7 @@ description: Vypíše všechny tickety z .claude/tickets, v jaké fázi jsou, na
    - **Připraveno**: `ready`, čeká na build.
    - **Todo**: `queued`, jen názvy.
    - **Hotovo**: počet a názvy v jednom řádku.
+   U ticketů se `size: small` připoj značku „(drobný)“.
 3. Na konec **Teď je potřeba**: nejvýš tři kroky v tomto pořadí:
    1. co čeká na uživatele (schválení, rozhodnutí u blokovaných),
    2. co jde posunout hned (`ready` → `ticket-build`, `review` → `ticket-review`, `shipping` → `ticket-ship`),

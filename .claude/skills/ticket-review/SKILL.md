@@ -1,12 +1,14 @@
 ---
 name: ticket-review
-description: Spustí dvě nezávislé review ticketu ve stavu review (produktové a kódové), zapíše výsledky do souboru ticketu a podle nich ticket postoupí k schválení, nebo ho vrátí builderovi. Při schvalování hotové práce zajistí náhled a dotaz na uživatele.
+description: Spustí dvě nezávislé review ticketu ve stavu review (produktové a kódové; u `size: small` jen kódové), zapíše výsledky do souboru ticketu a podle nich ticket postoupí k schválení, nebo ho vrátí builderovi. Při schvalování hotové práce zajistí náhled a dotaz na uživatele.
 argument-hint: "<id ticketu>"
 ---
 
 # Ticket review
 
 Review sám neděláš, spouštíš oba reviewery na pozadí a mezitím zůstaň k dispozici uživateli. Povolené přechody jsou v tabulce v `CLAUDE.md`.
+
+**U `size: small`** (`CLAUDE.md`, „Drobné úpravy“) spusť v kroku 2 jen `ticket-code-reviewer`, do jeho promptu přidej pokyn „ověř v diffu také každé akceptační kritérium zadání a nesplněné uveď jako blocker“ (agent beze změny), do `## Review` zapiš jen blok `· kód` a k `accept` stačí jeho `pass`. Review se po `changes` neopakuje: opravu zkontroluj sám v diffu a zapiš `### Kolo N · kód · pass` s poznámkou „zkontrolováno hlavním chatem v diffu“ (druhé review jen při větší změně, než bylo zamýšleno); pravidlo o třetím vráceném kole (krok 4) platí dál. Schválení hotové práce (krok 5) zůstává. Eskalace viz „Drobné úpravy“ v `CLAUDE.md`.
 
 1. Přečti `.claude/tickets/<id>.md`. Ticket musí být ve stavu `review`; `round:` je číslo aktuálního kola N.
 2. V jedné zprávě spusť dva subagenty, každého s `description` začínajícím `#<id> `:

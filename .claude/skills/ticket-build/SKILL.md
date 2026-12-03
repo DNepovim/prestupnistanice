@@ -10,6 +10,8 @@ Ticket `.claude/tickets/<id>.md` musí být `ready` (první build) nebo `buildin
 
 Sám nepíšeš ani needituješ kód a obsah, to dělá builder. Spouštěj ho na pozadí a mezitím zůstaň k dispozici uživateli.
 
+U `size: small` postup beze změny; builder dostane stejné zadání a pokyny (jen commit `fix` / `style` / `content`). Eskalace viz „Drobné úpravy“ v `CLAUDE.md`.
+
 1. Přečti soubor ticketu (Read). Je-li `ready`, změň `status:` na `building` a nastav `round: 0`.
 2. Spusť subagenta `ticket-builder` s `description` začínajícím `#<id> ` (např. `#5 Build: Přidat do košíku`). Do promptu dej **jen**:
    - id, název a zadání ticketu doslova (sekce `## Kontext`),
