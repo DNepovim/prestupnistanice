@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="168.366688 0.012958 86.17844 22.525981" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#000">
+        <rect x="168.367" y="0.1" width="86.178" height="1.4"/>
+        <rect x="168.367" y="2.5" width="86.178" height="1.4"/>
+        <rect x="168.367" y="16.3" width="86.178" height="1.4"/>
+        <rect x="169.867" y="3.9" width="1.4" height="12.4"/>
+        <rect x="251.645" y="3.9" width="1.4" height="12.4"/>
+        <rect x="176.767" y="3.9" width="1.4" height="12.4"/>
+        <path fill-rule="evenodd" d="M171.717 6.1h4.4v5.8h-4.4zM173.117 7.5h1.6v3h-1.6z"/>
+        <path fill-rule="evenodd" d="M179.167 6.1h37.4v5.8h-37.4zM180.567 7.5h1.6v3h-1.6zM183.567 7.5h1.6v3h-1.6zM186.567 7.5h1.6v3h-1.6zM189.567 7.5h1.6v3h-1.6zM192.567 7.5h1.6v3h-1.6zM195.567 7.5h1.6v3h-1.6zM198.567 7.5h1.6v3h-1.6zM201.567 7.5h1.6v3h-1.6zM204.567 7.5h1.6v3h-1.6zM207.567 7.5h1.6v3h-1.6zM210.567 7.5h1.6v3h-1.6zM213.567 7.5h1.6v3h-1.6z"/>
+        <rect x="221.467" y="2.5" width="1.4" height="13.8"/>
+        <rect x="227.667" y="2.5" width="1.4" height="13.8"/>
+        <rect x="233.867" y="2.5" width="1.4" height="13.8"/>
+        <path fill-rule="evenodd" d="M223.067 6.1h4.4v5.8h-4.4zM224.467 7.5h1.6v3h-1.6z"/>
+        <path fill-rule="evenodd" d="M229.267 6.1h4.4v5.8h-4.4zM230.667 7.5h1.6v3h-1.6z"/>
+        <circle cx="176.367" cy="20.1" r="2.4"/>
+        <circle cx="182.367" cy="20.1" r="2.4"/>
+        <circle cx="188.367" cy="20.1" r="2.4"/>
+        <circle cx="246.545" cy="20.1" r="2.4"/>
+        <circle cx="240.545" cy="20.1" r="2.4"/>
+        <circle cx="234.545" cy="20.1" r="2.4"/>
+    </g>
+</svg>

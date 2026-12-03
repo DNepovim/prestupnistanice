@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 593.877 23" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <g id="wagon-1" fill="#000">
+        <rect x="0" y="3.378" width="56.384" height="1.4"/>
+        <rect x="0" y="16.3" width="56.384" height="1.4"/>
+        <rect x="3" y="4.778" width="1.4" height="11.522"/>
+        <rect x="51.984" y="4.778" width="1.4" height="11.522"/>
+        <path d="M3.179 5.745L13.679 17.467L14.721 16.533L4.221 4.811z"/>
+        <path d="M52.162 4.811L41.662 16.533L42.705 17.467L53.205 5.745z"/>
+        <rect x="13.242" y="4.778" width="1.4" height="4"/>
+        <rect x="22.742" y="4.778" width="1.4" height="4"/>
+        <rect x="32.242" y="4.778" width="1.4" height="4"/>
+        <rect x="41.742" y="4.778" width="1.4" height="4"/>
+        <path d="M14.692 16.3A4.5 4.5 0 0 1 23.692 16.3zM23.692 16.3A4.5 4.5 0 0 1 32.692 16.3zM32.692 16.3A4.5 4.5 0 0 1 41.692 16.3z"/>
+        <circle cx="8" cy="20.1" r="2.4"/>
+        <circle cx="14" cy="20.1" r="2.4"/>
+        <circle cx="48.384" cy="20.1" r="2.4"/>
+        <circle cx="42.384" cy="20.1" r="2.4"/>
+        </g>
+        <g id="wagon-3" fill="#000">
+        <rect x="112.925" y="1.08" width="55.204" height="1.4"/>
+        <rect x="112.925" y="16.3" width="55.204" height="1.4"/>
+        <rect x="115.325" y="2.48" width="1.4" height="13.82"/>
+        <rect x="164.329" y="2.48" width="1.4" height="13.82"/>
+        <rect x="132.727" y="5.28" width="15.6" height="1.4"/>
+        <rect x="132.727" y="5.28" width="1.4" height="11.02"/>
+        <rect x="139.827" y="5.28" width="1.4" height="11.02"/>
+        <rect x="146.927" y="5.28" width="1.4" height="11.02"/>
+        <path fill-rule="evenodd" d="M121.327 5.08h4.4v5.8h-4.4zM122.727 6.48h1.6v3h-1.6z"/>
+        <path fill-rule="evenodd" d="M155.327 5.08h4.4v5.8h-4.4zM156.727 6.48h1.6v3h-1.6z"/>
+        <circle cx="120.925" cy="20.1" r="2.4"/>
+        <circle cx="126.925" cy="20.1" r="2.4"/>
+        <circle cx="160.129" cy="20.1" r="2.4"/>
+        <circle cx="154.129" cy="20.1" r="2.4"/>
+        </g>
+        <g id="wagon-4" fill="#000">
+        <rect x="168.367" y="0.1" width="86.178" height="1.4"/>
+        <rect x="168.367" y="2.5" width="86.178" height="1.4"/>
+        <rect x="168.367" y="16.3" width="86.178" height="1.4"/>
+        <rect x="169.867" y="3.9" width="1.4" height="12.4"/>
+        <rect x="251.645" y="3.9" width="1.4" height="12.4"/>
+        <rect x="176.767" y="3.9" width="1.4" height="12.4"/>
+        <path fill-rule="evenodd" d="M171.717 6.1h4.4v5.8h-4.4zM173.117 7.5h1.6v3h-1.6z"/>
+        <path fill-rule="evenodd" d="M179.167 6.1h37.4v5.8h-37.4zM180.567 7.5h1.6v3h-1.6zM183.567 7.5h1.6v3h-1.6zM186.567 7.5h1.6v3h-1.6zM189.567 7.5h1.6v3h-1.6zM192.567 7.5h1.6v3h-1.6zM195.567 7.5h1.6v3h-1.6zM198.567 7.5h1.6v3h-1.6zM201.567 7.5h1.6v3h-1.6zM204.567 7.5h1.6v3h-1.6zM207.567 7.5h1.6v3h-1.6zM210.567 7.5h1.6v3h-1.6zM213.567 7.5h1.6v3h-1.6z"/>
+        <rect x="221.467" y="2.5" width="1.4" height="13.8"/>
+        <rect x="227.667" y="2.5" width="1.4" height="13.8"/>
+        <rect x="233.867" y="2.5" width="1.4" height="13.8"/>
+        <path fill-rule="evenodd" d="M223.067 6.1h4.4v5.8h-4.4zM224.467 7.5h1.6v3h-1.6z"/>
+        <path fill-rule="evenodd" d="M229.267 6.1h4.4v5.8h-4.4zM230.667 7.5h1.6v3h-1.6z"/>
+        <circle cx="176.367" cy="20.1" r="2.4"/>
+        <circle cx="182.367" cy="20.1" r="2.4"/>
+        <circle cx="188.367" cy="20.1" r="2.4"/>
+        <circle cx="246.545" cy="20.1" r="2.4"/>
+        <circle cx="240.545" cy="20.1" r="2.4"/>
+        <circle cx="234.545" cy="20.1" r="2.4"/>
+        </g>
+        <g id="wagon-7" fill="#000">
+        <rect x="368.792" y="16.3" width="43.615" height="1.4"/>
+        <path fill-rule="evenodd" d="M375.792 7.701H405.408A4.3 4.3 0 0 1 405.408 16.3H375.792A4.3 4.3 0 0 1 375.792 7.701zM372.892 11.3h35.415v1.4h-35.415z"/>
+        <path d="M377.8 8.301V6.501A2.8 2.8 0 0 1 383.4 6.501V8.301zM387.8 8.301V6.501A2.8 2.8 0 0 1 393.4 6.501V8.301zM397.8 8.301V6.501A2.8 2.8 0 0 1 403.4 6.501V8.301z"/>
+        <circle cx="376.792" cy="20.1" r="2.4"/>
+        <circle cx="382.792" cy="20.1" r="2.4"/>
+        <circle cx="404.407" cy="20.1" r="2.4"/>
+        <circle cx="398.407" cy="20.1" r="2.4"/>
+        </g>
+        <g id="locomotive" fill="#000">
+        <rect x="524.8" y="16.3" width="71.521" height="1.4"/>
+        <rect x="526" y="2.2" width="1.4" height="14.1"/>
+        <rect x="526" y="2.2" width="56.4" height="1.4"/>
+        <rect x="526" y="11.9" width="68.321" height="1.4"/>
+        <rect x="530.8" y="0.8" width="4.4" height="1.4"/>
+        <rect x="539.6" y="0.8" width="4.4" height="1.4"/>
+        <rect x="548.4" y="0.8" width="4.4" height="1.4"/>
+        <rect x="557.2" y="0.8" width="4.4" height="1.4"/>
+        <rect x="566" y="0.8" width="4.4" height="1.4"/>
+        <path fill-rule="evenodd" d="M530.8 4.2h4.4v5.8h-4.4zM532.2 5.6h1.6v3h-1.6z"/>
+        <path fill-rule="evenodd" d="M539.6 4.2h4.4v5.8h-4.4zM541 5.6h1.6v3h-1.6z"/>
+        <path fill-rule="evenodd" d="M548.4 4.2h4.4v5.8h-4.4zM549.8 5.6h1.6v3h-1.6z"/>
+        <path fill-rule="evenodd" d="M557.2 4.2h4.4v5.8h-4.4zM558.6 5.6h1.6v3h-1.6z"/>
+        <path fill-rule="evenodd" d="M566 4.2h4.4v5.8h-4.4zM567.4 5.6h1.6v3h-1.6z"/>
+        <rect x="578.4" y="0" width="4" height="3.6"/>
+        <rect x="578.4" y="2.2" width="1.4" height="9.7"/>
+        <path d="M581.771 3.453L589.771 9.653L590.628 8.547L582.628 2.347z"/>
+        <rect x="589.8" y="8.4" width="4.521" height="1.4"/>
+        <rect x="592.92" y="8.4" width="1.4" height="7.9"/>
+        <path fill-rule="evenodd" d="M579.8 4.2h4.4v5.8h-4.4zM581.2 5.6h1.6v3h-1.6z"/>
+        <circle cx="529.3" cy="20.1" r="2.4"/>
+        <circle cx="535.3" cy="20.1" r="2.4"/>
+        <circle cx="541.3" cy="20.1" r="2.4"/>
+        <circle cx="547.3" cy="20.1" r="2.4"/>
+        <circle cx="591.82" cy="20.1" r="2.4"/>
+        <circle cx="585.82" cy="20.1" r="2.4"/>
+        <circle cx="579.82" cy="20.1" r="2.4"/>
+        <circle cx="573.82" cy="20.1" r="2.4"/>
+        </g>
+    </defs>
+    <use href="#wagon-1" x="0"/>
+    <use href="#wagon-1" x="56.383582"/>
+    <use href="#wagon-3" x="-0.15788"/>
+    <use href="#wagon-4" x="-0.157917"/>
+    <use href="#wagon-1" x="254.38721"/>
+    <use href="#wagon-1" x="310.770792"/>
+    <use href="#wagon-7" x="-1.638056"/>
+    <use href="#wagon-1" x="410.769256"/>
+    <use href="#wagon-3" x="354.227794"/>
+    <use href="#locomotive" x="-2.44305"/>
+</svg>

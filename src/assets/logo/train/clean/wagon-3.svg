@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="112.925045 1.030331 55.203614 21.947621" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#000">
+        <rect x="112.925" y="1.08" width="55.204" height="1.4"/>
+        <rect x="112.925" y="16.3" width="55.204" height="1.4"/>
+        <rect x="115.325" y="2.48" width="1.4" height="13.82"/>
+        <rect x="164.329" y="2.48" width="1.4" height="13.82"/>
+        <rect x="132.727" y="5.28" width="15.6" height="1.4"/>
+        <rect x="132.727" y="5.28" width="1.4" height="11.02"/>
+        <rect x="139.827" y="5.28" width="1.4" height="11.02"/>
+        <rect x="146.927" y="5.28" width="1.4" height="11.02"/>
+        <path fill-rule="evenodd" d="M121.327 5.08h4.4v5.8h-4.4zM122.727 6.48h1.6v3h-1.6z"/>
+        <path fill-rule="evenodd" d="M155.327 5.08h4.4v5.8h-4.4zM156.727 6.48h1.6v3h-1.6z"/>
+        <circle cx="120.925" cy="20.1" r="2.4"/>
+        <circle cx="126.925" cy="20.1" r="2.4"/>
+        <circle cx="160.129" cy="20.1" r="2.4"/>
+        <circle cx="154.129" cy="20.1" r="2.4"/>
+    </g>
+</svg>
