@@ -1,4 +1,5 @@
 ---
+import HeaderBrand from '@/components/HeaderBrand.astro'
 import MobileMenu from '@/components/MobileMenu.svelte'
 import SearchButton from '@/components/SearchButton.svelte'
 import { routes } from '@/routes'
@@ -36,11 +37,7 @@ const navigations = [
   <div
     class="header-content mx-auto flex w-[calc(var(--slide-size)-var(--slide-spacing))] items-center justify-between gap-4 py-1"
   >
-    <p
-      class="font-liga font-head m-0 whitespace-nowrap text-inherit max-md:text-[4.3vw] min-md:text-3xl"
-    >
-      <a class="max-xl:tap-area relative no-underline" href="/">Přestupní stanice</a>
-    </p>
+    <HeaderBrand />
     <div class="flex items-center gap-3 min-md:gap-4">
       <nav aria-label="Hlavní navigace" class="flex items-center gap-4 max-lg:hidden">
         {

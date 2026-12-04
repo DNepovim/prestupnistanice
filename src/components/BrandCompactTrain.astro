@@ -1,0 +1,13 @@
+---
+import TrainPart from '@/components/TrainPart.astro'
+---
+
+<a
+  class="font-head font-liga inline-flex items-baseline gap-[.3em] leading-none whitespace-nowrap no-underline max-md:text-[4.3vw] min-md:text-3xl"
+  href="/"
+  aria-label="Přestupní stanice, úvodní stránka"
+>
+  <TrainPart part="locomotive" class="h-auto w-[2.4em]" />
+  <span aria-hidden="true">přestupní stanice</span>
+  <TrainPart part="wagon" class="h-auto w-[3em]" />
+</a>

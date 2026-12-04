@@ -1,0 +1,29 @@
+---
+import TrainPart from '@/components/TrainPart.astro'
+---
+
+<a
+  class="relative block pb-[1.05em] text-base no-underline max-md:pb-[.8em] max-md:text-[4vw]"
+  href="/"
+  aria-label="Přestupní stanice, nakladatelství, úvodní stránka"
+>
+  <span
+    aria-hidden="true"
+    class="flex items-end gap-[.7em] whitespace-nowrap max-md:gap-[.45em]"
+  >
+    <span
+      class="font-head font-liga text-[2.2em] leading-none font-bold max-md:text-[1.55em]"
+    >
+      Přestupní stanice
+    </span>
+    <span
+      class="font-alt mb-[.5em] border-l border-current pl-[.95em] text-[.58em] leading-[1.2] font-semibold tracking-[.14em] uppercase max-md:mb-[.43em] max-md:pl-[.87em] max-md:text-[.46em] max-md:tracking-[.1em]"
+    >
+      nakladatelství
+    </span>
+  </span>
+  <TrainPart
+    part="train"
+    class="absolute right-0 bottom-0 aspect-[632.643/23] h-[.9em] w-auto max-w-none [mask-image:linear-gradient(90deg,transparent_0,#000_55%)] max-md:h-[.62em]"
+  />
+</a>

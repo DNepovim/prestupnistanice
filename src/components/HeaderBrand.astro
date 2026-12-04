@@ -1,0 +1,23 @@
+---
+import BrandColophon from '@/components/BrandColophon.astro'
+import BrandCompactTrain from '@/components/BrandCompactTrain.astro'
+import BrandVanishingTrain from '@/components/BrandVanishingTrain.astro'
+
+const brand = import.meta.env.DEV ? Astro.url.searchParams.get('brand') : null
+---
+
+{
+  brand === '5' || brand === '9' || brand === '11' ? (
+    <p class="m-0 text-inherit">
+      {brand === '5' && <BrandColophon />}
+      {brand === '9' && <BrandVanishingTrain />}
+      {brand === '11' && <BrandCompactTrain />}
+    </p>
+  ) : (
+    <p class="font-liga font-head m-0 whitespace-nowrap text-inherit max-md:text-[4.3vw] min-md:text-3xl">
+      <a class="max-xl:tap-area relative no-underline" href="/">
+        Přestupní stanice
+      </a>
+    </p>
+  )
+}

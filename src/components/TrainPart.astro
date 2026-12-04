@@ -1,0 +1,29 @@
+---
+import locomotive from '@/assets/logo/train/clean/locomotive.svg?raw'
+import train from '@/assets/logo/train/clean/logo-train-assembled-clean.svg?raw'
+import wagon from '@/assets/logo/train/clean/wagon-4.svg?raw'
+
+const parts = { locomotive, train, wagon }
+
+type Props = {
+  part: keyof typeof parts
+  class?: string
+}
+
+const { part, class: className } = Astro.props
+
+const source = parts[part]
+const viewBox = /viewBox="([^"]+)"/.exec(source)?.[1]
+const content = source
+  .replace(/^[\s\S]*?<svg[^>]*>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .replaceAll('#000', 'currentColor')
+---
+
+<svg
+  class:list={['block overflow-visible', className]}
+  viewBox={viewBox}
+  aria-hidden="true"
+  focusable="false"
+  set:html={content}
+/>

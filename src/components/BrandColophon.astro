@@ -1,0 +1,46 @@
+---
+import TrainPart from '@/components/TrainPart.astro'
+
+const cropMarks = [
+  'top-[calc(-.55em-1px)] left-[calc(-.55em-1px)]',
+  'top-[calc(-.55em-1px)] right-[calc(-.55em-1px)] -scale-x-100',
+  'bottom-[calc(-.55em-1px)] left-[calc(-.55em-1px)] -scale-y-100',
+  'bottom-[calc(-.55em-1px)] right-[calc(-.55em-1px)] -scale-100',
+]
+---
+
+<a
+  class="relative m-[.15em] grid flex-none grid-cols-[auto_1fr] border border-current text-base no-underline max-md:text-[4vw]"
+  href="/"
+  aria-label="Přestupní stanice, nakladatelství, úvodní stránka"
+>
+  {
+    cropMarks.map((position) => (
+      <span
+        aria-hidden="true"
+        class:list={[
+          'pointer-events-none absolute size-[.55em] before:absolute before:bottom-0 before:left-0 before:w-[.3em] before:border-t before:border-current after:absolute after:top-0 after:right-0 after:h-[.3em] after:border-l after:border-current',
+          position,
+        ]}
+      />
+    ))
+  }
+  <span
+    aria-hidden="true"
+    class="grid place-items-center border-r border-current px-[.65em] max-md:px-[.45em]"
+  >
+    <TrainPart part="locomotive" class="h-auto w-[2.9em] max-md:w-[2.2em]" />
+  </span>
+  <span class="grid">
+    <span
+      class="font-head font-liga px-[.41em] pt-[.12em] pb-[.09em] text-[1.7em] leading-[1.1] whitespace-nowrap max-md:px-[.38em] max-md:pt-[.115em] max-md:pb-[.075em] max-md:text-[1.3em]"
+    >
+      Přestupní stanice
+    </span>
+    <span
+      class="font-alt border-t border-current px-[1.2em] py-[.35em] text-[.58em] leading-[1.2] font-medium tracking-[.3em] whitespace-nowrap uppercase [text-align-last:justify] max-md:px-[.9em] max-md:py-[.27em] max-md:text-[.56em] max-md:tracking-[.22em]"
+    >
+      nakladatelství
+    </span>
+  </span>
+</a>
