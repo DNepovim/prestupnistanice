@@ -8,18 +8,12 @@ const parts = { locomotive, train, wagon }
 type Props = {
   part: keyof typeof parts
   class?: string
-  skipStart?: number
 }
 
-const { part, class: className, skipStart = 0 } = Astro.props
+const { part, class: className } = Astro.props
 
 const source = parts[part]
-const [x = 0, y = 0, width = 0, height = 0] = (
-  /viewBox="([^"]+)"/.exec(source)?.[1] ?? ''
-)
-  .split(' ')
-  .map(Number)
-const viewBox = [x + skipStart, y, width - skipStart, height].join(' ')
+const viewBox = /viewBox="([^"]+)"/.exec(source)?.[1]
 const content = source
   .replace(/^[\s\S]*?<svg[^>]*>/, '')
   .replace(/<\/svg>\s*$/, '')
@@ -27,11 +21,7 @@ const content = source
 ---
 
 <svg
-  class:list={[
-    'block',
-    skipStart > 0 ? 'overflow-hidden' : 'overflow-visible',
-    className,
-  ]}
+  class:list={['block overflow-visible', className]}
   viewBox={viewBox}
   aria-hidden="true"
   focusable="false"
