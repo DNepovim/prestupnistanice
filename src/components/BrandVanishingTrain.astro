@@ -3,6 +3,8 @@ import TrainPart from '@/components/TrainPart.astro'
 ---
 
 <a
+  data-brand-link
+  transition:persist="brand"
   class="block text-base no-underline max-md:text-[4vw]"
   href="/"
   aria-label="Přestupní stanice, nakladatelství, úvodní stránka"
@@ -71,3 +73,51 @@ import TrainPart from '@/components/TrainPart.astro'
     }
   }
 </style>
+
+<script>
+  import { navigate } from 'astro:transitions/client'
+
+  const DRIVE_OUT_MS = 450
+  const DRIVE_IN_MS = 750
+
+  const currentTrain = () => document.querySelector('.brand-train')
+
+  const drive = (
+    element: Element,
+    from: string,
+    to: string,
+    duration: number,
+    easing: string,
+  ) =>
+    element.animate(
+      [
+        { transform: from, opacity: from === 'translateX(0)' ? 1 : 0 },
+        { transform: to, opacity: to === 'translateX(0)' ? 1 : 0 },
+      ],
+      { duration, easing, fill: 'both' },
+    ).finished
+
+  const hasModifier = (event: MouseEvent) =>
+    event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (!(event.target instanceof Element) || hasModifier(event)) return
+      if (!event.target.closest('a[data-brand-link]')) return
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      const train = currentTrain()
+      if (!train) return
+      event.preventDefault()
+      void drive(train, 'translateX(0)', 'translateX(120%)', DRIVE_OUT_MS, 'ease-in')
+        .then(() => navigate('/'))
+        .then(() => {
+          const arrived = currentTrain()
+          return arrived
+            ? drive(arrived, 'translateX(-30%)', 'translateX(0)', DRIVE_IN_MS, 'ease-out')
+            : undefined
+        })
+    },
+    true,
+  )
+</script>
