@@ -16,11 +16,13 @@ import TrainPart from '@/components/TrainPart.astro'
     >
       nakladatelství
     </span>
-    <span
-      class="font-head font-liga text-[2.2em] leading-none font-bold max-md:text-[1.55em]"
-    >
+    <span class="font-head font-liga text-[2.2em] leading-none max-md:text-[1.55em]">
       Přestupní stanice
     </span>
   </span>
-  <TrainPart part="train" class="mt-[.3em] block h-auto w-0 min-w-full" />
+  <TrainPart
+    part="train"
+    skipStart={61.184}
+    class="mt-[.3em] block h-auto w-0 min-w-full"
+  />
 </a>
