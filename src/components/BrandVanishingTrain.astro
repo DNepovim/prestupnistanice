@@ -9,19 +9,18 @@ import TrainPart from '@/components/TrainPart.astro'
 >
   <span
     aria-hidden="true"
-    class="flex flex-col items-start gap-[.15em] whitespace-nowrap"
+    class="font-head font-liga relative z-10 block text-[2.2em] leading-none whitespace-nowrap [text-shadow:0_0_1px_var(--color-paper),0_0_2px_var(--color-paper),0_0_3px_var(--color-paper),0_0_4px_var(--color-paper),0_0_5px_var(--color-paper)] max-md:text-[1.55em]"
   >
-    <span
-      class="font-alt text-[.58em] leading-none font-semibold tracking-[.14em] uppercase max-md:text-[.46em] max-md:tracking-[.1em]"
-    >
-      nakladatelství
-    </span>
-    <span class="font-head font-liga text-[2.2em] leading-none max-md:text-[1.55em]">
-      Přestupní stanice
-    </span>
+    Př<span class="relative inline-block">
+      <span
+        class="font-alt absolute inset-x-0 top-[.12em] text-center text-[.24em] leading-none font-semibold tracking-[.07em] uppercase"
+      >
+        nakladatelství
+      </span>estupn</span
+    >í stanice
   </span>
   <TrainPart
     part="train"
-    class="mt-[.3em] block h-auto w-0 min-w-full [mask-image:linear-gradient(90deg,transparent_0,#000_55%)]"
+    class="-mt-[.28em] block h-auto w-0 min-w-full -translate-x-[5.75%] [mask-image:linear-gradient(90deg,transparent_0,#000_55%)]"
   />
 </a>
