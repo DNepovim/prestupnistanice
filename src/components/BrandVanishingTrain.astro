@@ -9,11 +9,11 @@ import TrainPart from '@/components/TrainPart.astro'
 >
   <span
     aria-hidden="true"
-    class="font-head font-liga relative z-10 block text-[2.2em] leading-none whitespace-nowrap [-webkit-text-stroke:2.5px_var(--color-paper)] [paint-order:stroke_fill] max-md:text-[1.55em]"
+    class="brand-name font-head font-liga relative z-10 block text-[2.2em] leading-none whitespace-nowrap [-webkit-text-stroke:2.5px_var(--color-paper)] [paint-order:stroke_fill] max-md:text-[1.55em]"
   >
     Př<span class="relative inline-block">
       <span
-        class="font-alt absolute inset-x-0 top-[.12em] text-center text-[.24em] leading-none font-semibold tracking-[.07em] uppercase"
+        class="brand-label font-alt absolute inset-x-0 top-[.12em] text-center text-[.24em] leading-none font-semibold tracking-[.07em] uppercase"
       >
         nakladatelství
       </span>estupn</span
@@ -21,6 +21,53 @@ import TrainPart from '@/components/TrainPart.astro'
   </span>
   <TrainPart
     part="train"
-    class="-mt-[.28em] block h-auto w-0 min-w-[calc(100%+10px)] translate-y-[2px] [mask-image:linear-gradient(90deg,transparent_0,#000_55%)]"
+    class="brand-train -mt-[.28em] block h-auto w-0 min-w-[calc(100%+10px)] translate-y-[2px] [mask-image:linear-gradient(90deg,transparent_0,#000_55%)]"
   />
 </a>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes brand-name-in {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes brand-label-in {
+      from {
+        opacity: 0;
+        transform: translateY(-0.7em);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes brand-train-in {
+      from {
+        opacity: 0;
+        transform: translateX(-30%);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .brand-name {
+      animation: brand-name-in 0.5s ease-out both;
+    }
+
+    .brand-label {
+      animation: brand-label-in 0.6s ease-out 0.35s both;
+    }
+
+    .brand-train {
+      animation: brand-train-in 0.9s ease-out 0.35s both;
+    }
+  }
+</style>
