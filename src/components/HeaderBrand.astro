@@ -3,7 +3,7 @@ import BrandColophon from '@/components/BrandColophon.astro'
 import BrandCompactTrain from '@/components/BrandCompactTrain.astro'
 import BrandVanishingTrain from '@/components/BrandVanishingTrain.astro'
 
-const brand = import.meta.env.DEV ? Astro.url.searchParams.get('brand') : null
+const brand = import.meta.env.DEV ? (import.meta.env.PUBLIC_BRAND as string | undefined) : undefined
 ---
 
 {
