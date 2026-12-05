@@ -2,6 +2,7 @@
 import { Icon } from 'astro-icon/components'
 
 import ArrowLink from '@/components/ArrowLink.astro'
+import Brand from '@/components/Brand.astro'
 import HeaderLink from '@/components/HeaderLink.astro'
 import { BANK_ACCOUNT, BILLING, FACEBOOK_PAGE_URL, NEW_WINDOW_NOTE } from '@/consts'
 import { routes } from '@/routes'
@@ -215,6 +216,9 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
               class:list={[CREDIT_LINK, 'whitespace-nowrap']}
               href={routes.authors.detail('dominik-blaha')}>Dominik Bláha</HeaderLink
             >.
+          </p>
+          <p class="mt-8 [--header-bg:var(--color-brand-first-700)] max-xl:mt-6">
+            <Brand placement="footer" />
           </p>
         </div>
       </div>

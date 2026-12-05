@@ -1,5 +1,5 @@
 ---
-import HeaderBrand from '@/components/HeaderBrand.astro'
+import Brand from '@/components/Brand.astro'
 import MobileMenu from '@/components/MobileMenu.svelte'
 import SearchButton from '@/components/SearchButton.svelte'
 import { routes } from '@/routes'
@@ -37,7 +37,9 @@ const navigations = [
   <div
     class="header-content mx-auto flex w-[calc(var(--slide-size)-var(--slide-spacing))] items-center justify-between gap-4 py-1"
   >
-    <HeaderBrand />
+    <p class="m-0 text-inherit">
+      <Brand />
+    </p>
     <div class="flex items-center gap-3 min-md:gap-4">
       <nav aria-label="Hlavní navigace" class="flex items-center gap-4 max-lg:hidden">
         {
