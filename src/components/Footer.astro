@@ -335,18 +335,6 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
       visibility: hidden;
     }
   }
-
-  html[data-footer-static] [data-footer] {
-    position: relative;
-    inset: auto;
-    z-index: auto;
-    opacity: 1;
-    translate: none;
-  }
-
-  html[data-footer-static] [data-footer-spacer] {
-    display: none;
-  }
 </style>
 
 <noscript>
@@ -367,12 +355,14 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
 
 <script>
   const FOCUSABLE_FOOTER_SELECTOR = '[data-footer]'
-  const MAX_PARALLAX_RATIO = 1.4
 
   const getElements = () => ({
     footer: document.querySelector<HTMLElement>('[data-footer]'),
     spacer: document.querySelector<HTMLElement>('[data-footer-spacer]'),
   })
+
+  const getOverflow = (content: HTMLElement) =>
+    Math.max(0, content.offsetHeight - window.innerHeight)
 
   const update = () => {
     const { footer, spacer } = getElements()
@@ -380,29 +370,29 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
     if (!footer || !spacer || !content) {
       return
     }
-    const root = document.documentElement
-    const height = content.offsetHeight
-    const isFixed = height <= window.innerHeight * MAX_PARALLAX_RATIO
-    root.toggleAttribute('data-footer-static', !isFixed)
-    const remaining = root.scrollHeight - window.innerHeight - window.scrollY
-    const progress = Math.min(1, Math.max(0, 1 - remaining / window.innerHeight))
-    footer.style.opacity = isFixed ? String(progress) : ''
-    const overflow = Math.max(0, height - window.innerHeight)
-    footer.style.setProperty('--footer-shift', `${String(overflow * (1 - progress))}px`)
-    const headerBottom =
-      document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0
-    const staticProgress = footer.getBoundingClientRect().top <= headerBottom ? 1 : 0
-    root.style.setProperty(
-      '--footer-progress',
-      String(isFixed ? progress : staticProgress),
+    const overflow = getOverflow(content)
+    spacer.style.height = `calc(100svh + ${String(overflow)}px)`
+    const remaining =
+      document.documentElement.scrollHeight - window.innerHeight - window.scrollY
+    const uncovered = Math.min(
+      spacer.offsetHeight,
+      Math.max(0, spacer.offsetHeight - remaining),
     )
-    footer.inert = isFixed && progress === 0
+    const progress = Math.min(1, uncovered / window.innerHeight)
+    footer.style.opacity = String(progress)
+    footer.style.setProperty(
+      '--footer-shift',
+      `${String(overflow - Math.max(0, uncovered - window.innerHeight))}px`,
+    )
+    document.documentElement.style.setProperty('--footer-progress', String(progress))
+    footer.inert = progress === 0
   }
 
   const resizeObserver = new ResizeObserver(update)
 
   const setup = () => {
     resizeObserver.disconnect()
+    resizeObserver.observe(document.body)
     const content = document.querySelector<HTMLElement>('[data-footer-content]')
     if (content) {
       resizeObserver.observe(content)
@@ -499,12 +489,22 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
   window.addEventListener('resize', update)
   document.addEventListener('astro:page-load', setup)
   document.addEventListener('focusin', (event) => {
+    const { footer } = getElements()
+    const content = footer?.querySelector<HTMLElement>('[data-footer-content]')
     if (
-      event.target instanceof Element &&
-      event.target.closest(FOCUSABLE_FOOTER_SELECTOR)
+      !footer ||
+      !content ||
+      !(event.target instanceof Element) ||
+      !footer.contains(event.target)
     ) {
-      window.scrollTo({ top: document.documentElement.scrollHeight })
+      return
     }
+    const overflow = getOverflow(content)
+    const offsetInFooter =
+      event.target.getBoundingClientRect().top - content.getBoundingClientRect().top
+    const slide = Math.min(overflow, Math.max(0, offsetInFooter - window.innerHeight / 3))
+    const bottom = document.documentElement.scrollHeight - window.innerHeight
+    window.scrollTo({ top: bottom - overflow + slide })
   })
   setup()
 </script>
