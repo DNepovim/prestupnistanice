@@ -27,6 +27,7 @@ type SiteText = {
     termsNavigation: string
     termsHeading: string
     termsLink: string
+    languagesHeading: string
     privacyLink: string
     contactsHeading: string
     billingHeading: string
@@ -70,6 +71,7 @@ export const siteText: Record<Lang, SiteText> = {
       termsNavigation: 'Podmínky',
       termsHeading: 'Podmínky',
       termsLink: 'Obchodní podmínky',
+      languagesHeading: 'Jazyky',
       privacyLink: 'Zásady ochrany osobních údajů',
       contactsHeading: 'Kontakty',
       billingHeading: 'Fakturační údaje',
@@ -111,6 +113,7 @@ export const siteText: Record<Lang, SiteText> = {
       termsNavigation: 'Terms',
       termsHeading: 'Terms',
       termsLink: 'Terms and conditions',
+      languagesHeading: 'Languages',
       privacyLink: 'Privacy policy',
       contactsHeading: 'Contact',
       billingHeading: 'Billing details',
@@ -152,6 +155,7 @@ export const siteText: Record<Lang, SiteText> = {
       termsNavigation: 'Bedingungen',
       termsHeading: 'Bedingungen',
       termsLink: 'Allgemeine Geschäftsbedingungen',
+      languagesHeading: 'Sprachen',
       privacyLink: 'Datenschutzerklärung',
       contactsHeading: 'Kontakt',
       billingHeading: 'Rechnungsangaben',

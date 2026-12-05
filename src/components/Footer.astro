@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components'
 
 import ArrowLink from '@/components/ArrowLink.astro'
 import Brand from '@/components/Brand.astro'
+import Flag from '@/components/Flag.astro'
 import HeaderLink from '@/components/HeaderLink.astro'
 import { BANK_ACCOUNT, BILLING, FACEBOOK_PAGE_URL } from '@/consts'
 import { routes } from '@/routes'
@@ -135,26 +136,6 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
                   href={routes.news.list()}>{text.newsLink}</ArrowLink
                 >
               </li>
-              <li>
-                <ArrowLink
-                  tone="current"
-                  isUppercase={false}
-                  class={LINK}
-                  lang="en"
-                  hreflang="en"
-                  href={routes.english()}>English</ArrowLink
-                >
-              </li>
-              <li>
-                <ArrowLink
-                  tone="current"
-                  isUppercase={false}
-                  class={LINK}
-                  lang="de"
-                  hreflang="de"
-                  href={routes.german()}>Deutsch</ArrowLink
-                >
-              </li>
             </menu>
           </nav>
 
@@ -175,6 +156,34 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
                   isUppercase={false}
                   class={LINK}
                   href={routes.privacy()}>{text.footer.privacyLink}</ArrowLink
+                >
+              </li>
+            </menu>
+          </nav>
+
+          <nav aria-label={text.footer.languagesHeading}>
+            <h2 class={HEADING}>{text.footer.languagesHeading}</h2>
+            <menu class="flex flex-col gap-1 text-[1rem] leading-tight max-xl:gap-3">
+              <li>
+                <ArrowLink
+                  tone="current"
+                  isUppercase={false}
+                  class={LINK}
+                  lang="en"
+                  hreflang="en"
+                  href={routes.english()}
+                  ><Flag country="gb" class="mr-2 align-[-0.12em]" />English</ArrowLink
+                >
+              </li>
+              <li>
+                <ArrowLink
+                  tone="current"
+                  isUppercase={false}
+                  class={LINK}
+                  lang="de"
+                  hreflang="de"
+                  href={routes.german()}
+                  ><Flag country="de" class="mr-2 align-[-0.12em]" />Deutsch</ArrowLink
                 >
               </li>
             </menu>

@@ -1,0 +1,25 @@
+---
+type Props = {
+  country: keyof typeof SHAPES
+  class?: string
+}
+
+const SHAPES = {
+  gb: 'M0.5 0.5H29.5V19.5H0.5ZM0.5 0.5L12.5 7.5M29.5 0.5L17.5 7.5M0.5 19.5L12.5 12.5M29.5 19.5L17.5 12.5M12.5 0.5V7.5H0.5M0.5 12.5H12.5V19.5M17.5 19.5V12.5H29.5M29.5 7.5H17.5V0.5',
+  de: 'M0.5 0.5H29.5V19.5H0.5ZM0.5 7H29.5M0.5 13H29.5',
+} as const
+
+const { country, class: className } = Astro.props
+---
+
+<svg
+  aria-hidden="true"
+  viewBox="0 0 30 20"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.2"
+  stroke-linejoin="miter"
+  class:list={['inline-block h-[1em] w-[1.5em] shrink-0', className]}
+>
+  <path d={SHAPES[country]}></path>
+</svg>
