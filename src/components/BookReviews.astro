@@ -102,7 +102,7 @@ const toParagraphs = (body: string | undefined) =>
                     class:list={[
                       QUOTE_MARK,
                       isLong
-                        ? 'text-[1rem] leading-[1.5] group-data-clamped/review:line-clamp-6 [&>p+p]:mt-3'
+                        ? 'overflow-hidden text-[1rem] leading-[1.5] transition-[height] duration-300 ease-in-out group-data-clamped/review:line-clamp-6 motion-reduce:transition-none [&>p+p]:mt-3'
                         : 'font-alt flex flex-col gap-3 text-[1.15rem] leading-[1.5] italic',
                     ]}
                   >
@@ -113,7 +113,7 @@ const toParagraphs = (body: string | undefined) =>
                   {isLong && (
                     <span
                       aria-hidden="true"
-                      class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-linear-to-t from-white to-transparent opacity-0 transition-opacity duration-300 group-data-clamped/review:opacity-100 motion-reduce:transition-none"
+                      class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-linear-to-t from-white to-transparent opacity-0 transition-opacity duration-300 group-data-fade/review:opacity-100 motion-reduce:transition-none"
                     />
                   )}
                 </div>
@@ -149,46 +149,116 @@ const toParagraphs = (body: string | undefined) =>
     return body && toggle ? { body, toggle } : undefined
   }
 
+  const prefersReducedMotion = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  const applyState = (root: HTMLElement, expanded: boolean) => {
+    delete root.dataset['animating']
+    root.dataset['expanded'] = String(expanded)
+    if (expanded) {
+      delete root.dataset['clamped']
+      delete root.dataset['fade']
+    } else {
+      root.dataset['clamped'] = ''
+      root.dataset['fade'] = ''
+    }
+    const parts = getParts(root)
+    if (parts) {
+      parts.body.style.height = ''
+      parts.toggle.setAttribute('aria-expanded', String(expanded))
+      parts.toggle.textContent = expanded ? EXPANDED_LABEL : COLLAPSED_LABEL
+    }
+  }
+
+  const settle = (root: HTMLElement) => {
+    applyState(root, root.dataset['expanded'] === 'true')
+  }
+
+  const measureCollapsedHeight = (root: HTMLElement, body: HTMLElement) => {
+    const previousHeight = body.style.height
+    const wasClamped = 'clamped' in root.dataset
+    body.style.height = ''
+    root.dataset['clamped'] = ''
+    const height = body.clientHeight
+    if (!wasClamped) {
+      delete root.dataset['clamped']
+    }
+    body.style.height = previousHeight
+    return height
+  }
+
   const measure = (root: HTMLElement) => {
     const parts = getParts(root)
-    if (!parts || root.dataset['expanded'] === 'true') {
+    if (!parts) {
+      return
+    }
+    if ('animating' in root.dataset) {
+      settle(root)
+    }
+    if (root.dataset['expanded'] === 'true') {
       return
     }
     const { body, toggle } = parts
     root.dataset['clamped'] = ''
     const isTruncated = body.scrollHeight > body.clientHeight
     toggle.hidden = !isTruncated
-    if (!isTruncated) {
+    if (isTruncated) {
+      root.dataset['fade'] = ''
+    } else {
       delete root.dataset['clamped']
+      delete root.dataset['fade']
     }
   }
 
-  const setExpanded = (root: HTMLElement, expanded: boolean) => {
+  const toggleExpanded = (root: HTMLElement) => {
     const parts = getParts(root)
     if (!parts) {
       return
     }
-    const { toggle } = parts
+    const { body, toggle } = parts
+    const expanded = root.dataset['expanded'] !== 'true'
+    if (prefersReducedMotion()) {
+      applyState(root, expanded)
+      return
+    }
+    const startHeight = body.getBoundingClientRect().height
+    const collapsedHeight = measureCollapsedHeight(root, body)
+    delete root.dataset['clamped']
+    const fullHeight = body.scrollHeight
+    const targetHeight = expanded ? fullHeight : collapsedHeight
     root.dataset['expanded'] = String(expanded)
     toggle.setAttribute('aria-expanded', String(expanded))
     toggle.textContent = expanded ? EXPANDED_LABEL : COLLAPSED_LABEL
     if (expanded) {
-      delete root.dataset['clamped']
+      delete root.dataset['fade']
     } else {
-      root.dataset['clamped'] = ''
+      root.dataset['fade'] = ''
     }
+    if (Math.abs(targetHeight - startHeight) < 1) {
+      settle(root)
+      return
+    }
+    root.dataset['animating'] = ''
+    body.style.height = `${String(startHeight)}px`
+    void body.offsetHeight
+    body.style.height = `${String(targetHeight)}px`
   }
 
   const setup = () => {
     document.querySelectorAll<HTMLElement>('[data-review-text]').forEach((root) => {
       measure(root)
-      const toggle = root.querySelector<HTMLButtonElement>('[data-review-toggle]')
-      if (!toggle || toggle.dataset['bound'] === 'true') {
+      const parts = getParts(root)
+      if (!parts || parts.toggle.dataset['bound'] === 'true') {
         return
       }
-      toggle.dataset['bound'] = 'true'
-      toggle.addEventListener('click', () => {
-        setExpanded(root, root.dataset['expanded'] !== 'true')
+      parts.toggle.dataset['bound'] = 'true'
+      parts.toggle.addEventListener('click', () => {
+        toggleExpanded(root)
+      })
+      parts.body.addEventListener('transitionend', (event) => {
+        if (event.target === parts.body && event.propertyName === 'height') {
+          settle(root)
+        }
       })
     })
   }
