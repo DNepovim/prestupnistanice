@@ -124,9 +124,10 @@
   }
 }
 
-@utility animate-search-panel {
+@utility animate-search-item {
   @media (prefers-reduced-motion: no-preference) {
     animation: search-panel-in 0.3s ease-out both;
+    animation-delay: calc(var(--search-step, 0) * 45ms);
   }
 }
 
@@ -282,7 +283,7 @@
   @keyframes search-panel-in {
     from {
       opacity: 0;
-      transform: translateY(0.75rem) scale(0.99);
+      transform: translateY(0.5rem);
     }
     to {
       opacity: 1;

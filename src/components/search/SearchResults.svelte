@@ -6,6 +6,7 @@
   import { routes } from '@/routes'
   import { pluralize } from '@/utils/pluralize'
   import { getAuthorBooks, getOptionId } from '@/utils/search/entities'
+  import { rowIn, rowOut } from '@/utils/search/transitions'
   import type { SearchCategoryKey, SearchEntity, SearchIndex } from '@/utils/search/types'
 
   export let entities: SearchEntity[]
@@ -52,6 +53,8 @@
       <li
         role="presentation"
         class={entity.kind === 'book' ? 'break-inside-avoid' : '[column-span:all]'}
+        in:rowIn={position}
+        out:rowOut
       >
         {#if entity.kind === 'category'}
           <button
@@ -185,6 +188,7 @@
       <li
         role="presentation"
         class="font-alt text-brand-first-700 [column-span:all] px-3 py-6 italic"
+        in:rowIn={0}
       >
         Nic jsme nenašli. Zkuste kratší slovo nebo jinou kategorii.
       </li>

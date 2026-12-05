@@ -17,6 +17,7 @@
     getOptionId,
     getThemeSlug,
   } from '@/utils/search/entities'
+  import { modalOut } from '@/utils/search/transitions'
   import type { SearchCategoryKey, SearchEntity, SearchIndex } from '@/utils/search/types'
 
   export let data: SearchIndex
@@ -228,6 +229,7 @@
   tabindex={-1}
   style={appliedThemeStyle}
   bind:this={dialogEl}
+  out:modalOut|global
   onkeydown={trapFocus}
 >
   <button
@@ -256,16 +258,23 @@
   <div
     class="animate-search-panel relative mx-auto flex h-dvh max-w-5xl flex-col pt-16 pb-4 max-md:pt-14 max-md:pb-2"
   >
-    <SearchInput
-      bind:value={query}
-      bind:inputElement
-      {category}
-      listId={LIST_ID}
-      activeDescendant={selectedId ? getOptionId(selectedId) : undefined}
-      onkeydown={handleInputKeydown}
-    />
-    <SearchQuickCategories activeKeys={highlightedCategories} onselect={toggleCategory} />
-    <div class="max-md:hidden">
+    <div class="animate-search-item" style="--search-step: 0">
+      <SearchInput
+        bind:value={query}
+        bind:inputElement
+        {category}
+        listId={LIST_ID}
+        activeDescendant={selectedId ? getOptionId(selectedId) : undefined}
+        onkeydown={handleInputKeydown}
+      />
+    </div>
+    <div class="animate-search-item" style="--search-step: 1">
+      <SearchQuickCategories
+        activeKeys={highlightedCategories}
+        onselect={toggleCategory}
+      />
+    </div>
+    <div class="animate-search-item max-md:hidden" style="--search-step: 2">
       <SearchAuthorStrip
         authors={data.authors}
         matchedBookSlugs={result.matchedBookSlugs}
@@ -274,17 +283,22 @@
         onfilter={filterByAuthor}
       />
     </div>
-    <SearchResults
-      entities={result.entities}
-      {selectedId}
-      terms={result.terms}
-      activeCategory={category}
-      index={data}
-      listId={LIST_ID}
-      onselect={select}
-      onactivate={activate}
-    />
-    <div class="max-md:hidden">
+    <div
+      class="animate-search-item flex min-h-0 flex-1 flex-col"
+      style="--search-step: 3"
+    >
+      <SearchResults
+        entities={result.entities}
+        {selectedId}
+        terms={result.terms}
+        activeCategory={category}
+        index={data}
+        listId={LIST_ID}
+        onselect={select}
+        onactivate={activate}
+      />
+    </div>
+    <div class="animate-search-item max-md:hidden" style="--search-step: 4">
       <SearchColorBar
         index={data}
         selected={selectedEntity}
