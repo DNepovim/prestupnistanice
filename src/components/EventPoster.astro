@@ -44,7 +44,12 @@ const { name: placeName, address: placeAddress } = splitEventPlace(e.place)
 const detailLink = routes.events.detail(e.slug)
 ---
 
-<li class:list={['@container min-w-0', isNext && 'min-md:col-span-2 min-md:[column-span:all]']}>
+<li
+  class:list={[
+    '@container min-w-0',
+    isNext && 'min-md:col-span-2 min-md:[column-span:all]',
+  ]}
+>
   <article class:list={[isPast && PAST_THEME_CLASS]}>
     <Theme
       keepHue={!isPast}
@@ -69,7 +74,7 @@ const detailLink = routes.events.detail(e.slug)
             secondColor={secondColor}
             isPlain={isPast || isTile}
             class:list={[
-              'mb-6 mr-8',
+              'mr-8 mb-6',
               isNext
                 ? 'text-[clamp(2rem,3cqw+1.2rem,3.2rem)] leading-[1.08]'
                 : 'text-[1.95rem] leading-[1.08]',

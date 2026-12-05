@@ -41,6 +41,7 @@ const book = defineCollection({
         font: z.string().optional(),
         isbn: z.string().optional(),
         kosmasUrl: z.string().url().optional(),
+        databazeknihUrl: z.string().url().optional(),
         price: z.number().positive().optional(),
         cover: image().optional(),
         coverImage: image().optional(),
@@ -113,8 +114,11 @@ const linkReview = z.object({
   type: z.literal('link'),
   url: z.string().url(),
   title: z.string(),
-  description: z.string(),
-  siteName: z.string(),
+  description: z.string().optional(),
+  siteName: z.string().optional(),
+  reviewer: z.string().optional(),
+  rating: z.number().min(1).max(5).optional(),
+  excerpt: z.string().max(160).optional(),
 })
 
 const review = defineCollection({

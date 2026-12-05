@@ -129,7 +129,9 @@ const otherCategoryBooks = categoryBooks.filter(
 )
 
 const reviews = (await getCollection('review', (r) => r.data.book === slug)).toSorted(
-  (a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0),
+  (a, b) =>
+    Number(a.data.type === 'link') - Number(b.data.type === 'link') ||
+    (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0),
 )
 
 const getFullName = (a: CollectionEntry<'author'>['data']) =>
@@ -442,6 +444,7 @@ const sideSlug = [
             slug={book.slug}
             title={book.title}
             kosmasUrl={book.kosmasUrl}
+            databazeknihUrl={book.databazeknihUrl}
             price={book.price}
             isUpcoming={book.isUpcoming}
             releaseNote={book.releaseNote}

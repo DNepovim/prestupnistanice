@@ -10,6 +10,7 @@
     slug: string
     title: string
     kosmasUrl?: string
+    databazeknihUrl?: string
     price?: number
     isUpcoming?: boolean
     releaseNote?: string
@@ -19,6 +20,7 @@
     slug,
     title,
     kosmasUrl,
+    databazeknihUrl,
     price,
     isUpcoming = false,
     releaseNote,
@@ -112,5 +114,16 @@
         <span class="sr-only">(otevře se v novém okně)</span>
       </a>
     {/if}
+  {/if}
+  {#if databazeknihUrl}
+    <a
+      href={databazeknihUrl}
+      target="_blank"
+      rel="noopener"
+      class="text-brand-first-700 relative text-[0.75rem] leading-none underline underline-offset-2 max-xl:tap-area"
+    >
+      Databáze knih
+      <span class="sr-only">(otevře se v novém okně)</span>
+    </a>
   {/if}
 </div>
