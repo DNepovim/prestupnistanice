@@ -4,9 +4,18 @@ import { Icon } from 'astro-icon/components'
 import ArrowLink from '@/components/ArrowLink.astro'
 import Brand from '@/components/Brand.astro'
 import HeaderLink from '@/components/HeaderLink.astro'
-import { BANK_ACCOUNT, BILLING, FACEBOOK_PAGE_URL, NEW_WINDOW_NOTE } from '@/consts'
+import { BANK_ACCOUNT, BILLING, FACEBOOK_PAGE_URL } from '@/consts'
 import { routes } from '@/routes'
-import { tp } from '@/utils/tp'
+import { typo, type Lang } from '@/utils/locale/lang'
+import { siteText } from '@/utils/locale/siteText'
+
+type Props = {
+  lang?: Lang
+}
+
+const { lang = 'cs' } = Astro.props
+
+const text = siteText[lang]
 
 const HEADING =
   'font-head mb-4 max-xl:mb-3 min-xl:mb-[clamp(8px,1.6svh,14px)] text-[1.4rem] leading-none font-bold tracking-[0.02em] text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.5)]'
@@ -48,11 +57,11 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
       class="px-[0.9rem] pt-16 max-md:px-[0.5rem] min-[1100px]:px-[5rem] min-md:px-[2.6rem] min-md:pt-14 min-xl:flex min-xl:flex-1 min-xl:flex-col min-xl:justify-end min-xl:pt-[clamp(1.25rem,4svh,4rem)]"
     >
       <form class="max-w-[64rem]">
-        <label for="newsletter-email" class="sr-only">E-mail pro odběr novinek</label>
+        <label for="newsletter-email" class="sr-only">{text.newsletter.inputLabel}</label>
         <p
           class="font-head max-w-[21em] text-[clamp(1.9rem,min(5.6cqw,7svh),3.3rem)] leading-[1.15] font-extrabold tracking-[-0.01em] text-balance"
         >
-          {tp('Posílejte mi novinky z nakladatelství na')}
+          {typo(text.newsletter.lead, lang)}
           <span class="max-xl:whitespace-nowrap"
             ><input
               id="newsletter-email"
@@ -60,12 +69,12 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
               name="email"
               required
               autocomplete="email"
-              placeholder={tp('váš e-mail')}
+              placeholder={typo(text.newsletter.placeholder, lang)}
               class="border-brand-second-300 w-[min(100%,8.5em)] border-b-2 border-dashed bg-transparent px-[0.1em] font-[inherit] text-white outline-none placeholder:text-white focus:border-solid max-xl:min-h-11 max-xl:w-[min(calc(100%-4rem),8.5em)]"
             />
             <button
               type="submit"
-              aria-label="Odeslat"
+              aria-label={text.newsletter.submit}
               class="text-brand-first-900 ml-[0.2em] inline-grid size-[1.1em] cursor-pointer place-items-center bg-white align-[-0.12em] transition-colors hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none max-xl:size-11"
             >
               <Icon name="ph:arrow-right-bold" class="size-[55%]" aria-hidden="true" />
@@ -75,7 +84,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
         <p
           class="mt-5 text-[0.75rem] leading-none tracking-[0.1em] text-white uppercase max-xl:leading-[1.7]"
         >
-          Dozvíte se o každé nové knize. Odhlásit se můžete kdykoli.
+          {text.newsletter.note}
         </p>
       </form>
 
@@ -83,17 +92,15 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
         class="border-brand-second-300/60 mt-10 grid max-w-[64rem] gap-10 border-t border-dashed pt-6 max-xl:mt-10 max-xl:gap-7 min-md:grid-cols-[auto_1fr] min-md:gap-x-12 min-lg:grid-cols-[auto_auto_1fr] min-xl:mt-[clamp(12px,2svh,18px)] min-xl:grid-cols-3 min-xl:gap-x-10"
       >
         <div class="flex flex-col gap-7 min-xl:gap-[clamp(16px,3svh,24px)]">
-          <nav aria-label="Obsah webu">
-            <h2 class={HEADING}>Obsah</h2>
+          <nav aria-label={text.footer.contentNavigation}>
+            <h2 class={HEADING}>{text.footer.contentHeading}</h2>
             <menu class="flex flex-col gap-1 text-[1rem] leading-tight max-xl:gap-3">
               <li>
-                <ArrowLink tone="current" isUppercase={false} class={LINK} href="/knihy"
-                  >Naše knihy</ArrowLink
-                >
-              </li>
-              <li>
-                <ArrowLink tone="current" isUppercase={false} class={LINK} href="/autori"
-                  >Autoři</ArrowLink
+                <ArrowLink
+                  tone="current"
+                  isUppercase={false}
+                  class={LINK}
+                  href={routes.books.list()}>{text.booksLink}</ArrowLink
                 >
               </li>
               <li>
@@ -101,7 +108,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
                   tone="current"
                   isUppercase={false}
                   class={LINK}
-                  href="/o-nakladatelstvi">O nakladatelství</ArrowLink
+                  href={routes.authors.list()}>{text.authorsLink}</ArrowLink
                 >
               </li>
               <li>
@@ -109,7 +116,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
                   tone="current"
                   isUppercase={false}
                   class={LINK}
-                  href={routes.events.list()}>Události</ArrowLink
+                  href={routes.about()}>{text.aboutLink}</ArrowLink
                 >
               </li>
               <li>
@@ -117,21 +124,49 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
                   tone="current"
                   isUppercase={false}
                   class={LINK}
-                  href={routes.news.list()}>Novinky</ArrowLink
+                  href={routes.events.list()}>{text.eventsLink}</ArrowLink
+                >
+              </li>
+              <li>
+                <ArrowLink
+                  tone="current"
+                  isUppercase={false}
+                  class={LINK}
+                  href={routes.news.list()}>{text.newsLink}</ArrowLink
+                >
+              </li>
+              <li>
+                <ArrowLink
+                  tone="current"
+                  isUppercase={false}
+                  class={LINK}
+                  lang="en"
+                  hreflang="en"
+                  href={routes.english()}>English</ArrowLink
+                >
+              </li>
+              <li>
+                <ArrowLink
+                  tone="current"
+                  isUppercase={false}
+                  class={LINK}
+                  lang="de"
+                  hreflang="de"
+                  href={routes.german()}>Deutsch</ArrowLink
                 >
               </li>
             </menu>
           </nav>
 
-          <nav aria-label="Podmínky">
-            <h2 class={HEADING}>Podmínky</h2>
+          <nav aria-label={text.footer.termsNavigation}>
+            <h2 class={HEADING}>{text.footer.termsHeading}</h2>
             <menu class="flex flex-col gap-1 text-[1rem] leading-tight max-xl:gap-3">
               <li>
                 <ArrowLink
                   tone="current"
                   isUppercase={false}
                   class={LINK}
-                  href={routes.terms()}>Obchodní podmínky</ArrowLink
+                  href={routes.terms()}>{text.footer.termsLink}</ArrowLink
                 >
               </li>
               <li>
@@ -139,7 +174,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
                   tone="current"
                   isUppercase={false}
                   class={LINK}
-                  href={routes.privacy()}>Zásady ochrany osobních údajů</ArrowLink
+                  href={routes.privacy()}>{text.footer.privacyLink}</ArrowLink
                 >
               </li>
             </menu>
@@ -147,7 +182,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
         </div>
 
         <div>
-          <h2 class={HEADING}>Kontakty</h2>
+          <h2 class={HEADING}>{text.footer.contactsHeading}</h2>
           <p class="mb-1 flex items-center gap-3 text-[1rem] leading-tight max-xl:mb-3">
             <Icon name="ph:envelope-light" class="size-5 text-white" aria-hidden="true" />
             <ArrowLink
@@ -170,57 +205,67 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
               href={FACEBOOK_PAGE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              >knihyprestupnistanice<span class="sr-only">{NEW_WINDOW_NOTE}</span
+              >knihyprestupnistanice<span class="sr-only">{text.newWindowNote}</span
               ></ArrowLink
             >
           </p>
 
           <h2 class={`${HEADING} mt-7 min-xl:mt-[clamp(16px,3svh,24px)]`}>
-            Fakturační údaje
+            {text.footer.billingHeading}
           </h2>
           <dl
             class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[0.875rem] leading-[1.45] text-white tabular-nums"
           >
-            <dt class={BILLING_LABEL}>Jméno</dt>
+            <dt class={BILLING_LABEL}>{text.footer.billingName}</dt>
             <dd>{BILLING.name}</dd>
-            <dt class={BILLING_LABEL}>IČO</dt>
+            <dt class={BILLING_LABEL}>{text.footer.billingId}</dt>
             <dd>{BILLING.ico}</dd>
-            <dt class={BILLING_LABEL}>Sídlo</dt>
+            <dt class={BILLING_LABEL}>{text.footer.billingAddress}</dt>
             <dd>{BILLING.street}<br />{BILLING.city}</dd>
-            <dt class={BILLING_LABEL}>č.&nbsp;ú.</dt>
+            <dt class={BILLING_LABEL}>{text.footer.billingAccount}</dt>
             <dd class="whitespace-nowrap">{BANK_ACCOUNT}</dd>
           </dl>
         </div>
 
         <div class="min-md:col-span-2 min-lg:col-span-1">
-          <h2 class={HEADING}>Tiráž</h2>
+          <h2 class={HEADING}>{text.footer.imprintHeading}</h2>
           <p class="text-[0.8rem] leading-[1.6] text-white">
-            Naše knihy jsou dostupné v distribuci <HeaderLink
+            {text.footer.distributionBefore}
+            <HeaderLink
               class={CREDIT_LINK}
               href="https://www.kosmas.cz/nakladatelstvi/877130/prestupni-stanice/"
               >Kosmas</HeaderLink
-            >.
+            >{text.footer.distributionAfter}
           </p>
           <p class="mt-3 text-[0.8rem] leading-[1.6] text-white">
-            Web písmy <HeaderLink
+            {text.footer.fontsBefore}
+            <HeaderLink
               class={CREDIT_LINK}
               href="https://fonts.google.com/specimen/Alegreya"
               target="_blank"
               rel="noopener noreferrer"
-              >Alegreya<span class="sr-only">{NEW_WINDOW_NOTE}</span></HeaderLink
-            > a <HeaderLink
+              >Alegreya<span class="sr-only">{text.newWindowNote}</span></HeaderLink
+            >
+            {text.footer.fontsBetween}
+            <HeaderLink
               class={CREDIT_LINK}
               href="https://fonts.adobe.com/fonts/montserrat"
               target="_blank"
               rel="noopener noreferrer"
-              >Montserrat<span class="sr-only">{NEW_WINDOW_NOTE}</span></HeaderLink
-            ><br />vysázel <HeaderLink
+              >Montserrat<span class="sr-only">{text.newWindowNote}</span></HeaderLink
+            ><br />{text.footer.typesetBefore}
+            <HeaderLink
               class:list={[CREDIT_LINK, 'whitespace-nowrap']}
               href={routes.authors.detail('dominik-blaha')}>Dominik Bláha</HeaderLink
             >.
           </p>
           <p class="mt-8 [--header-bg:var(--color-brand-first-700)] max-xl:mt-6">
-            <Brand placement="footer" />
+            <Brand
+              placement="footer"
+              label={text.brandLabel}
+              descriptor={text.brandDescriptor}
+              {lang}
+            />
           </p>
         </div>
       </div>

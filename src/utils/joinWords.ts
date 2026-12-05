@@ -1,7 +1,9 @@
-export const joinWords = (texts: string[]) =>
+export const joinWords = (texts: string[], conjunction = 'a') =>
   texts
-    .map(
-      (t, i) =>
-        `${t}${i === texts.length - 2 ? ' a ' : i === texts.length - 1 ? '' : ', '}`,
-    )
+    .map((t, i) => {
+      if (i === texts.length - 2) {
+        return `${t} ${conjunction} `
+      }
+      return i === texts.length - 1 ? t : `${t}, `
+    })
     .join('')

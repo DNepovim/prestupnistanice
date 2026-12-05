@@ -4,6 +4,8 @@
 
 <script>
   import csPatterns from 'hyphenation.cs'
+  import dePatterns from 'hyphenation.de'
+  import enPatterns from 'hyphenation.en-us'
   import { createHyphenator, justifyContent } from 'tex-linebreak'
 
   const MARKER = 'insertedByTexLinebreak'
@@ -12,7 +14,16 @@
   const DEBOUNCE_MS = 150
   const HANG_CLASS = 'hang'
 
-  const hyphenate = createHyphenator(csPatterns)
+  const hyphenators = {
+    cs: createHyphenator(csPatterns),
+    en: createHyphenator(enPatterns),
+    de: createHyphenator(dePatterns),
+  }
+
+  const getHyphenator = () => {
+    const lang = document.documentElement.lang
+    return lang === 'en' || lang === 'de' ? hyphenators[lang] : hyphenators.cs
+  }
 
   const mark = (node: Node) => {
     Reflect.set(node, MARKER, true)
@@ -123,7 +134,7 @@
   }
 
   const justify = (paragraphs: HTMLElement[]) => {
-    justifyContent(paragraphs, hyphenate)
+    justifyContent(paragraphs, getHyphenator())
     paragraphs.forEach(hangParagraph)
   }
 

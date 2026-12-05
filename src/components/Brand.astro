@@ -1,23 +1,27 @@
 ---
 import TrainPart from '@/components/TrainPart.astro'
+import type { Lang } from '@/utils/locale/lang'
 
 type Props = {
   placement?: 'header' | 'footer'
+  label: string
+  descriptor: string
+  lang: Lang
 }
 
-const { placement = 'header' } = Astro.props
+const { placement = 'header', label, descriptor, lang } = Astro.props
 const isHeader = placement === 'header'
 ---
 
 <a
   data-brand-link={isHeader ? '' : undefined}
-  transition:persist={isHeader ? 'brand' : 'brand-footer'}
+  transition:persist={isHeader ? `brand-${lang}` : `brand-footer-${lang}`}
   class:list={[
     'font-liga max-xl:tap-area block no-underline',
     isHeader ? 'text-base max-md:text-[4vw]' : 'inline-block text-[0.95rem]',
   ]}
   href="/"
-  aria-label="Přestupní stanice, nakladatelství, úvodní stránka"
+  aria-label={label}
 >
   <span
     aria-hidden="true"
@@ -33,7 +37,7 @@ const isHeader = placement === 'header'
           !isHeader && 'brand-done',
         ]}
       >
-        nakladatelství
+        {descriptor}
       </span>estupn</span
     >í stanice
   </span>

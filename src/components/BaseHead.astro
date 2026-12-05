@@ -12,11 +12,12 @@ type Props = {
   description: string
   image?: ImageMetadata
   noindex?: boolean
+  alternates?: { lang: string; href: string }[]
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 
-const { title, description, noindex = false } = Astro.props
+const { title, description, noindex = false, alternates = [] } = Astro.props
 ---
 
 <!-- Global Metadata -->
@@ -34,6 +35,12 @@ const { title, description, noindex = false } = Astro.props
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
+
+{
+  alternates.map(({ lang, href }) => (
+    <link rel="alternate" hreflang={lang} href={new URL(href, Astro.site)} />
+  ))
+}
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>

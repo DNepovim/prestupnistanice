@@ -1,0 +1,328 @@
+---
+import { getCollection, getEntry } from 'astro:content'
+import { isDefined, isNonEmptyArray, isNonEmptyString, isOneOf } from 'narrowland'
+
+import AboutPerson from '@/components/AboutPerson.astro'
+import Markdown from '@/components/Markdown.astro'
+import PrintSheet from '@/components/PrintSheet.astro'
+import SponsorTile from '@/components/SponsorTile.astro'
+import Timeline from '@/components/Timeline.astro'
+import LogoFondBudoucnosti from '@/content/images/sponsors/fondBudoucnosti.png'
+import LogoGi from '@/content/images/sponsors/gi.png'
+import LogoKima from '@/content/images/sponsors/kima.png'
+import LogoMk from '@/content/images/sponsors/mk.svg'
+import LogoFondKultury from '@/content/images/sponsors/sfk.svg'
+import Layout from '@/layouts/Layout.astro'
+import { routes } from '@/routes'
+import { getSlugFromPath } from '@/utils/getSlugFromPath'
+import { joinWords } from '@/utils/joinWords'
+import { aboutText } from '@/utils/locale/aboutText'
+import { ABOUT_ALTERNATES, typo, type Lang } from '@/utils/locale/lang'
+import { siteText } from '@/utils/locale/siteText'
+import { pluralize } from '@/utils/pluralize'
+import { getTitleFit } from '@/utils/titleFit'
+
+type Props = {
+  lang: Lang
+}
+
+type SheetKey = 'text' | 'people' | 'sponsors'
+
+const NON_PRINTING_MARK =
+  'font-alt text-brand-first-700/45 align-baseline font-normal select-none'
+
+const SHEET_PADDING =
+  'px-[0.9rem] max-md:px-[0.5rem] py-[2.2rem] min-md:px-[2.6rem] min-md:py-[2.5rem]'
+
+const SECTION_LABEL =
+  'font-alt mb-7 text-[0.75rem] text-black leading-none tracking-[0.1em] uppercase'
+
+const FOUNDING_YEAR = 2005
+
+const { lang } = Astro.props
+
+const text = aboutText[lang]
+
+const sponsors = [
+  {
+    title: text.sponsors.culture,
+    link: 'https://www.mk.gov.cz/',
+    logo: LogoMk,
+    plain: true,
+    color: '#D70C0F',
+    pantone: '485 C',
+  },
+  {
+    title: text.sponsors.goethe,
+    link: 'https://www.goethe.de/ins/cz/cs/index.html',
+    logo: LogoGi,
+    color: '#A0C814',
+    pantone: '375 C',
+  },
+  {
+    title: text.sponsors.future,
+    link: 'https://www.fondbudoucnosti.cz/',
+    logo: LogoFondBudoucnosti,
+    color: '#334C58',
+    pantone: '7546 C',
+  },
+  {
+    title: text.sponsors.fund,
+    link: 'https://www.mk.gov.cz/statni-fond-kultury-cr-cs-42',
+    logo: LogoFondKultury,
+    plain: true,
+  },
+  {
+    title: 'Jiří Málek – KIMA Transport s. r. o.',
+    link: 'https://www.kimatransport.cz/',
+    logo: LogoKima,
+    color: '#00A4E0',
+    pantone: '2995 C',
+  },
+  { title: text.sponsors.familyName, prefix: text.sponsors.familyPrefix, monogram: 'W' },
+]
+
+const entry = await getEntry('page', 'o-nakladatelstvi')
+
+if (!entry) {
+  return
+}
+
+const body = text.body ?? entry.body
+const pageTitle = text.title
+
+const books = await getCollection('book')
+const authors = await getCollection('author')
+
+const publishedBooks = books
+  .filter((book) => book.data.isUpcoming !== true)
+  .toSorted((a, b) => a.data.date - b.data.date || a.data.order - b.data.order)
+
+const firstBook = publishedBooks[0]
+
+const firstBooksByCategory = (['forKids', 'philosophy', 'novel', 'poetry'] as const)
+  .map((key) => ({
+    key,
+    book: publishedBooks.find((book) => book.data.category === key),
+  }))
+  .filter(({ book }) => isDefined(book) && book.data.slug !== firstBook?.data.slug)
+
+const timelineItems = [
+  {
+    year: FOUNDING_YEAR,
+    text: text.foundingEvent,
+  },
+  ...(firstBook
+    ? [
+        {
+          year: firstBook.data.date,
+          text: text.firstBookEvent(firstBook.data.title),
+          href: routes.books.detail(firstBook.data.slug),
+        },
+      ]
+    : []),
+  ...firstBooksByCategory.map(({ key, book }) => ({
+    year: book?.data.date ?? FOUNDING_YEAR,
+    text: text.firstCategoryBookEvent(key, book?.data.title ?? ''),
+    href: routes.books.detail(book?.data.slug ?? ''),
+  })),
+].toSorted((a, b) => a.year - b.year)
+
+const authorRolesMap = books
+  .flatMap((book) => book.data.authors)
+  .filter((entry) => !entry.isMain)
+  .reduce<Record<string, string[]>>((acc, entry) => {
+    const slug = getSlugFromPath(entry.author)
+    const existing = acc[slug] ?? []
+
+    return { ...acc, [slug]: Array.from(new Set([...existing, ...entry.role])) }
+  }, {})
+
+const boardMemberSlugs = ['jakub-skalak', 'petr-blaha', 'dominik-blaha']
+
+const getFullName = (a: (typeof authors)[number]['data']) => `${a.firstname} ${a.surname}`
+
+const getPersonDescription = (slug: string, aboutRole: string | undefined) => {
+  const translated = text.personDescriptions[slug]
+  if (isDefined(translated)) {
+    return translated
+  }
+  if (lang === 'cs' && isNonEmptyString(aboutRole)) {
+    return aboutRole
+  }
+  return joinWords(
+    (authorRolesMap[slug] ?? []).map((role) => text.roles[role]).filter(isDefined),
+    text.conjunction,
+  )
+}
+
+const boardMembers = boardMemberSlugs
+  .map((slug) => authors.find((a) => a.data.slug === slug))
+  .filter(isDefined)
+  .map(({ data }) => ({
+    slug: data.slug,
+    name: getFullName(data),
+    image: data.image,
+    description: getPersonDescription(data.slug, data.aboutRole),
+  }))
+
+const collaborators = authors
+  .filter((a) => a.data.showOnAboutPage)
+  .filter((a) => !isOneOf(a.data.slug, boardMemberSlugs))
+  .map(({ data }) => ({
+    slug: data.slug,
+    name: getFullName(data),
+    image: data.image,
+    description: getPersonDescription(data.slug, data.aboutRole),
+  }))
+
+const sheetKeys: SheetKey[] = [
+  'text',
+  ...(isNonEmptyArray(boardMembers) || isNonEmptyArray(collaborators)
+    ? (['people'] as const)
+    : []),
+  'sponsors',
+]
+
+const getEdge = (key: SheetKey) => {
+  const index = sheetKeys.indexOf(key)
+  if (sheetKeys.length === 1) {
+    return 'only'
+  }
+  if (index === 0) {
+    return 'first'
+  }
+  return index === sheetKeys.length - 1 ? 'last' : 'middle'
+}
+
+const titleFit = getTitleFit(typo(pageTitle, lang))
+
+const mainAuthorsCount = new Set(
+  books.flatMap((book) =>
+    book.data.authors.filter((a) => a.isMain).map((a) => a.slug.id),
+  ),
+).size
+
+const yearsCount = new Date().getFullYear() - FOUNDING_YEAR
+
+const sideSlug = [
+  pluralize(yearsCount, text.plurals.years),
+  pluralize(books.length, text.plurals.books),
+  pluralize(mainAuthorsCount, text.plurals.authors),
+  pluralize(collaborators.length, text.plurals.collaborators),
+].join(' · ')
+---
+
+<Layout
+  siteTitle={pageTitle}
+  siteDescription={text.description}
+  {lang}
+  alternates={ABOUT_ALTERNATES}
+>
+  <PrintSheet
+    edge={getEdge('text')}
+    regs={['r']}
+    slug={text.sheetSlugs.text}
+    sideSlug={sideSlug}
+  >
+    <div
+      class:list={[
+        'relative grid grid-cols-[minmax(0,1fr)] gap-x-[2.6rem]',
+        SHEET_PADDING,
+        'min-lg:grid-cols-[minmax(0,1fr)_15.5rem]',
+      ]}
+    >
+      <header class="[container-type:inline-size] min-md:col-start-1">
+        <h1
+          style={`--title-w:${titleFit.widthEm.toFixed(3)}`}
+          class="font-head [font-size:min(8rem,calc(100cqw/var(--title-w)))] leading-[1.04] font-extrabold tracking-[-0.02em] text-black"
+        >
+          {
+            titleFit.lines.map((line, index) => (
+              <span class="block whitespace-nowrap">
+                {line}
+                {index === titleFit.lines.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    class:list={[
+                      NON_PRINTING_MARK,
+                      'absolute translate-x-[0.25em] text-[0.3em]',
+                    ]}
+                  >
+                    ↵
+                  </span>
+                )}
+              </span>
+            ))
+          }
+        </h1>
+      </header>
+      <Timeline
+        label={text.timelineLabel}
+        items={timelineItems.map((item) => ({ ...item, text: typo(item.text, lang) }))}
+        class="max-lg:order-last max-lg:mt-12 min-lg:sticky min-lg:top-6 min-lg:col-start-2 min-lg:row-span-3 min-lg:row-start-1 min-lg:self-start min-lg:pt-[1.7rem]"
+      />
+      <div class="mt-[1.4rem] min-md:col-start-1">
+        {
+          body && (
+            <Markdown
+              showMarks
+              {lang}
+              class="text-[1rem] [&_h2]:text-black! [&_h3]:text-black!"
+              text={body}
+            />
+          )
+        }
+      </div>
+    </div>
+  </PrintSheet>
+  {
+    sheetKeys.includes('people') && (
+      <PrintSheet edge={getEdge('people')} regs={['l']} slug={text.sheetSlugs.people}>
+        <div class:list={[SHEET_PADDING, 'flex flex-col gap-10']}>
+          {isNonEmptyArray(boardMembers) && (
+            <div>
+              <h2 class={SECTION_LABEL}>{text.boardHeading}</h2>
+              <div class="grid gap-x-8 gap-y-7 min-md:grid-cols-3">
+                {boardMembers.map((person) => (
+                  <AboutPerson {...person} {lang} />
+                ))}
+              </div>
+            </div>
+          )}
+          {isNonEmptyArray(collaborators) && (
+            <div class="border-brand-first-300/60 border-t border-dashed pt-10">
+              <h2 class={SECTION_LABEL}>{text.collaboratorsHeading}</h2>
+              <div class="grid gap-x-8 gap-y-7 min-md:grid-cols-2 min-lg:grid-cols-3">
+                {collaborators.map((person) => (
+                  <AboutPerson {...person} {lang} />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </PrintSheet>
+    )
+  }
+  <PrintSheet
+    edge={getEdge('sponsors')}
+    regs={['b']}
+    slug={text.sheetSlugs.sponsors}
+    bare
+  >
+    <div>
+      <h2 class={SECTION_LABEL}>{text.supportersHeading}</h2>
+      <div class="grid grid-cols-2 gap-4 min-md:grid-cols-3 min-lg:grid-cols-6">
+        {
+          sponsors.map((sponsor, index) => (
+            <SponsorTile
+              {...sponsor}
+              tone={index % 2 === 0 ? 'first' : 'second'}
+              newWindowNote={siteText[lang].newWindowNote}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </PrintSheet>
+</Layout>

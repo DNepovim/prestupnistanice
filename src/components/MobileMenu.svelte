@@ -10,6 +10,8 @@
   }
 
   export let navigations: NavItem[]
+  export let buttonLabel: string
+  export let navigationLabel: string
 
   const reducedMotion = new MediaQuery('prefers-reduced-motion: reduce')
   const duration = (value: number) => (reducedMotion.current ? 0 : value)
@@ -47,7 +49,7 @@
       isOpen = !isOpen
     }}
   >
-    obsah
+    {buttonLabel}
     <iconify-icon
       icon={isOpen ? 'ph:x' : 'ph:list'}
       class="text-2xl"
@@ -59,7 +61,7 @@
   {#if isOpen}
     <nav
       id="mobile-menu"
-      aria-label="Hlavní navigace"
+      aria-label={navigationLabel}
       class="absolute top-full right-0 z-50 mt-3 flex min-w-48 flex-col rounded-md border border-black bg-white py-2 shadow-lg"
       transition:slide|global={{ duration: duration(260) }}
     >

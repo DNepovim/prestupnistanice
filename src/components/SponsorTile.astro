@@ -13,6 +13,7 @@ type Props = {
   pantone?: string
   plain?: boolean
   monogram?: string
+  newWindowNote: string
   class?: HTMLAttributes<'div'>['class']
 }
 
@@ -31,6 +32,7 @@ const {
   pantone,
   plain,
   monogram,
+  newWindowNote,
   class: className,
 } = Astro.props
 
@@ -118,7 +120,7 @@ const swatchCode = [pantone ? `Pantone ${pantone}` : undefined, color?.toUpperCa
   <span class="block px-3 pt-2 pb-3">
     <span class="font-alt block text-[0.8rem] leading-[1.25] font-semibold text-black">
       {prefix ? `${prefix} ${title}` : title}
-      {link && <span class="sr-only">(otevře se v novém okně)</span>}
+      {link && <span class="sr-only">{newWindowNote}</span>}
     </span>
     {
       swatchCode && (

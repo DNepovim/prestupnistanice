@@ -3,6 +3,8 @@ import Brand from '@/components/Brand.astro'
 import MobileMenu from '@/components/MobileMenu.svelte'
 import SearchButton from '@/components/SearchButton.svelte'
 import { routes } from '@/routes'
+import type { Lang } from '@/utils/locale/lang'
+import { siteText } from '@/utils/locale/siteText'
 import { getSearchIndex } from '@/utils/search/getSearchIndex'
 
 import HeaderLink from './HeaderLink.astro'
@@ -11,18 +13,21 @@ const searchIndex = await getSearchIndex()
 
 type Props = {
   tinted?: boolean
+  lang?: Lang
 }
 
-const { tinted = false } = Astro.props
+const { tinted = false, lang = 'cs' } = Astro.props
+
+const text = siteText[lang]
 
 const navigations = [
   {
     link: routes.books.list(),
-    label: 'Naše knihy',
+    label: text.booksLink,
   },
   {
-    link: '/o-nakladatelstvi',
-    label: 'O nakladatelství',
+    link: routes.about(),
+    label: text.aboutLink,
   },
 ]
 ---
@@ -38,10 +43,10 @@ const navigations = [
     class="header-content mx-auto flex w-[calc(var(--slide-size)-var(--slide-spacing))] items-center justify-between gap-4 py-1"
   >
     <p class="m-0 text-inherit">
-      <Brand />
+      <Brand label={text.brandLabel} descriptor={text.brandDescriptor} {lang} />
     </p>
     <div class="flex items-center gap-3 min-md:gap-4">
-      <nav aria-label="Hlavní navigace" class="flex items-center gap-4 max-lg:hidden">
+      <nav aria-label={text.mainNavigation} class="flex items-center gap-4 max-lg:hidden">
         {
           navigations.map(({ link, label }, index) => (
             <>
@@ -59,12 +64,17 @@ const navigations = [
         }
       </nav>
       <div class="min-lg:hidden">
-        <MobileMenu client:idle navigations={navigations} />
+        <MobileMenu
+          client:idle
+          navigations={navigations}
+          buttonLabel={text.menuButton}
+          navigationLabel={text.mainNavigation}
+        />
       </div>
       <span
         aria-hidden="true"
         class="mr-2 inline-block h-[1px] w-8 bg-current opacity-30 max-lg:hidden"></span>
-      <SearchButton client:idle data={searchIndex} />
+      <SearchButton client:idle data={searchIndex} label={text.searchButton} />
     </div>
   </div>
 </header>

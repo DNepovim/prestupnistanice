@@ -2,18 +2,19 @@
 import type { HTMLAttributes } from 'astro/types'
 
 type Props = {
+  label: string
   items: { year: number; text: string; href?: string }[]
   class?: HTMLAttributes<'div'>['class']
 }
 
-const { items, class: className } = Astro.props
+const { label, items, class: className } = Astro.props
 ---
 
 <div class={className}>
   <p
     class="font-alt mb-5 text-[0.75rem] leading-none tracking-[0.1em] text-black uppercase"
   >
-    Z historie
+    {label}
   </p>
   <ol class="flex flex-col">
     {

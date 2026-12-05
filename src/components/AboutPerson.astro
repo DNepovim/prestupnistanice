@@ -4,16 +4,17 @@ import { isNonEmptyString } from 'narrowland'
 
 import Portrait from '@/components/Portrait.astro'
 import { routes } from '@/routes'
-import { tp } from '@/utils/tp'
+import { typo, type Lang } from '@/utils/locale/lang'
 
 type Props = {
   slug: string
   name: string
   image?: ImageMetadata
   description?: string
+  lang?: Lang
 }
 
-const { slug, name, image, description } = Astro.props
+const { slug, name, image, description, lang = 'cs' } = Astro.props
 ---
 
 <div class="group/person relative flex items-start gap-4">
@@ -30,7 +31,7 @@ const { slug, name, image, description } = Astro.props
     {
       isNonEmptyString(description) && (
         <p class="font-alt mt-1 text-[0.8rem] leading-[1.35] text-black italic">
-          {tp(description)}
+          {typo(description, lang)}
         </p>
       )
     }

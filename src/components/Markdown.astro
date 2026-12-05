@@ -6,15 +6,18 @@ import LinkPreviewScript from '@/components/LinkPreviewScript.astro'
 import { getLinkPreviews } from '@/utils/getLinkPreviews'
 import { html } from '@/utils/html'
 import { isLinkExternal } from '@/utils/isLinkExteral'
-import { tp } from '@/utils/tp'
+import { typo, type Lang } from '@/utils/locale/lang'
 
 type Props = {
   text: string
   class?: string
   showMarks?: boolean
+  lang?: Lang
 }
 
-const { text, class: className, showMarks = false } = Astro.props
+const { text, class: className, showMarks = false, lang = 'cs' } = Astro.props
+
+const tp = (value: string) => typo(value, lang)
 
 const linkPreviews = await getLinkPreviews(text)
 

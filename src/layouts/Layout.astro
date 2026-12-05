@@ -11,6 +11,8 @@ import Header from '@/components/Header.astro'
 import { DEFAULT_PAGE_TINT_ALPHA } from '@/consts'
 import { getCartIndex } from '@/utils/cart/getCartIndex'
 import { getColorScale } from '@/utils/geColorScale'
+import type { Lang } from '@/utils/locale/lang'
+import { siteText } from '@/utils/locale/siteText'
 
 type Props = {
   siteTitle?: string
@@ -23,6 +25,8 @@ type Props = {
   tintedBackground?: boolean
   tintAlpha?: number
   isBare?: boolean
+  lang?: Lang
+  alternates?: { lang: Lang; href: string }[]
 }
 
 const books = (await getCollection('book')).toSorted(
@@ -42,7 +46,11 @@ const {
   tintedBackground = false,
   tintAlpha = DEFAULT_PAGE_TINT_ALPHA,
   isBare = false,
+  lang = 'cs',
+  alternates,
 } = Astro.props
+
+const text = siteText[lang]
 
 const cartIndex = isBare ? {} : await getCartIndex()
 
@@ -60,12 +68,13 @@ const config = {
 } as const
 ---
 
-<html lang="cs" data-tint-scope>
+<html lang={lang} data-tint-scope>
   <head>
     <BaseHead
       title={`${siteTitle ? siteTitle + ' | ' : ''}Přestupní stanice`}
       description={siteDescription}
       noindex={noindex}
+      alternates={alternates}
     />
     <style is:global define:vars={{ ...colorBrandFirstScale, ...colorBrandSecondScale }}>
       @import 'tailwindcss';
@@ -112,15 +121,15 @@ const config = {
       href="#obsah"
       class="focus:bg-brand-first-500 sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-100 focus:rounded focus:px-4 focus:py-2 focus:text-white"
     >
-      Přeskočit na obsah
+      {text.skipLink}
     </a>
 
-    {!isBare && <Footer />}
+    {!isBare && <Footer {lang} />}
 
     <div
       class="relative z-0 flex flex-1 flex-col has-[[aria-expanded=true]]:z-20 has-[[role=dialog]]:z-20"
     >
-      {!isBare && <Header tinted={tintedHeader} />}
+      {!isBare && <Header tinted={tintedHeader} {lang} />}
 
       <main id="obsah" class="flex-1 pb-16">
         <slot />

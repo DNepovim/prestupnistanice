@@ -7,6 +7,9 @@ const SLUGS = {
   thanks: 'dekujeme',
   terms: 'obchodni-podminky',
   privacy: 'ochrana-osobnich-udaju',
+  about: 'o-nakladatelstvi',
+  english: 'english',
+  german: 'nemecky',
 }
 
 export const CATEGORIES = {
@@ -44,6 +47,7 @@ export const routes = {
     category: (key: keyof typeof CATEGORIES) => `/${SLUGS.books}/${CATEGORIES[key].slug}`,
   },
   authors: {
+    list: () => `/${SLUGS.auhtors}`,
     detail: (slug: string) => `/${SLUGS.auhtors}/${slug}`,
   },
   events: {
@@ -59,6 +63,9 @@ export const routes = {
   thanks: () => `/${SLUGS.thanks}`,
   terms: () => `/${SLUGS.terms}`,
   privacy: () => `/${SLUGS.privacy}`,
+  about: () => `/${SLUGS.about}`,
+  english: () => `/${SLUGS.english}`,
+  german: () => `/${SLUGS.german}`,
   internal: {
     index: () => '/interni',
     books: () => '/interni/knihy',

@@ -6,6 +6,7 @@
   import SearchModal from './SearchModal.svelte'
 
   export let data: SearchIndex
+  export let label: string
 
   let isOpen = false
   let triggerEl: HTMLButtonElement | undefined
@@ -25,7 +26,7 @@
     toggle(true)
   }}
   class="font-liga font-head relative cursor-pointer text-2xl text-inherit no-underline max-xl:tap-area"
-  aria-label="Vyhledávání"
+  aria-label={label}
   aria-haspopup="dialog"
   aria-expanded={isOpen}
 >
