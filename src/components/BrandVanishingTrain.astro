@@ -60,15 +60,15 @@ import TrainPart from '@/components/TrainPart.astro'
       }
     }
 
-    .brand-name {
+    .brand-name:not(.brand-done) {
       animation: brand-name-in 0.5s ease-out both;
     }
 
-    .brand-label {
+    .brand-label:not(.brand-done) {
       animation: brand-label-in 0.6s ease-out 0.35s both;
     }
 
-    .brand-train {
+    .brand-train:not(.brand-done) {
       animation: brand-train-in 0.9s ease-out 0.35s both;
     }
   }
@@ -81,6 +81,12 @@ import TrainPart from '@/components/TrainPart.astro'
   const DRIVE_IN_MS = 750
 
   const currentTrain = () => document.querySelector('.brand-train')
+
+  document.addEventListener('astro:before-swap', () => {
+    document
+      .querySelectorAll('.brand-name, .brand-label, .brand-train')
+      .forEach((element) => element.classList.add('brand-done'))
+  })
 
   const drive = (
     element: Element,
