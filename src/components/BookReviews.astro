@@ -80,7 +80,7 @@ const toParagraphs = (body: string | undefined) =>
         const paragraphs = toParagraphs(review.body)
         const isLong =
           paragraphs.length > 1 || (paragraphs[0]?.length ?? 0) > LONG_REVIEW_LENGTH
-        const dialogId = `review-${review.id}`
+        const textId = `review-text-${review.id}`
 
         return (
           <li class="border-brand-first-500 relative border border-dashed px-8 pt-9 pb-6 max-sm:px-5">
@@ -94,60 +94,44 @@ const toParagraphs = (body: string | undefined) =>
               ✂
             </span>
             {isNonEmptyArray(paragraphs) && (
-              <div>
-                <div
-                  class:list={[
-                    QUOTE_MARK,
-                    isLong
-                      ? 'line-clamp-7 text-[1rem] leading-[1.5]'
-                      : 'font-alt text-[1.15rem] leading-[1.5] italic',
-                  ]}
-                >
-                  {paragraphs.map((p) => (
-                    <p class="whitespace-pre-line">{p}</p>
-                  ))}
+              <div data-review-text={isLong ? '' : undefined} class="group/review">
+                <div class="relative">
+                  <div
+                    id={textId}
+                    data-review-body
+                    class:list={[
+                      QUOTE_MARK,
+                      isLong
+                        ? 'text-[1rem] leading-[1.5] group-data-clamped/review:line-clamp-6'
+                        : 'font-alt text-[1.15rem] leading-[1.5] italic',
+                    ]}
+                  >
+                    {paragraphs.map((p) => (
+                      <p class="whitespace-pre-line">{p}</p>
+                    ))}
+                  </div>
+                  {isLong && (
+                    <span
+                      aria-hidden="true"
+                      class="from-white pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-linear-to-t to-transparent opacity-0 transition-opacity duration-300 group-data-clamped/review:opacity-100 motion-reduce:transition-none"
+                    />
+                  )}
                 </div>
                 {isLong && (
                   <button
                     type="button"
-                    data-review-open={dialogId}
-                    class="font-alt text-brand-first-700 border-brand-first-500 focus-visible:outline-brand-first-500 mt-4 inline-block cursor-pointer border-b pb-0.5 text-[0.75rem] leading-none font-semibold tracking-[0.06em] focus-visible:outline-2"
+                    hidden
+                    data-review-toggle
+                    aria-expanded="false"
+                    aria-controls={textId}
+                    class="font-alt text-brand-first-700 focus-visible:outline-brand-first-500 mt-2 inline-flex min-h-11 min-w-11 cursor-pointer items-center text-[0.75rem] leading-none font-semibold tracking-[0.06em] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
                   >
-                    Číst celou recenzi
+                    Zobrazit více
                   </button>
                 )}
               </div>
             )}
             <ReviewByline data={data} />
-            {isLong && (
-              <dialog
-                id={dialogId}
-                data-review-dialog
-                aria-label={`Recenze: ${data.reviewer}`}
-                class="border-brand-first-500 bg-paper-fixed m-auto max-h-[85vh] w-[min(42rem,calc(100%-2rem))] overflow-y-auto overscroll-contain border border-dashed p-0 text-black backdrop:bg-black/50"
-              >
-                <div class="relative px-8 pt-9 pb-8 max-sm:px-5">
-                  <span class="font-alt text-brand-first-700 absolute top-3 left-8 text-[0.75rem] leading-snug font-semibold tracking-[0.08em] uppercase max-sm:left-5">
-                    {SOURCE_LABELS[data.source]}
-                  </span>
-                  <form method="dialog" class="absolute top-2 right-3">
-                    <button
-                      type="submit"
-                      aria-label="Zavřít recenzi"
-                      class="text-brand-first-700 hover:text-brand-first-500 focus-visible:outline-brand-first-500 cursor-pointer px-2 py-1 text-[1.2rem] leading-none focus-visible:outline-2"
-                    >
-                      <span aria-hidden="true">✕</span>
-                    </button>
-                  </form>
-                  <div class:list={[QUOTE_MARK, 'mt-4 text-[1rem] leading-[1.5]']}>
-                    {paragraphs.map((p) => (
-                      <p class="whitespace-pre-line">{p}</p>
-                    ))}
-                  </div>
-                  <ReviewByline data={data} />
-                </div>
-              </dialog>
-            )}
           </li>
         )
       })}
@@ -156,24 +140,62 @@ const toParagraphs = (body: string | undefined) =>
 }
 
 <script>
-  document.addEventListener('click', (event) => {
-    const { target } = event
-    if (!(target instanceof Element)) {
+  const COLLAPSED_LABEL = 'Zobrazit více'
+  const EXPANDED_LABEL = 'Zobrazit méně'
+
+  const getParts = (root: HTMLElement) => {
+    const body = root.querySelector<HTMLElement>('[data-review-body]')
+    const toggle = root.querySelector<HTMLButtonElement>('[data-review-toggle]')
+    return body && toggle ? { body, toggle } : undefined
+  }
+
+  const measure = (root: HTMLElement) => {
+    const parts = getParts(root)
+    if (!parts || root.dataset['expanded'] === 'true') {
       return
     }
-    const opener = target.closest<HTMLElement>('[data-review-open]')
-    if (opener) {
-      const dialog = document.getElementById(opener.dataset['reviewOpen'] ?? '')
-      if (dialog instanceof HTMLDialogElement) {
-        dialog.showModal()
+    const { body, toggle } = parts
+    root.dataset['clamped'] = ''
+    const isTruncated = body.scrollHeight > body.clientHeight
+    toggle.hidden = !isTruncated
+    if (!isTruncated) {
+      delete root.dataset['clamped']
+    }
+  }
+
+  const setExpanded = (root: HTMLElement, expanded: boolean) => {
+    const parts = getParts(root)
+    if (!parts) {
+      return
+    }
+    const { toggle } = parts
+    root.dataset['expanded'] = String(expanded)
+    toggle.setAttribute('aria-expanded', String(expanded))
+    toggle.textContent = expanded ? EXPANDED_LABEL : COLLAPSED_LABEL
+    if (expanded) {
+      delete root.dataset['clamped']
+    } else {
+      root.dataset['clamped'] = ''
+    }
+  }
+
+  const setup = () => {
+    document.querySelectorAll<HTMLElement>('[data-review-text]').forEach((root) => {
+      measure(root)
+      const toggle = root.querySelector<HTMLButtonElement>('[data-review-toggle]')
+      if (!toggle || toggle.dataset['bound'] === 'true') {
+        return
       }
-      return
-    }
-    if (
-      target instanceof HTMLDialogElement &&
-      target.hasAttribute('data-review-dialog')
-    ) {
-      target.close()
-    }
+      toggle.dataset['bound'] = 'true'
+      toggle.addEventListener('click', () => {
+        setExpanded(root, root.dataset['expanded'] !== 'true')
+      })
+    })
+  }
+
+  window.addEventListener('resize', () => {
+    document.querySelectorAll<HTMLElement>('[data-review-text]').forEach(measure)
   })
+
+  document.addEventListener('astro:page-load', setup)
 </script>
