@@ -23,7 +23,7 @@ const SOURCE_LABELS = {
 const LONG_REVIEW_LENGTH = 260
 
 const QUOTE_MARK =
-  "before:font-head before:text-brand-first-500 flex flex-col gap-3 before:float-left before:pr-1 before:text-[3.4em] before:leading-[0.7] before:font-extrabold before:content-['„']"
+  "before:font-head before:text-brand-first-500 before:float-left before:pr-1 before:text-[3.4em] before:leading-[0.7] before:font-extrabold before:content-['„']"
 
 const { reviews } = Astro.props
 
@@ -102,8 +102,8 @@ const toParagraphs = (body: string | undefined) =>
                     class:list={[
                       QUOTE_MARK,
                       isLong
-                        ? 'text-[1rem] leading-[1.5] group-data-clamped/review:line-clamp-6'
-                        : 'font-alt text-[1.15rem] leading-[1.5] italic',
+                        ? 'text-[1rem] leading-[1.5] group-data-clamped/review:line-clamp-6 [&>p+p]:mt-3'
+                        : 'font-alt flex flex-col gap-3 text-[1.15rem] leading-[1.5] italic',
                     ]}
                   >
                     {paragraphs.map((p) => (
@@ -113,7 +113,7 @@ const toParagraphs = (body: string | undefined) =>
                   {isLong && (
                     <span
                       aria-hidden="true"
-                      class="from-white pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-linear-to-t to-transparent opacity-0 transition-opacity duration-300 group-data-clamped/review:opacity-100 motion-reduce:transition-none"
+                      class="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-linear-to-t from-white to-transparent opacity-0 transition-opacity duration-300 group-data-clamped/review:opacity-100 motion-reduce:transition-none"
                     />
                   )}
                 </div>
