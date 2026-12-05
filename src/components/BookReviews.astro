@@ -22,6 +22,8 @@ const SOURCE_LABELS = {
 
 const LONG_REVIEW_LENGTH = 260
 
+const JUSTIFIED = 'hyphenate text-justify break-words hyphens-auto'
+
 const QUOTE_MARK =
   "before:font-head before:text-brand-first-500 before:float-left before:pr-1 before:text-[3.4em] before:leading-[0.7] before:font-extrabold before:content-['„']"
 
@@ -95,7 +97,10 @@ const toParagraphs = (body: string | undefined) =>
                     class:list={[
                       QUOTE_MARK,
                       isLong
-                        ? 'text-[1rem] leading-[1.5] group-data-clamped/review:line-clamp-6 [&>p+p]:mt-3'
+                        ? [
+                            JUSTIFIED,
+                            'text-[1rem] leading-[1.5] group-data-clamped/review:line-clamp-6 [&>p+p]:mt-3',
+                          ]
                         : 'font-alt flex flex-col gap-3 text-[1.15rem] leading-[1.5] italic',
                     ]}
                   >
@@ -129,16 +134,16 @@ const toParagraphs = (body: string | undefined) =>
                 id={dialogId}
                 data-review-dialog
                 aria-labelledby={`${dialogId}-source`}
-                class="border-brand-first-500 m-auto max-h-[85vh] w-[min(42rem,calc(100%-2rem))] translate-y-2 overflow-y-auto overscroll-contain border border-dashed bg-white p-0 text-black opacity-0 transition-[opacity,translate,overlay,display] transition-discrete duration-200 ease-out backdrop:bg-black/0 backdrop:transition-[background-color,overlay,display] backdrop:transition-discrete backdrop:duration-200 open:translate-y-0 open:opacity-100 open:backdrop:bg-black/50 motion-reduce:transition-none motion-reduce:backdrop:transition-none starting:open:translate-y-2 starting:open:opacity-0 starting:open:backdrop:bg-black/0"
+                class="border-brand-first-500 m-auto max-h-[85vh] w-[min(42rem,calc(100%-2rem))] translate-y-2 flex-col overflow-hidden border border-dashed bg-white p-0 text-black opacity-0 transition-[opacity,translate,overlay,display] transition-discrete duration-200 ease-out backdrop:bg-black/0 backdrop:transition-[background-color,overlay,display] backdrop:transition-discrete backdrop:duration-200 open:flex open:translate-y-0 open:opacity-100 open:backdrop:bg-black/50 motion-reduce:transition-none motion-reduce:backdrop:transition-none starting:open:translate-y-2 starting:open:opacity-0 starting:open:backdrop:bg-black/0"
               >
-                <div class="relative px-8 pt-12 pb-8 max-sm:px-5 max-sm:pt-12">
+                <div class="flex shrink-0 items-center justify-between pl-8 max-sm:pl-5">
                   <span
                     id={`${dialogId}-source`}
-                    class="font-alt text-brand-first-700 absolute top-4 left-8 text-[0.75rem] leading-snug font-semibold tracking-[0.08em] uppercase max-sm:left-5"
+                    class="font-alt text-brand-first-700 text-[0.75rem] leading-snug font-semibold tracking-[0.08em] uppercase"
                   >
                     {SOURCE_LABELS[data.source]}
                   </span>
-                  <form method="dialog" class="absolute top-0 right-0">
+                  <form method="dialog">
                     <button
                       type="submit"
                       aria-label="Zavřít recenzi"
@@ -147,8 +152,14 @@ const toParagraphs = (body: string | undefined) =>
                       <span aria-hidden="true">✕</span>
                     </button>
                   </form>
+                </div>
+                <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-8 pt-2 pb-8 max-sm:px-5">
                   <div
-                    class:list={[QUOTE_MARK, 'text-[1rem] leading-[1.5] [&>p+p]:mt-3']}
+                    class:list={[
+                      QUOTE_MARK,
+                      JUSTIFIED,
+                      'text-[1rem] leading-[1.5] [&>p+p]:mt-3',
+                    ]}
                   >
                     {paragraphs.map((p) => (
                       <p class="whitespace-pre-line">{p}</p>
