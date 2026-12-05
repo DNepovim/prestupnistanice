@@ -221,7 +221,7 @@
 </script>
 
 <div
-  class="transition-theme fixed inset-0 z-100 px-4"
+  class="transition-theme animate-search-overlay fixed inset-0 z-100 px-4"
   role="dialog"
   aria-modal="true"
   aria-label="Vyhledávání knih, autorů, spolupracovníků a kategorií"
@@ -254,7 +254,7 @@
     <iconify-icon icon="ph:x" class="text-3xl" noobserver></iconify-icon>
   </button>
   <div
-    class="relative mx-auto flex h-dvh max-w-5xl flex-col pt-16 pb-4 max-md:pt-14 max-md:pb-2"
+    class="animate-search-panel relative mx-auto flex h-dvh max-w-5xl flex-col pt-16 pb-4 max-md:pt-14 max-md:pb-2"
   >
     <SearchInput
       bind:value={query}

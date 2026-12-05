@@ -118,6 +118,18 @@
   animation: width-expand 0.6s ease-out forwards;
 }
 
+@utility animate-search-overlay {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: opacity-on-load 0.25s ease-out both;
+  }
+}
+
+@utility animate-search-panel {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: search-panel-in 0.3s ease-out both;
+  }
+}
+
 @utility animate-rotate-on-load {
   animation: rotate-on-load 0.8s ease-out forwards;
 }
@@ -264,6 +276,17 @@
     }
     to {
       transform: rotate(-2deg);
+    }
+  }
+
+  @keyframes search-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
 
