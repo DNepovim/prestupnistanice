@@ -1,9 +1,9 @@
 <script lang="ts">
   import type { ClassValue } from 'svelte/elements'
 
-  import type { SearchAuthor } from '@/utils/search/types'
+  import type { SearchAuthor, SearchCollaborator } from '@/utils/search/types'
 
-  export let author: Pick<SearchAuthor, 'portrait' | 'initials'>
+  export let author: Pick<SearchAuthor | SearchCollaborator, 'portrait' | 'initials'>
   export let revealed = false
 
   let className: ClassValue = ''

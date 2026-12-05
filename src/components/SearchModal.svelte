@@ -90,17 +90,23 @@
     selectCategory(key)
   }
 
+  const getEntityHref = (entity: Exclude<SearchEntity, { kind: 'category' }>) => {
+    if (entity.kind === 'author') {
+      return routes.authors.detail(entity.author.slug)
+    }
+    if (entity.kind === 'collaborator') {
+      return routes.authors.detail(entity.collaborator.slug)
+    }
+    return routes.books.detail(entity.book.slug)
+  }
+
   const activate = (entity: SearchEntity) => {
     if (entity.kind === 'category') {
       selectCategory(entity.key)
       return
     }
     toggle(false)
-    void navigate(
-      entity.kind === 'author'
-        ? routes.authors.detail(entity.author.slug)
-        : routes.books.detail(entity.book.slug),
-    )
+    void navigate(getEntityHref(entity))
   }
 
   const select = (id: string) => {
@@ -218,7 +224,7 @@
   class="transition-theme fixed inset-0 z-100 px-4"
   role="dialog"
   aria-modal="true"
-  aria-label="Vyhledávání knih, autorů a kategorií"
+  aria-label="Vyhledávání knih, autorů, spolupracovníků a kategorií"
   tabindex={-1}
   style={appliedThemeStyle}
   bind:this={dialogEl}

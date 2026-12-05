@@ -7,6 +7,7 @@ import type {
   SearchAuthor,
   SearchBook,
   SearchCategoryKey,
+  SearchCollaborator,
   SearchEntity,
   SearchIndex,
   SearchResult,
@@ -58,6 +59,12 @@ const authorEntity = (author: SearchAuthor): SearchEntity => ({
   author,
 })
 
+const collaboratorEntity = (collaborator: SearchCollaborator): SearchEntity => ({
+  id: `collaborator-${collaborator.slug}`,
+  kind: 'collaborator',
+  collaborator,
+})
+
 const bookEntity = (book: SearchBook, indented: boolean): SearchEntity => ({
   id: `book-${book.slug}`,
   kind: 'book',
@@ -100,6 +107,14 @@ export const createSearcher = (index: SearchIndex) => {
       { name: 'year', weight: 0.3 },
     ],
   })
+  const bookByCollaboratorFuse = new Fuse(index.books, {
+    ...FUSE_OPTIONS,
+    keys: ['collaboratorsLabel'],
+  })
+  const collaboratorFuse = new Fuse(index.collaborators, {
+    ...FUSE_OPTIONS,
+    keys: ['name'],
+  })
   const authorFuse = new Fuse(index.authors, { ...FUSE_OPTIONS, keys: ['name'] })
   const categoryBySlug = new Map(index.books.map((book) => [book.slug, book.category]))
 
@@ -122,9 +137,30 @@ export const createSearcher = (index: SearchIndex) => {
       return isFiltered ? index.authors : []
     }
 
-    const books = (
-      hasTerms ? bookFuse.search(searchText).map(({ item }) => item) : index.books
-    ).filter((book) => inFilter(book.category))
+    const findBooks = () => {
+      if (!hasTerms) {
+        return index.books
+      }
+      const direct = bookFuse.search(searchText).map(({ item }) => item)
+      const directSlugs = new Set(direct.map((book) => book.slug))
+      return [
+        ...direct,
+        ...bookByCollaboratorFuse
+          .search(searchText)
+          .map(({ item }) => item)
+          .filter((book) => !directSlugs.has(book.slug)),
+      ]
+    }
+
+    const books = findBooks().filter((book) => inFilter(book.category))
+
+    const collaborators = (
+      hasTerms ? collaboratorFuse.search(searchText).map(({ item }) => item) : []
+    ).filter(
+      (collaborator) =>
+        !isFiltered ||
+        collaborator.bookSlugs.some((slug) => inFilter(categoryBySlug.get(slug))),
+    )
 
     const authors = findAuthors().filter(
       (author) =>
@@ -141,11 +177,13 @@ export const createSearcher = (index: SearchIndex) => {
         ...books
           .filter((book) => !placed.has(book.slug))
           .map((book) => bookEntity(book, false)),
+        ...collaborators.map(collaboratorEntity),
       ],
       terms,
       matchedBookSlugs: new Set([
         ...books.map((book) => book.slug),
         ...authors.flatMap((author) => author.bookSlugs),
+        ...collaborators.flatMap((collaborator) => collaborator.bookSlugs),
       ]),
     }
   }

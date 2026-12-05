@@ -7,8 +7,15 @@ import { isDefined } from 'narrowland'
 import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND } from '@/consts'
 import { getColorScale } from '@/utils/geColorScale'
 import { joinWords } from '@/utils/joinWords'
+import { ROLE_ORDER, rolesMap } from '@/utils/rolesMap'
 
-import type { SearchAuthor, SearchBook, SearchImage, SearchIndex } from './types'
+import type {
+  SearchAuthor,
+  SearchBook,
+  SearchCollaborator,
+  SearchImage,
+  SearchIndex,
+} from './types'
 
 const COVER_WIDTH = 240
 const PORTRAIT_SIZE = 160
@@ -72,6 +79,19 @@ const toStyle = (scale: Record<string, string>) =>
 const getFullName = ({ data }: CollectionEntry<'author'>) =>
   `${data.firstname} ${data.surname}`
 
+type Credit = {
+  entry: CollectionEntry<'author'>
+  roles: readonly string[]
+  isMain: boolean
+}
+
+const getRolesPhrase = (entry: CollectionEntry<'author'>, roles: readonly string[]) =>
+  ROLE_ORDER.filter((role) => roles.includes(role))
+    .map((role) => rolesMap[role]?.imperfect[entry.data.gender])
+    .filter(isDefined)
+    .filter((phrase, index, all) => all.indexOf(phrase) === index)
+    .join(', ')
+
 export const getSearchIndex = async (): Promise<SearchIndex> => {
   const bookEntries = (await getCollection('book')).toSorted(
     (a, b) => b.data.order - a.data.order,
@@ -84,6 +104,19 @@ export const getSearchIndex = async (): Promise<SearchIndex> => {
       .map((author) => authorEntries.find((entry) => entry.id === author.slug.id))
       .filter(isDefined)
 
+  const mainAuthorIds = new Set(
+    bookEntries.flatMap(getMainAuthors).map((author) => author.id),
+  )
+
+  const getCredits = ({ data }: CollectionEntry<'book'>): Credit[] =>
+    data.authors.flatMap((credit) => {
+      const entry = authorEntries.find((author) => author.id === credit.slug.id)
+      return entry ? [{ entry, roles: credit.role, isMain: credit.isMain === true }] : []
+    })
+
+  const getCollaboratorCredits = (book: CollectionEntry<'book'>) =>
+    getCredits(book).filter(({ entry }) => !mainAuthorIds.has(entry.id))
+
   const books: SearchBook[] = await Promise.all(
     bookEntries.map(async (entry) => {
       const mainAuthors = getMainAuthors(entry)
@@ -94,6 +127,9 @@ export const getSearchIndex = async (): Promise<SearchIndex> => {
         category: entry.data.category,
         authorSlugs: mainAuthors.map((author) => author.data.slug),
         authorsLabel: joinWords(mainAuthors.map(getFullName)),
+        collaboratorsLabel: getCollaboratorCredits(entry)
+          .map(({ entry: person }) => getFullName(person))
+          .join(' '),
         cover: await getCoverImage(entry.data.cover),
         colors: {
           first: entry.data.color ?? FALLBACK_COLOR_FIRST,
@@ -124,6 +160,42 @@ export const getSearchIndex = async (): Promise<SearchIndex> => {
       }),
   )
 
+  const collaboratorCredits = bookEntries.flatMap((book) =>
+    getCollaboratorCredits(book).map((credit) => ({
+      ...credit,
+      bookSlug: book.data.slug,
+    })),
+  )
+
+  const collaborators: SearchCollaborator[] = await Promise.all(
+    collaboratorCredits
+      .filter(
+        ({ entry }, index, all) =>
+          index === all.findIndex((c) => c.entry.id === entry.id),
+      )
+      .toSorted((a, b) => a.entry.data.surname.localeCompare(b.entry.data.surname, 'cs'))
+      .map(async ({ entry }) => {
+        const own = collaboratorCredits.filter((credit) => credit.entry.id === entry.id)
+        const ownBooks = books.filter((book) =>
+          own.some((credit) => credit.bookSlug === book.slug),
+        )
+        return {
+          slug: entry.data.slug,
+          name: getFullName(entry),
+          initials: `${entry.data.firstname.charAt(0)}${entry.data.surname.charAt(0)}`,
+          portrait: entry.data.image
+            ? await getPortraitImage(entry.data.image)
+            : undefined,
+          roles: getRolesPhrase(
+            entry,
+            own.flatMap((credit) => credit.roles),
+          ),
+          bookSlugs: ownBooks.map((book) => book.slug),
+          themeBookSlug: ownBooks.toSorted((a, b) => b.year - a.year)[0]?.slug ?? '',
+        }
+      }),
+  )
+
   const themes = Object.fromEntries(
     books.map((book) => [
       book.slug,
@@ -134,5 +206,5 @@ export const getSearchIndex = async (): Promise<SearchIndex> => {
     ]),
   )
 
-  return { books, authors, themes }
+  return { books, authors, collaborators, themes }
 }

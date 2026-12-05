@@ -39,8 +39,16 @@
         <SearchCategoryHeading category={activeCategory} {index} showLink />
       </li>
     {/if}
-    {#each entities as entity (entity.id)}
+    {#each entities as entity, position (entity.id)}
       {@const selected = entity.id === selectedId}
+      {#if entity.kind === 'collaborator' && entities[position - 1]?.kind !== 'collaborator'}
+        <li
+          role="presentation"
+          class="border-brand-first-500 font-alt [column-span:all] mt-6 border-b-2 px-3 pb-2 text-sm font-bold tracking-[0.12em] text-black uppercase"
+        >
+          Spolupracovníci
+        </li>
+      {/if}
       <li
         role="presentation"
         class={entity.kind === 'book' ? 'break-inside-avoid' : '[column-span:all]'}
@@ -101,6 +109,37 @@
               books={authorBooks.slice(0, 4)}
               class="ml-auto h-10 max-md:hidden"
             />
+          </a>
+        {:else if entity.kind === 'collaborator'}
+          <a
+            id={getOptionId(entity.id)}
+            role="option"
+            aria-selected={selected}
+            data-selected={selected}
+            tabindex={-1}
+            href={routes.authors.detail(entity.collaborator.slug)}
+            class={ROW_CLASS}
+            onpointermove={() => {
+              onselect(entity.id)
+            }}
+            onclick={(event) => {
+              event.preventDefault()
+              onactivate(entity)
+            }}
+          >
+            <SearchPortrait
+              author={entity.collaborator}
+              revealed={selected}
+              class="size-11 text-base"
+            />
+            <span class="flex min-w-0 flex-col">
+              <span class="font-head text-lg leading-tight font-bold text-black italic">
+                <SearchHighlight text={entity.collaborator.name} {terms} />
+              </span>
+              <span class="font-alt mt-0.5 text-sm text-black">
+                {entity.collaborator.roles}
+              </span>
+            </span>
           </a>
         {:else if entity.kind === 'book'}
           <a

@@ -33,7 +33,7 @@
 
 <div class="mt-3" style:--columns={layout.columns} aria-hidden="true">
   <div class="grid h-44 grid-cols-(--columns) grid-rows-[1fr_auto] gap-x-0.5">
-    {#if selected && selected.kind !== 'author' && card}
+    {#if selected && (selected.kind === 'book' || selected.kind === 'category') && card}
       {#each focusedColumns as column (column)}
         <span
           style:--col={column}

@@ -26,6 +26,9 @@ export const getFocusedBookSlugs = (entity: SearchEntity, books: SearchBook[]) =
   if (entity.kind === 'author') {
     return entity.author.bookSlugs
   }
+  if (entity.kind === 'collaborator') {
+    return entity.collaborator.bookSlugs
+  }
   return books.filter((book) => book.category === entity.key).map((book) => book.slug)
 }
 
@@ -40,6 +43,9 @@ export const getThemeSlug = (entity: SearchEntity, books: SearchBook[]) => {
   }
   if (entity.kind === 'author') {
     return entity.author.themeBookSlug
+  }
+  if (entity.kind === 'collaborator') {
+    return entity.collaborator.themeBookSlug
   }
   return getNewestBookSlug(books, entity.key)
 }
