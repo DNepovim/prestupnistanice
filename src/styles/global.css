@@ -113,11 +113,6 @@
   }
 }
 
-@utility animate-width-expand {
-  transform-origin: left;
-  animation: width-expand 0.6s ease-out forwards;
-}
-
 @utility animate-search-overlay {
   @media (prefers-reduced-motion: no-preference) {
     animation: opacity-on-load 0.25s ease-out both;
@@ -250,15 +245,6 @@
     }
     to {
       transform: translateY(0);
-    }
-  }
-
-  @keyframes width-expand {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
     }
   }
 

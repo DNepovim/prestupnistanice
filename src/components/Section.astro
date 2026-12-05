@@ -44,7 +44,7 @@ const { title, link, isWide, isFull, className } = Astro.props
             />
           </a>
         ) : (
-          title
+          <span class="font-alt text-md tracking-wider text-black">{title}</span>
         )}
       </h2>
     )

@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content'
 import { isNonEmptyArray } from 'narrowland'
 
 import BookSheet from '@/components/BookSheet.astro'
+import Section from '@/components/Section.astro'
 import { getFunding } from '@/utils/getFunding'
 import { getSheetEdge } from '@/utils/getSheetEdge'
 
@@ -28,19 +29,9 @@ if (!isNonEmptyArray(books)) {
     className,
     'border-brand-first-200 bg-brand-first-100/50 mb-12 border-y py-14 max-xl:py-8',
   ]}
-  aria-labelledby="pripravujeme"
+  aria-label="Připravujeme"
 >
-  <div class="mx-auto max-w-[56rem] px-6 max-md:px-3">
-    <h2
-      id="pripravujeme"
-      class="font-liga font-head relative mb-12 inline-block font-bold text-black max-xl:mb-3 max-md:text-[9vw] min-md:text-5xl"
-    >
-      Připravujeme
-      <span
-        class="animate-width-expand from-brand-first-400 absolute bottom-0 left-0 h-[3px] w-[60%] bg-gradient-to-r to-transparent"
-      ></span>
-    </h2>
-  </div>
+  <Section title="Připravujeme" />
 
   {
     books.map((book, index) => (
