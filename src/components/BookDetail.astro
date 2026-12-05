@@ -446,6 +446,17 @@ const sideSlug = [
             releaseNote={book.releaseNote}
           />
           {
+            funding && fundingCover && (
+              <a
+                href="#podpora"
+                data-funding-link
+                class="font-alt bg-brand-first-700 hover:bg-brand-first-800 focus-visible:outline-brand-first-500 mt-3 inline-flex min-h-11 items-center justify-center px-5 py-3 text-sm leading-none font-semibold tracking-[0.03em] whitespace-nowrap text-white transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-3"
+              >
+                Podpořit
+              </a>
+            )
+          }
+          {
             nextEvent && (
               <section
                 aria-label="Nejbližší událost ke knize"
@@ -527,7 +538,10 @@ const sideSlug = [
     {
       funding && fundingCover && (
         <PrintSheet edge={getEdge('funding')} regs={['r']}>
-          <section class="px-[0.9rem] py-[2.2rem] min-md:px-[2.6rem] min-md:py-[2.5rem]">
+          <section
+            id="podpora"
+            class="scroll-mt-24 px-[0.9rem] py-[2.2rem] min-md:px-[2.6rem] min-md:py-[2.5rem]"
+          >
             <FundingPanel
               client:visible
               idPrefix="detail"
@@ -649,6 +663,14 @@ const sideSlug = [
     }
   </div>
 </Layout>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    html:has([data-funding-link]) {
+      scroll-behavior: smooth;
+    }
+  }
+</style>
 
 <script>
   import '@/utils/colorTint'
