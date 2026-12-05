@@ -13,16 +13,8 @@ const { firstColor, secondColor, keepHue = false } = Astro.props
 const firstColorWithFallback = firstColor ?? FALLBACK_COLOR_FIRST
 const secondColorWithFallback = secondColor ?? FALLBACK_COLOR_SECOND
 
-const colorBrandFirstScale = getColorScale(
-  firstColorWithFallback,
-  'color-brand-first',
-  keepHue,
-)
-const colorBrandSecondScale = getColorScale(
-  secondColorWithFallback,
-  'color-brand-second',
-  keepHue,
-)
+const colorBrandFirstScale = getColorScale(firstColorWithFallback, 'color-brand-first', keepHue)
+const colorBrandSecondScale = getColorScale(secondColorWithFallback, 'color-brand-second', keepHue)
 ---
 
 {
