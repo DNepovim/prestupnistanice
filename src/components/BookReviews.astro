@@ -43,7 +43,7 @@ const toParagraphs = (body: string | undefined) =>
         if (data.type === 'link') {
           return (
             <li class="border-brand-first-500 has-[a:focus-visible]:outline-brand-first-500 relative border border-dashed px-8 pt-9 pb-6 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 max-sm:px-5">
-              <span class="font-alt text-brand-first-700 bg-paper-fixed absolute -top-[0.6rem] left-6 px-3 text-[0.75rem] leading-snug font-semibold tracking-[0.08em] uppercase">
+              <span class="font-alt text-brand-first-700 absolute -top-[0.6rem] left-6 bg-white px-3 text-[0.75rem] leading-snug font-semibold tracking-[0.08em] uppercase">
                 {SOURCE_LABELS[data.source]}
               </span>
               <p class="font-alt text-brand-first-700 text-[0.75rem] leading-[1.4] font-semibold tracking-[0.06em] uppercase">
@@ -84,14 +84,8 @@ const toParagraphs = (body: string | undefined) =>
 
         return (
           <li class="border-brand-first-500 relative border border-dashed px-8 pt-9 pb-6 max-sm:px-5">
-            <span class="font-alt text-brand-first-700 bg-paper-fixed absolute -top-[0.6rem] left-6 px-3 text-[0.75rem] leading-snug font-semibold tracking-[0.08em] uppercase">
+            <span class="font-alt text-brand-first-700 absolute -top-[0.6rem] left-6 bg-white px-3 text-[0.75rem] leading-snug font-semibold tracking-[0.08em] uppercase">
               {SOURCE_LABELS[data.source]}
-            </span>
-            <span
-              aria-hidden="true"
-              class="text-brand-first-500 bg-paper-fixed absolute -top-[0.7rem] right-5 px-2 text-[1.1rem] leading-snug"
-            >
-              ✂
             </span>
             {isNonEmptyArray(paragraphs) && (
               <div data-review-text={isLong ? '' : undefined} class="group/review">
