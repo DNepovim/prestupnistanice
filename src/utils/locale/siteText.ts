@@ -157,7 +157,7 @@ export const siteText: Record<Lang, SiteText> = {
       contentHeading: 'Inhalt',
       termsNavigation: 'Bedingungen',
       termsHeading: 'Bedingungen',
-      termsLink: 'Allgemeine Geschäftsbedingungen',
+      termsLink: 'AGB',
       languagesHeading: 'Über uns in anderen Sprachen',
       privacyLink: 'Datenschutzerklärung',
       contactsHeading: 'Kontakt',
