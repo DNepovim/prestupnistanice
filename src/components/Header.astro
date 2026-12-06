@@ -20,14 +20,21 @@ const text = siteText[lang]
 
 const searchIndex = lang === 'cs' ? await getSearchIndex() : undefined
 
+const withCzechNote = (label: string) =>
+  text.czechNote ? `${label} ${text.czechNote}` : label
+
+const czechLink = lang === 'cs' ? {} : { lang: 'cs', hreflang: 'cs' }
+
 const navigations = [
   {
     link: routes.books.list(),
-    label: text.booksLink,
+    label: withCzechNote(text.booksLink),
+    lang: czechLink.lang,
   },
   {
     link: routes.about(),
-    label: text.aboutLink,
+    label: withCzechNote(text.aboutLink),
+    lang: czechLink.lang,
   },
 ]
 ---
@@ -45,43 +52,44 @@ const navigations = [
     <p class="m-0 text-inherit">
       <Brand label={text.brandLabel} descriptor={text.brandDescriptor} {lang} />
     </p>
-    {
-      searchIndex && (
-        <div class="flex items-center gap-3 min-md:gap-4">
-          <nav
-            aria-label={text.mainNavigation}
-            class="flex items-center gap-4 max-lg:hidden"
-          >
-            {navigations.map(({ link, label }, index) => (
-              <>
-                {index !== 0 && (
-                  <span
-                    aria-hidden="true"
-                    class="mr-2 inline-block h-[1px] w-8 bg-current opacity-30"
-                  />
-                )}
-                <HeaderLink href={link} class="max-xl:tap-area">
-                  {label}
-                </HeaderLink>
-              </>
-            ))}
-          </nav>
-          <div class="min-lg:hidden">
-            <MobileMenu
-              client:idle
-              navigations={navigations}
-              buttonLabel={text.menuButton}
-              navigationLabel={text.mainNavigation}
+    <div class="flex items-center gap-3 min-md:gap-4">
+      <nav aria-label={text.mainNavigation} class="flex items-center gap-4 max-lg:hidden">
+        {
+          navigations.map(({ link, label }, index) => (
+            <>
+              {index !== 0 && (
+                <span
+                  aria-hidden="true"
+                  class="mr-2 inline-block h-[1px] w-8 bg-current opacity-30"
+                />
+              )}
+              <HeaderLink href={link} class="max-xl:tap-area" {...czechLink}>
+                {label}
+              </HeaderLink>
+            </>
+          ))
+        }
+      </nav>
+      <div class="min-lg:hidden">
+        <MobileMenu
+          client:idle
+          navigations={navigations}
+          buttonLabel={text.menuButton}
+          navigationLabel={text.mainNavigation}
+        />
+      </div>
+      {
+        searchIndex && (
+          <>
+            <span
+              aria-hidden="true"
+              class="mr-2 inline-block h-[1px] w-8 bg-current opacity-30 max-lg:hidden"
             />
-          </div>
-          <span
-            aria-hidden="true"
-            class="mr-2 inline-block h-[1px] w-8 bg-current opacity-30 max-lg:hidden"
-          />
-          <SearchButton client:idle data={searchIndex} label={text.searchButton} />
-        </div>
-      )
-    }
+            <SearchButton client:idle data={searchIndex} label={text.searchButton} />
+          </>
+        )
+      }
+    </div>
   </div>
 </header>
 

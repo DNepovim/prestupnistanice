@@ -1,6 +1,5 @@
 ---
 import TrainPart from '@/components/TrainPart.astro'
-import { routes } from '@/routes'
 import type { Lang } from '@/utils/locale/lang'
 
 type Props = {
@@ -9,12 +8,6 @@ type Props = {
   descriptor: string
   lang: Lang
 }
-
-const HOME_ROUTES = {
-  cs: routes.homepage,
-  en: routes.english,
-  de: routes.german,
-} as const satisfies Record<Lang, () => string>
 
 const { placement = 'header', label, descriptor, lang } = Astro.props
 const isHeader = placement === 'header'
@@ -27,8 +20,10 @@ const isHeader = placement === 'header'
     'font-liga max-xl:tap-area block no-underline',
     isHeader ? 'text-base max-md:text-[4vw]' : 'inline-block text-[0.95rem]',
   ]}
-  href={HOME_ROUTES[lang]()}
+  href="/"
   aria-label={label}
+  lang={lang === 'cs' ? undefined : 'cs'}
+  hreflang={lang === 'cs' ? undefined : 'cs'}
 >
   <span
     aria-hidden="true"
@@ -140,14 +135,13 @@ const isHeader = placement === 'header'
     'click',
     (event) => {
       if (!(event.target instanceof Element) || hasModifier(event)) return
-      const link = event.target.closest<HTMLAnchorElement>('a[data-brand-link]')
-      if (!link) return
+      if (!event.target.closest('a[data-brand-link]')) return
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
       const train = currentTrain()
       if (!train) return
       event.preventDefault()
       void drive(train, 'translateX(0)', 'translateX(120%)', DRIVE_OUT_MS, 'ease-in')
-        .then(() => navigate(link.pathname))
+        .then(() => navigate('/'))
         .then(() => {
           const arrived = currentTrain()
           return arrived
