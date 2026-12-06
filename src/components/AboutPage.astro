@@ -44,6 +44,8 @@ const { lang } = Astro.props
 
 const text = aboutText[lang]
 
+const isCzech = lang === 'cs'
+
 const sponsors = [
   {
     title: text.sponsors.culture,
@@ -120,7 +122,7 @@ const timelineItems = [
           text: text.firstBookEvent(
             getBookTitle(firstBook.data.slug, firstBook.data.title, lang),
           ),
-          href: routes.books.detail(firstBook.data.slug),
+          href: isCzech ? routes.books.detail(firstBook.data.slug) : undefined,
         },
       ]
     : []),
@@ -130,7 +132,7 @@ const timelineItems = [
       key,
       getBookTitle(book?.data.slug ?? '', book?.data.title ?? '', lang),
     ),
-    href: routes.books.detail(book?.data.slug ?? ''),
+    href: isCzech ? routes.books.detail(book?.data.slug ?? '') : undefined,
   })),
 ].toSorted((a, b) => a.year - b.year)
 
