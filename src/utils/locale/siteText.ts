@@ -12,7 +12,6 @@ type SiteText = {
   menuButton: string
   searchButton: string
   brandLabel: string
-  brandDescriptor: string
   newWindowNote: string
   czechNote?: string
   newsletter: {
@@ -57,7 +56,6 @@ export const siteText: Record<Lang, SiteText> = {
     menuButton: 'obsah',
     searchButton: 'Vyhledávání',
     brandLabel: 'Přestupní stanice, nakladatelství, úvodní stránka',
-    brandDescriptor: 'nakladatelství',
     newWindowNote: NEW_WINDOW_NOTE,
     newsletter: {
       inputLabel: 'E-mail pro odběr novinek',
@@ -99,7 +97,6 @@ export const siteText: Record<Lang, SiteText> = {
     menuButton: 'menu',
     searchButton: 'Search',
     brandLabel: 'Přestupní stanice, publisher, home page (CZ)',
-    brandDescriptor: 'publisher',
     newWindowNote: '(opens in a new window)',
     czechNote: '(CZ)',
     newsletter: {
@@ -142,7 +139,6 @@ export const siteText: Record<Lang, SiteText> = {
     menuButton: 'Menü',
     searchButton: 'Suche',
     brandLabel: 'Přestupní stanice, Verlag, Startseite (CZ)',
-    brandDescriptor: 'Verlag',
     newWindowNote: '(öffnet sich in einem neuen Fenster)',
     czechNote: '(CZ)',
     newsletter: {

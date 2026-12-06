@@ -5,11 +5,10 @@ import type { Lang } from '@/utils/locale/lang'
 type Props = {
   placement?: 'header' | 'footer'
   label: string
-  descriptor: string
   lang: Lang
 }
 
-const { placement = 'header', label, descriptor, lang } = Astro.props
+const { placement = 'header', label, lang } = Astro.props
 const isHeader = placement === 'header'
 ---
 
@@ -39,7 +38,7 @@ const isHeader = placement === 'header'
           !isHeader && 'brand-done',
         ]}
       >
-        {descriptor}
+        nakladatelství
       </span>estupn</span
     >í stanice
   </span>
