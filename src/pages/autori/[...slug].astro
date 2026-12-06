@@ -13,6 +13,7 @@ import PrintSheet from '@/components/PrintSheet.astro'
 import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND, SOFT_TINT_ALPHA } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
 import { getAuthorsSecondName } from '@/utils/getAuthorSecondName'
+import { getImageColors } from '@/utils/getImageColors'
 import { getSlugFromPath } from '@/utils/getSlugFromPath'
 import { pluralize } from '@/utils/pluralize'
 import { ROLE_ORDER, rolesMap } from '@/utils/rolesMap'
@@ -67,6 +68,10 @@ const books = await getCollection('book', ({ data }) =>
 )
 
 const allBooks = await getCollection('book')
+
+const portraitColors = author.image ? await getImageColors(author.image) : undefined
+const firstColor = portraitColors?.first ?? books[0]?.data.color ?? undefined
+const secondColor = portraitColors?.second ?? books[0]?.data.bgColor ?? undefined
 
 const roleRows = ROLE_ORDER.flatMap((role) => {
   const label = rolesMap[role]?.perfect[author.gender]
@@ -149,8 +154,8 @@ const sideSlug = [
   tintAlpha={SOFT_TINT_ALPHA}
   siteTitle={fullName}
   siteDescription={author.claim ?? ''}
-  firstColor={books[0]?.data.color ?? undefined}
-  secondColor={books[0]?.data.bgColor ?? undefined}
+  firstColor={firstColor}
+  secondColor={secondColor}
 >
   <div class="pt-4">
     <PrintSheet
@@ -237,8 +242,8 @@ const sideSlug = [
                 <ColorBar
                   variant="wave"
                   grow="up"
-                  from={books[0]?.data.color ?? FALLBACK_COLOR_FIRST}
-                  to={books[0]?.data.bgColor ?? FALLBACK_COLOR_SECOND}
+                  from={firstColor ?? FALLBACK_COLOR_FIRST}
+                  to={secondColor ?? FALLBACK_COLOR_SECOND}
                   class="w-full"
                 />
                 <CmykBar variant="wave" class="w-full [&>span]:w-auto [&>span]:flex-1" />
