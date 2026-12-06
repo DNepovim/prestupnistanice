@@ -14,6 +14,8 @@ type SiteText = {
   brandLabel: string
   brandDescriptor: string
   newWindowNote: string
+  czechNote?: string
+  czechLabel: string
   newsletter: {
     inputLabel: string
     lead: string
@@ -58,6 +60,7 @@ export const siteText: Record<Lang, SiteText> = {
     brandLabel: 'Přestupní stanice, nakladatelství, úvodní stránka',
     brandDescriptor: 'nakladatelství',
     newWindowNote: NEW_WINDOW_NOTE,
+    czechLabel: 'Čeština',
     newsletter: {
       inputLabel: 'E-mail pro odběr novinek',
       lead: 'Posílejte mi novinky z nakladatelství na',
@@ -97,9 +100,11 @@ export const siteText: Record<Lang, SiteText> = {
     newsLink: 'News',
     menuButton: 'menu',
     searchButton: 'Search',
-    brandLabel: 'Přestupní stanice, publisher, home page',
+    brandLabel: 'Přestupní stanice, publisher, home page (in Czech)',
     brandDescriptor: 'publisher',
     newWindowNote: '(opens in a new window)',
+    czechNote: '(in Czech)',
+    czechLabel: 'Čeština',
     newsletter: {
       inputLabel: 'Email address for the newsletter',
       lead: 'Send me news from the publisher at',
@@ -139,9 +144,11 @@ export const siteText: Record<Lang, SiteText> = {
     newsLink: 'Neuigkeiten',
     menuButton: 'Menü',
     searchButton: 'Suche',
-    brandLabel: 'Přestupní stanice, Verlag, Startseite',
+    brandLabel: 'Přestupní stanice, Verlag, Startseite (auf Tschechisch)',
     brandDescriptor: 'Verlag',
     newWindowNote: '(öffnet sich in einem neuen Fenster)',
+    czechNote: '(auf Tschechisch)',
+    czechLabel: 'Čeština',
     newsletter: {
       inputLabel: 'E-Mail-Adresse für den Newsletter',
       lead: 'Schicken Sie mir Neuigkeiten des Verlags an',

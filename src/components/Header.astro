@@ -9,8 +9,6 @@ import { getSearchIndex } from '@/utils/search/getSearchIndex'
 
 import HeaderLink from './HeaderLink.astro'
 
-const searchIndex = await getSearchIndex()
-
 type Props = {
   tinted?: boolean
   lang?: Lang
@@ -20,14 +18,23 @@ const { tinted = false, lang = 'cs' } = Astro.props
 
 const text = siteText[lang]
 
+const searchIndex = lang === 'cs' ? await getSearchIndex() : undefined
+
+const withCzechNote = (label: string) =>
+  text.czechNote ? `${label} ${text.czechNote}` : label
+
+const czechLink = lang === 'cs' ? {} : { lang: 'cs', hreflang: 'cs' }
+
 const navigations = [
   {
     link: routes.books.list(),
-    label: text.booksLink,
+    label: withCzechNote(text.booksLink),
+    lang: czechLink.lang,
   },
   {
     link: routes.about(),
-    label: text.aboutLink,
+    label: withCzechNote(text.aboutLink),
+    lang: czechLink.lang,
   },
 ]
 ---
@@ -56,7 +63,7 @@ const navigations = [
                   class="mr-2 inline-block h-[1px] w-8 bg-current opacity-30"
                 />
               )}
-              <HeaderLink href={link} class="max-xl:tap-area">
+              <HeaderLink href={link} class="max-xl:tap-area" {...czechLink}>
                 {label}
               </HeaderLink>
             </>
@@ -71,10 +78,17 @@ const navigations = [
           navigationLabel={text.mainNavigation}
         />
       </div>
-      <span
-        aria-hidden="true"
-        class="mr-2 inline-block h-[1px] w-8 bg-current opacity-30 max-lg:hidden"></span>
-      <SearchButton client:idle data={searchIndex} label={text.searchButton} />
+      {
+        searchIndex && (
+          <>
+            <span
+              aria-hidden="true"
+              class="mr-2 inline-block h-[1px] w-8 bg-current opacity-30 max-lg:hidden"
+            />
+            <SearchButton client:idle data={searchIndex} label={text.searchButton} />
+          </>
+        )
+      }
     </div>
   </div>
 </header>

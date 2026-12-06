@@ -135,7 +135,7 @@ const config = {
         <slot />
       </main>
       {
-        !isBare && (
+        !isBare && lang === 'cs' && (
           <FloatingCartIcon client:idle books={cartIndex} pathname={Astro.url.pathname} />
         )
       }

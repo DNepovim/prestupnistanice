@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components'
 
 import ArrowLink from '@/components/ArrowLink.astro'
 import Brand from '@/components/Brand.astro'
+import CzechNote from '@/components/CzechNote.astro'
 import Flag from '@/components/Flag.astro'
 import HeaderLink from '@/components/HeaderLink.astro'
 import { BANK_ACCOUNT, BILLING, FACEBOOK_PAGE_URL } from '@/consts'
@@ -17,6 +18,8 @@ type Props = {
 const { lang = 'cs' } = Astro.props
 
 const text = siteText[lang]
+
+const czechLink = lang === 'cs' ? {} : { lang: 'cs', hreflang: 'cs' }
 
 const HEADING =
   'font-head mb-4 max-xl:mb-3 min-xl:mb-[clamp(8px,1.6svh,14px)] text-[1.4rem] leading-none font-bold tracking-[0.02em] text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.5)]'
@@ -101,7 +104,9 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
                   tone="current"
                   isUppercase={false}
                   class={LINK}
-                  href={routes.books.list()}>{text.booksLink}</ArrowLink
+                  {...czechLink}
+                  href={routes.books.list()}
+                  >{text.booksLink}<CzechNote note={text.czechNote} /></ArrowLink
                 >
               </li>
               <li>
@@ -109,7 +114,9 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
                   tone="current"
                   isUppercase={false}
                   class={LINK}
-                  href={routes.authors.list()}>{text.authorsLink}</ArrowLink
+                  {...czechLink}
+                  href={routes.authors.list()}
+                  >{text.authorsLink}<CzechNote note={text.czechNote} /></ArrowLink
                 >
               </li>
               <li>
@@ -117,7 +124,9 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
                   tone="current"
                   isUppercase={false}
                   class={LINK}
-                  href={routes.about()}>{text.aboutLink}</ArrowLink
+                  {...czechLink}
+                  href={routes.about()}
+                  >{text.aboutLink}<CzechNote note={text.czechNote} /></ArrowLink
                 >
               </li>
               <li>
@@ -125,7 +134,9 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
                   tone="current"
                   isUppercase={false}
                   class={LINK}
-                  href={routes.events.list()}>{text.eventsLink}</ArrowLink
+                  {...czechLink}
+                  href={routes.events.list()}
+                  >{text.eventsLink}<CzechNote note={text.czechNote} /></ArrowLink
                 >
               </li>
               <li>
@@ -133,7 +144,9 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
                   tone="current"
                   isUppercase={false}
                   class={LINK}
-                  href={routes.news.list()}>{text.newsLink}</ArrowLink
+                  {...czechLink}
+                  href={routes.news.list()}
+                  >{text.newsLink}<CzechNote note={text.czechNote} /></ArrowLink
                 >
               </li>
             </menu>
@@ -147,7 +160,9 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
                   tone="current"
                   isUppercase={false}
                   class={LINK}
-                  href={routes.terms()}>{text.footer.termsLink}</ArrowLink
+                  {...czechLink}
+                  href={routes.terms()}
+                  >{text.footer.termsLink}<CzechNote note={text.czechNote} /></ArrowLink
                 >
               </li>
               <li>
@@ -155,7 +170,9 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
                   tone="current"
                   isUppercase={false}
                   class={LINK}
-                  href={routes.privacy()}>{text.footer.privacyLink}</ArrowLink
+                  {...czechLink}
+                  href={routes.privacy()}
+                  >{text.footer.privacyLink}<CzechNote note={text.czechNote} /></ArrowLink
                 >
               </li>
             </menu>
@@ -164,6 +181,23 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
           <nav aria-label={text.footer.languagesHeading}>
             <h2 class={HEADING}>{text.footer.languagesHeading}</h2>
             <menu class="flex flex-col gap-1 text-[1rem] leading-tight max-xl:gap-3">
+              {
+                lang !== 'cs' && (
+                  <li>
+                    <ArrowLink
+                      tone="current"
+                      isUppercase={false}
+                      class={LINK}
+                      lang="cs"
+                      hreflang="cs"
+                      href={routes.about()}
+                    >
+                      <Flag country="cz" class="mr-2 align-[-0.12em]" />
+                      {text.czechLabel}
+                    </ArrowLink>
+                  </li>
+                )
+              }
               <li>
                 <ArrowLink
                   tone="current"
