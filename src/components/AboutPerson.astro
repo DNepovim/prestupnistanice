@@ -21,18 +21,12 @@ const { slug, name, image, description, lang = 'cs' } = Astro.props
   <Portrait image={image} size={96} revealOnHover class="w-12" />
   <div class="min-w-0">
     <p class="font-head text-[1.15rem] leading-tight font-extrabold">
-      {
-        lang === 'cs' ? (
-          <a
-            class="hover:text-brand-first-500 transition-colors after:absolute after:inset-0"
-            href={routes.authors.detail(slug)}
-          >
-            {name}
-          </a>
-        ) : (
-          name
-        )
-      }
+      <a
+        class="hover:text-brand-first-500 transition-colors after:absolute after:inset-0"
+        href={routes.authors.detail(slug)}
+      >
+        {name}
+      </a>
     </p>
     {
       isNonEmptyString(description) && (

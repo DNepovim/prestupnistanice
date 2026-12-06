@@ -75,15 +75,13 @@ marked.use({
       </li>`
     },
     link: ({ text, href }) =>
-      lang !== 'cs' && href.startsWith('/')
-        ? parseInline(tp(text))
-        : html`<a
-            href="${href}"
-            ${linkPreviews.has(href) ? `data-preview="${linkPreviews.get(href) ?? ''}"` : ''}
-            target="${isLinkExternal(href) ? '_blank' : '_self'}"
-            class="font-alt text-brand-first-500 hover:border-brand-second-500 border-b border-current"
-            >${isLiteralLink(text) ? text : parseInline(tp(text))}</a
-          >`,
+      html`<a
+        href="${href}"
+        ${linkPreviews.has(href) ? `data-preview="${linkPreviews.get(href) ?? ''}"` : ''}
+        target="${isLinkExternal(href) ? '_blank' : '_self'}"
+        class="font-alt text-brand-first-500 hover:border-brand-second-500 border-b border-current"
+        >${isLiteralLink(text) ? text : parseInline(tp(text))}</a
+      >`,
     blockquote: ({ text }) =>
       html`<blockquote class="font-alt mb-4 pl-2 text-2xl text-black italic">
         ${tp(text)}
