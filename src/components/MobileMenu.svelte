@@ -7,7 +7,6 @@
   type NavItem = {
     link: string
     label: string
-    lang?: string
   }
 
   export let navigations: NavItem[]
@@ -69,8 +68,6 @@
       {#each navigations as item, index (item.link)}
         <a
           href={item.link}
-          lang={item.lang}
-          hreflang={item.lang}
           class="font-alt flex min-h-11 items-center px-5 py-2 text-black no-underline transition-colors hover:bg-black hover:text-white"
           onclick={close}
           in:fly|global={{

@@ -3,7 +3,6 @@ import { Icon } from 'astro-icon/components'
 
 import ArrowLink from '@/components/ArrowLink.astro'
 import Brand from '@/components/Brand.astro'
-import CzechNote from '@/components/CzechNote.astro'
 import Flag from '@/components/Flag.astro'
 import HeaderLink from '@/components/HeaderLink.astro'
 import { BANK_ACCOUNT, BILLING, FACEBOOK_PAGE_URL } from '@/consts'
@@ -19,7 +18,7 @@ const { lang = 'cs' } = Astro.props
 
 const text = siteText[lang]
 
-const czechLink = lang === 'cs' ? {} : { lang: 'cs', hreflang: 'cs' }
+const isCzech = lang === 'cs'
 
 const HEADING =
   'font-head mb-4 max-xl:mb-3 min-xl:mb-[clamp(8px,1.6svh,14px)] text-[1.4rem] leading-none font-bold tracking-[0.02em] text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.5)]'
@@ -96,132 +95,93 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
         class="border-brand-second-300/60 mt-10 grid max-w-[64rem] gap-10 border-t border-dashed pt-6 max-xl:mt-10 max-xl:gap-7 min-md:grid-cols-[auto_1fr] min-md:gap-x-12 min-lg:grid-cols-[auto_auto_1fr] min-xl:mt-[clamp(12px,2svh,18px)] min-xl:grid-cols-3 min-xl:gap-x-10"
       >
         <div class="flex flex-col gap-7 min-xl:gap-[clamp(16px,3svh,24px)]">
-          <nav aria-label={text.footer.contentNavigation}>
-            <h2 class={HEADING}>{text.footer.contentHeading}</h2>
-            <menu class="flex flex-col gap-1 text-[1rem] leading-tight max-xl:gap-3">
-              <li>
-                <ArrowLink
-                  tone="current"
-                  isUppercase={false}
-                  class={LINK}
-                  {...czechLink}
-                  href={routes.books.list()}
-                  >{text.booksLink}<CzechNote note={text.czechNote} /></ArrowLink
-                >
-              </li>
-              <li>
-                <ArrowLink
-                  tone="current"
-                  isUppercase={false}
-                  class={LINK}
-                  {...czechLink}
-                  href={routes.authors.list()}
-                  >{text.authorsLink}<CzechNote note={text.czechNote} /></ArrowLink
-                >
-              </li>
-              <li>
-                <ArrowLink
-                  tone="current"
-                  isUppercase={false}
-                  class={LINK}
-                  {...czechLink}
-                  href={routes.about()}
-                  >{text.aboutLink}<CzechNote note={text.czechNote} /></ArrowLink
-                >
-              </li>
-              <li>
-                <ArrowLink
-                  tone="current"
-                  isUppercase={false}
-                  class={LINK}
-                  {...czechLink}
-                  href={routes.events.list()}
-                  >{text.eventsLink}<CzechNote note={text.czechNote} /></ArrowLink
-                >
-              </li>
-              <li>
-                <ArrowLink
-                  tone="current"
-                  isUppercase={false}
-                  class={LINK}
-                  {...czechLink}
-                  href={routes.news.list()}
-                  >{text.newsLink}<CzechNote note={text.czechNote} /></ArrowLink
-                >
-              </li>
-            </menu>
-          </nav>
+          {
+            isCzech && (
+              <>
+                <nav aria-label={text.footer.contentNavigation}>
+                  <h2 class={HEADING}>{text.footer.contentHeading}</h2>
+                  <menu class="flex flex-col gap-1 text-[1rem] leading-tight max-xl:gap-3">
+                    <li>
+                      <ArrowLink
+                        tone="current"
+                        isUppercase={false}
+                        class={LINK}
+                        href={routes.books.list()}
+                      >
+                        {text.booksLink}
+                      </ArrowLink>
+                    </li>
+                    <li>
+                      <ArrowLink
+                        tone="current"
+                        isUppercase={false}
+                        class={LINK}
+                        href={routes.authors.list()}
+                      >
+                        {text.authorsLink}
+                      </ArrowLink>
+                    </li>
+                    <li>
+                      <ArrowLink
+                        tone="current"
+                        isUppercase={false}
+                        class={LINK}
+                        href={routes.about()}
+                      >
+                        {text.aboutLink}
+                      </ArrowLink>
+                    </li>
+                    <li>
+                      <ArrowLink
+                        tone="current"
+                        isUppercase={false}
+                        class={LINK}
+                        href={routes.events.list()}
+                      >
+                        {text.eventsLink}
+                      </ArrowLink>
+                    </li>
+                    <li>
+                      <ArrowLink
+                        tone="current"
+                        isUppercase={false}
+                        class={LINK}
+                        href={routes.news.list()}
+                      >
+                        {text.newsLink}
+                      </ArrowLink>
+                    </li>
+                  </menu>
+                </nav>
 
-          <nav aria-label={text.footer.termsNavigation}>
-            <h2 class={HEADING}>{text.footer.termsHeading}</h2>
-            <menu class="flex flex-col gap-1 text-[1rem] leading-tight max-xl:gap-3">
-              <li>
-                <ArrowLink
-                  tone="current"
-                  isUppercase={false}
-                  class={LINK}
-                  {...czechLink}
-                  href={routes.terms()}
-                  >{text.footer.termsLink}<CzechNote note={text.czechNote} /></ArrowLink
-                >
-              </li>
-              <li>
-                <ArrowLink
-                  tone="current"
-                  isUppercase={false}
-                  class={LINK}
-                  {...czechLink}
-                  href={routes.privacy()}
-                  >{text.footer.privacyLink}<CzechNote note={text.czechNote} /></ArrowLink
-                >
-              </li>
-            </menu>
-          </nav>
-
-          <nav aria-label={text.footer.languagesHeading}>
-            <h2 class={HEADING}>{text.footer.languagesHeading}</h2>
-            <menu class="flex flex-col gap-1 text-[1rem] leading-tight max-xl:gap-3">
-              {
-                lang !== 'cs' && (
-                  <li>
-                    <ArrowLink
-                      tone="current"
-                      isUppercase={false}
-                      class={LINK}
-                      lang="cs"
-                      hreflang="cs"
-                      href={routes.about()}
-                    >
-                      <Flag country="cz" class="mr-2 align-[-0.12em]" />
-                      {text.czechLabel}
-                    </ArrowLink>
-                  </li>
-                )
-              }
-              <li>
-                <ArrowLink
-                  tone="current"
-                  isUppercase={false}
-                  class={LINK}
-                  lang="en"
-                  hreflang="en"
-                  href={routes.english()}
-                  ><Flag country="gb" class="mr-2 align-[-0.12em]" />English</ArrowLink
-                >
-              </li>
-              <li>
-                <ArrowLink
-                  tone="current"
-                  isUppercase={false}
-                  class={LINK}
-                  lang="de"
-                  hreflang="de"
-                  href={routes.german()}
-                  ><Flag country="de" class="mr-2 align-[-0.12em]" />Deutsch</ArrowLink
-                >
-              </li>
-            </menu>
-          </nav>
+                <nav aria-label={text.footer.termsNavigation}>
+                  <h2 class={HEADING}>{text.footer.termsHeading}</h2>
+                  <menu class="flex flex-col gap-1 text-[1rem] leading-tight max-xl:gap-3">
+                    <li>
+                      <ArrowLink
+                        tone="current"
+                        isUppercase={false}
+                        class={LINK}
+                        href={routes.terms()}
+                      >
+                        {text.footer.termsLink}
+                      </ArrowLink>
+                    </li>
+                    <li>
+                      <ArrowLink
+                        tone="current"
+                        isUppercase={false}
+                        class={LINK}
+                        href={routes.privacy()}
+                      >
+                        {text.footer.privacyLink}
+                      </ArrowLink>
+                    </li>
+                  </menu>
+                </nav>
+              </>
+            )
+          }
         </div>
 
         <div>
@@ -297,10 +257,18 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
               rel="noopener noreferrer"
               >Montserrat<span class="sr-only">{text.newWindowNote}</span></HeaderLink
             ><br />{text.footer.typesetBefore}
-            <HeaderLink
-              class:list={[CREDIT_LINK, 'whitespace-nowrap']}
-              href={routes.authors.detail('dominik-blaha')}>Dominik Bláha</HeaderLink
-            >.
+            {
+              isCzech ? (
+                <HeaderLink
+                  class:list={[CREDIT_LINK, 'whitespace-nowrap']}
+                  href={routes.authors.detail('dominik-blaha')}
+                >
+                  Dominik Bláha
+                </HeaderLink>
+              ) : (
+                <span class="whitespace-nowrap">Dominik Bláha</span>
+              )
+            }.
           </p>
           <p class="mt-8 [--header-bg:var(--color-brand-first-700)] max-xl:mt-6">
             <Brand
@@ -310,6 +278,37 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
               {lang}
             />
           </p>
+
+          <nav
+            aria-label={text.footer.languagesHeading}
+            class="mt-7 min-xl:mt-[clamp(16px,3svh,24px)]"
+          >
+            <h2 class={HEADING}>{text.footer.languagesHeading}</h2>
+            <menu class="flex flex-col gap-1 text-[1rem] leading-tight max-xl:gap-3">
+              <li>
+                <ArrowLink
+                  tone="current"
+                  isUppercase={false}
+                  class={LINK}
+                  lang="en"
+                  hreflang="en"
+                  href={routes.english()}
+                  ><Flag country="gb" class="mr-2 align-[-0.12em]" />English</ArrowLink
+                >
+              </li>
+              <li>
+                <ArrowLink
+                  tone="current"
+                  isUppercase={false}
+                  class={LINK}
+                  lang="de"
+                  hreflang="de"
+                  href={routes.german()}
+                  ><Flag country="de" class="mr-2 align-[-0.12em]" />Deutsch</ArrowLink
+                >
+              </li>
+            </menu>
+          </nav>
         </div>
       </div>
     </div>
