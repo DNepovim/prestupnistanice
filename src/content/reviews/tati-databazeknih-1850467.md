@@ -3,7 +3,6 @@ book: tati
 source: databazeknih
 type: link
 url: 'https://www.databazeknih.cz/knihy/tati-516066#c1850467'
-title: 'Čtenářská recenze'
 reviewer: 'horakova.s'
 date: 2024-02-18
 rating: 5

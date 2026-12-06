@@ -113,7 +113,7 @@ const linkReview = z.object({
   ...reviewBase,
   type: z.literal('link'),
   url: z.string().url(),
-  title: z.string(),
+  title: z.string().optional(),
   description: z.string().optional(),
   siteName: z.string().optional(),
   reviewer: z.string().optional(),

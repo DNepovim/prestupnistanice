@@ -2,10 +2,11 @@
 import type { CollectionEntry } from 'astro:content'
 
 type Props = {
-  data: Extract<CollectionEntry<'review'>['data'], { type: 'text' }>
+  data: CollectionEntry<'review'>['data']
+  class?: string
 }
 
-const { data } = Astro.props
+const { data, class: className } = Astro.props
 
 const formatDate = (date: Date) =>
   date.toLocaleDateString('cs-CZ', {
@@ -15,35 +16,54 @@ const formatDate = (date: Date) =>
     timeZone: 'UTC',
   })
 
+const formatStars = (rating: number) =>
+  `${'★'.repeat(Math.floor(rating))}${rating % 1 === 0 ? '' : '½'}${'☆'.repeat(5 - Math.ceil(rating))}`
+
 const getHost = (url: string) => new URL(url).host.replace(/^www\./, '')
+
+const hostUrl = data.type === 'text' ? data.url : undefined
+const { reviewer, date, rating } = data
+const hasContent = reviewer !== undefined || date !== undefined || rating !== undefined
 ---
 
-<p
-  class="font-alt text-brand-first-700 mt-4 text-[0.75rem] leading-[1.4] tracking-[0.06em] uppercase"
->
-  <b class="font-semibold">{data.reviewer}</b>
-  {
-    data.url && (
-      <>
-        {' · '}
-        <a
-          href={data.url}
-          target="_blank"
-          rel="noopener"
-          class="underline underline-offset-[0.15em]"
-        >
-          {getHost(data.url)}
-          <span class="sr-only">(otevře se v novém okně)</span>
-        </a>
-      </>
-    )
-  }
-  {
-    data.date && (
-      <>
-        {' · '}
-        <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
-      </>
-    )
-  }
-</p>
+{
+  hasContent && (
+    <p
+      class:list={[
+        className,
+        'font-alt text-brand-first-700 text-[0.75rem] leading-[1.4] tracking-[0.06em] uppercase',
+      ]}
+    >
+      {reviewer && <b class="font-semibold">{reviewer}</b>}
+      {hostUrl && (
+        <>
+          {reviewer && ' · '}
+          <a
+            href={hostUrl}
+            target="_blank"
+            rel="noopener"
+            class="underline underline-offset-[0.15em]"
+          >
+            {getHost(hostUrl)}
+            <span class="sr-only">(otevře se v novém okně)</span>
+          </a>
+        </>
+      )}
+      {date && (
+        <>
+          {(reviewer ?? hostUrl) && ' · '}
+          <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+        </>
+      )}
+      {rating !== undefined && (
+        <>
+          {(reviewer ?? hostUrl ?? date) && ' · '}
+          <span aria-hidden="true" class="tracking-[0.1em]">
+            {formatStars(rating)}
+          </span>
+          <span class="sr-only">{`Hodnocení ${rating.toLocaleString('cs-CZ')} z 5`}</span>
+        </>
+      )}
+    </p>
+  )
+}

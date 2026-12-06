@@ -2,9 +2,10 @@
 import type { HTMLAttributes } from 'astro/types'
 
 type Props = Omit<HTMLAttributes<'a'>, 'href'> & {
-  href: string
+  href?: string
   hasArrowLeft?: boolean
   isUppercase?: boolean
+  isSmall?: boolean
   tone?: keyof typeof TONES
 }
 
@@ -27,21 +28,26 @@ const {
   class: className,
   hasArrowLeft,
   isUppercase = true,
+  isSmall = false,
   tone = 'second',
   ...props
 } = Astro.props
 const colors = TONES[tone]
+const Tag = href === undefined ? 'button' : 'a'
 const direction = hasArrowLeft ? 'left' : 'right'
 ---
 
-<a
+<Tag
   class:list={[
     className,
     colors.text,
     'font-alt group max-xl:tap-area relative',
-    isUppercase ? 'text-sm tracking-wider uppercase' : 'text-base',
+    isUppercase
+      ? [isSmall ? 'text-xs' : 'text-sm', 'tracking-wider uppercase']
+      : 'text-base',
   ]}
   href={href}
+  type={href === undefined ? 'button' : undefined}
   data-arrow-link
   {...props}
 >
@@ -60,4 +66,4 @@ const direction = hasArrowLeft ? 'left' : 'right'
       'absolute bottom-1/2 block h-[1px] w-4 translate-y-1/2 transition-all duration-500 group-hover:w-[calc(100%+2rem)]',
       hasArrowLeft ? '-left-[29px]' : '-right-[29px]',
     ]}></span>
-</a>
+</Tag>

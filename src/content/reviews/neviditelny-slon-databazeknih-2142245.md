@@ -3,7 +3,6 @@ book: neviditelny-slon
 source: databazeknih
 type: link
 url: 'https://www.databazeknih.cz/knihy/neviditelny-slon-563206#c2142245'
-title: 'Čtenářská recenze'
 reviewer: 'TerJac'
 date: 2025-09-06
 rating: 5

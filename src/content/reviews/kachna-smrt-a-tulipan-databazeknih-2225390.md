@@ -3,7 +3,6 @@ book: kachna-smrt-a-tulipan
 source: databazeknih
 type: link
 url: 'https://www.databazeknih.cz/knihy/kachna-smrt-a-tulipan-553957#c2225390'
-title: 'Čtenářská recenze'
 reviewer: 'Línouš'
 date: 2026-02-09
 rating: 5
