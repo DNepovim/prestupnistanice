@@ -40,12 +40,15 @@ const BYLINE_OVERLAY =
 
 const { reviews } = Astro.props
 
-const getLinkPlace = (
+const getLinkLabel = (
   data: Extract<Props['reviews'][number]['data'], { type: 'link' }>,
-) =>
-  data.source === 'kosmas' || data.source === 'databazeknih'
-    ? SOURCE_PLACES[data.source]
-    : (data.siteName ?? SOURCE_LABELS[data.source])
+) => {
+  const place =
+    data.source === 'kosmas' || data.source === 'databazeknih'
+      ? SOURCE_PLACES[data.source]
+      : data.siteName
+  return place ? `Číst recenzi na ${place}` : 'Číst recenzi'
+}
 
 const toParagraphs = (body: string | undefined) =>
   (body ?? '')
@@ -94,7 +97,7 @@ const toParagraphs = (body: string | undefined) =>
                   class="absolute inset-0 outline-none"
                 >
                   <span class="sr-only">
-                    {`Číst recenzi na ${getLinkPlace(data)}`}
+                    {getLinkLabel(data)}
                     {NEW_WINDOW_NOTE}
                   </span>
                 </a>
@@ -117,7 +120,7 @@ const toParagraphs = (body: string | undefined) =>
                   tabindex="-1"
                   aria-hidden="true"
                 >
-                  {tp(`Číst recenzi na ${getLinkPlace(data)}`)}
+                  {tp(getLinkLabel(data))}
                 </ArrowLink>
               </p>
               <ReviewByline data={data} class={`pointer-events-none ${BYLINE_OVERLAY}`} />
@@ -205,7 +208,7 @@ const toParagraphs = (body: string | undefined) =>
                       <p class="whitespace-pre-line">{p}</p>
                     ))}
                   </div>
-                  <ReviewByline data={data} class="mt-4" />
+                  <ReviewByline data={data} class="mt-4 text-right" />
                 </div>
               </dialog>
             )}

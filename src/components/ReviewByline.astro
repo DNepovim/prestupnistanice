@@ -31,13 +31,13 @@ const hasContent = reviewer !== undefined || date !== undefined || rating !== un
     <p
       class:list={[
         className,
-        'font-alt text-brand-first-700 text-[0.75rem] leading-[1.4] tracking-[0.06em] uppercase',
+        'font-alt text-brand-first-700 flex flex-wrap justify-end gap-x-[0.4em] text-[0.7rem] leading-[1.4] tracking-[0.06em] uppercase',
       ]}
     >
-      {reviewer && <b class="font-semibold">{reviewer}</b>}
+      {reviewer && <b class="font-semibold whitespace-nowrap">{reviewer}</b>}
       {hostUrl && (
-        <>
-          {reviewer && ' · '}
+        <span class="whitespace-nowrap">
+          {reviewer && '· '}
           <a
             href={hostUrl}
             target="_blank"
@@ -47,22 +47,22 @@ const hasContent = reviewer !== undefined || date !== undefined || rating !== un
             {getHost(hostUrl)}
             <span class="sr-only">(otevře se v novém okně)</span>
           </a>
-        </>
+        </span>
       )}
       {date && (
-        <>
-          {(reviewer ?? hostUrl) && ' · '}
+        <span class="whitespace-nowrap">
+          {(reviewer ?? hostUrl) && '· '}
           <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
-        </>
+        </span>
       )}
       {rating !== undefined && (
-        <>
-          {(reviewer ?? hostUrl ?? date) && ' · '}
+        <span class="whitespace-nowrap">
+          {(reviewer ?? hostUrl ?? date) && '· '}
           <span aria-hidden="true" class="tracking-[0.1em]">
             {formatStars(rating)}
           </span>
           <span class="sr-only">{`Hodnocení ${rating.toLocaleString('cs-CZ')} z 5`}</span>
-        </>
+        </span>
       )}
     </p>
   )
