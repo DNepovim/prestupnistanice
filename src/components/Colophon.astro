@@ -18,10 +18,10 @@ const { rows, class: className } = Astro.props
   {
     rows.map((row) => (
       <div class="flex items-baseline gap-2">
-        <dt class="font-alt text-brand-first-700 after:border-brand-first-300/60 flex flex-1 items-baseline gap-2 text-[0.75rem] leading-[1.2] tracking-[0.1em] whitespace-nowrap uppercase after:min-w-4 after:flex-1 after:-translate-y-[0.2em] after:border-b after:border-dotted after:content-['']">
+        <dt class="font-alt text-brand-first-700 after:border-brand-first-300/60 flex flex-1 items-baseline gap-2 text-[0.75rem] leading-[1.2] tracking-[0.1em] uppercase after:min-w-4 after:flex-1 after:-translate-y-[0.2em] after:border-b after:border-dotted after:content-['']">
           {row.label}
         </dt>
-        <dd class="text-right text-[0.95rem] leading-[1.3] font-medium [font-variant-numeric:lining-nums]">
+        <dd class="text-right text-[0.95rem] leading-[1.3] font-medium whitespace-nowrap [font-variant-numeric:lining-nums]">
           {row.value}
         </dd>
       </div>
