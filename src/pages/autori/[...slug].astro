@@ -103,7 +103,7 @@ const colophonRows = [
 const lifeSpan = author.birthDate
   ? author.deathDate
     ? `${formatDate(author.birthDate)} – ${formatDate(author.deathDate)}`
-    : `${BORN_LABELS[author.gender]} ${formatDate(author.birthDate)}`
+    : `${BORN_LABELS[author.gender].toLowerCase()} ${formatDate(author.birthDate)}`
   : undefined
 
 const topSlug = [fullName, lifeSpan].filter(isDefined).join(' · ')
