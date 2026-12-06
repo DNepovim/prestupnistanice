@@ -8,6 +8,7 @@ width: 110
 height: 154
 isbn: 978-80-254-7924-7
 kosmasUrl: https://www.kosmas.cz/knihy/164372/ta-moje-realita/
+databazeknihUrl: https://www.databazeknih.cz/knihy/ta-moje-realita-380637
 authors:
   - author: src/content/authors/jiri-soucek.md
     slug: jiri-soucek

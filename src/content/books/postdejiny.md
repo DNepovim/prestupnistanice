@@ -8,6 +8,7 @@ width: 107
 height: 149
 isbn: 978-80-270-4476-4
 kosmasUrl: https://www.kosmas.cz/knihy/254429/postdejiny/
+databazeknihUrl: https://www.databazeknih.cz/knihy/postdejiny-400356
 authors:
   - author: src/content/authors/vilem-flusser.md
     slug: vilem-flusser

@@ -9,6 +9,7 @@ height: 240
 font: Clara Serif
 isbn: 978-80-909036-3-0
 kosmasUrl: https://www.kosmas.cz/knihy/552573/neviditelny-slon/
+databazeknihUrl: https://www.databazeknih.cz/knihy/neviditelny-slon-563206
 price: 177
 authors:
   - author: src/content/authors/anna-anisimova.md

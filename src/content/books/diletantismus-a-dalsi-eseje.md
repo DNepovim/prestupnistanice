@@ -8,6 +8,7 @@ width: 130
 height: 200
 isbn: 978-80-909036-6-1
 kosmasUrl: https://www.kosmas.cz/knihy/563479/diletantismus-a-dalsi-eseje/
+databazeknihUrl: https://www.databazeknih.cz/knihy/diletantismus-a-dalsi-eseje-593250
 price: 177
 authors:
   - author: src/content/authors/rudolf-kassner.md

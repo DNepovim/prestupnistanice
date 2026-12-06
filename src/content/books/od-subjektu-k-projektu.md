@@ -8,6 +8,7 @@ width: 130
 height: 200
 isbn: 978-80-907627-1-8
 kosmasUrl: https://www.kosmas.cz/knihy/275411/od-subjektu-k-projektu/
+databazeknihUrl: https://www.databazeknih.cz/knihy/od-subjektu-k-projektu-445057
 price: 114
 authors:
   - author: src/content/authors/vilem-flusser.md

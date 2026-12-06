@@ -8,6 +8,7 @@ width: 303
 height: 216
 isbn: 978-80-907627-7-0
 kosmasUrl: https://www.kosmas.cz/knihy/521707/tati/
+databazeknihUrl: https://www.databazeknih.cz/knihy/tati-516066
 price: 202
 authors:
   - author: src/content/authors/philippe-corentin.md

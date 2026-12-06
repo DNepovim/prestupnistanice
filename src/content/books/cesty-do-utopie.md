@@ -6,6 +6,7 @@ order: 8
 pagesCount: 178
 isbn: 978-80-907627-3-2
 kosmasUrl: https://www.kosmas.cz/knihy/284803/cesty-do-utopie/
+databazeknihUrl: https://www.databazeknih.cz/knihy/cesty-do-utopie-462239
 price: 152
 authors:
   - author: src/content/authors/martin-buber.md

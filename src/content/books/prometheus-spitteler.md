@@ -8,6 +8,7 @@ width: 167
 height: 235
 isbn: 978-80-907627-4-9
 kosmasUrl: https://www.kosmas.cz/knihy/506280/prometheus-spitteler/
+databazeknihUrl: https://www.databazeknih.cz/knihy/prometheus-spitteler-493172
 price: 366
 authors:
   - author: src/content/authors/karl-spitteler.md

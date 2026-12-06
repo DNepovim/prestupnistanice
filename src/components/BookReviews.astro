@@ -41,6 +41,11 @@ const getLinkPlace = (
     ? SOURCE_PLACES[data.source]
     : (data.siteName ?? SOURCE_LABELS[data.source])
 
+const formatStars = (rating: number) =>
+  `${'★'.repeat(Math.floor(rating))}${rating % 1 === 0 ? '' : '½'}${'☆'.repeat(5 - Math.ceil(rating))}`
+
+const formatRating = (rating: number) => rating.toLocaleString('cs-CZ')
+
 const formatDate = (date: Date) =>
   date.toLocaleDateString('cs-CZ', {
     day: 'numeric',
@@ -75,11 +80,8 @@ const toParagraphs = (body: string | undefined) =>
               )}
               {data.rating !== undefined && (
                 <p class="font-alt text-brand-first-700 text-[1rem] leading-none tracking-[0.1em]">
-                  <span aria-hidden="true">
-                    {'★'.repeat(Math.round(data.rating))}
-                    {'☆'.repeat(5 - Math.round(data.rating))}
-                  </span>
-                  <span class="sr-only">{`Hodnocení ${String(data.rating)} z 5`}</span>
+                  <span aria-hidden="true">{formatStars(data.rating)}</span>
+                  <span class="sr-only">{`Hodnocení ${formatRating(data.rating)} z 5`}</span>
                 </p>
               )}
               <h3 class="font-head mt-2 text-[1.4rem] leading-[1.2] font-bold">

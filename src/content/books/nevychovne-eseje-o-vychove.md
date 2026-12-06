@@ -8,6 +8,7 @@ width: 147
 height: 210
 isbn: 978-80-270-5563-0
 kosmasUrl: https://www.kosmas.cz/knihy/261467/nevychovne-eseje-o-vychove/
+databazeknihUrl: https://www.databazeknih.cz/knihy/nevychovne-eseje-o-vychove-414035
 price: 158
 authors:
   - author: src/content/authors/petr-blaha.md

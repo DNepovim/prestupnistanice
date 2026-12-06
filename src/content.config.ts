@@ -117,7 +117,7 @@ const linkReview = z.object({
   description: z.string().optional(),
   siteName: z.string().optional(),
   reviewer: z.string().optional(),
-  rating: z.number().min(1).max(5).optional(),
+  rating: z.number().min(1).max(5).multipleOf(0.5).optional(),
   excerpt: z.string().max(160).optional(),
 })
 

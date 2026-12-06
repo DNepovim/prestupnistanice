@@ -8,6 +8,7 @@ width: 150
 height: 210
 isbn: 978-80-270-2504-6
 kosmasUrl: https://www.kosmas.cz/knihy/251515/filosoficke-eseje/
+databazeknihUrl: https://www.databazeknih.cz/knihy/filosoficke-eseje-391700
 price: 114
 authors:
   - author: src/content/authors/petr-blaha.md
