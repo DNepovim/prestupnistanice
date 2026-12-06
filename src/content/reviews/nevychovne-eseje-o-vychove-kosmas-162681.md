@@ -3,7 +3,7 @@ book: nevychovne-eseje-o-vychove
 source: kosmas
 type: link
 url: 'https://www.kosmas.cz/knihy/261467/nevychovne-eseje-o-vychove/#sec-rev-162681'
-title: 'Recenze čtenáře Jimmi'
+title: 'Čtenářská recenze'
 reviewer: 'Jimmi'
 date: 2023-04-17
 rating: 5

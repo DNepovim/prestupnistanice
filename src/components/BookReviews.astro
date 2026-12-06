@@ -100,7 +100,7 @@ const toParagraphs = (body: string | undefined) =>
                   {data.reviewer && <b class="font-semibold">{data.reviewer}</b>}
                   {data.reviewer && data.date && ' · '}
                   {data.date && (
-                    <time datetime={data.date.toISOString()}>
+                    <time datetime={data.date.toISOString().slice(0, 10)}>
                       {formatDate(data.date)}
                     </time>
                   )}
@@ -114,7 +114,7 @@ const toParagraphs = (body: string | undefined) =>
                   {tp(`„${data.excerpt}“`)}
                 </blockquote>
               )}
-              <p class="mt-5">
+              <p class="mt-5 pr-8">
                 <ArrowLink
                   href={data.url}
                   target="_blank"
