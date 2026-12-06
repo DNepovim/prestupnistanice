@@ -15,7 +15,6 @@ type SiteText = {
   brandDescriptor: string
   newWindowNote: string
   czechNote?: string
-  czechLabel: string
   newsletter: {
     inputLabel: string
     lead: string
@@ -60,7 +59,6 @@ export const siteText: Record<Lang, SiteText> = {
     brandLabel: 'Přestupní stanice, nakladatelství, úvodní stránka',
     brandDescriptor: 'nakladatelství',
     newWindowNote: NEW_WINDOW_NOTE,
-    czechLabel: 'Čeština',
     newsletter: {
       inputLabel: 'E-mail pro odběr novinek',
       lead: 'Posílejte mi novinky z nakladatelství na',
@@ -74,7 +72,7 @@ export const siteText: Record<Lang, SiteText> = {
       termsNavigation: 'Podmínky',
       termsHeading: 'Podmínky',
       termsLink: 'Obchodní podmínky',
-      languagesHeading: 'Pro zahraničí',
+      languagesHeading: 'O nás v jiných jazycích',
       privacyLink: 'Zásady ochrany osobních údajů',
       contactsHeading: 'Kontakty',
       billingHeading: 'Fakturační údaje',
@@ -100,11 +98,10 @@ export const siteText: Record<Lang, SiteText> = {
     newsLink: 'News',
     menuButton: 'menu',
     searchButton: 'Search',
-    brandLabel: 'Přestupní stanice, publisher, home page (in Czech)',
+    brandLabel: 'Přestupní stanice, publisher, home page (CZ)',
     brandDescriptor: 'publisher',
     newWindowNote: '(opens in a new window)',
-    czechNote: '(in Czech)',
-    czechLabel: 'Čeština',
+    czechNote: '(CZ)',
     newsletter: {
       inputLabel: 'Email address for the newsletter',
       lead: 'Send me news from the publisher at',
@@ -118,7 +115,7 @@ export const siteText: Record<Lang, SiteText> = {
       termsNavigation: 'Terms',
       termsHeading: 'Terms',
       termsLink: 'Terms and conditions',
-      languagesHeading: 'For international readers',
+      languagesHeading: 'About us in other languages',
       privacyLink: 'Privacy policy',
       contactsHeading: 'Contact',
       billingHeading: 'Billing details',
@@ -144,11 +141,10 @@ export const siteText: Record<Lang, SiteText> = {
     newsLink: 'Neuigkeiten',
     menuButton: 'Menü',
     searchButton: 'Suche',
-    brandLabel: 'Přestupní stanice, Verlag, Startseite (auf Tschechisch)',
+    brandLabel: 'Přestupní stanice, Verlag, Startseite (CZ)',
     brandDescriptor: 'Verlag',
     newWindowNote: '(öffnet sich in einem neuen Fenster)',
-    czechNote: '(auf Tschechisch)',
-    czechLabel: 'Čeština',
+    czechNote: '(CZ)',
     newsletter: {
       inputLabel: 'E-Mail-Adresse für den Newsletter',
       lead: 'Schicken Sie mir Neuigkeiten des Verlags an',
@@ -162,7 +158,7 @@ export const siteText: Record<Lang, SiteText> = {
       termsNavigation: 'Bedingungen',
       termsHeading: 'Bedingungen',
       termsLink: 'Allgemeine Geschäftsbedingungen',
-      languagesHeading: 'Für Leser im Ausland',
+      languagesHeading: 'Über uns in anderen Sprachen',
       privacyLink: 'Datenschutzerklärung',
       contactsHeading: 'Kontakt',
       billingHeading: 'Rechnungsangaben',
