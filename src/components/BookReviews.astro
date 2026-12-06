@@ -11,7 +11,7 @@ type Props = {
   reviews: CollectionEntry<'review'>[]
 }
 
-type ReviewSource = CollectionEntry<'review'>['data']['source']
+type ReviewSource = NonNullable<CollectionEntry<'review'>['data']['source']>
 
 const SOURCE_LABELS = {
   kosmas: 'Kosmas',
@@ -29,8 +29,7 @@ const LONG_REVIEW_LENGTH = 260
 
 const JUSTIFIED = 'hyphenate text-justify break-words hyphens-auto'
 
-const CARD =
-  'border-brand-first-500 relative border border-dashed px-8 pt-9 pb-6 max-sm:px-5'
+const CARD = 'border-brand-first-500 relative border border-dashed px-8 pb-6 max-sm:px-5'
 
 const SOURCE_TAG =
   'font-alt text-brand-first-700 absolute -top-[0.6rem] left-6 bg-white px-3 text-[0.75rem] leading-snug font-semibold tracking-[0.08em] uppercase'
@@ -68,6 +67,7 @@ const toParagraphs = (body: string | undefined) =>
             <li
               class={[
                 CARD,
+                'pt-9',
                 'has-[a:focus-visible]:outline-brand-first-500 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4',
               ].join(' ')}
             >
@@ -134,8 +134,8 @@ const toParagraphs = (body: string | undefined) =>
         const dialogId = `review-${review.id}`
 
         return (
-          <li class={CARD}>
-            <span class={SOURCE_TAG}>{SOURCE_LABELS[data.source]}</span>
+          <li class={[CARD, data.source ? 'pt-9' : 'pt-6'].join(' ')}>
+            {data.source && <span class={SOURCE_TAG}>{SOURCE_LABELS[data.source]}</span>}
             {isNonEmptyArray(paragraphs) && (
               <div data-review-text={isLong ? '' : undefined} class="group/review">
                 <div class="relative">
@@ -182,16 +182,21 @@ const toParagraphs = (body: string | undefined) =>
               <dialog
                 id={dialogId}
                 data-review-dialog
-                aria-labelledby={`${dialogId}-source`}
+                aria-labelledby={data.source ? `${dialogId}-source` : undefined}
+                aria-label={data.source ? undefined : `Recenze: ${data.reviewer}`}
                 class="border-brand-first-500 m-auto max-h-[85vh] w-[min(42rem,calc(100%-2rem))] translate-y-2 flex-col overflow-hidden border border-dashed bg-white p-0 text-black opacity-0 transition-[opacity,translate,overlay,display] transition-discrete duration-200 ease-out backdrop:bg-black/0 backdrop:transition-[background-color,overlay,display] backdrop:transition-discrete backdrop:duration-200 open:flex open:translate-y-0 open:opacity-100 open:backdrop:bg-black/50 motion-reduce:transition-none motion-reduce:backdrop:transition-none starting:open:translate-y-2 starting:open:opacity-0 starting:open:backdrop:bg-black/0"
               >
                 <div class="flex shrink-0 items-center justify-between pl-8 max-sm:pl-5">
-                  <span
-                    id={`${dialogId}-source`}
-                    class="font-alt text-brand-first-700 text-[0.75rem] leading-snug font-semibold tracking-[0.08em] uppercase"
-                  >
-                    {SOURCE_LABELS[data.source]}
-                  </span>
+                  {data.source ? (
+                    <span
+                      id={`${dialogId}-source`}
+                      class="font-alt text-brand-first-700 text-[0.75rem] leading-snug font-semibold tracking-[0.08em] uppercase"
+                    >
+                      {SOURCE_LABELS[data.source]}
+                    </span>
+                  ) : (
+                    <span />
+                  )}
                   <form method="dialog">
                     <button
                       type="submit"

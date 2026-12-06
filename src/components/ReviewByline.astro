@@ -1,6 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content'
 
+import { routes } from '@/routes'
+import { getSlugFromPath } from '@/utils/getSlugFromPath'
+
 type Props = {
   data: CollectionEntry<'review'>['data']
   class?: string
@@ -23,6 +26,10 @@ const getHost = (url: string) => new URL(url).host.replace(/^www\./, '')
 
 const hostUrl = data.type === 'text' ? data.url : undefined
 const { reviewer, date, rating } = data
+const authorUrl =
+  data.type === 'text' && data.reviewerAuthor
+    ? routes.authors.detail(getSlugFromPath(data.reviewerAuthor.id))
+    : undefined
 const hasContent = reviewer !== undefined || date !== undefined || rating !== undefined
 ---
 
@@ -34,7 +41,20 @@ const hasContent = reviewer !== undefined || date !== undefined || rating !== un
         'font-alt text-brand-first-700 flex flex-wrap justify-end gap-x-[0.4em] text-[0.7rem] leading-[1.4] tracking-[0.06em] uppercase',
       ]}
     >
-      {reviewer && <b class="font-semibold whitespace-nowrap">{reviewer}</b>}
+      {reviewer && (
+        <b class="font-semibold whitespace-nowrap">
+          {authorUrl ? (
+            <a
+              href={authorUrl}
+              class="focus-visible:outline-brand-first-500 underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              {reviewer}
+            </a>
+          ) : (
+            reviewer
+          )}
+        </b>
+      )}
       {hostUrl && (
         <span class="whitespace-nowrap">
           {reviewer && '· '}

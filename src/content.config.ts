@@ -94,17 +94,20 @@ const book = defineCollection({
       }),
 })
 
+const reviewSource = z.enum(['kosmas', 'databazeknih', 'press', 'web'])
+
 const reviewBase = {
   book: z.string(),
-  source: z.enum(['kosmas', 'databazeknih', 'press', 'web']),
   date: z.date().optional(),
 }
 
 const textReview = z.object({
   ...reviewBase,
   type: z.literal('text'),
+  source: reviewSource.optional(),
   url: z.string().url().optional(),
   reviewer: z.string(),
+  reviewerAuthor: reference('author').optional(),
   rating: z.number().min(1).max(5).optional(),
   permission: z.enum(['consent', 'quote', 'own']),
 })
@@ -112,6 +115,7 @@ const textReview = z.object({
 const linkReview = z.object({
   ...reviewBase,
   type: z.literal('link'),
+  source: reviewSource,
   url: z.string().url(),
   title: z.string().optional(),
   description: z.string().optional(),
