@@ -20,4 +20,4 @@ Odstoupit od kupní smlouvy můžete do 14 dnů od převzetí zboží, a to bez 
 
 ## Kam zboží vrátit {#vraceni}
 
-Zboží odešlete bez zbytečného odkladu, nejpozději do 14 dnů od odstoupení, na adresu: [doplnit]. Náklady na vrácení zboží nese kupující. Peníze vrátíme nejpozději do 14 dnů od odstoupení.
+Zboží odešlete bez zbytečného odkladu, nejpozději do 14 dnů od odstoupení, na adresu: Jakub Skalák, Slovany 2754/5, 276 01 Mělník. Náklady na vrácení zboží nese kupující. Peníze vrátíme nejpozději do 14 dnů od odstoupení.

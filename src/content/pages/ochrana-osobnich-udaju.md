@@ -6,7 +6,7 @@ validFrom: 2026-12-07
 
 ## 1. Správce a kontakt {#spravce}
 
-Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, IČO **04569555**, se sídlem Slovany 2754/5, 276 01 Mělník (dále jen „správce“ nebo „my“). Kontakt ve věcech osobních údajů: e-mail **skalak@knihyps.cz**, telefon [doplnit]. Zásady popisují zpracování podle nařízení Evropského parlamentu a Rady (EU) 2016/679 (dále jen „GDPR“) a zákona č. 110/2019 Sb., o zpracování osobních údajů.
+Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, IČO **04569555**, se sídlem Slovany 2754/5, 276 01 Mělník (dále jen „správce“ nebo „my“). Kontakt ve věcech osobních údajů: e-mail **skalak@knihyps.cz**. Zásady popisují zpracování podle nařízení Evropského parlamentu a Rady (EU) 2016/679 (dále jen „GDPR“) a zákona č. 110/2019 Sb., o zpracování osobních údajů.
 
 ## 2. Jaké údaje, proč a na jakém právním základě {#ucely}
 
@@ -26,8 +26,8 @@ Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, I
 - **Umami Software, Inc.**, anonymizovaná statistika návštěvnosti (Umami Cloud);
 - **Adobe Inc.** (Adobe Fonts, Typekit), poskytování písem webu; při načtení písma se Adobe předá IP adresa a údaje o prohlížeči;
 - **Iconify**, poskytování ikon; při načtení ikony se předá IP adresa a údaje o prohlížeči;
-- **poskytovatel e-mailové služby**: [doplnit], doručování a příjem e-mailů;
-- **účetní**: [doplnit], vedení účetnictví a daní;
+- **poskytovatel e-mailové služby**, doručování a příjem e-mailů;
+- **externí účetní**, vedení účetnictví a daní;
 - **Sender.net** (UAB Sender), rozesílání newsletteru, pouze pokud se přihlásíte k odběru; službu doplníme po spuštění přihlašovacího formuláře.
 
 Údaje dále poskytujeme orgánům veřejné moci, ukládá-li to zákon. Osobní údaje neprodáváme a nepoužíváme k automatizovanému rozhodování ani profilování.
@@ -38,7 +38,7 @@ Někteří zpracovatelé (Vercel, Umami, Adobe, případně Iconify) sídlí neb
 
 ## 5. Jak dlouho údaje uchováváme {#doby-ulozeni}
 
-- údaje z objednávky **nejdéle 3 roky** od poslední objednávky [doplnit: potvrdit lhůtu], pokud neudělíte souhlas k dalšímu zpracování;
+- údaje z objednávky **nejdéle 3 roky** od poslední objednávky, pokud neudělíte souhlas k dalšímu zpracování;
 - účetní a daňové doklady po dobu stanovenou zákonem; [doplnit: ověřit lhůtu (obvykle 5 až 10 let)];
 - údaje pro newsletter, pokud se přihlásíte k odběru, do odvolání souhlasu;
 - e-mailová komunikace po dobu nezbytnou k vyřízení věci a promlčecí lhůty;
