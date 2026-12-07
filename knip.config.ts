@@ -12,7 +12,7 @@ export default {
     ],
     project: ['src/**/*'],
   },
-  entry: ['middleware.ts'],
+  entry: ['middleware.ts', 'email/*.mjs'],
   project: ['src/**/*'],
   ignoreIssues: {
     'src/stores/cart.ts': ['exports'],

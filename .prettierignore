@@ -5,3 +5,6 @@ public
 pnpm-lock.yaml
 src/content/images
 src/assets/logo/train
+email/dist
+email/*.html
+email/logo.svg
