@@ -64,46 +64,45 @@ const labelLetters = Array.from('nakladatelství')
 
 <style is:global>
   .brand-link {
-    --brand-cycle: 1900ms;
+    --brand-cycle: 2300ms;
     --brand-car-stagger: 55ms;
-    --brand-car-lift: 0.4em;
-    --brand-label-start: 1000ms;
-    --brand-letter-stagger: 35ms;
-    --brand-letter-lift: 1.5px;
+    --brand-car-lift: 0.28em;
+    --brand-car-lift-second: 0.19em;
+    --brand-label-start: 1450ms;
+    --brand-letter-stagger: 30ms;
+    --brand-letter-lift: 1px;
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     @keyframes brand-car-hop {
       0%,
-      14%,
-      24%,
-      37.5%,
+      14.3%,
+      28.3%,
+      42.6%,
       100% {
         transform: translateY(0);
       }
-      7% {
+      7.2% {
         transform: translateY(calc(-1 * var(--brand-car-lift)));
-        animation-timing-function: ease-in;
       }
-      30.5% {
-        transform: translateY(calc(-1 * var(--brand-car-lift)));
-        animation-timing-function: ease-in;
+      35.5% {
+        transform: translateY(calc(-1 * var(--brand-car-lift-second)));
       }
     }
 
     @keyframes brand-letter-hop {
       0%,
-      10.5%,
+      11.3%,
       100% {
         translate: 0 0;
       }
-      5% {
+      5.65% {
         translate: 0 calc(-1 * var(--brand-letter-lift));
       }
     }
 
     .brand-link:hover .train-car {
-      animation: brand-car-hop var(--brand-cycle) ease-out
+      animation: brand-car-hop var(--brand-cycle) ease-in-out
         calc(var(--car) * var(--brand-car-stagger)) infinite;
     }
 
