@@ -30,6 +30,7 @@
     "@vercel/functions": "^3.11.3",
     "astro": "^5.13.3",
     "astro-icon": "^1.1.5",
+    "botid": "^1.5.14",
     "colord": "^2.9.3",
     "embla-carousel": "^8.6.0",
     "embla-carousel-class-names": "^8.6.0",
