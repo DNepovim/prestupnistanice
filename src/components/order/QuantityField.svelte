@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { MAX_ITEM_COUNT } from '@/configs/order'
   import { updateQuantity } from '@/stores/cart'
+  import { getMaxCount, stock } from '@/stores/stock'
   import { tp } from '@/utils/tp'
 
   type Props = {
@@ -15,7 +15,9 @@
 
   let draft = $derived(String(count))
 
-  const clamp = (value: number) => Math.min(MAX_ITEM_COUNT, Math.max(MIN_COUNT, value))
+  const maxCount = $derived(Math.max(MIN_COUNT, getMaxCount($stock, slug)))
+
+  const clamp = (value: number) => Math.min(maxCount, Math.max(MIN_COUNT, value))
 
   const commit = () => {
     const parsed = Number.parseInt(draft, 10)
@@ -64,7 +66,7 @@
     type="button"
     class={BUTTON}
     aria-label={tp('Přidat kus')}
-    disabled={count >= MAX_ITEM_COUNT}
+    disabled={count >= maxCount}
     onclick={() => {
       updateQuantity(slug, count + 1)
     }}>+</button

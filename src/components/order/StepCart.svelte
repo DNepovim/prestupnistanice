@@ -1,18 +1,23 @@
 <script lang="ts">
   import Icon from '@/components/Icon.svelte'
+
+  import StockTag from '@/components/StockTag.svelte'
   import { removeFromCart } from '@/stores/cart'
+  import { isSoldOut, stock } from '@/stores/stock'
   import { formatPrice } from '@/utils/formatPrice'
   import type { OrderLine } from '@/utils/order/totals'
   import { tp } from '@/utils/tp'
 
   import ItemMarks from './ItemMarks.svelte'
   import QuantityField from './QuantityField.svelte'
+  import { FIELD_ERROR } from './styles'
 
   type Props = {
     lines: OrderLine[]
+    error?: string
   }
 
-  const { lines }: Props = $props()
+  const { lines, error }: Props = $props()
 </script>
 
 <ul class="grid auto-rows-fr px-2 pt-3">
@@ -35,11 +40,18 @@
           {tp(book.title)}
         </h3>
         <p class="font-alt text-[0.95rem] text-black italic">{tp(book.author)}</p>
+        <StockTag slug={book.slug} class="mt-1 self-start" />
       </div>
       <div
         class="font-alt col-start-2 flex flex-wrap items-end justify-between gap-x-5 gap-y-2 min-sm:col-start-3 min-sm:h-full min-sm:flex-col min-sm:items-end min-sm:justify-between"
       >
-        <QuantityField slug={book.slug} title={book.title} {count} />
+        {#if isSoldOut($stock, book.slug)}
+          <p class="text-[0.75rem] leading-snug text-black">
+            {tp('Odeberte knihu z košíku.')}
+          </p>
+        {:else}
+          <QuantityField slug={book.slug} title={book.title} {count} />
+        {/if}
         <div class="flex flex-col items-end gap-1">
           <p
             class="font-head text-[2.1rem] leading-none font-extrabold text-black lining-nums"
@@ -65,3 +77,8 @@
     </li>
   {/each}
 </ul>
+{#if error !== undefined}
+  <p id="f-cart" tabindex="-1" role="alert" class={[FIELD_ERROR, 'mt-3 px-5']}>
+    {tp(error)}
+  </p>
+{/if}

@@ -3,8 +3,16 @@
   import { MediaQuery } from 'svelte/reactivity'
 
   import { cart } from '@/stores/cart'
-  import { order, ORDER_STEPS, type OrderStep } from '@/stores/order'
+  import { getIdempotencyKey, order, ORDER_STEPS, type OrderStep } from '@/stores/order'
+  import {
+    clampCartToStock,
+    isSoldOut,
+    loadStock,
+    refreshStock,
+    stock,
+  } from '@/stores/stock'
   import type { CartIndex } from '@/utils/cart/types'
+  import { getOrderSignature } from '@/utils/order/orderSignature'
   import { buildOrderRequest, completeOrder, sendOrder } from '@/utils/order/sendOrder'
   import { getOrderLines, getOrderTotals } from '@/utils/order/totals'
   import {
@@ -48,7 +56,13 @@
   let activeStep = $state<OrderStep>(1)
 
   const lines = $derived(getOrderLines($cart, books))
-  const errors = $derived(validateOrder($order, lines.length))
+  const soldOutTitles = $derived(
+    lines
+      .filter(({ book }) => isSoldOut($stock, book.slug))
+      .map(({ book }) => book.title),
+  )
+  const orderSignature = $derived(getOrderSignature($cart))
+  const errors = $derived(validateOrder($order, lines.length, soldOutTitles))
   const totals = $derived(getOrderTotals(lines, $order))
   const issues = $derived(
     isSubmitAttempted
@@ -114,6 +128,7 @@
       lines.map(({ book, count }) => ({ slug: book.slug, count })),
       $order,
       website,
+      getIdempotencyKey(orderSignature),
     )
     if (request === undefined) {
       return
@@ -126,6 +141,9 @@
     }
     submitError = response.message
     isSubmitting = false
+    if (response.isOutOfStock) {
+      await refreshStock()
+    }
   }
 
   const updateActiveStep = () => {
@@ -138,7 +156,18 @@
     activeStep = isAtBottom ? 3 : (reached.at(-1) ?? 1)
   }
 
+  $effect(() => {
+    if (activeStep === 3 && lines.length > 0) {
+      getIdempotencyKey(orderSignature)
+    }
+  })
+
+  $effect(() => {
+    clampCartToStock($cart, $stock)
+  })
+
   onMount(() => {
+    void loadStock()
     let frame = 0
     const schedule = () => {
       window.cancelAnimationFrame(frame)
@@ -185,7 +214,7 @@
           void next(1)
         }}
       >
-        <StepCart {lines} />
+        <StepCart {lines} error={errorOf('cart')} />
       </StepSection>
       <StepSection
         step={2}
