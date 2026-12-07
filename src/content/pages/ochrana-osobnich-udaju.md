@@ -14,7 +14,7 @@ Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, I
 2. **Účetnictví a daně.** Doklady o prodeji uchováváme a předáváme účetnímu, jak ukládají právní předpisy. Právní základ: plnění právní povinnosti, čl. 6 odst. 1 písm. c) GDPR.
 3. **Uplatnění a obrana právních nároků** (reklamace, odstoupení od smlouvy, spory). Právní základ: oprávněný zájem, čl. 6 odst. 1 písm. f) GDPR.
 4. **Komunikace.** Odpovídáme na vaše e-maily a dotazy. Právní základ: oprávněný zájem nebo opatření před uzavřením smlouvy, čl. 6 odst. 1 písm. f) a b) GDPR.
-5. **Newsletter.** Pokud se přihlásíte k odběru (přihlašovací formulář bude spuštěn později), budeme zpracovávat váš e-mail a případně jméno, a to na základě **souhlasu** podle čl. 6 odst. 1 písm. a) GDPR. Souhlas můžete kdykoli odvolat, například odkazem v každém zaslaném e-mailu.
+5. **Newsletter.** K odběru novinek se můžete přihlásit dvěma způsoby. Buď zadáním e-mailu do formuláře v patičce webu: na adresu pošleme potvrzovací e-mail a odběr začne až po kliknutí na potvrzovací odkaz (dvojí potvrzení). Nebo zaškrtnutím souhlasu s novinkami při objednávce: váš e-mail z objednávky pak přidáme do seznamu odběratelů. V obou případech zpracováváme váš e-mail a údaje o souhlasu (zdroj a čas udělení) na základě **souhlasu** podle čl. 6 odst. 1 písm. a) GDPR. Souhlas můžete kdykoli odvolat odkazem pro odhlášení v každém zaslaném e-mailu nebo e-mailem na adresu správce.
 6. **Provoz a měření návštěvnosti webu.** Anonymizovaná statistika návštěvnosti a technické údaje o načítání webu (viz článek 6). Právní základ: oprávněný zájem, čl. 6 odst. 1 písm. f) GDPR.
 
 ## 3. Příjemci a zpracovatelé {#prijemci}
@@ -22,19 +22,19 @@ Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, I
 Údaje předáváme jen tehdy, je-li to nutné. Příjemci a zpracovatelé jsou:
 
 - **Česká pošta, s. p.** (Balíkovna), doručování zásilek a výběr výdejního místa v mapě Balíkovny, která se na webu načítá z domény Pošty;
-- **Vercel Inc.**, hosting webu, zpracování objednávek [doplnit: ověřit] a měření návštěvnosti (Vercel Web Analytics);
+- **Vercel Inc.**, hosting webu, zpracování objednávek [doplnit: ověřit], ochrana formulářů před automatizovanými roboty (Vercel BotID) a měření návštěvnosti (Vercel Web Analytics);
 - **Umami Software, Inc.**, anonymizovaná statistika návštěvnosti (Umami Cloud);
 - **Adobe Inc.** (Adobe Fonts, Typekit), poskytování písem webu; při načtení písma se Adobe předá IP adresa a údaje o prohlížeči;
 - **Iconify**, poskytování ikon; při načtení ikony se předá IP adresa a údaje o prohlížeči;
 - **poskytovatel e-mailové služby**, doručování a příjem e-mailů;
 - **externí účetní**, vedení účetnictví a daní;
-- **Sender.net** (UAB Sender), rozesílání newsletteru, pouze pokud se přihlásíte k odběru; službu doplníme po spuštění přihlašovacího formuláře.
+- **Sender.net** (UAB Sender), uchovávání seznamu odběratelů a rozesílání newsletteru, pouze pokud se přihlásíte k odběru; [doplnit: ověřit sídlo a předání mimo EU];
 
 Údaje dále poskytujeme orgánům veřejné moci, ukládá-li to zákon. Osobní údaje neprodáváme a nepoužíváme k automatizovanému rozhodování ani profilování.
 
 ## 4. Předávání do třetích zemí {#treti-zeme}
 
-Někteří zpracovatelé (Vercel, Umami, Adobe, případně Iconify) sídlí nebo zpracovávají údaje ve Spojených státech amerických. Předání probíhá na základě rozhodnutí Evropské komise o odpovídající ochraně (rámec EU–USA pro ochranu údajů), pokud je poskytovatel do tohoto rámce zapsán, nebo na základě standardních smluvních doložek. [doplnit: ověřit pro jednotlivé poskytovatele]
+Někteří zpracovatelé (Vercel, Umami, Adobe, případně Iconify a Sender.net) sídlí nebo zpracovávají údaje ve Spojených státech amerických. Předání probíhá na základě rozhodnutí Evropské komise o odpovídající ochraně (rámec EU–USA pro ochranu údajů), pokud je poskytovatel do tohoto rámce zapsán, nebo na základě standardních smluvních doložek. [doplnit: ověřit pro jednotlivé poskytovatele]
 
 ## 5. Jak dlouho údaje uchováváme {#doby-ulozeni}
 
@@ -71,3 +71,5 @@ Podle GDPR máte právo:
 ## 8. Zabezpečení {#zabezpeceni}
 
 Web je provozován výhradně přes šifrované spojení (HTTPS). K osobním údajům mají přístup jen osoby, které je potřebují k vyřízení objednávek.
+
+Formuláře pro odeslání objednávky a přihlášení k odběru novinek chrání před automatizovanými roboty služba **Vercel BotID** a omezení počtu pokusů z jedné IP adresy. Při odeslání formuláře se proto kromě údajů z formuláře vyhodnocují technické údaje o prohlížeči a požadavku. Právní základ: oprávněný zájem na zabezpečení webu, čl. 6 odst. 1 písm. f) GDPR.
