@@ -194,13 +194,13 @@ const placeMapUrl = `${MAP_SEARCH_URL}${encodeURIComponent(e.place)}`
                 <p class={LABEL}>Fotografie</p>
                 <div class="mt-[0.9rem] grid grid-cols-1 items-start gap-[1.6rem] @[36rem]:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
                   {photos.map((photo, index) => (
-                    <figure class="border-brand-first-300 bg-brand-first-50 m-0 border p-2 shadow-[0.4rem_0.4rem_0_var(--c2)]">
+                    <figure class="border-brand-first-300 bg-brand-first-50 m-0 w-fit max-w-full border p-2 shadow-[0.4rem_0.4rem_0_var(--c2)]">
                       <Image
                         src={photo}
                         alt={`Fotografie ${String(index + 1)} z ${String(photos.length)} z události ${e.title}`}
                         width={720}
                         loading="lazy"
-                        class="block h-auto w-full"
+                        class="block h-auto max-h-[34rem] w-auto max-w-full object-contain"
                       />
                       <figcaption
                         aria-hidden="true"

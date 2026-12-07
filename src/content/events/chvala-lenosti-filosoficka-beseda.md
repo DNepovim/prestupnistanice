@@ -6,6 +6,8 @@ time: '17:00'
 place: Knihovna Mělník, náměstí Karla IV. 3359, Mělník
 authors:
   - petr-blaha
+images:
+  - ../images/events/chvala-lenosti-filosoficka-beseda/poster.jpg
 description: Filosofická beseda s Petrem Bláhou o ctnosti, která jde dnes stranou. Na příkladu Gončarovova Oblomova a Dostojevského muže z podzemí se zeptáme, zda je lenost neřestí, nebo projevem svobody a moudrosti.
 ---
 
