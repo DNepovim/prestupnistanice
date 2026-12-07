@@ -13,7 +13,7 @@
 
 <span data-icon class={className}>
   <svg
-    class="block"
+    class="block max-w-none"
     xmlns="http://www.w3.org/2000/svg"
     viewBox={ICON_VIEW_BOX}
     width="1em"
