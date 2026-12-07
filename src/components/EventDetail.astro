@@ -78,7 +78,7 @@ const placeMapUrl = `${MAP_SEARCH_URL}${encodeURIComponent(e.place)}`
           <div data-tint-scope style={`--scope-tint-alpha:${String(EVENT_TINT_ALPHA)}%`}>
             <section aria-label="Plakát události">
               <EventTicket
-                class="px-[1.1rem] py-8 @[40rem]:px-[2.2rem] @[40rem]:py-[2.6rem]"
+                class="px-[1.1rem] py-8 shadow-[0.4rem_0.4rem_0_var(--c2)] @[40rem]:px-[2.2rem] @[40rem]:py-[2.6rem]"
               >
                 <p class={LABEL}>
                   {isPast ? 'Přestupní stanice zvala' : 'Přestupní stanice zve'}
