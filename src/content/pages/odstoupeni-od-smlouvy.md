@@ -4,11 +4,11 @@ slug: odstoupeni-od-smlouvy
 validFrom: 2026-12-07
 ---
 
-Odstoupit od kupní smlouvy můžete do 14 dnů od převzetí zboží, a to bez udání důvodu. Formulář níže je vzorový a jeho použití není povinné. Vyplňte ho a odešlete e-mailem na **skalak@knihyps.cz** nebo poštou na adresu uvedenou níže. Podmínky odstoupení najdete v [obchodních podmínkách](/obchodni-podminky#odstoupeni).
+Odstoupit od kupní smlouvy můžete do 14 dnů od převzetí zboží, a to bez udání důvodu. Formulář níže je vzorový a jeho použití není povinné. Vyplňte ho a odešlete e-mailem na **jakub.skalak@knihyps.cz** nebo poštou na adresu uvedenou níže. Podmínky odstoupení najdete v [obchodních podmínkách](/obchodni-podminky#odstoupeni).
 
 ## Oznámení o odstoupení od smlouvy {#formular}
 
-- **Adresát:** Jakub Skalák, Slovany 2754/5, 276 01 Mělník, e-mail skalak@knihyps.cz
+- **Adresát:** Jakub Skalák, Slovany 2754/5, 276 01 Mělník, e-mail jakub.skalak@knihyps.cz
 - Oznamuji, že tímto odstupuji od smlouvy o nákupu tohoto zboží: ……………………………………
 - Číslo objednávky: ……………………………………
 - Datum objednání / datum obdržení: ……………………………………

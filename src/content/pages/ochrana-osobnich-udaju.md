@@ -6,7 +6,7 @@ validFrom: 2026-12-07
 
 ## 1. Správce a kontakt {#spravce}
 
-Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, IČO **04569555**, se sídlem Slovany 2754/5, 276 01 Mělník (dále jen „správce“ nebo „my“). Kontakt ve věcech osobních údajů: e-mail **skalak@knihyps.cz**. Zásady popisují zpracování podle nařízení Evropského parlamentu a Rady (EU) 2016/679 (dále jen „GDPR“) a zákona č. 110/2019 Sb., o zpracování osobních údajů.
+Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, IČO **04569555**, se sídlem Slovany 2754/5, 276 01 Mělník (dále jen „správce“ nebo „my“). Kontakt ve věcech osobních údajů: e-mail **jakub.skalak@knihyps.cz**. Zásady popisují zpracování podle nařízení Evropského parlamentu a Rady (EU) 2016/679 (dále jen „GDPR“) a zákona č. 110/2019 Sb., o zpracování osobních údajů.
 
 ## 2. Jaké údaje, proč a na jakém právním základě {#ucely}
 
@@ -66,7 +66,7 @@ Podle GDPR máte právo:
 - **vznést námitku** proti zpracování založenému na oprávněném zájmu,
 - kdykoli **odvolat souhlas** (např. s newsletterem), aniž by tím byla dotčena zákonnost dosavadního zpracování.
 
-Žádosti zasílejte na skalak@knihyps.cz. Máte také právo podat stížnost u dozorového úřadu: **Úřad pro ochranu osobních údajů**, Pplk. Sochora 27, 170 00 Praha 7, [https://www.uoou.gov.cz](https://www.uoou.gov.cz).
+Žádosti zasílejte na jakub.skalak@knihyps.cz. Máte také právo podat stížnost u dozorového úřadu: **Úřad pro ochranu osobních údajů**, Pplk. Sochora 27, 170 00 Praha 7, [https://www.uoou.gov.cz](https://www.uoou.gov.cz).
 
 ## 8. Zabezpečení {#zabezpeceni}
 

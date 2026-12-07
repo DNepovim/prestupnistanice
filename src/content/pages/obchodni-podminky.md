@@ -8,7 +8,7 @@ validFrom: 2026-12-07
 
 1. Tyto všeobecné obchodní podmínky (dále jen „podmínky“) upravují v souladu s ustanovením § 1751 odst. 1 zákona č. 89/2012 Sb., občanský zákoník, ve znění pozdějších předpisů (dále jen „občanský zákoník“), vzájemná práva a povinnosti prodávajícího a kupujícího při uzavírání a plnění kupní smlouvy prostřednictvím internetového obchodu na adrese https://www.knihyps.cz (dále jen „web“).
 2. **Prodávající** je fyzická osoba podnikající **Jakub Skalák**, IČO **04569555**, se sídlem Slovany 2754/5, 276 01 Mělník, podnikající na základě živnostenského oprávnění. Prodávající **není plátcem daně z přidané hodnoty**.
-3. Kontakt na prodávajícího: e-mail **skalak@knihyps.cz**, adresa pro písemnou komunikaci: Jakub Skalák, Slovany 2754/5, 276 01 Mělník.
+3. Kontakt na prodávajícího: e-mail **jakub.skalak@knihyps.cz**, adresa pro písemnou komunikaci: Jakub Skalák, Slovany 2754/5, 276 01 Mělník.
 4. **Kupujícím** je spotřebitel, tedy člověk, který mimo rámec své podnikatelské nebo jiné výdělečné činnosti uzavírá s prodávajícím smlouvu, nebo kupující, který zboží kupuje pro svou podnikatelskou činnost. Ustanovení určená výslovně spotřebitelům se nepoužijí na kupující, kteří jednají v rámci své podnikatelské činnosti.
 5. Odchylná ujednání v kupní smlouvě mají přednost před těmito podmínkami. Smlouva i podmínky jsou v českém jazyce.
 
@@ -19,7 +19,7 @@ validFrom: 2026-12-07
 3. Objednávku kupující odešle tlačítkem **„Objednat s povinností platby“**. Odesláním objednávky kupující činí závazný návrh na uzavření kupní smlouvy a zavazuje se zaplatit celkovou cenu. Předtím je třeba potvrdit souhlas s těmito podmínkami a se zpracováním osobních údajů.
 4. Kupní smlouva vzniká potvrzením objednávky prodávajícím; potvrzení s číslem objednávky se kupujícímu zasílá e-mailem a zobrazí se na stránce „Děkujeme“.
 5. Prodávající si vyhrazuje právo objednávku odmítnout, zejména je-li zadaná doručovací adresa zjevně pochybná nebo kniha není skladem. O odmítnutí informuje kupujícího e-mailem.
-6. Kupující může odeslanou objednávku **stornovat e-mailem na skalak@knihyps.cz do jedné hodiny od jejího odeslání**.
+6. Kupující může odeslanou objednávku **stornovat e-mailem na jakub.skalak@knihyps.cz do jedné hodiny od jejího odeslání**.
 7. Náklady na prostředky komunikace na dálku (připojení k internetu) nese kupující sám.
 
 ## 3. Ceny a daně {#ceny}
@@ -51,7 +51,7 @@ validFrom: 2026-12-07
 ## 6. Odstoupení od smlouvy {#odstoupeni}
 
 1. Kupující, který je spotřebitelem, má podle § 1829 odst. 1 občanského zákoníku **právo odstoupit od smlouvy bez udání důvodu ve lhůtě 14 dnů ode dne převzetí zboží**. Je-li předmětem smlouvy několik druhů zboží nebo dodání několika částí, běží lhůta ode dne převzetí poslední dodávky.
-2. K odstoupení lze použít [vzorový formulář](/odstoupeni-od-smlouvy), který není povinný. Odstoupení stačí odeslat e-mailem na skalak@knihyps.cz nebo poštou na adresu prodávajícího před uplynutím lhůty.
+2. K odstoupení lze použít [vzorový formulář](/odstoupeni-od-smlouvy), který není povinný. Odstoupení stačí odeslat e-mailem na jakub.skalak@knihyps.cz nebo poštou na adresu prodávajícího před uplynutím lhůty.
 3. Zboží kupující odešle nebo předá prodávajícímu bez zbytečného odkladu, nejpozději do 14 dnů od odstoupení, na adresu: Jakub Skalák, Slovany 2754/5, 276 01 Mělník. **Přímé náklady spojené s vrácením zboží nese kupující.** Zboží by mělo být nepoškozené, nepoužité a pokud možno v původním obalu; za snížení hodnoty zboží v důsledku nakládání, které přesahuje běžné seznámení se s jeho vlastnostmi, odpovídá kupující.
 4. Prodávající vrátí kupujícímu **všechny přijaté peněžní prostředky včetně nákladů na dopravu** (ve výši nejlevnějšího nabízeného způsobu dopravy; zvolil-li kupující dražší způsob, vrátí se rozdíl jen do ceny nejlevnějšího) **do 14 dnů** od odstoupení, a to stejným způsobem, jakým je přijal, nebo jiným způsobem, se kterým kupující souhlasí. Prodávající není povinen vrátit peníze dříve, než mu kupující zboží vrátí nebo prokáže, že je odeslal. U plateb převodem uvede kupující číslo účtu pro vrácení.
 5. Právo na odstoupení se podle § 1837 občanského zákoníku nevztahuje mimo jiné na dodávku zboží upraveného podle přání kupujícího nebo pro jeho osobu, na dodávku zboží v uzavřeném obalu, které bylo po dodání rozbaleno a z hygienických důvodů ho nelze vrátit, a na zboží, které bylo nenávratně smíseno s jiným zbožím. Knihy z běžné nabídky se těchto výjimek zpravidla netýkají.
@@ -61,7 +61,7 @@ validFrom: 2026-12-07
 
 1. Prodávající odpovídá kupujícímu, že zboží při převzetí nemá vady. Zboží je vadné zejména tehdy, nemá-li vlastnosti, které prodávající nebo výrobce popsal nebo které kupující očekával, nebo se nehodí k účelu, k němuž se zboží obvykle používá.
 2. **Záruční doba činí 24 měsíců** ode dne převzetí zboží kupujícím (u spotřebitele podle § 2165 občanského zákoníku).
-3. Kupující uplatní reklamaci bez zbytečného odkladu po zjištění vady, a to e-mailem na skalak@knihyps.cz nebo písemně na adrese prodávajícího, případně osobně při osobním předání. K reklamaci doloží doklad o koupi (číslo objednávky, e-mail s potvrzením či fakturu) a popíše vadu, nejlépe s fotografií. Reklamované zboží kupující zašle na adresu pro reklamace: Jakub Skalák, Slovany 2754/5, 276 01 Mělník.
+3. Kupující uplatní reklamaci bez zbytečného odkladu po zjištění vady, a to e-mailem na jakub.skalak@knihyps.cz nebo písemně na adrese prodávajícího, případně osobně při osobním předání. K reklamaci doloží doklad o koupi (číslo objednávky, e-mail s potvrzením či fakturu) a popíše vadu, nejlépe s fotografií. Reklamované zboží kupující zašle na adresu pro reklamace: Jakub Skalák, Slovany 2754/5, 276 01 Mělník.
 4. Prodávající o reklamaci rozhodne ihned, ve složitých případech do 3 pracovních dnů, a vyrozumí kupujícího. **Reklamace včetně odstranění vady bude vyřízena nejpozději do 30 dnů** ode dne uplatnění, pokud se prodávající s kupujícím nedohodne na delší lhůtě. Po marném uplynutí této lhůty se jedná o podstatné porušení smlouvy.
 5. Prodávající vydá kupujícímu písemné potvrzení o tom, kdy reklamaci uplatnil, co je jejím obsahem a jaký způsob vyřízení požaduje, a následně písemně informuje o výsledku a o způsobu vyřízení.
 6. Kupující má při vadě právo podle § 2106 občanského zákoníku na její odstranění, tedy na výměnu zboží, a nelze-li to, na přiměřenou slevu nebo na odstoupení od smlouvy. Náklady spojené s uplatněním reklamace nese prodávající.
@@ -70,7 +70,7 @@ validFrom: 2026-12-07
 
 ## 8. Mimosoudní řešení sporů {#mimosoudni-reseni-sporu}
 
-1. Případný spor se prodávající a kupující pokusí vyřešit nejprve vzájemnou dohodou; kupující se může obrátit na prodávajícího e-mailem na skalak@knihyps.cz.
+1. Případný spor se prodávající a kupující pokusí vyřešit nejprve vzájemnou dohodou; kupující se může obrátit na prodávajícího e-mailem na jakub.skalak@knihyps.cz.
 2. K mimosoudnímu řešení spotřebitelských sporů z kupní smlouvy je příslušná **Česká obchodní inspekce**, Štěpánská 567/15, 120 00 Praha 2, IČO 000 20 869, internetová adresa [https://adr.coi.cz](https://adr.coi.cz/cs). Kupující může návrh na zahájení řízení podat způsobem uvedeným na těchto stránkách.
 3. Prodávající je oprávněn k prodeji zboží na základě živnostenského oprávnění. Živnostenskou kontrolu provádí příslušný živnostenský úřad. Dozor nad dodržováním zákona o ochraně spotřebitele vykonává Česká obchodní inspekce.
 
@@ -86,4 +86,4 @@ Prodávající uchovává kupní smlouvu (objednávku) v elektronické podobě p
 
 1. Smluvní vztah se řídí právním řádem České republiky. Je-li kupující spotřebitel, nepozbývá ochrany, kterou mu poskytují ustanovení právního řádu, od nichž se nelze smluvně odchýlit.
 2. Prodávající může tyto podmínky měnit. Pro smlouvu platí podmínky ve znění platném v době odeslání objednávky.
-3. Kontakt: Jakub Skalák, Slovany 2754/5, 276 01 Mělník, e-mail skalak@knihyps.cz.
+3. Kontakt: Jakub Skalák, Slovany 2754/5, 276 01 Mělník, e-mail jakub.skalak@knihyps.cz.
