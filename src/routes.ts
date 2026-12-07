@@ -11,6 +11,7 @@ const SLUGS = {
   about: 'o-nakladatelstvi',
   english: 'english',
   german: 'nemecky',
+  newsletterConfirmed: 'newsletter/potvrzeno',
 }
 
 export const CATEGORIES = {
@@ -69,6 +70,7 @@ export const routes = {
   about: () => `/${SLUGS.about}`,
   english: () => `/${SLUGS.english}`,
   german: () => `/${SLUGS.german}`,
+  newsletterConfirmed: () => `/${SLUGS.newsletterConfirmed}`,
   internal: {
     index: () => '/interni',
     books: () => '/interni/knihy',
@@ -78,6 +80,7 @@ export const routes = {
   api: {
     kosmasStatus: (slug: string) => `/api/kosmas/${slug}`,
     order: () => '/api/objednavka',
+    newsletter: () => '/api/prihlaseni-k-odberu',
     stock: () => '/api/sklad',
   },
 }
