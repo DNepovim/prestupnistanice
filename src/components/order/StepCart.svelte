@@ -1,6 +1,5 @@
 <script lang="ts">
   import Icon from '@/components/Icon.svelte'
-
   import StockTag from '@/components/StockTag.svelte'
   import { removeFromCart } from '@/stores/cart'
   import { isSoldOut, stock } from '@/stores/stock'

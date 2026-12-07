@@ -1,6 +1,6 @@
 export const DELIVERY_IDS = ['balikovna', 'balikovna-adresa', 'osobni-prevzeti'] as const
 export const PAYMENT_IDS = ['prevodem', 'dobirkou', 'hotovost'] as const
-export const PICKUP_IDS = ['praha-kralin', 'melnik', 'revnice'] as const
+export const PICKUP_IDS = ['praha-karlin', 'revnice'] as const
 
 export type DeliveryId = (typeof DELIVERY_IDS)[number]
 export type PaymentId = (typeof PAYMENT_IDS)[number]
@@ -76,8 +76,7 @@ export const PAYMENT_OPTIONS = {
 } as const satisfies Record<PaymentId, PaymentOption>
 
 export const PICKUP_LOCATIONS = {
-  'praha-kralin': 'Praha-Králín',
-  melnik: 'Mělník',
+  'praha-karlin': 'Praha-Karlín',
   revnice: 'Řevnice',
 } as const satisfies Record<PickupId, string>
 

@@ -46,8 +46,7 @@
     'font-alt group/tile border-(--tile) has-checked:bg-[color-mix(in_srgb,var(--tile),white_88%)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--tile) flex cursor-pointer items-center gap-2 border bg-white px-3 py-2 text-base text-black transition-colors motion-reduce:transition-none'
 
   const PICKUP_COLORS = {
-    'praha-kralin': '[--tile:var(--color-ink-cyan)]',
-    melnik: '[--tile:var(--color-ink-magenta)]',
+    'praha-karlin': '[--tile:var(--color-ink-cyan)]',
     revnice: '[--tile:var(--color-ink-blue)]',
   } as const satisfies Record<PickupId, string>
 
@@ -190,7 +189,7 @@
             class="flex flex-col gap-3 py-4 pl-9 outline-none"
           >
             <legend class="sr-only">{tp('Místo převzetí')}</legend>
-            <div class="grid gap-3 min-xs:grid-cols-3">
+            <div class="grid gap-3 min-xs:grid-cols-2">
               {#each PICKUP_IDS as pickupId (pickupId)}
                 <label class={[PICKUP_TILE, PICKUP_COLORS[pickupId]]}>
                   <input

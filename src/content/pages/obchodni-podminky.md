@@ -33,7 +33,7 @@ validFrom: 2026-12-07
 1. Kupující si může zvolit tyto způsoby doručení:
    - **Balíkovna – výdejna** (Česká pošta), vyzvednutí na výdejním místě zvoleném na mapě Balíkovny: **50 Kč**,
    - **Balíkovna na adresu** (Česká pošta), doručení na uvedenou adresu: **105 Kč**,
-   - **osobní převzetí** v Praze-Králíně, Mělníku nebo Řevnici: **bez poplatku**.
+   - **osobní převzetí** v Praze-Karlíně nebo Řevnici: **bez poplatku**.
 2. Kupující si může zvolit tyto způsoby platby:
    - **převodem na účet prodávajícího** číslo **311384478/0300**, bez poplatku; jako variabilní symbol nebo zprávu pro příjemce kupující uvede číslo objednávky,
    - **dobírkou** při převzetí zásilky (jen u dopravy Balíkovnou), poplatek **19 Kč**,
