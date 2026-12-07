@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets'
 import { getCollection, getEntry } from 'astro:content'
-import { isNonEmptyArray } from 'narrowland'
+import { isDefined, isNonEmptyArray } from 'narrowland'
 
 import BookCard from '@/components/BookCard.astro'
 import CmykBar from '@/components/CmykBar.astro'
@@ -10,6 +10,7 @@ import EventDate from '@/components/EventDate.astro'
 import EventLink from '@/components/EventLink.astro'
 import EventTicket from '@/components/EventTicket.astro'
 import EventTitle from '@/components/EventTitle.astro'
+import Markdown from '@/components/Markdown.astro'
 import PrintSheet from '@/components/PrintSheet.astro'
 import Theme from '@/components/Theme.astro'
 import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND, NEW_WINDOW_NOTE } from '@/consts'
@@ -42,6 +43,16 @@ const { data: e } = event
 const bookEntry = e.book ? await getEntry(e.book) : undefined
 const book = bookEntry?.data
 const photos = e.images ?? []
+
+const guestEntries = await Promise.all(
+  (e.authors ?? []).map((author) => getEntry(author)),
+)
+const guests = guestEntries.filter(isDefined).map(({ data: author }) => ({
+  slug: author.slug,
+  name: author.name ?? `${author.firstname} ${author.surname}`,
+}))
+
+const body = event.body?.trim()
 
 const isPast = isPastEvent(e.date)
 
@@ -97,12 +108,43 @@ const { name: placeName, address: placeAddress } = splitEventPlace(e.place)
                           )
                         }
                       </dd>
+                      {
+                        isNonEmptyArray(guests) && (
+                          <>
+                            <dt class:list={[LABEL, 'mb-[0.3rem]']}>
+                              {guests.length === 1 ? 'Host' : 'Hosté'}
+                            </dt>
+                            <dd class="font-head m-0 mb-[1.1rem] text-[1.55rem] leading-[1.15] font-extrabold text-black">
+                              {guests.map(({ slug: guestSlug, name }, index) => (
+                                <>
+                                  {index > 0 &&
+                                    (index === guests.length - 1 ? ' a ' : ', ')}
+                                  <a
+                                    href={routes.authors.detail(guestSlug)}
+                                    class="focus-visible:outline-brand-first-500 underline underline-offset-[0.15em] focus-visible:outline-3 focus-visible:outline-offset-2"
+                                  >
+                                    {name}
+                                  </a>
+                                </>
+                              ))}
+                            </dd>
+                          </>
+                        )
+                      }
                     </dl>
                     {
                       e.description && (
                         <p class="hyphenate m-0 mb-[1.2rem] text-base leading-relaxed @[40rem]:text-justify">
                           {tp(e.description)}
                         </p>
+                      )
+                    }
+                    {
+                      body && (
+                        <Markdown
+                          text={body}
+                          class="text-base leading-relaxed [&_p]:mb-[1.2rem] [&_p]:text-left [&_p]:indent-0 @[40rem]:[&_p]:text-justify"
+                        />
                       )
                     }
                     {
