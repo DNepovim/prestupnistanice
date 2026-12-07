@@ -40,6 +40,17 @@ const HEADINGS = {
   },
 } as const
 
+const HEADING_ID_MARKER = ' {#'
+
+const splitHeadingId = (text: string) => {
+  const markerIndex = text.lastIndexOf(HEADING_ID_MARKER)
+  if (markerIndex === -1 || !text.endsWith('}')) {
+    return { title: text, idAttribute: '' }
+  }
+  const id = text.slice(markerIndex + HEADING_ID_MARKER.length, -1)
+  return { title: text.slice(0, markerIndex), idAttribute: `id="${id}"` }
+}
+
 const TAB_MARK = html`<span aria-hidden="true" class="${NP_BASE} mr-2">⇥</span>`
 const PILCROW_MARK = html`<span
   aria-hidden="true"
@@ -51,7 +62,8 @@ marked.use({
   renderer: {
     heading: ({ text, depth }) => {
       const { tag, classes } = HEADINGS[depth === 2 || depth === 4 ? depth : 3]
-      return html`<${tag} class="${classes}">${tp(text)}</${tag}>`
+      const { title, idAttribute } = splitHeadingId(text)
+      return html`<${tag} ${idAttribute} class="${classes}">${tp(title)}</${tag}>`
     },
     strong: ({ text }) => html`<strong class="font-alt">${tp(text)}</strong>`,
     em: ({ text }) => html`<em class="font-alt">${tp(text)}</em>`,

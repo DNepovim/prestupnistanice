@@ -27,6 +27,9 @@ type SiteText = {
     termsNavigation: string
     termsHeading: string
     termsLink: string
+    withdrawalLink: string
+    complaintsLink: string
+    disputesLink: string
     languagesHeading: string
     privacyLink: string
     contactsHeading: string
@@ -35,6 +38,8 @@ type SiteText = {
     billingId: string
     billingAddress: string
     billingAccount: string
+    billingVat: string
+    billingVatValue: string
     imprintHeading: string
     distributionBefore: string
     distributionAfter: string
@@ -70,6 +75,9 @@ export const siteText: Record<Lang, SiteText> = {
       termsNavigation: 'Podmínky',
       termsHeading: 'Podmínky',
       termsLink: 'Obchodní podmínky',
+      withdrawalLink: 'Odstoupení od smlouvy',
+      complaintsLink: 'Reklamace',
+      disputesLink: 'Řešení sporů (ČOI)',
       languagesHeading: 'O nás v jiných jazycích',
       privacyLink: 'Zásady ochrany osobních údajů',
       contactsHeading: 'Kontakty',
@@ -78,6 +86,8 @@ export const siteText: Record<Lang, SiteText> = {
       billingId: 'IČO',
       billingAddress: 'Sídlo',
       billingAccount: 'č.\u00a0ú.',
+      billingVat: 'DPH',
+      billingVatValue: 'Nejsme plátci',
       imprintHeading: 'Tiráž',
       distributionBefore: 'Naše knihy jsou dostupné v distribuci',
       distributionAfter: '.',
@@ -112,6 +122,9 @@ export const siteText: Record<Lang, SiteText> = {
       termsNavigation: 'Terms',
       termsHeading: 'Terms',
       termsLink: 'Terms and conditions',
+      withdrawalLink: 'Withdrawal from the contract',
+      complaintsLink: 'Complaints',
+      disputesLink: 'Dispute resolution (Czech Trade Inspection)',
       languagesHeading: 'About us in other languages',
       privacyLink: 'Privacy policy',
       contactsHeading: 'Contact',
@@ -120,6 +133,8 @@ export const siteText: Record<Lang, SiteText> = {
       billingId: 'Company ID',
       billingAddress: 'Address',
       billingAccount: 'Account',
+      billingVat: 'VAT',
+      billingVatValue: 'Not a VAT payer',
       imprintHeading: 'Imprint',
       distributionBefore: 'Our books are distributed by',
       distributionAfter: '.',
@@ -154,6 +169,9 @@ export const siteText: Record<Lang, SiteText> = {
       termsNavigation: 'Bedingungen',
       termsHeading: 'Bedingungen',
       termsLink: 'AGB',
+      withdrawalLink: 'Widerruf',
+      complaintsLink: 'Reklamation',
+      disputesLink: 'Streitbeilegung (ČOI)',
       languagesHeading: 'Über uns in anderen Sprachen',
       privacyLink: 'Datenschutzerklärung',
       contactsHeading: 'Kontakt',
@@ -162,6 +180,8 @@ export const siteText: Record<Lang, SiteText> = {
       billingId: 'IČO',
       billingAddress: 'Sitz',
       billingAccount: 'Konto',
+      billingVat: 'USt.',
+      billingVatValue: 'Nicht umsatzsteuerpflichtig',
       imprintHeading: 'Impressum',
       distributionBefore: 'Unsere Bücher erhalten Sie im Vertrieb von',
       distributionAfter: '.',

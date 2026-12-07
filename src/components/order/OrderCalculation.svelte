@@ -1,5 +1,6 @@
 <script lang="ts">
   import { DELIVERY_OPTIONS, PAYMENT_OPTIONS, PICKUP_LOCATIONS } from '@/configs/shipping'
+  import { routes } from '@/routes'
   import { order, type OrderStep } from '@/stores/order'
   import { formatPrice } from '@/utils/formatPrice'
   import type { OrderTotals } from '@/utils/order/totals'
@@ -132,6 +133,7 @@
         {formatPrice(totals.total)}
       </dd>
     </div>
+    <p class="text-[0.75rem] text-black">{tp('Nejsme plátci DPH.')}</p>
   </dl>
 
   {#if contactLines.length > 0}
@@ -174,8 +176,22 @@
     aria-busy={isSubmitting}
     onclick={onsubmit}
   >
-    {tp(isSubmitting ? 'Odesílám…' : 'Odeslat objednávku')}
+    {tp(isSubmitting ? 'Odesílám…' : 'Objednat s povinností platby')}
   </button>
+  <p class="font-alt text-[0.8rem] leading-snug text-black">
+    {tp(
+      'Odesláním uzavíráte závaznou objednávku s povinností zaplatit celkovou cenu. Podrobnosti najdete v',
+    )}
+    <a
+      href={routes.terms()}
+      target="_blank"
+      rel="noopener"
+      class="underline underline-offset-2 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+      >{tp('obchodních podmínkách')}<span class="sr-only"
+        >, {tp('otevře se v novém okně')}</span
+      ></a
+    >.
+  </p>
   {#if isSubmitting}
     <p role="status" class="font-alt text-(--step-ink) text-[0.8rem] leading-snug">
       {tp('Odesíláme objednávku, chvilku strpení.')}

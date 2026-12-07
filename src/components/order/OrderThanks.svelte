@@ -1,7 +1,7 @@
 <script lang="ts">
   import { ORDER_STORAGE_KEY } from '@/configs/order'
   import type { PaymentId } from '@/configs/shipping'
-  import { BANK_ACCOUNT } from '@/consts'
+  import { BANK_ACCOUNT, DISPUTE_RESOLUTION_URL } from '@/consts'
   import { routes } from '@/routes'
   import { formatPrice } from '@/utils/formatPrice'
   import { orderResultSchema, type OrderResult } from '@/utils/order/orderSchema'
@@ -174,6 +174,29 @@
           />
         </div>
       {/if}
+    </section>
+
+    <section aria-labelledby="h-contact" class="flex max-w-[40rem] flex-col gap-3">
+      <h2 id="h-contact" class={LABEL}>{tp('Kontakt a podmínky')}</h2>
+      <p class="font-display text-[0.95rem] leading-[1.5] text-black">
+        {tp('S dotazy k objednávce nám napište na')}
+        <a href="mailto:skalak@knihyps.cz" class="underline underline-offset-2"
+          >skalak@knihyps.cz</a
+        >{tp(', případně uveďte číslo objednávky. Řídí se')}
+        <a href={routes.terms()} class="underline underline-offset-2"
+          >{tp('obchodními podmínkami')}</a
+        >. {tp('Do 14 dnů od převzetí můžete odstoupit od smlouvy, k tomu slouží')}
+        <a href={routes.withdrawal()} class="underline underline-offset-2"
+          >{tp('vzorový formulář')}</a
+        >. {tp('Spory řeší Česká obchodní inspekce:')}
+        <a
+          href={DISPUTE_RESOLUTION_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline underline-offset-2"
+          >adr.coi.cz<span class="sr-only">, {tp('otevře se v novém okně')}</span></a
+        >.
+      </p>
     </section>
 
     <a href={routes.books.list()} class={LINK}>{tp('Zpět na knihy')}</a>

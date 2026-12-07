@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { DISPUTE_RESOLUTION_URL } from '@/consts'
   import { routes } from '@/routes'
   import { order, updateCustomer, type Customer } from '@/stores/order'
   import { formatPostcode } from '@/utils/order/format'
@@ -210,5 +211,27 @@
         </p>
       {/if}
     </div>
+    <p class="font-alt text-[0.85rem] leading-snug text-black">
+      {tp('Máte právo do 14 dnů odstoupit od smlouvy')}
+      (<a href={routes.withdrawal()} target="_blank" rel="noopener" class={CONSENT_LINK}
+        >{tp('vzorový formulář')}<span class="sr-only"
+          >, {tp('otevře se v novém okně')}</span
+        ></a
+      >),
+      <a href={routes.complaints()} target="_blank" rel="noopener" class={CONSENT_LINK}
+        >{tp('reklamovat')}<span class="sr-only">, {tp('otevře se v novém okně')}</span
+        ></a
+      >
+      {tp('zboží nebo se obrátit na')}
+      <a
+        href={DISPUTE_RESOLUTION_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={CONSENT_LINK}
+        >{tp('Českou obchodní inspekci')}<span class="sr-only"
+          >, {tp('otevře se v novém okně')}</span
+        ></a
+      >.
+    </p>
   </div>
 </div>

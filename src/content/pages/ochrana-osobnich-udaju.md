@@ -1,25 +1,73 @@
 ---
 title: Zásady ochrany osobních údajů
 slug: ochrana-osobnich-udaju
+validFrom: 2026-12-07
 ---
 
-Fyzická osoba podnikající Jakub Skalák, se sídlem Slovany 2754/5, 276 01 Mělník, a identifikačním číslem 04569555, zapsaná v živnostenském rejstříku (dále jen „prodávající“) zpracovává v případě vaší poptávky zboží či služeb ve smyslu nařízení Evropského parlamentu a Rady (EU) 2016/679 (dále jen „GDPR“) a zákona č. 110/2019 Sb., o zpracování osobních údajů, následující osobní údaje:
+## 1. Správce a kontakt {#spravce}
 
-- jméno a příjmení;
-- adresu;
-- e-mailovou adresu;
-- a volitelně telefonní číslo.
+Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, IČO **04569555**, se sídlem Slovany 2754/5, 276 01 Mělník (dále jen „správce“ nebo „my“). Kontakt ve věcech osobních údajů: e-mail **skalak@knihyps.cz**, telefon [doplnit]. Zásady popisují zpracování podle nařízení Evropského parlamentu a Rady (EU) 2016/679 (dále jen „GDPR“) a zákona č. 110/2019 Sb., o zpracování osobních údajů.
 
-Jméno, příjmení, adresu a e-mailovou adresu je **nutné zpracovat pro zpracování vaší objednávky**. Takové zpracování umožňuje čl. 6 odst. 1 písm. b) GDPR. Tyto osobní údaje budou prodávajícím zpracovávány po dobu jednání o smlouvě a uzavření smlouvy mezi vámi a prodávajícím, **nejdéle 3 roky od vaší poslední objednávky**, pokud neudělíte souhlas k dalšímu zpracování.
+## 2. Jaké údaje, proč a na jakém právním základě {#ucely}
 
-Pro účely zasílání newsletterů bude zpracováván pouze e-mail a jméno, **udělíte-li k tomu souhlas** na webu prodávajícího.
+1. **Vyřízení objednávky a plnění smlouvy.** Zpracováváme jméno a příjmení, doručovací adresu, e-mail, telefon (je-li uveden), obsah objednávky, zvolenou dopravu a platbu a u firemních kupujících IČO a název firmy. Právní základ: plnění smlouvy, čl. 6 odst. 1 písm. b) GDPR. Bez těchto údajů nelze objednávku vyřídit.
+2. **Účetnictví a daně.** Doklady o prodeji uchováváme a předáváme účetnímu, jak ukládají právní předpisy. Právní základ: plnění právní povinnosti, čl. 6 odst. 1 písm. c) GDPR.
+3. **Uplatnění a obrana právních nároků** (reklamace, odstoupení od smlouvy, spory). Právní základ: oprávněný zájem, čl. 6 odst. 1 písm. f) GDPR.
+4. **Komunikace.** Odpovídáme na vaše e-maily a dotazy. Právní základ: oprávněný zájem nebo opatření před uzavřením smlouvy, čl. 6 odst. 1 písm. f) a b) GDPR.
+5. **Newsletter.** Pokud se přihlásíte k odběru, zpracováváme váš e-mail a případně jméno, a to na základě **souhlasu** podle čl. 6 odst. 1 písm. a) GDPR. Souhlas můžete kdykoli odvolat, například odkazem v každém zaslaném e-mailu.
+6. **Provoz a měření návštěvnosti webu.** Anonymizovaná statistika návštěvnosti a technické údaje o načítání webu (viz článek 6). Právní základ: oprávněný zájem, čl. 6 odst. 1 písm. f) GDPR.
 
-Zpracování osobních údajů je prováděno prodávajícím, tedy správcem osobních údajů. Osobní údaje kupujícího budou zpracovávat pouze pověření spolupracovníci prodávajícího.
+## 3. Příjemci a zpracovatelé {#prijemci}
 
-Vezměte, prosíme, na vědomí, že podle GDPR **máte právo**:
+Údaje předáváme jen tehdy, je-li to nutné. Příjemci a zpracovatelé jsou:
 
-- požadovat po nás informaci, jaké vaše osobní údaje zpracováváme,
-- požadovat po nás vysvětlení ohledně zpracování osobních údajů,
-- vyžádat si u nás přístup k těmto údajům a tyto nechat aktualizovat nebo opravit,
-- požadovat po nás výmaz těchto osobních údajů – tento výmaz však bude mít za následek ukončení jednání o smlouvě,
-- v případě pochybností o dodržování povinností souvisejících se zpracováním osobních údajů obrátit se na nás nebo na Úřad pro ochranu osobních údajů.
+- **Česká pošta, s. p.** (Balíkovna), doručování zásilek a výběr výdejního místa v mapě Balíkovny, která se na webu načítá z domény Pošty;
+- **Vercel Inc.**, hosting webu, zpracování objednávek a měření návštěvnosti (Vercel Web Analytics);
+- **Umami Software, Inc.**, anonymizovaná statistika návštěvnosti (Umami Cloud);
+- **Adobe Inc.** (Adobe Fonts, Typekit), poskytování písem webu; při načtení písma se Adobe předá IP adresa a údaje o prohlížeči;
+- **Iconify**, poskytování ikon; při načtení ikony se předá IP adresa a údaje o prohlížeči;
+- **poskytovatel e-mailové služby**: [doplnit], doručování a příjem e-mailů;
+- **účetní**: [doplnit], vedení účetnictví a daní;
+- **Sender.net** (UAB Sender), rozesílání newsletteru, pouze pokud se k odběru přihlásíte.
+
+Údaje dále poskytujeme orgánům veřejné moci, ukládá-li to zákon. Osobní údaje neprodáváme a nepoužíváme k automatizovanému rozhodování ani profilování.
+
+## 4. Předávání do třetích zemí {#treti-zeme}
+
+Někteří zpracovatelé (Vercel, Umami, Adobe, případně Iconify) sídlí nebo zpracovávají údaje ve Spojených státech amerických. Předání probíhá na základě rozhodnutí Evropské komise o odpovídající ochraně (rámec EU–USA pro ochranu údajů), pokud je poskytovatel do tohoto rámce zapsán, nebo na základě standardních smluvních doložek. [doplnit: ověřit pro jednotlivé poskytovatele]
+
+## 5. Jak dlouho údaje uchováváme {#doby-ulozeni}
+
+- údaje z objednávky **nejdéle 3 roky** od poslední objednávky, pokud neudělíte souhlas k dalšímu zpracování;
+- účetní a daňové doklady po dobu stanovenou zákonem; [doplnit: ověřit lhůtu (obvykle 5 až 10 let)];
+- údaje pro newsletter do odvolání souhlasu;
+- e-mailová komunikace po dobu nezbytnou k vyřízení věci a promlčecí lhůty;
+- údaje v úložišti prohlížeče uchovává váš prohlížeč, dokud je nesmažete (viz článek 6).
+
+## 6. Cookies, úložiště prohlížeče a analytika {#cookies}
+
+1. **Cookies neukládáme**, a proto web nezobrazuje cookie lištu. Statistiku návštěvnosti měří **Umami** a **Vercel Web Analytics** bez cookies a bez sledování jednotlivých návštěvníků napříč weby.
+2. Web používá **úložiště vašeho prohlížeče** (localStorage a sessionStorage), které slouží jen k fungování nákupu a zůstává ve vašem zařízení:
+   - `cart:v1`: obsah košíku,
+   - `order:v1`: rozpracovaná objednávka (kontaktní a doručovací údaje, abyste je nemuseli vyplňovat znovu),
+   - `order-result:v1`: potvrzení odeslané objednávky pro stránku „Děkujeme“.
+3. Tyto položky můžete kdykoli smazat v nastavení prohlížeče. Nejsou přístupné třetím stranám.
+4. Při zobrazení webu se z externích služeb načítají písma (**Adobe Fonts / Typekit**) a ikony (**Iconify**), při výběru výdejního místa mapa **České pošty**. Tyto služby zaznamenají vaši IP adresu a údaje o prohlížeči.
+
+## 7. Vaše práva {#prava}
+
+Podle GDPR máte právo:
+
+- na **přístup** k údajům, které o vás zpracováváme,
+- na **opravu** nepřesných údajů,
+- na **výmaz** údajů, pokud pominul důvod zpracování; výmaz však nelze provést u údajů, které musíme uchovávat ze zákona,
+- na **omezení** zpracování,
+- na **přenositelnost** údajů, které jste nám poskytli,
+- **vznést námitku** proti zpracování založenému na oprávněném zájmu,
+- kdykoli **odvolat souhlas** (např. s newsletterem), aniž by tím byla dotčena zákonnost dosavadního zpracování.
+
+Žádosti zasílejte na skalak@knihyps.cz. Máte také právo podat stížnost u dozorového úřadu: **Úřad pro ochranu osobních údajů**, Pplk. Sochora 27, 170 00 Praha 7, [https://www.uoou.gov.cz](https://www.uoou.gov.cz).
+
+## 8. Zabezpečení {#zabezpeceni}
+
+Web je provozován výhradně přes šifrované spojení (HTTPS). K osobním údajům mají přístup jen osoby, které je potřebují k vyřízení objednávek.
