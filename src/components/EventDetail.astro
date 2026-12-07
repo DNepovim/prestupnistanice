@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets'
 import { getCollection, getEntry } from 'astro:content'
-import { isDefined, isNonEmptyArray } from 'narrowland'
+import { isNonEmptyArray } from 'narrowland'
 
 import BookAuthor from '@/components/BookAuthor.astro'
 import BookCard from '@/components/BookCard.astro'
@@ -20,6 +20,7 @@ import { routes } from '@/routes'
 import { EVENT_LABEL_CLASS } from '@/utils/eventClasses'
 import { isPastEvent } from '@/utils/eventDate'
 import { getEventColors } from '@/utils/getEventColors'
+import { getEventGuests } from '@/utils/getEventGuests'
 import { splitEventPlace } from '@/utils/splitEventPlace'
 import { tp } from '@/utils/tp'
 
@@ -48,10 +49,7 @@ const bookEntry = e.book ? await getEntry(e.book) : undefined
 const book = bookEntry?.data
 const photos = e.images ?? []
 
-const guestEntries = await Promise.all(
-  (e.authors ?? []).map((author) => getEntry(author)),
-)
-const guestSlugs = guestEntries.filter(isDefined).map(({ data }) => data.slug)
+const guests = await getEventGuests(e)
 
 const body = event.body?.trim()
 
@@ -140,10 +138,10 @@ const placeMapUrl = `${MAP_SEARCH_URL}${encodeURIComponent(e.place)}`
                       )
                     }
                     {
-                      isNonEmptyArray(guestSlugs) && (
+                      isNonEmptyArray(guests) && (
                         <div class="mt-6 mb-[1.2rem] flex flex-col gap-6">
-                          {guestSlugs.map((guestSlug) => (
-                            <BookAuthor slug={guestSlug} roles={['guest']} />
+                          {guests.map(({ slug: guestSlug, role }) => (
+                            <BookAuthor slug={guestSlug} roles={[role]} />
                           ))}
                         </div>
                       )

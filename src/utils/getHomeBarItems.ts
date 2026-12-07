@@ -1,6 +1,9 @@
 import type { ImageMetadata } from 'astro'
 import { getEntry, type CollectionEntry } from 'astro:content'
 
+import { getEventExcerpt } from '@/utils/getEventExcerpt'
+import { getEventGuests, type EventGuest } from '@/utils/getEventGuests'
+
 const HOME_BAR_LIMIT = 3
 
 export type HomeBarEventItem = {
@@ -10,6 +13,8 @@ export type HomeBarEventItem = {
   date: Date
   time?: string
   place: string
+  excerpt?: string
+  guests: EventGuest[]
   book?: CollectionEntry<'book'>['data']
 }
 
@@ -25,7 +30,10 @@ export type HomeBarNewsItem = {
 
 export type HomeBarItem = HomeBarEventItem | HomeBarNewsItem
 
-const toEventItem = async ({ data }: CollectionEntry<'event'>): Promise<HomeBarItem> => {
+const toEventItem = async ({
+  data,
+  body,
+}: CollectionEntry<'event'>): Promise<HomeBarItem> => {
   const book = data.book ? await getEntry(data.book) : undefined
   return {
     kind: 'event',
@@ -34,6 +42,8 @@ const toEventItem = async ({ data }: CollectionEntry<'event'>): Promise<HomeBarI
     date: data.date,
     time: data.time,
     place: data.place,
+    excerpt: getEventExcerpt(body, data.description),
+    guests: await getEventGuests(data),
     book: book?.data,
   }
 }

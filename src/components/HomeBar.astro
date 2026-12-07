@@ -3,6 +3,7 @@ import { Image } from 'astro:assets'
 import { Icon } from 'astro-icon/components'
 import { isNonEmptyArray } from 'narrowland'
 
+import ArrowLink from '@/components/ArrowLink.astro'
 import EventDate from '@/components/EventDate.astro'
 import EventLink from '@/components/EventLink.astro'
 import EventTicket from '@/components/EventTicket.astro'
@@ -12,6 +13,7 @@ import Theme from '@/components/Theme.astro'
 import { TIME_ZONE } from '@/consts'
 import { routes } from '@/routes'
 import { getEventColors } from '@/utils/getEventColors'
+import { getEventGuestsLabel } from '@/utils/getEventGuests'
 import type { HomeBarItem } from '@/utils/getHomeBarItems'
 import { tp } from '@/utils/tp'
 
@@ -175,13 +177,37 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
                               />
                               <span>{tp(item.place)}</span>
                             </p>
-                            <a
+                            {item.excerpt && (
+                              <p class="hyphenate text-base leading-relaxed text-black">
+                                {tp(item.excerpt)}
+                              </p>
+                            )}
+                            {isNonEmptyArray(item.guests) && (
+                              <p class="font-alt text-sm leading-relaxed">
+                                <span class="text-xs font-semibold tracking-[0.12em] uppercase">
+                                  {getEventGuestsLabel(item.guests)}
+                                </span>{' '}
+                                {item.guests.map(({ slug, name }, index) => (
+                                  <>
+                                    {index > 0 && ', '}
+                                    <a
+                                      href={routes.authors.detail(slug)}
+                                      class="font-semibold text-black underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                                    >
+                                      {name}
+                                    </a>
+                                  </>
+                                ))}
+                              </p>
+                            )}
+                            <ArrowLink
                               href={routes.events.detail(item.slug)}
                               aria-label={`Více o události ${item.title}`}
-                              class="font-alt flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-black underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                              tone="current"
+                              class="mr-7 flex min-h-11 items-center self-start text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
                             >
                               Více o události
-                            </a>
+                            </ArrowLink>
                             {item.book && (
                               <a
                                 href={routes.books.detail(item.book.slug)}

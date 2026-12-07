@@ -5,6 +5,10 @@ export const rolesMap: Record<
     imperfect: { male: string; female: string }
   }
 > = {
+  eventAuthor: {
+    perfect: { male: 'autor', female: 'autorka' },
+    imperfect: { male: 'autor', female: 'autorka' },
+  },
   guest: {
     perfect: { male: 'host', female: 'hostka' },
     imperfect: { male: 'host', female: 'hostka' },
