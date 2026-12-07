@@ -19,7 +19,13 @@ type SiteText = {
     lead: string
     placeholder: string
     submit: string
+    sending: string
     note: string
+    privacyLink: string
+    success: string
+    invalidEmail: string
+    error: string
+    unavailable: string
   }
   footer: {
     contentNavigation: string
@@ -67,7 +73,13 @@ export const siteText: Record<Lang, SiteText> = {
       lead: 'Posílejte mi novinky z nakladatelství na',
       placeholder: 'váš e-mail',
       submit: 'Odeslat',
-      note: 'Dozvíte se o každé nové knize. Odhlásit se můžete kdykoli.',
+      sending: 'Odesílám…',
+      note: 'Odesláním souhlasíte se zasíláním novinek z nakladatelství. Odhlásit se můžete kdykoli.',
+      privacyLink: 'Zásady ochrany osobních údajů',
+      success: 'Zkontrolujte schránku a potvrďte odběr.',
+      invalidEmail: 'Zadejte prosím platný e-mail.',
+      error: 'Přihlášení se nepodařilo. Zkuste to prosím za chvíli.',
+      unavailable: 'Přihlášení k odběru je teď nedostupné. Zkuste to prosím později.',
     },
     footer: {
       contentNavigation: 'Obsah webu',
@@ -114,7 +126,13 @@ export const siteText: Record<Lang, SiteText> = {
       lead: 'Send me news from the publisher at',
       placeholder: 'your email',
       submit: 'Send',
-      note: 'You will hear about every new book. You can unsubscribe at any time.',
+      sending: 'Sending…',
+      note: 'By submitting, you agree to receive news from the publisher. You can unsubscribe at any time.',
+      privacyLink: 'Privacy policy (in Czech)',
+      success: 'Check your inbox and confirm your subscription.',
+      invalidEmail: 'Please enter a valid email address.',
+      error: 'Subscribing failed. Please try again in a moment.',
+      unavailable: 'Subscribing is unavailable right now. Please try again later.',
     },
     footer: {
       contentNavigation: 'Site contents',
@@ -161,7 +179,15 @@ export const siteText: Record<Lang, SiteText> = {
       lead: 'Schicken Sie mir Neuigkeiten des Verlags an',
       placeholder: 'Ihre E-Mail',
       submit: 'Absenden',
-      note: 'Sie erfahren von jedem neuen Buch. Abmelden können Sie sich jederzeit.',
+      sending: 'Wird gesendet…',
+      note: 'Mit dem Absenden stimmen Sie dem Empfang von Neuigkeiten des Verlags zu. Abmelden können Sie sich jederzeit.',
+      privacyLink: 'Datenschutzerklärung (auf Tschechisch)',
+      success: 'Prüfen Sie Ihr Postfach und bestätigen Sie die Anmeldung.',
+      invalidEmail: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+      error:
+        'Die Anmeldung ist fehlgeschlagen. Bitte versuchen Sie es gleich noch einmal.',
+      unavailable:
+        'Die Anmeldung ist derzeit nicht verfügbar. Bitte versuchen Sie es später noch einmal.',
     },
     footer: {
       contentNavigation: 'Inhalt der Website',

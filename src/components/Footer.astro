@@ -6,6 +6,7 @@ import Brand from '@/components/Brand.astro'
 import CzechNote from '@/components/CzechNote.astro'
 import Flag from '@/components/Flag.astro'
 import HeaderLink from '@/components/HeaderLink.astro'
+import NewsletterForm from '@/components/NewsletterForm.svelte'
 import {
   BANK_ACCOUNT,
   BILLING,
@@ -66,37 +67,23 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
     <div
       class="px-[0.9rem] pt-16 max-md:px-[0.5rem] min-[1100px]:px-[5rem] min-md:px-[2.6rem] min-md:pt-14 min-xl:flex min-xl:flex-1 min-xl:flex-col min-xl:justify-end min-xl:pt-[clamp(1.25rem,4svh,4rem)]"
     >
-      <form class="max-w-[64rem]">
-        <label for="newsletter-email" class="sr-only">{text.newsletter.inputLabel}</label>
-        <p
-          class="font-head max-w-[21em] text-[clamp(1.9rem,min(5.6cqw,7svh),3.3rem)] leading-[1.15] font-extrabold tracking-[-0.01em] text-balance"
-        >
-          {typo(text.newsletter.lead, lang)}
-          <span class="max-xl:whitespace-nowrap"
-            ><input
-              id="newsletter-email"
-              type="email"
-              name="email"
-              required
-              autocomplete="email"
-              placeholder={typo(text.newsletter.placeholder, lang)}
-              class="border-brand-second-300 w-[min(100%,8.5em)] border-b-2 border-dashed bg-transparent px-[0.1em] font-[inherit] text-white outline-none placeholder:text-white focus:border-solid max-xl:min-h-11 max-xl:w-[min(calc(100%-4rem),8.5em)]"
-            />
-            <button
-              type="submit"
-              aria-label={text.newsletter.submit}
-              class="text-brand-first-900 ml-[0.2em] inline-grid size-[1.1em] cursor-pointer place-items-center bg-white align-[-0.12em] transition-colors hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none max-xl:size-11"
-            >
-              <Icon name="ph:arrow-right-bold" class="size-[55%]" aria-hidden="true" />
-            </button></span
-          >
-        </p>
-        <p
-          class="mt-5 text-[0.75rem] leading-none tracking-[0.1em] text-white uppercase max-xl:leading-[1.7]"
-        >
-          {text.newsletter.note}
-        </p>
-      </form>
+      <NewsletterForm
+        client:idle
+        inputLabel={text.newsletter.inputLabel}
+        lead={typo(text.newsletter.lead, lang)}
+        placeholder={typo(text.newsletter.placeholder, lang)}
+        submit={text.newsletter.submit}
+        sending={text.newsletter.sending}
+        note={typo(text.newsletter.note, lang)}
+        privacyLink={typo(text.newsletter.privacyLink, lang)}
+        privacyHref={routes.privacy()}
+        messages={{
+          success: typo(text.newsletter.success, lang),
+          invalidEmail: typo(text.newsletter.invalidEmail, lang),
+          error: typo(text.newsletter.error, lang),
+          unavailable: typo(text.newsletter.unavailable, lang),
+        }}
+      />
 
       <div
         class="border-brand-second-300/60 mt-10 grid max-w-[64rem] gap-10 border-t border-dashed pt-6 max-xl:mt-10 max-xl:gap-7 min-md:grid-cols-[auto_1fr] min-md:gap-x-12 min-lg:grid-cols-[auto_auto_1fr] min-xl:mt-[clamp(12px,2svh,18px)] min-xl:grid-cols-3 min-xl:gap-x-10"

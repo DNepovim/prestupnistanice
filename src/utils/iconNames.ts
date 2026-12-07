@@ -1,4 +1,5 @@
 export const ICON_NAMES = [
+  'arrow-right-bold',
   'heart',
   'list',
   'magnifying-glass',

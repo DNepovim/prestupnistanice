@@ -1,0 +1,36 @@
+---
+import CmykBar from '@/components/CmykBar.astro'
+import PrintSheet from '@/components/PrintSheet.astro'
+import Layout from '@/layouts/Layout.astro'
+import { routes } from '@/routes'
+import { tp } from '@/utils/tp'
+---
+
+<Layout
+  siteTitle="Odběr potvrzen"
+  siteDescription="Potvrzení odběru novinek nakladatelství"
+  noindex
+>
+  <div class="overflow-x-clip">
+    <PrintSheet edge="only" regs={['r']}>
+      <div
+        class="px-[0.9rem] py-[2.2rem] max-md:px-[0.5rem] min-md:px-[2.6rem] min-md:py-[2.5rem]"
+      >
+        <h1
+          class="font-head mb-6 text-[clamp(1.75rem,8vw,2.6rem)] leading-[1.1] font-extrabold tracking-[-0.02em] text-balance text-black"
+        >
+          {tp('Odběr je potvrzen. Děkujeme!')}
+        </h1>
+        <p class="font-alt max-w-[34rem] text-base leading-[1.5] text-black italic">
+          {tp('Až vyjde další kniha, dáme vám vědět.')}
+        </p>
+        <a
+          href={routes.homepage()}
+          class="font-alt max-xl:tap-area mt-8 inline-block text-[0.8rem] tracking-[0.1em] text-black uppercase underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          >{tp('Zpět na úvodní stránku')}</a
+        >
+        <CmykBar class="mt-12 max-w-76" />
+      </div>
+    </PrintSheet>
+  </div>
+</Layout>
