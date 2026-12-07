@@ -24,8 +24,6 @@ Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, I
 - **Česká pošta, s. p.** (Balíkovna), doručování zásilek a výběr výdejního místa v mapě Balíkovny, která se na webu načítá z domény Pošty;
 - **Vercel Inc.**, hosting webu, zpracování objednávek [doplnit: ověřit], ochrana formulářů před automatizovanými roboty (Vercel BotID) a měření návštěvnosti (Vercel Web Analytics);
 - **Umami Software, Inc.**, anonymizovaná statistika návštěvnosti (Umami Cloud);
-- **Adobe Inc.** (Adobe Fonts, Typekit), poskytování písem webu; při načtení písma se Adobe předá IP adresa a údaje o prohlížeči;
-- **Iconify**, poskytování ikon; při načtení ikony se předá IP adresa a údaje o prohlížeči;
 - **poskytovatel e-mailové služby**, doručování a příjem e-mailů;
 - **externí účetní**, vedení účetnictví a daní;
 - **Sender.net** (UAB Sender), uchovávání seznamu odběratelů a rozesílání newsletteru, pouze pokud se přihlásíte k odběru; [doplnit: ověřit sídlo a předání mimo EU];
@@ -34,7 +32,7 @@ Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, I
 
 ## 4. Předávání do třetích zemí {#treti-zeme}
 
-Někteří zpracovatelé (Vercel, Umami, Adobe, případně Iconify a Sender.net) sídlí nebo zpracovávají údaje ve Spojených státech amerických. Předání probíhá na základě rozhodnutí Evropské komise o odpovídající ochraně (rámec EU–USA pro ochranu údajů), pokud je poskytovatel do tohoto rámce zapsán, nebo na základě standardních smluvních doložek. [doplnit: ověřit pro jednotlivé poskytovatele]
+Někteří zpracovatelé (Vercel, Umami a Sender.net) sídlí nebo zpracovávají údaje ve Spojených státech amerických. Předání probíhá na základě rozhodnutí Evropské komise o odpovídající ochraně (rámec EU–USA pro ochranu údajů), pokud je poskytovatel do tohoto rámce zapsán, nebo na základě standardních smluvních doložek. [doplnit: ověřit pro jednotlivé poskytovatele]
 
 ## 5. Jak dlouho údaje uchováváme {#doby-ulozeni}
 
@@ -52,7 +50,7 @@ Někteří zpracovatelé (Vercel, Umami, Adobe, případně Iconify a Sender.net
    - `order:v1`: rozpracovaná objednávka (kontaktní a doručovací údaje, abyste je nemuseli vyplňovat znovu),
    - `order-result:v1`: potvrzení odeslané objednávky pro stránku „Děkujeme“.
 3. Tyto položky můžete kdykoli smazat v nastavení prohlížeče. Nejsou přístupné třetím stranám.
-4. Při zobrazení webu se z externích služeb načítají písma (**Adobe Fonts / Typekit**) a ikony (**Iconify**), při výběru výdejního místa mapa **České pošty**. Tyto služby zaznamenají vaši IP adresu a údaje o prohlížeči.
+4. Písma i ikony se na webu servírují z naší vlastní domény. Jedinou externí službou je při výběru výdejního místa mapa **České pošty**, která zaznamená vaši IP adresu a údaje o prohlížeči.
 
 ## 7. Vaše práva {#prava}
 
