@@ -1,3 +1,4 @@
+import { join } from 'node:path'
 import type { ImageMetadata } from 'astro'
 import { colord, extend, type Colord, type HslColor } from 'colord'
 import a11yPlugin from 'colord/plugins/a11y'
@@ -52,8 +53,18 @@ const hueDistance = (a: number, b: number) => {
   return Math.min(diff, 360 - diff)
 }
 
-const toFilePath = ({ src, fsPath }: ImageMetadata & { fsPath?: string }) =>
-  fsPath ?? decodeURIComponent((src.split('?')[0] ?? src).replace(/^\/@fs/, ''))
+const portraits = import.meta.glob<ImageMetadata>('/src/content/images/**/*', {
+  eager: true,
+  import: 'default',
+})
+
+const toFilePath = ({ src }: ImageMetadata) => {
+  const [sourcePath] =
+    Object.entries(portraits).find(([, image]) => image.src === src) ?? []
+  return sourcePath
+    ? join(process.cwd(), sourcePath)
+    : decodeURIComponent(src.split('?')[0] ?? src)
+}
 
 const toReadableOnOwnTint = (color: Colord, step = 0): Colord =>
   color.contrast(colord('#ffffff').mix(color, STACKED_TINT_ALPHA)) >= MIN_TEXT_CONTRAST ||
