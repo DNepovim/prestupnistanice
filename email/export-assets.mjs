@@ -15,9 +15,16 @@ const logoVariants = [
   { file: 'logo-dark.png', color: '#f4f1ea' },
 ]
 
+const LOGO_FILL = 'fill="#000000"'
+const logoSource = await readFile(join(root, 'email', 'logo.svg'), 'utf8')
+
 const exportLogo = async ({ file, color }) => {
-  const source = await readFile(join(root, 'email', 'logo.svg'), 'utf8')
-  const svg = source.replace('fill="#000000"', `fill="${color}"`)
+  if (!logoSource.includes(LOGO_FILL)) {
+    throw new Error(
+      `email/logo.svg neobsahuje ${LOGO_FILL}, varianta ${file} nejde obarvit`,
+    )
+  }
+  const svg = logoSource.replace(LOGO_FILL, `fill="${color}"`)
   await sharp(Buffer.from(svg), { density: 600 })
     .resize({ width: LOGO_WIDTH })
     .png({ compressionLevel: 9 })

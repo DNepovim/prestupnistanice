@@ -7,6 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "email:build": "node email/build.mjs",
+    "email:assets": "node email/export-assets.mjs",
     "typecheck": "tsc",
     "lint:check": "eslint './src/**/*.{ts,tsx,js,cjs,mjs,svelte,astro}'",
     "lint:fix": "eslint --fix --cache './src/**/*.{ts,tsx,js,cjs,mjs,svelte,astro}'",

@@ -2,6 +2,8 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+const SITE_URL = process.env.EMAIL_SITE_URL ?? 'https://www.knihyprestupnistanice.cz'
+
 const emailDir = dirname(fileURLToPath(import.meta.url))
 const distDir = join(emailDir, 'dist')
 
@@ -26,6 +28,7 @@ const render = ({ title, preheader }, content) =>
     .replaceAll('[[title]]', title)
     .replaceAll('[[preheader]]', preheader)
     .replace('[[content]]', () => content.trimEnd())
+    .replaceAll('[[siteUrl]]', SITE_URL)
 
 await mkdir(distDir, { recursive: true })
 
