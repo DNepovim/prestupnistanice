@@ -68,6 +68,7 @@ export const buildOrderProperties = (order: PlacedOrder) => {
     [ORDER_PROPERTIES.total]: { number: summary.total },
     [ORDER_PROPERTIES.booksTotal]: { number: summary.booksTotal },
     [ORDER_PROPERTIES.invoice]: { checkbox: customer.needsInvoice },
+    [ORDER_PROPERTIES.newsletter]: { checkbox: customer.newsletter },
     [ORDER_PROPERTIES.key]: { rich_text: richText(request.idempotencyKey) },
     ...optionalProperties({
       [ORDER_PROPERTIES.phone]:
@@ -175,6 +176,13 @@ const buildConsentBlocks = ({ request }: PlacedOrder, receivedAt: Date) => {
     request.customer.consentPrivacy
       ? bullet(richText(`Zpracování osobních údajů: souhlas udělen ${received}`))
       : undefined,
+    bullet(
+      richText(
+        request.customer.newsletter
+          ? `Souhlas se zasíláním novinek: ano (udělen ${received})`
+          : `Souhlas se zasíláním novinek: ne (${received})`,
+      ),
+    ),
   ].filter((block) => block !== undefined)
 }
 

@@ -27,7 +27,12 @@
   const textProps = (
     key: Exclude<
       keyof Customer,
-      'needsInvoice' | 'isCompany' | 'consentTerms' | 'consentPrivacy' | 'note'
+      | 'needsInvoice'
+      | 'isCompany'
+      | 'consentTerms'
+      | 'consentPrivacy'
+      | 'newsletter'
+      | 'note'
     > &
       FieldKey,
   ) => ({
@@ -210,6 +215,24 @@
           {tp(errorOf('consentPrivacy') ?? '')}
         </p>
       {/if}
+    </div>
+    <div class="flex flex-col gap-1">
+      <label class={CHECKBOX_ROW}>
+        <input
+          id="f-newsletter"
+          type="checkbox"
+          class={CHECKBOX}
+          checked={$order.customer.newsletter}
+          onchange={(event) => {
+            updateCustomer({ newsletter: event.currentTarget.checked })
+          }}
+        />
+        <span
+          >{tp(
+            'Přeji si dostávat novinky z nakladatelství na zadanou e-mailovou adresu.',
+          )}</span
+        >
+      </label>
     </div>
     <p class="font-alt text-[0.85rem] leading-snug text-black">
       {tp('Máte právo do 14 dnů odstoupit od smlouvy')}

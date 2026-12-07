@@ -18,6 +18,7 @@ export const ORDER_PROPERTIES = {
   address: 'Adresa',
   note: 'Poznámka',
   key: 'Klíč',
+  newsletter: 'Newsletter',
 } as const
 
 export const ITEM_PROPERTIES = {

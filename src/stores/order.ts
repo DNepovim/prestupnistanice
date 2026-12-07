@@ -40,6 +40,7 @@ export type Customer = {
   note: string
   consentTerms: boolean
   consentPrivacy: boolean
+  newsletter: boolean
 }
 
 export type OrderState = {
@@ -69,6 +70,7 @@ const FLAG_FIELDS = [
   'isCompany',
   'consentTerms',
   'consentPrivacy',
+  'newsletter',
 ] as const satisfies readonly (keyof Customer)[]
 
 const initialState: OrderState = {
@@ -92,6 +94,7 @@ const initialState: OrderState = {
     note: '',
     consentTerms: false,
     consentPrivacy: false,
+    newsletter: false,
   },
 }
 
@@ -137,8 +140,10 @@ const withDefaultFlags = (value: unknown): unknown =>
   isRecord(value) && isRecord(value.customer)
     ? {
         ...value,
+        pickupLocation: isPickupId(value.pickupLocation) ? value.pickupLocation : null,
         customer: {
           needsInvoice: false,
+          newsletter: false,
           ...value.customer,
         },
       }

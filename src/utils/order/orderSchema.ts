@@ -29,6 +29,7 @@ const customerSchema = z.object({
   note: text(LONG_TEXT),
   consentTerms: z.boolean().refine(Boolean),
   consentPrivacy: z.boolean().refine(Boolean),
+  newsletter: z.boolean(),
 })
 
 const balikovnaPointSchema = z.object({
