@@ -3,6 +3,7 @@ import { Image } from 'astro:assets'
 import { getCollection, getEntry } from 'astro:content'
 import { isDefined, isNonEmptyArray } from 'narrowland'
 
+import BookAuthor from '@/components/BookAuthor.astro'
 import BookCard from '@/components/BookCard.astro'
 import CmykBar from '@/components/CmykBar.astro'
 import ColorBar from '@/components/ColorBar.astro'
@@ -13,11 +14,12 @@ import EventTitle from '@/components/EventTitle.astro'
 import Markdown from '@/components/Markdown.astro'
 import PrintSheet from '@/components/PrintSheet.astro'
 import Theme from '@/components/Theme.astro'
-import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND, NEW_WINDOW_NOTE } from '@/consts'
+import { NEW_WINDOW_NOTE } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
 import { routes } from '@/routes'
 import { EVENT_LABEL_CLASS } from '@/utils/eventClasses'
 import { isPastEvent } from '@/utils/eventDate'
+import { getEventColors } from '@/utils/getEventColors'
 import { splitEventPlace } from '@/utils/splitEventPlace'
 import { tp } from '@/utils/tp'
 
@@ -26,6 +28,8 @@ type Props = {
 }
 
 const EVENT_TINT_ALPHA = 40
+
+const MAP_SEARCH_URL = 'https://mapy.com/cs/zakladni?q='
 
 const LABEL = EVENT_LABEL_CLASS
 
@@ -47,19 +51,17 @@ const photos = e.images ?? []
 const guestEntries = await Promise.all(
   (e.authors ?? []).map((author) => getEntry(author)),
 )
-const guests = guestEntries.filter(isDefined).map(({ data: author }) => ({
-  slug: author.slug,
-  name: author.name ?? `${author.firstname} ${author.surname}`,
-}))
+const guestSlugs = guestEntries.filter(isDefined).map(({ data }) => data.slug)
 
 const body = event.body?.trim()
 
 const isPast = isPastEvent(e.date)
 
-const firstColor = book?.color ?? FALLBACK_COLOR_FIRST
-const secondColor = book?.bgColor ?? FALLBACK_COLOR_SECOND
+const { firstColor, secondColor } = getEventColors(book)
 
 const { name: placeName, address: placeAddress } = splitEventPlace(e.place)
+
+const placeMapUrl = `${MAP_SEARCH_URL}${encodeURIComponent(e.place)}`
 ---
 
 <Layout siteTitle={e.title} siteDescription={e.description ?? e.place}>
@@ -92,45 +94,35 @@ const { name: placeName, address: placeAddress } = splitEventPlace(e.place)
                 <div
                   class="grid grid-cols-1 items-start gap-[1.6rem] @[36rem]:grid-cols-[11rem_minmax(0,1fr)] @[36rem]:gap-10"
                 >
-                  <EventDate date={e.date} time={e.time} ink={secondColor} />
+                  <EventDate
+                    date={e.date}
+                    time={e.time}
+                    ink={secondColor}
+                    class="@[36rem]:sticky @[36rem]:top-6"
+                  />
                   <div>
                     <dl class="m-0">
                       <dt class:list={[LABEL, 'mb-[0.3rem]']}>Kde</dt>
                       <dd
                         class="font-head m-0 mb-[1.1rem] text-[1.55rem] leading-[1.15] font-extrabold text-black"
                       >
-                        {tp(placeName)}
-                        {
-                          placeAddress && (
-                            <small class="font-alt mt-[0.2rem] block text-[0.95rem] leading-snug font-semibold">
-                              {tp(placeAddress)}
-                            </small>
-                          )
-                        }
+                        <a
+                          href={placeMapUrl}
+                          target="_blank"
+                          rel="noopener"
+                          aria-label={`${e.place} na Mapy.com ${NEW_WINDOW_NOTE}`}
+                          class="focus-visible:outline-brand-first-500 underline underline-offset-[0.15em] focus-visible:outline-3 focus-visible:outline-offset-2"
+                        >
+                          {tp(placeName)}
+                          {
+                            placeAddress && (
+                              <small class="font-alt mt-[0.2rem] block text-[0.95rem] leading-snug font-semibold">
+                                {tp(placeAddress)}
+                              </small>
+                            )
+                          }
+                        </a>
                       </dd>
-                      {
-                        isNonEmptyArray(guests) && (
-                          <>
-                            <dt class:list={[LABEL, 'mb-[0.3rem]']}>
-                              {guests.length === 1 ? 'Host' : 'Hosté'}
-                            </dt>
-                            <dd class="font-head m-0 mb-[1.1rem] text-[1.55rem] leading-[1.15] font-extrabold text-black">
-                              {guests.map(({ slug: guestSlug, name }, index) => (
-                                <>
-                                  {index > 0 &&
-                                    (index === guests.length - 1 ? ' a ' : ', ')}
-                                  <a
-                                    href={routes.authors.detail(guestSlug)}
-                                    class="focus-visible:outline-brand-first-500 underline underline-offset-[0.15em] focus-visible:outline-3 focus-visible:outline-offset-2"
-                                  >
-                                    {name}
-                                  </a>
-                                </>
-                              ))}
-                            </dd>
-                          </>
-                        )
-                      }
                     </dl>
                     {
                       e.description && (
@@ -145,6 +137,15 @@ const { name: placeName, address: placeAddress } = splitEventPlace(e.place)
                           text={body}
                           class="text-base leading-relaxed [&_p]:mb-[1.2rem] [&_p]:text-left [&_p]:indent-0 @[40rem]:[&_p]:text-justify"
                         />
+                      )
+                    }
+                    {
+                      isNonEmptyArray(guestSlugs) && (
+                        <div class="mt-6 mb-[1.2rem] flex flex-col gap-6">
+                          {guestSlugs.map((guestSlug) => (
+                            <BookAuthor slug={guestSlug} roles={['guest']} />
+                          ))}
+                        </div>
                       )
                     }
                     {

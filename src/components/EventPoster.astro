@@ -9,9 +9,9 @@ import EventLink from '@/components/EventLink.astro'
 import EventTicket from '@/components/EventTicket.astro'
 import EventTitle from '@/components/EventTitle.astro'
 import Theme from '@/components/Theme.astro'
-import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND } from '@/consts'
 import { routes } from '@/routes'
 import { EVENT_LABEL_CLASS } from '@/utils/eventClasses'
+import { getEventColors } from '@/utils/getEventColors'
 import { splitEventPlace } from '@/utils/splitEventPlace'
 import { tp } from '@/utils/tp'
 
@@ -36,15 +36,21 @@ const { data: e } = event
 const bookEntry = e.book ? await getEntry(e.book) : undefined
 const book = bookEntry?.data
 
-const firstColor = isPast ? '#000000' : (book?.color ?? FALLBACK_COLOR_FIRST)
-const secondColor = isPast ? '#000000' : (book?.bgColor ?? FALLBACK_COLOR_SECOND)
+const eventColors = getEventColors(book)
+const firstColor = isPast ? '#000000' : eventColors.firstColor
+const secondColor = isPast ? '#000000' : eventColors.secondColor
 
 const { name: placeName, address: placeAddress } = splitEventPlace(e.place)
 
 const detailLink = routes.events.detail(e.slug)
 ---
 
-<li class:list={['@container min-w-0', isNext && 'min-md:col-span-2 min-md:[column-span:all]']}>
+<li
+  class:list={[
+    '@container min-w-0',
+    isNext && 'min-md:col-span-2 min-md:[column-span:all]',
+  ]}
+>
   <article class:list={[isPast && PAST_THEME_CLASS]}>
     <Theme
       keepHue={!isPast}
@@ -69,7 +75,7 @@ const detailLink = routes.events.detail(e.slug)
             secondColor={secondColor}
             isPlain={isPast || isTile}
             class:list={[
-              'mb-6 mr-8',
+              'mr-8 mb-6',
               isNext
                 ? 'text-[clamp(2rem,3cqw+1.2rem,3.2rem)] leading-[1.08]'
                 : 'text-[1.95rem] leading-[1.08]',

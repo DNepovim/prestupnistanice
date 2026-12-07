@@ -1,9 +1,9 @@
 export const isLinkExternal = (url: string): boolean => {
   try {
-    const link = new URL(url, window.location.origin)
-    return link.origin !== window.location.origin
+    const siteOrigin = new URL(import.meta.env.SITE).origin
+    const { protocol, origin } = new URL(url, siteOrigin)
+    return protocol.startsWith('http') && origin !== siteOrigin
   } catch {
-    // Neplatná URL → bereme jako interní
     return false
   }
 }

@@ -96,6 +96,7 @@ marked.use({
         href="${href}"
         ${linkPreviews.has(href) ? `data-preview="${linkPreviews.get(href) ?? ''}"` : ''}
         target="${isLinkExternal(href) ? '_blank' : '_self'}"
+        ${isLinkExternal(href) ? 'rel="noopener"' : ''}
         class="font-alt text-brand-first-500 hover:border-brand-second-500 border-b border-current"
         >${isLiteralLink(text) ? text : parseInline(tp(text))}</a
       >`,

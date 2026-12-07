@@ -17,4 +17,4 @@ Lenochovi vyčítáme, že marní čas. Ale co člověk, který je neustále ně
 
 Přijďte si s námi v předvánočním čase trochu zalenošit a pofilosofovat.
 
-Petr Bláha se tématem lenosti dlouhodobě zabývá a věnoval mu také knihu _Odpor k lenosti a její přátelé: Filosofický průvodce nástrahami lenosti_.
+Petr Bláha se tématem lenosti dlouhodobě zabývá a věnoval mu také knihu [_Odpor k lenosti a její přátelé: Filosofický průvodce nástrahami lenosti_](https://www.databazeknih.cz/prehled-knihy/odpor-k-lenosti-a-jeji-pratele-253257).

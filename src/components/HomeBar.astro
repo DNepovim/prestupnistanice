@@ -11,6 +11,7 @@ import Markdown from '@/components/Markdown.astro'
 import Theme from '@/components/Theme.astro'
 import { TIME_ZONE } from '@/consts'
 import { routes } from '@/routes'
+import { getEventColors } from '@/utils/getEventColors'
 import type { HomeBarItem } from '@/utils/getHomeBarItems'
 import { tp } from '@/utils/tp'
 
@@ -66,10 +67,14 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
       </p>
       {
         items.map((item, index) => {
-          const book = item.kind === 'event' ? item.book : undefined
+          const colors = item.kind === 'event' ? getEventColors(item.book) : undefined
           return (
             <div class={CELL_CLASS}>
-              <Theme keepHue firstColor={book?.color} secondColor={book?.bgColor}>
+              <Theme
+                keepHue
+                firstColor={colors?.firstColor}
+                secondColor={colors?.secondColor}
+              >
                 <button
                   type="button"
                   id={`home-bar-tab-${String(index)}`}
@@ -79,7 +84,7 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
                   class:list={[
                     'font-alt border-brand-first-300/60 group flex min-h-11 w-full cursor-pointer items-center gap-3 border-l border-dashed px-4 py-2 text-left text-[0.8rem] leading-snug font-semibold transition-colors duration-200 motion-reduce:transition-none max-[40rem]:border-t max-[40rem]:border-l-0',
                     'aria-expanded:bg-brand-first-100 aria-expanded:shadow-[inset_0_-3px_0_0_black]',
-                    book ? 'hover:bg-brand-first-500/10' : 'hover:bg-black/5',
+                    colors ? 'hover:bg-brand-first-500/10' : 'hover:bg-black/5',
                     FOCUS_CLASS,
                   ]}
                 >
@@ -131,9 +136,13 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
         <div class="grid [&>*]:col-start-1 [&>*]:row-start-1">
           {
             items.map((item, index) => {
-              const book = item.kind === 'event' ? item.book : undefined
+              const colors = item.kind === 'event' ? getEventColors(item.book) : undefined
               return (
-                <Theme keepHue firstColor={book?.color} secondColor={book?.bgColor}>
+                <Theme
+                  keepHue
+                  firstColor={colors?.firstColor}
+                  secondColor={colors?.secondColor}
+                >
                   <div
                     id={`home-bar-panel-${String(index)}`}
                     role="region"
@@ -148,14 +157,14 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
                           <EventDate
                             date={item.date}
                             time={item.time}
-                            ink={item.book?.bgColor ?? 'var(--color-brand-second-500)'}
+                            ink={colors?.secondColor}
                             class="mx-auto"
                           />
                           <div class="flex min-w-0 flex-col gap-3">
                             <EventTitle
                               as="p"
                               title={item.title}
-                              secondColor={item.book?.bgColor}
+                              secondColor={colors?.secondColor}
                               class="mb-3 text-[2rem] leading-[1.05] min-md:text-[2.6rem]"
                             />
                             <p class="font-alt flex items-start gap-2 text-sm leading-relaxed">
