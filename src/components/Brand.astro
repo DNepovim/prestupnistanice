@@ -10,13 +10,14 @@ type Props = {
 
 const { placement = 'header', label, lang } = Astro.props
 const isHeader = placement === 'header'
+const labelLetters = Array.from('nakladatelství')
 ---
 
 <a
   data-brand-link={isHeader ? '' : undefined}
   transition:persist={isHeader ? `brand-${lang}` : `brand-footer-${lang}`}
   class:list={[
-    'font-liga max-xl:tap-area block no-underline',
+    'brand-link font-liga max-xl:tap-area block rounded-[3px] no-underline outline-2 outline-offset-6 outline-transparent focus-visible:outline-current',
     isHeader ? 'text-base max-md:text-[4vw]' : 'inline-block text-[0.95rem]',
   ]}
   href="/"
@@ -38,20 +39,81 @@ const isHeader = placement === 'header'
           !isHeader && 'brand-done',
         ]}
       >
-        nakladatelství
+        {
+          labelLetters.map((letter, index) =>
+            letter === ' ' ? (
+              ' '
+            ) : (
+              <span class="brand-letter inline-block" style={`--letter:${String(index)}`}>
+                {letter}
+              </span>
+            ),
+          )
+        }
       </span>estupn</span
     >í stanice
   </span>
   <TrainPart
     part="train"
     class:list={[
-      'brand-train -mt-[.28em] block h-auto w-0 min-w-[calc(100%+10px)] translate-y-[2px] [mask-image:linear-gradient(90deg,transparent_0,#000_55%)]',
+      'brand-train pointer-events-none -mt-[.28em] block h-auto w-0 min-w-[calc(100%+10px)] translate-y-[2px]',
       !isHeader && 'brand-done',
     ]}
   />
 </a>
 
 <style is:global>
+  .brand-link {
+    --brand-cycle: 1900ms;
+    --brand-car-stagger: 55ms;
+    --brand-car-lift: 0.4em;
+    --brand-label-start: 1000ms;
+    --brand-letter-stagger: 35ms;
+    --brand-letter-lift: 1.5px;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    @keyframes brand-car-hop {
+      0%,
+      14%,
+      24%,
+      37.5%,
+      100% {
+        transform: translateY(0);
+      }
+      7% {
+        transform: translateY(calc(-1 * var(--brand-car-lift)));
+        animation-timing-function: ease-in;
+      }
+      30.5% {
+        transform: translateY(calc(-1 * var(--brand-car-lift)));
+        animation-timing-function: ease-in;
+      }
+    }
+
+    @keyframes brand-letter-hop {
+      0%,
+      10.5%,
+      100% {
+        translate: 0 0;
+      }
+      5% {
+        translate: 0 calc(-1 * var(--brand-letter-lift));
+      }
+    }
+
+    .brand-link:hover .train-car {
+      animation: brand-car-hop var(--brand-cycle) ease-out
+        calc(var(--car) * var(--brand-car-stagger)) infinite;
+    }
+
+    .brand-link:hover .brand-letter {
+      animation: brand-letter-hop var(--brand-cycle) ease-in-out
+        calc(var(--brand-label-start) + var(--letter) * var(--brand-letter-stagger))
+        infinite;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     @keyframes brand-name-in {
       from {
