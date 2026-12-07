@@ -5,6 +5,7 @@ import Analytics from '@vercel/analytics/astro'
 
 import ArrowLaunchScript from '@/components/ArrowLaunchScript.astro'
 import BaseHead from '@/components/BaseHead.astro'
+import BotProtection from '@/components/BotProtection.astro'
 import FloatingCartIcon from '@/components/FloatingCartIcon.svelte'
 import Footer from '@/components/Footer.astro'
 import Header from '@/components/Header.astro'
@@ -143,6 +144,7 @@ const config = {
     {!isBare && <div aria-hidden="true" data-footer-spacer />}
     <Analytics />
     <ArrowLaunchScript />
+    <BotProtection />
     <script>
       window.Hyphenopoly = {
         require: { cs: 'FORCEHYPHENOPOLY' },

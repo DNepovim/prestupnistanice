@@ -1,53 +1,47 @@
 import type { APIRoute } from 'astro'
 
+import { hasJsonContentType, isTooLarge, readJsonBody } from '@/utils/api/guards'
+import { json } from '@/utils/api/json'
 import { createOrderNumber } from '@/utils/order/orderNumber'
 import { orderRequestSchema } from '@/utils/order/orderSchema'
 import { priceOrder } from '@/utils/order/priceOrder'
 import { submitOrder } from '@/utils/order/submitOrder'
+import { isBotRequest } from '@/utils/security/isBotRequest'
+import { createRateLimiter } from '@/utils/security/rateLimit'
 import { findShortage } from '@/utils/stock/findShortage'
 import { getStock } from '@/utils/stock/getStock'
 
 export const prerender = false
 
-const json = (body: object, status: number) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'no-store',
-    },
-  })
+const rateLimit = createRateLimiter(10, 10 * 60 * 1000)
 
-const MAX_BODY_LENGTH = 20_000
-
-const isTooLarge = (request: Request) =>
-  Number(request.headers.get('content-length') ?? 0) > MAX_BODY_LENGTH
-
-const readBody = async (request: Request): Promise<unknown> => {
-  const text = await request.text().catch(() => '')
-  if (text.length > MAX_BODY_LENGTH) {
-    return undefined
-  }
-  try {
-    return JSON.parse(text)
-  } catch {
-    return undefined
-  }
-}
-
-export const POST: APIRoute = async ({ request }) => {
-  if (!(request.headers.get('content-type') ?? '').startsWith('application/json')) {
+export const POST: APIRoute = async ({ request, clientAddress }) => {
+  if (!hasJsonContentType(request)) {
     return json(
       { error: 'unsupported-media-type', message: 'Nepodporovaný formát.' },
       415,
     )
   }
 
+  if (!rateLimit(clientAddress)) {
+    return json(
+      {
+        error: 'rate-limited',
+        message: 'Příliš mnoho pokusů. Zkuste to prosím později.',
+      },
+      429,
+    )
+  }
+
+  if (await isBotRequest()) {
+    return json({ error: 'bot', message: 'Požadavek se nepodařilo ověřit.' }, 403)
+  }
+
   if (isTooLarge(request)) {
     return json({ error: 'too-large', message: 'Objednávka je příliš velká.' }, 413)
   }
 
-  const parsed = orderRequestSchema.safeParse(await readBody(request))
+  const parsed = orderRequestSchema.safeParse(await readJsonBody(request))
 
   if (!parsed.success) {
     return json(

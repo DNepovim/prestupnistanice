@@ -1,0 +1,12 @@
+<script>
+  import { initBotId } from 'botid/client/core'
+
+  import { routes } from '@/routes'
+
+  initBotId({
+    protect: [
+      { path: routes.api.order(), method: 'POST' },
+      { path: routes.api.newsletter(), method: 'POST' },
+    ],
+  })
+</script>
