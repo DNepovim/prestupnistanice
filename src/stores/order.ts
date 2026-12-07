@@ -187,6 +187,41 @@ export const updateCustomer = (patch: Partial<Customer>) => {
   order.set({ ...current, customer: { ...current.customer, ...patch } })
 }
 
+type OrderKey = {
+  key: string
+  signature: string
+}
+
+const EMPTY_KEY: OrderKey = { key: '', signature: '' }
+
+const isOrderKey = (value: unknown): value is OrderKey =>
+  isRecord(value) && typeof value.key === 'string' && typeof value.signature === 'string'
+
+const decodeOrderKey = (raw: string): OrderKey => {
+  try {
+    const parsed: unknown = JSON.parse(raw)
+    return isOrderKey(parsed) ? parsed : EMPTY_KEY
+  } catch {
+    return EMPTY_KEY
+  }
+}
+
+const orderKey = persistentAtom<OrderKey>('order-key:v1', EMPTY_KEY, {
+  encode: JSON.stringify,
+  decode: decodeOrderKey,
+})
+
+export const getIdempotencyKey = (signature: string) => {
+  const current = orderKey.get()
+  if (current.key !== '' && current.signature === signature) {
+    return current.key
+  }
+  const key = crypto.randomUUID()
+  orderKey.set({ key, signature })
+  return key
+}
+
 export const resetOrder = () => {
   order.set(initialState)
+  orderKey.set(EMPTY_KEY)
 }

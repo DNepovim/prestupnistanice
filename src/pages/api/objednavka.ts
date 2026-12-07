@@ -4,6 +4,8 @@ import { createOrderNumber } from '@/utils/order/orderNumber'
 import { orderRequestSchema } from '@/utils/order/orderSchema'
 import { priceOrder } from '@/utils/order/priceOrder'
 import { submitOrder } from '@/utils/order/submitOrder'
+import { findShortage } from '@/utils/stock/findShortage'
+import { getStock } from '@/utils/stock/getStock'
 
 export const prerender = false
 
@@ -59,6 +61,12 @@ export const POST: APIRoute = async ({ request }) => {
 
     if (!priced.ok) {
       return json({ error: 'invalid-order', message: priced.message }, 422)
+    }
+
+    const shortage = findShortage(priced.summary.items, await getStock({ fresh: true }))
+
+    if (shortage !== undefined) {
+      return json({ error: 'out-of-stock', message: shortage }, 409)
     }
 
     const placed = await submitOrder({

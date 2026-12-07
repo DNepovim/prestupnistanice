@@ -115,8 +115,17 @@ const toErrors = (checks: readonly FieldCheck[]): FieldErrors =>
     checks.filter((check): check is [FieldKey, string] => check[1] !== undefined),
   )
 
-const validateCart = (lineCount: number): FieldErrors =>
-  toErrors([['cart', lineCount > 0 ? undefined : 'Košík je prázdný.']])
+const getCartError = (lineCount: number, soldOutTitles: readonly string[]) => {
+  if (lineCount === 0) {
+    return 'Košík je prázdný.'
+  }
+  return soldOutTitles.length > 0
+    ? `Vyprodáno: ${soldOutTitles.join(', ')}. Odeberte knihu z košíku.`
+    : undefined
+}
+
+const validateCart = (lineCount: number, soldOutTitles: readonly string[]): FieldErrors =>
+  toErrors([['cart', getCartError(lineCount, soldOutTitles)]])
 
 const validateShipping = (
   state: Pick<OrderState, 'delivery' | 'pickupLocation' | 'balikovnaPoint' | 'payment'>,
@@ -187,8 +196,12 @@ const validateCustomer = (customer: Customer, needsAddress: boolean): FieldError
     ],
   ])
 
-export const validateOrder = (state: OrderState, lineCount: number): FieldErrors => ({
-  ...validateCart(lineCount),
+export const validateOrder = (
+  state: OrderState,
+  lineCount: number,
+  soldOutTitles: readonly string[] = [],
+): FieldErrors => ({
+  ...validateCart(lineCount, soldOutTitles),
   ...validateShipping(state),
   ...validateCustomer(state.customer, requiresAddress(state)),
 })

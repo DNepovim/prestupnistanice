@@ -78,5 +78,6 @@ export const routes = {
   api: {
     kosmasStatus: (slug: string) => `/api/kosmas/${slug}`,
     order: () => '/api/objednavka',
+    stock: () => '/api/sklad',
   },
 }

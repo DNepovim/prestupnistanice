@@ -18,6 +18,26 @@ export const envConfig = {
       access: 'public',
       default: 'staging',
     }),
+    NOTION_TOKEN: envField.string({
+      context: 'server',
+      access: 'secret',
+      optional: true,
+    }),
+    NOTION_ORDERS_DATABASE_ID: envField.string({
+      context: 'server',
+      access: 'secret',
+      optional: true,
+    }),
+    NOTION_ITEMS_DATABASE_ID: envField.string({
+      context: 'server',
+      access: 'secret',
+      optional: true,
+    }),
+    NOTION_STOCK_DATABASE_ID: envField.string({
+      context: 'server',
+      access: 'secret',
+      optional: true,
+    }),
     UMAMI_SITE_ID: envField.string({
       context: 'client',
       access: 'public',

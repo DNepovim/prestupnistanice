@@ -50,6 +50,7 @@ export const orderRequestSchema = z.object({
   payment: z.enum(PAYMENT_IDS),
   customer: customerSchema,
   website: z.string().max(0),
+  idempotencyKey: z.string().min(16).max(64),
 })
 
 export type OrderRequest = z.infer<typeof orderRequestSchema>

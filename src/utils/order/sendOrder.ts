@@ -13,7 +13,9 @@ type CartItem = {
   count: number
 }
 
-type SendResult = { ok: true; result: OrderResult } | { ok: false; message: string }
+type SendResult =
+  | { ok: true; result: OrderResult }
+  | { ok: false; message: string; isOutOfStock: boolean }
 
 const NETWORK_MESSAGE =
   'Objednávku se nepodařilo odeslat. Zkontrolujte připojení a zkuste to znovu, košík zůstal beze změny.'
@@ -21,7 +23,13 @@ const NETWORK_MESSAGE =
 const SERVER_MESSAGE =
   'Objednávku se nepodařilo odeslat. Zkuste to prosím za chvíli, košík zůstal beze změny.'
 
-const fail = (message: string): SendResult => ({ ok: false, message })
+const fail = (message: string, isOutOfStock = false): SendResult => ({
+  ok: false,
+  message,
+  isOutOfStock,
+})
+
+const OUT_OF_STOCK_STATUS = 409
 
 const readMessage = (body: unknown): string | undefined =>
   typeof body === 'object' &&
@@ -35,6 +43,7 @@ export const buildOrderRequest = (
   items: readonly CartItem[],
   state: OrderState,
   website: string,
+  idempotencyKey: string,
 ): OrderRequest | undefined =>
   state.delivery === null || state.payment === null
     ? undefined
@@ -46,6 +55,7 @@ export const buildOrderRequest = (
         payment: state.payment,
         customer: state.customer,
         website,
+        idempotencyKey,
       }
 
 export const sendOrder = async (request: OrderRequest): Promise<SendResult> => {
@@ -64,6 +74,7 @@ export const sendOrder = async (request: OrderRequest): Promise<SendResult> => {
   if (!response.ok) {
     return fail(
       response.status < 500 ? (readMessage(body) ?? SERVER_MESSAGE) : SERVER_MESSAGE,
+      response.status === OUT_OF_STOCK_STATUS,
     )
   }
 
