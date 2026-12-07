@@ -3,6 +3,7 @@ import { Image } from 'astro:assets'
 import { getCollection, getEntry } from 'astro:content'
 import { isNonEmptyArray } from 'narrowland'
 
+import ArrowLink from '@/components/ArrowLink.astro'
 import BookAuthor from '@/components/BookAuthor.astro'
 import BookCard from '@/components/BookCard.astro'
 import CmykBar from '@/components/CmykBar.astro'
@@ -65,9 +66,6 @@ const placeMapUrl = `${MAP_SEARCH_URL}${encodeURIComponent(e.place)}`
 <Layout siteTitle={e.title} siteDescription={e.description ?? e.place}>
   <Theme keepHue firstColor={firstColor} secondColor={secondColor}>
     <div class="overflow-x-clip pt-4">
-      <div class="mx-auto w-full max-w-[64rem] px-[5rem] max-md:px-9">
-        <EventLink href={routes.events.list()} isBack>Všechny události</EventLink>
-      </div>
       <PrintSheet
         edge="only"
         bare
@@ -216,6 +214,16 @@ const placeMapUrl = `${MAP_SEARCH_URL}${encodeURIComponent(e.place)}`
               </section>
             )
           }
+          <div class="mt-12 flex justify-center">
+            <ArrowLink
+              tone="current"
+              hasArrowLeft
+              class="text-brand-first-700 ml-7 whitespace-nowrap"
+              href={routes.events.list()}
+            >
+              Všechny události
+            </ArrowLink>
+          </div>
         </div>
       </PrintSheet>
     </div>
