@@ -1,6 +1,5 @@
 <script lang="ts">
-  import 'iconify-icon'
-
+  import Icon from '@/components/Icon.svelte'
   import {
     BALIKOVNA_WIDGET_ORIGIN,
     BALIKOVNA_WIDGET_URL,
@@ -132,11 +131,7 @@
             class="flex items-center gap-4 py-4 pl-9 max-xs:flex-col max-xs:items-stretch"
           >
             <div class="flex min-w-0 flex-1 items-start gap-3">
-              <iconify-icon
-                icon="ph:map-pin-fill"
-                class="text-ink-blue mt-0.5 shrink-0 text-2xl"
-                aria-hidden="true"
-              ></iconify-icon>
+              <Icon name="map-pin-fill" class="text-ink-blue mt-0.5 shrink-0 text-2xl" />
               <p
                 id="f-point"
                 tabindex="-1"
@@ -208,16 +203,14 @@
                       setPickupLocation(pickupId)
                     }}
                   />
-                  <iconify-icon
-                    icon="ph:map-pin"
+                  <Icon
+                    name="map-pin"
                     class="shrink-0 text-xl text-(--tile) group-has-checked/tile:hidden"
-                    aria-hidden="true"
-                  ></iconify-icon>
-                  <iconify-icon
-                    icon="ph:map-pin-fill"
+                  />
+                  <Icon
+                    name="map-pin-fill"
                     class="hidden shrink-0 text-xl text-(--tile) group-has-checked/tile:block"
-                    aria-hidden="true"
-                  ></iconify-icon>
+                  />
                   <span class="font-bold">{tp(PICKUP_LOCATIONS[pickupId])}</span>
                 </label>
               {/each}
@@ -349,10 +342,10 @@
             aria-hidden="true"
             class="relative min-h-40 flex-1 bg-gray-100 motion-safe:animate-pulse"
           >
-            <iconify-icon
-              icon="ph:map-pin-fill"
+            <Icon
+              name="map-pin-fill"
               class="text-ink-blue absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-4xl"
-            ></iconify-icon>
+            />
           </div>
         </div>
       {/if}

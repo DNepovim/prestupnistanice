@@ -1,10 +1,9 @@
 <script lang="ts">
-  import 'iconify-icon'
-
   import { onMount, untrack } from 'svelte'
   import { MediaQuery } from 'svelte/reactivity'
   import { fade, fly } from 'svelte/transition'
 
+  import Icon from '@/components/Icon.svelte'
   import { routes } from '@/routes'
   import {
     cart,
@@ -223,12 +222,7 @@
             ]}>{tp('Dokončit nákup')}</span
           >
           <span class="relative flex w-10 shrink-0 items-center justify-center">
-            <iconify-icon
-              icon="ph:shopping-cart"
-              class="text-2xl leading-none"
-              noobserver
-              aria-hidden="true"
-            ></iconify-icon>
+            <Icon name="shopping-cart" class="text-2xl leading-none" />
           </span>
         </a>
       </div>
@@ -297,12 +291,7 @@
                     class="text-brand-first-700 focus-visible:outline-brand-first-500 relative z-10 -mt-2 flex size-[2.2rem] max-xl:size-11 cursor-pointer items-center justify-center transition-colors hover:bg-red-700 hover:text-white focus-visible:bg-red-700 focus-visible:text-white focus-visible:outline-2 motion-reduce:transition-none"
                     aria-label={`Odebrat z košíku: ${book?.title ?? slug}`}
                   >
-                    <iconify-icon
-                      icon="ph:trash"
-                      class="text-base"
-                      noobserver
-                      aria-hidden="true"
-                    ></iconify-icon>
+                    <Icon name="trash" class="text-base" />
                   </button>
 
                   <div class="col-span-2 flex items-center justify-between gap-3">
@@ -331,12 +320,7 @@
                         disabled={count <= 1}
                         aria-label={`Snížit počet: ${book?.title ?? slug}`}
                       >
-                        <iconify-icon
-                          icon="ph:minus"
-                          class="text-base"
-                          noobserver
-                          aria-hidden="true"
-                        ></iconify-icon>
+                        <Icon name="minus" class="text-base" />
                       </button>
                       <span
                         class="font-alt w-6 text-center text-sm font-semibold text-black [font-variant-numeric:lining-nums_tabular-nums]"
@@ -350,12 +334,7 @@
                         class="text-brand-first-700 hover:bg-brand-first-700 focus-visible:outline-brand-first-500 pointer-events-auto flex size-[2.2rem] max-xl:size-11 cursor-pointer items-center justify-center transition-colors hover:text-white focus-visible:outline-2 motion-reduce:transition-none"
                         aria-label={`Zvýšit počet: ${book?.title ?? slug}`}
                       >
-                        <iconify-icon
-                          icon="ph:plus"
-                          class="text-base"
-                          noobserver
-                          aria-hidden="true"
-                        ></iconify-icon>
+                        <Icon name="plus" class="text-base" />
                       </button>
                     </div>
                   </div>
@@ -370,12 +349,7 @@
                 onclick={emptyCart}
                 class="font-alt focus-visible:outline-red-700 inline-flex min-h-[2.2rem] max-xl:min-h-11 cursor-pointer items-center gap-2 px-2 text-[0.75rem] leading-none tracking-[0.1em] whitespace-nowrap text-red-700 uppercase transition-colors hover:bg-red-700 hover:text-white focus-visible:bg-red-700 focus-visible:text-white focus-visible:outline-2 motion-reduce:transition-none"
               >
-                <iconify-icon
-                  icon="ph:trash"
-                  class="text-base"
-                  noobserver
-                  aria-hidden="true"
-                ></iconify-icon>
+                <Icon name="trash" class="text-base" />
                 {tp('Vyprázdnit košík')}
               </button>
             </div>

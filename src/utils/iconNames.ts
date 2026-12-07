@@ -1,0 +1,14 @@
+export const ICON_NAMES = [
+  'heart',
+  'list',
+  'magnifying-glass',
+  'map-pin',
+  'map-pin-fill',
+  'minus',
+  'plus',
+  'shopping-cart',
+  'trash',
+  'x',
+] as const
+
+export type IconName = (typeof ICON_NAMES)[number]

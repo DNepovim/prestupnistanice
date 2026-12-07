@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from '@/components/Icon.svelte'
   import { getCategoryLabel } from '@/utils/search/categories'
   import type { SearchCategoryKey } from '@/utils/search/types'
 
@@ -30,10 +31,8 @@
     placeholder={category ? 'hledat v kategorii…' : 'najděte si svou knihu…'}
     class="font-alt text-brand-first-500 min-w-0 flex-1 bg-transparent pt-3 pb-1 text-3xl leading-[1.2] outline-none max-md:text-xl"
   />
-  <iconify-icon
-    icon="ph:magnifying-glass"
+  <Icon
+    name="magnifying-glass"
     class="text-brand-first-500 absolute right-2 text-3xl max-md:text-xl"
-    noobserver
-    aria-hidden="true"
-  ></iconify-icon>
+  />
 </div>

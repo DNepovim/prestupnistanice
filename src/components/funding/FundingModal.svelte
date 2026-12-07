@@ -1,8 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
 
-  import 'iconify-icon'
-
+  import Icon from '@/components/Icon.svelte'
   import { formatPrice } from '@/utils/formatPrice'
   import type { Funding } from '@/utils/getFunding'
   import { tp } from '@/utils/tp'
@@ -61,8 +60,7 @@
         dialogEl?.showModal()
       }}
     >
-      <iconify-icon icon="ph:heart" class="text-base" aria-hidden="true" noobserver
-      ></iconify-icon>
+      <Icon name="heart" class="text-base" />
       {tp('Podpořit vydání')}
     </button>
   {/if}

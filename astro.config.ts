@@ -9,6 +9,7 @@ import { defineConfig } from 'astro/config'
 import { loadEnv } from 'vite'
 
 import { envConfig } from './env.config.ts'
+import { iconPaths } from './icon-paths.plugin.ts'
 
 const { SITE_URL } = loadEnv(process.env.SITE_URL ?? '', process.cwd(), '')
 const { VERCEL_URL } = loadEnv(process.env.VERCEL_URL ?? '', process.cwd(), '')
@@ -39,7 +40,7 @@ export default defineConfig({
 
   vite: {
     // @ts-expect-error vite versions incompatibility
-    plugins: [...tailwindcss()],
+    plugins: [...tailwindcss(), iconPaths()],
   },
 
   prefetch: {

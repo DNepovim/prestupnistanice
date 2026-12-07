@@ -3,6 +3,7 @@
   import { isNonEmptyArray, isOneOf } from 'narrowland'
   import { onDestroy, onMount, tick } from 'svelte'
 
+  import Icon from '@/components/Icon.svelte'
   import SearchAuthorStrip from '@/components/search/SearchAuthorStrip.svelte'
   import SearchColorBar from '@/components/search/SearchColorBar.svelte'
   import SearchInput from '@/components/search/SearchInput.svelte'
@@ -253,7 +254,7 @@
       toggle(false)
     }}
   >
-    <iconify-icon icon="ph:x" class="text-3xl" noobserver></iconify-icon>
+    <Icon name="x" class="text-3xl" />
   </button>
   <div
     class="animate-search-panel relative mx-auto flex h-dvh max-w-5xl flex-col pt-16 pb-4 max-md:pt-14 max-md:pb-2"

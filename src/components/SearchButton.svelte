@@ -1,6 +1,5 @@
 <script lang="ts">
-  import 'iconify-icon'
-
+  import Icon from '@/components/Icon.svelte'
   import type { SearchIndex } from '@/utils/search/types'
 
   import SearchModal from './SearchModal.svelte'
@@ -30,8 +29,7 @@
   aria-haspopup="dialog"
   aria-expanded={isOpen}
 >
-  <iconify-icon class="-mb-1" icon="ph:magnifying-glass" noobserver aria-hidden="true"
-  ></iconify-icon>
+  <Icon name="magnifying-glass" class="-mb-1" />
   <span
     class="bg-current absolute bottom-0 left-0 h-[1px] w-0 transition-all duration-600 group-hover:w-full"
   ></span>

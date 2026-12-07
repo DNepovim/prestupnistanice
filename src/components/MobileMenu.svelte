@@ -1,8 +1,8 @@
 <script lang="ts">
-  import 'iconify-icon'
-
   import { MediaQuery } from 'svelte/reactivity'
   import { fade, fly, slide } from 'svelte/transition'
+
+  import Icon from '@/components/Icon.svelte'
 
   type NavItem = {
     link: string
@@ -51,12 +51,7 @@
     }}
   >
     {buttonLabel}
-    <iconify-icon
-      icon={isOpen ? 'ph:x' : 'ph:list'}
-      class="text-2xl"
-      noobserver
-      aria-hidden="true"
-    ></iconify-icon>
+    <Icon name={isOpen ? 'x' : 'list'} class="text-2xl" />
   </button>
 
   {#if isOpen}

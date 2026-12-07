@@ -1,6 +1,5 @@
 <script lang="ts">
-  import 'iconify-icon'
-
+  import Icon from '@/components/Icon.svelte'
   import { removeFromCart } from '@/stores/cart'
   import { formatPrice } from '@/utils/formatPrice'
   import type { OrderLine } from '@/utils/order/totals'
@@ -61,7 +60,7 @@
           removeFromCart(book.slug)
         }}
       >
-        <iconify-icon icon="ph:trash" aria-hidden="true"></iconify-icon>
+        <Icon name="trash" />
       </button>
     </li>
   {/each}
