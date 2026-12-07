@@ -1,9 +1,27 @@
 ---
+import { getCollection, getEntry } from 'astro:content'
+
+import ArrowLink from '@/components/ArrowLink.astro'
+import BookEventRow from '@/components/BookEventRow.astro'
 import CmykBar from '@/components/CmykBar.astro'
 import PrintSheet from '@/components/PrintSheet.astro'
 import Layout from '@/layouts/Layout.astro'
 import { routes } from '@/routes'
+import { splitEventsByTime } from '@/utils/splitEventsByTime'
 import { tp } from '@/utils/tp'
+
+const NEXT_STEPS = [
+  { label: 'Knihy', href: routes.books.list() },
+  { label: 'Události', href: routes.events.list() },
+  { label: 'Novinky', href: routes.news.list() },
+  { label: 'Zpět na úvodní stránku', href: routes.homepage() },
+] as const
+
+const { upcoming } = splitEventsByTime(await getCollection('event'))
+const nextEvent = upcoming.find(({ data }) => data.book !== undefined)
+const nextEventBook = nextEvent?.data.book
+  ? await getEntry(nextEvent.data.book)
+  : undefined
 ---
 
 <Layout
@@ -12,25 +30,110 @@ import { tp } from '@/utils/tp'
   noindex
 >
   <div class="overflow-x-clip">
-    <PrintSheet edge="only" regs={['r']}>
+    <PrintSheet edge="only" regs={['r']} slug="Newsletter · potvrzení">
       <div
         class="px-[0.9rem] py-[2.2rem] max-md:px-[0.5rem] min-md:px-[2.6rem] min-md:py-[2.5rem]"
       >
-        <h1
-          class="font-head mb-6 text-[clamp(1.75rem,8vw,2.6rem)] leading-[1.1] font-extrabold tracking-[-0.02em] text-balance text-black"
+        <div class="flex flex-wrap items-start justify-between gap-x-10 gap-y-8">
+          <div class="max-w-[34rem] min-w-0 flex-1 basis-72">
+            <h1
+              class="font-head mb-6 text-[clamp(1.75rem,8vw,3.4rem)] leading-[1.05] font-extrabold tracking-[-0.02em] text-balance text-black"
+            >
+              {tp('Odběr je potvrzen')}
+            </h1>
+            <p class="font-alt text-base leading-[1.5] text-black">
+              {
+                tp(
+                  'Děkujeme. Novinky z Přestupní stanice vám budeme posílat jen výjimečně: nové knihy, události a zprávy z nakladatelství.',
+                )
+              }
+            </p>
+            <p class="font-alt mt-3 text-base leading-[1.5] text-black italic">
+              {tp('Odhlásit se můžete kdykoli odkazem v patičce každého e-mailu.')}
+            </p>
+          </div>
+          <div aria-hidden="true" class="stamp-wrap mr-4 shrink-0 max-md:mr-2">
+            <div
+              class="stamp text-ink-green border-ink-green relative -rotate-6 border-[3px] p-1"
+            >
+              <div
+                class="border-ink-green flex items-center gap-3 border px-5 py-3 max-md:px-4 max-md:py-2"
+              >
+                <svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="square"
+                  class="shrink-0 max-md:size-8"
+                >
+                  <path d="M3 13l6 6L21 5"></path>
+                </svg>
+                <div
+                  class="font-alt leading-tight font-extrabold tracking-[0.14em] uppercase"
+                >
+                  <p class="text-[1.5rem] max-md:text-[1.2rem]">Schváleno</p>
+                  <p class="text-[0.7rem] tracking-[0.2em]">Odběr potvrzen</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2
+          class="font-alt mt-12 mb-5 text-xs font-semibold tracking-[0.12em] text-black uppercase"
         >
-          {tp('Odběr je potvrzen. Děkujeme!')}
-        </h1>
-        <p class="font-alt max-w-[34rem] text-base leading-[1.5] text-black italic">
-          {tp('Až vyjde další kniha, dáme vám vědět.')}
-        </p>
-        <a
-          href={routes.homepage()}
-          class="font-alt max-xl:tap-area mt-8 inline-block text-[0.8rem] tracking-[0.1em] text-black uppercase underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-          >{tp('Zpět na úvodní stránku')}</a
-        >
+          {tp('Co dál')}
+        </h2>
+        <ul class="grid list-none gap-5 p-0">
+          {
+            NEXT_STEPS.map(({ label, href }) => (
+              <li>
+                <ArrowLink
+                  href={href}
+                  tone="current"
+                  class="mr-8 inline-block text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                >
+                  {tp(label)}
+                </ArrowLink>
+              </li>
+            ))
+          }
+        </ul>
+
+        {
+          nextEvent && nextEventBook && (
+            <div class="border-brand-first-300/60 mt-10 max-w-[34rem] border-b border-dashed">
+              <BookEventRow event={nextEvent} book={nextEventBook} />
+            </div>
+          )
+        }
         <CmykBar class="mt-12 max-w-76" />
       </div>
     </PrintSheet>
   </div>
 </Layout>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .stamp {
+      animation: stamp-down 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.2s both;
+    }
+  }
+
+  @keyframes stamp-down {
+    from {
+      opacity: 0;
+      scale: 1.5;
+    }
+    60% {
+      opacity: 1;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+</style>
