@@ -14,7 +14,7 @@ Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, I
 2. **Účetnictví a daně.** Doklady o prodeji uchováváme a předáváme účetnímu, jak ukládají právní předpisy. Právní základ: plnění právní povinnosti, čl. 6 odst. 1 písm. c) GDPR.
 3. **Uplatnění a obrana právních nároků** (reklamace, odstoupení od smlouvy, spory). Právní základ: oprávněný zájem, čl. 6 odst. 1 písm. f) GDPR.
 4. **Komunikace.** Odpovídáme na vaše e-maily a dotazy. Právní základ: oprávněný zájem nebo opatření před uzavřením smlouvy, čl. 6 odst. 1 písm. f) a b) GDPR.
-5. **Newsletter.** Pokud se přihlásíte k odběru, zpracováváme váš e-mail a případně jméno, a to na základě **souhlasu** podle čl. 6 odst. 1 písm. a) GDPR. Souhlas můžete kdykoli odvolat, například odkazem v každém zaslaném e-mailu.
+5. **Newsletter.** Pokud se přihlásíte k odběru (přihlašovací formulář bude spuštěn později), budeme zpracovávat váš e-mail a případně jméno, a to na základě **souhlasu** podle čl. 6 odst. 1 písm. a) GDPR. Souhlas můžete kdykoli odvolat, například odkazem v každém zaslaném e-mailu.
 6. **Provoz a měření návštěvnosti webu.** Anonymizovaná statistika návštěvnosti a technické údaje o načítání webu (viz článek 6). Právní základ: oprávněný zájem, čl. 6 odst. 1 písm. f) GDPR.
 
 ## 3. Příjemci a zpracovatelé {#prijemci}
@@ -22,13 +22,13 @@ Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, I
 Údaje předáváme jen tehdy, je-li to nutné. Příjemci a zpracovatelé jsou:
 
 - **Česká pošta, s. p.** (Balíkovna), doručování zásilek a výběr výdejního místa v mapě Balíkovny, která se na webu načítá z domény Pošty;
-- **Vercel Inc.**, hosting webu, zpracování objednávek a měření návštěvnosti (Vercel Web Analytics);
+- **Vercel Inc.**, hosting webu, zpracování objednávek [doplnit: ověřit] a měření návštěvnosti (Vercel Web Analytics);
 - **Umami Software, Inc.**, anonymizovaná statistika návštěvnosti (Umami Cloud);
 - **Adobe Inc.** (Adobe Fonts, Typekit), poskytování písem webu; při načtení písma se Adobe předá IP adresa a údaje o prohlížeči;
 - **Iconify**, poskytování ikon; při načtení ikony se předá IP adresa a údaje o prohlížeči;
 - **poskytovatel e-mailové služby**: [doplnit], doručování a příjem e-mailů;
 - **účetní**: [doplnit], vedení účetnictví a daní;
-- **Sender.net** (UAB Sender), rozesílání newsletteru, pouze pokud se k odběru přihlásíte.
+- **Sender.net** (UAB Sender), rozesílání newsletteru, pouze pokud se přihlásíte k odběru; službu doplníme po spuštění přihlašovacího formuláře.
 
 Údaje dále poskytujeme orgánům veřejné moci, ukládá-li to zákon. Osobní údaje neprodáváme a nepoužíváme k automatizovanému rozhodování ani profilování.
 
@@ -38,9 +38,9 @@ Někteří zpracovatelé (Vercel, Umami, Adobe, případně Iconify) sídlí neb
 
 ## 5. Jak dlouho údaje uchováváme {#doby-ulozeni}
 
-- údaje z objednávky **nejdéle 3 roky** od poslední objednávky, pokud neudělíte souhlas k dalšímu zpracování;
+- údaje z objednávky **nejdéle 3 roky** od poslední objednávky [doplnit: potvrdit lhůtu], pokud neudělíte souhlas k dalšímu zpracování;
 - účetní a daňové doklady po dobu stanovenou zákonem; [doplnit: ověřit lhůtu (obvykle 5 až 10 let)];
-- údaje pro newsletter do odvolání souhlasu;
+- údaje pro newsletter, pokud se přihlásíte k odběru, do odvolání souhlasu;
 - e-mailová komunikace po dobu nezbytnou k vyřízení věci a promlčecí lhůty;
 - údaje v úložišti prohlížeče uchovává váš prohlížeč, dokud je nesmažete (viz článek 6).
 

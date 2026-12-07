@@ -9,6 +9,7 @@ import HeaderLink from '@/components/HeaderLink.astro'
 import {
   BANK_ACCOUNT,
   BILLING,
+  CONTACT_EMAIL,
   DISPUTE_RESOLUTION_URL,
   FACEBOOK_PAGE_URL,
 } from '@/consts'
@@ -229,7 +230,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
               tone="current"
               isUppercase={false}
               class={LINK}
-              href="mailto:skalak@knihyps.cz">skalak@knihyps.cz</ArrowLink
+              href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</ArrowLink
             >
           </p>
           <p class="flex items-center gap-3 text-[1rem] leading-tight">

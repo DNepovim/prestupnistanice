@@ -18,8 +18,8 @@ validFrom: 2026-12-07
 2. Kupující vkládá knihy do košíku a v objednávce zvolí způsob dopravy a platby a vyplní kontaktní a doručovací údaje. Před odesláním může údaje kontrolovat a měnit; shrnutí objednávky s celkovou cenou je vždy zobrazeno vedle objednávky.
 3. Objednávku kupující odešle tlačítkem **„Objednat s povinností platby“**. Odesláním objednávky kupující činí závazný návrh na uzavření kupní smlouvy a zavazuje se zaplatit celkovou cenu. Předtím je třeba potvrdit souhlas s těmito podmínkami a se zpracováním osobních údajů.
 4. Kupní smlouva vzniká potvrzením objednávky prodávajícím; potvrzení s číslem objednávky se kupujícímu zobrazí na stránce „Děkujeme“. [doplnit: zda bude potvrzení zasíláno také e-mailem]
-5. Prodávající si vyhrazuje právo objednávku odmítnout, zejména je-li zadaná doručovací adresa zjevně pochybná nebo kniha není skladem. O odmítnutí informuje kupujícího e-mailem.
-6. Kupující může odeslanou objednávku **stornovat e-mailem na skalak@knihyps.cz do jedné hodiny od jejího odeslání**.
+5. Prodávající si vyhrazuje právo objednávku odmítnout, zejména je-li zadaná doručovací adresa zjevně pochybná nebo kniha není skladem. O odmítnutí informuje kupujícího e-mailem [doplnit: ověřit, zda bude e-mail odesílán].
+6. Kupující může odeslanou objednávku **stornovat e-mailem na skalak@knihyps.cz do jedné hodiny od jejího odeslání** [doplnit: potvrdit lhůtu].
 7. Náklady na prostředky komunikace na dálku (připojení k internetu) nese kupující sám.
 
 ## 3. Ceny a daně {#ceny}
@@ -39,12 +39,12 @@ validFrom: 2026-12-07
    - **dobírkou** při převzetí zásilky (jen u dopravy Balíkovnou), poplatek **19 Kč**,
    - **hotově při osobním převzetí** (jen u osobního převzetí), bez poplatku.
 3. Cena dopravy a platby se kupujícímu zobrazí v souhrnu objednávky.
-4. Při platbě převodem se kupující zavazuje uhradit celkovou cenu objednávky do **14 dnů** od odeslání objednávky. Pokud prodávající v této lhůtě úhradu neobdrží, může objednávku zrušit.
+4. Při platbě převodem se kupující zavazuje uhradit celkovou cenu objednávky do **14 dnů** od odeslání objednávky [doplnit: potvrdit lhůtu]. Pokud prodávající v této lhůtě úhradu neobdrží, může objednávku zrušit.
 5. Při převzetí zásilky od dopravce je kupující povinen zásilku zkontrolovat a případné poškození obalu ihned oznámit dopravci a prodávajícímu.
 
 ## 5. Dodací lhůty {#dodaci-lhuty}
 
-1. Prodávající odešle objednané zboží **nejpozději do pěti pracovních dnů** od přijetí objednávky; při platbě převodem od připsání platby na účet prodávajícího.
+1. Prodávající odešle objednané zboží **nejpozději do pěti pracovních dnů** [doplnit: potvrdit lhůtu] od přijetí objednávky; při platbě převodem od připsání platby na účet prodávajícího.
 2. Doba doručení závisí na zvoleném dopravci. Při osobním převzetí prodávající kupujícího předem informuje o termínu a místě.
 3. Není-li zboží skladem, informuje prodávající kupujícího bez zbytečného odkladu a dohodnou se na dalším postupu; kupující může od smlouvy odstoupit a již zaplacená částka mu bude vrácena.
 
@@ -62,7 +62,7 @@ validFrom: 2026-12-07
 1. Prodávající odpovídá kupujícímu, že zboží při převzetí nemá vady. Zboží je vadné zejména tehdy, nemá-li vlastnosti, které prodávající nebo výrobce popsal nebo které kupující očekával, nebo se nehodí k účelu, k němuž se zboží obvykle používá.
 2. **Záruční doba činí 24 měsíců** ode dne převzetí zboží kupujícím (u spotřebitele podle § 2165 občanského zákoníku).
 3. Kupující uplatní reklamaci bez zbytečného odkladu po zjištění vady, a to e-mailem na skalak@knihyps.cz nebo písemně na adrese prodávajícího, případně osobně při osobním předání. K reklamaci doloží doklad o koupi (číslo objednávky, e-mail s potvrzením či fakturu) a popíše vadu, nejlépe s fotografií. Reklamované zboží kupující zašle na adresu pro reklamace: [doplnit].
-4. Prodávající o reklamaci rozhodne ihned, ve složitých případech do 3 pracovních dnů, a vyrozumí kupujícího. **Reklamace včetně odstranění vady bude vyřízena nejpozději do 30 dnů** ode dne uplatnění, pokud se prodávající s kupujícím nedohodne na delší lhůtě. Po marném uplynutí této lhůty se jedná o podstatné porušení smlouvy.
+4. Prodávající o reklamaci rozhodne ihned, ve složitých případech do 3 pracovních dnů [doplnit: potvrdit lhůtu], a vyrozumí kupujícího. **Reklamace včetně odstranění vady bude vyřízena nejpozději do 30 dnů** ode dne uplatnění, pokud se prodávající s kupujícím nedohodne na delší lhůtě. Po marném uplynutí této lhůty se jedná o podstatné porušení smlouvy.
 5. Prodávající vydá kupujícímu písemné potvrzení o tom, kdy reklamaci uplatnil, co je jejím obsahem a jaký způsob vyřízení požaduje, a následně písemně informuje o výsledku a o způsobu vyřízení.
 6. Kupující má při vadě právo podle § 2106 občanského zákoníku na její odstranění, tedy na výměnu zboží, a nelze-li to, na přiměřenou slevu nebo na odstoupení od smlouvy. Náklady spojené s uplatněním reklamace nese prodávající.
 7. Práva z vadného plnění nemá kupující u vady, kterou před převzetím věděl, nebo kterou sám způsobil, a u opotřebení způsobeného obvyklým užíváním.

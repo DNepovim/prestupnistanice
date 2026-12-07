@@ -40,6 +40,8 @@ const HEADINGS = {
   },
 } as const
 
+const HEADING_ID_PATTERN = /^[a-z0-9-]+$/
+
 const HEADING_ID_MARKER = ' {#'
 
 const splitHeadingId = (text: string) => {
@@ -48,7 +50,10 @@ const splitHeadingId = (text: string) => {
     return { title: text, idAttribute: '' }
   }
   const id = text.slice(markerIndex + HEADING_ID_MARKER.length, -1)
-  return { title: text.slice(0, markerIndex), idAttribute: `id="${id}"` }
+  return {
+    title: text.slice(0, markerIndex),
+    idAttribute: HEADING_ID_PATTERN.test(id) ? ` id="${id}"` : '',
+  }
 }
 
 const TAB_MARK = html`<span aria-hidden="true" class="${NP_BASE} mr-2">⇥</span>`
@@ -63,7 +68,7 @@ marked.use({
     heading: ({ text, depth }) => {
       const { tag, classes } = HEADINGS[depth === 2 || depth === 4 ? depth : 3]
       const { title, idAttribute } = splitHeadingId(text)
-      return html`<${tag} ${idAttribute} class="${classes}">${tp(title)}</${tag}>`
+      return html`<${tag}${idAttribute} class="${classes}">${tp(title)}</${tag}>`
     },
     strong: ({ text }) => html`<strong class="font-alt">${tp(text)}</strong>`,
     em: ({ text }) => html`<em class="font-alt">${tp(text)}</em>`,

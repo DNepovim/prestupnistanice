@@ -1,7 +1,7 @@
 <script lang="ts">
   import { ORDER_STORAGE_KEY } from '@/configs/order'
   import type { PaymentId } from '@/configs/shipping'
-  import { BANK_ACCOUNT, DISPUTE_RESOLUTION_URL } from '@/consts'
+  import { BANK_ACCOUNT, CONTACT_EMAIL, DISPUTE_RESOLUTION_URL } from '@/consts'
   import { routes } from '@/routes'
   import { formatPrice } from '@/utils/formatPrice'
   import { orderResultSchema, type OrderResult } from '@/utils/order/orderSchema'
@@ -180,8 +180,8 @@
       <h2 id="h-contact" class={LABEL}>{tp('Kontakt a podmínky')}</h2>
       <p class="font-display text-[0.95rem] leading-[1.5] text-black">
         {tp('S dotazy k objednávce nám napište na')}
-        <a href="mailto:skalak@knihyps.cz" class="underline underline-offset-2"
-          >skalak@knihyps.cz</a
+        <a href={`mailto:${CONTACT_EMAIL}`} class="underline underline-offset-2"
+          >{CONTACT_EMAIL}</a
         >{tp(', případně uveďte číslo objednávky. Řídí se')}
         <a href={routes.terms()} class="underline underline-offset-2"
           >{tp('obchodními podmínkami')}</a
