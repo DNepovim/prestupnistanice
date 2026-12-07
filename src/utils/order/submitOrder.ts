@@ -1,5 +1,7 @@
 import { ENV_NAME } from 'astro:env/server'
 
+import { emailSchema } from '@/utils/newsletter/emailSchema'
+import { subscribeFromOrder } from '@/utils/newsletter/subscribe'
 import { notionConfig } from '@/utils/notion/config'
 import {
   describeError,
@@ -10,7 +12,7 @@ import {
 import { writeOrder } from '@/utils/order/notion/writeOrder'
 import type { PlacedOrder } from '@/utils/order/orderSchema'
 
-export const submitOrder = async (order: PlacedOrder): Promise<PlacedOrder> => {
+const storeOrder = async (order: PlacedOrder): Promise<PlacedOrder> => {
   if (notionConfig === undefined) {
     if (ENV_NAME === 'production') {
       console.error(
@@ -37,4 +39,25 @@ export const submitOrder = async (order: PlacedOrder): Promise<PlacedOrder> => {
     )
     throw error
   }
+}
+
+const registerNewsletterConsent = async (order: PlacedOrder) => {
+  const email = emailSchema.safeParse(order.request.customer.email)
+  if (!order.request.customer.newsletter || !email.success) {
+    return
+  }
+  const result = await subscribeFromOrder(email.data)
+  if (result.status === 'rejected' || result.status === 'unavailable') {
+    console.error(
+      `Newsletter subscription failed for order ${order.orderNumber}: ${
+        result.status === 'rejected' ? `http ${String(result.httpStatus)}` : result.reason
+      }`,
+    )
+  }
+}
+
+export const submitOrder = async (order: PlacedOrder): Promise<PlacedOrder> => {
+  const placed = await storeOrder(order)
+  await registerNewsletterConsent(placed)
+  return placed
 }
