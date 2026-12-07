@@ -145,7 +145,6 @@ dist
 
 # Package Manager Lock Files
 package-lock.json
-pnpm-lock.yaml
 yarn.lock
 .yarn/cache
 bun.lockb
