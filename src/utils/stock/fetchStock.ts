@@ -14,7 +14,7 @@ type StockRow = StockLevel & {
 }
 
 const isAvailabilityLabel = (value: string): value is keyof typeof AVAILABILITY_LABELS =>
-  value in AVAILABILITY_LABELS
+  Object.hasOwn(AVAILABILITY_LABELS, value)
 
 export const fetchStockRows = async ({
   transport,

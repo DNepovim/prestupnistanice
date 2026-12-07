@@ -1,3 +1,5 @@
+import { z } from 'astro/zod'
+
 import { queryDatabase, readTitle } from '@/utils/notion/query'
 import { richText } from '@/utils/notion/richText'
 import type { NotionConfig } from '@/utils/notion/transport'
@@ -9,6 +11,8 @@ import {
 import { ITEM_PROPERTIES, ORDER_PROPERTIES } from '@/utils/order/notion/properties'
 import type { PlacedOrder } from '@/utils/order/orderSchema'
 import { fetchStockRows } from '@/utils/stock/fetchStock'
+
+const MAX_FIRST_CHUNK = 100
 
 type CreatedPage = { id: string }
 
@@ -33,9 +37,15 @@ const sequence = <T>(tasks: readonly (() => Promise<T>)[]): Promise<T[]> =>
 const findOrderByKey = async (
   { transport, ordersDatabaseId }: NotionConfig,
   key: string,
+  orderNumber: string,
 ): Promise<OrderPage | undefined> => {
   const [page] = await queryDatabase(transport, ordersDatabaseId, {
-    filter: { property: ORDER_PROPERTIES.key, rich_text: { equals: key } },
+    filter: {
+      or: [
+        { property: ORDER_PROPERTIES.key, rich_text: { equals: key } },
+        { property: ORDER_PROPERTIES.number, title: { equals: orderNumber } },
+      ],
+    },
     limit: 1,
   })
   return page === undefined
@@ -69,6 +79,44 @@ const appendBlocks = async (
         }),
     ),
   )
+}
+
+const childrenListSchema = z.object({
+  results: z.array(z.unknown()),
+  has_more: z.boolean(),
+  next_cursor: z.string().nullable(),
+})
+
+const countChildren = async (
+  transport: NotionConfig['transport'],
+  pageId: string,
+  cursor?: string,
+): Promise<number> => {
+  const raw = await transport.request<object>({
+    path: `blocks/${pageId}/children`,
+    method: 'get',
+    query: { page_size: 100, ...(cursor === undefined ? {} : { start_cursor: cursor }) },
+  })
+  const list = childrenListSchema.parse(raw)
+  return list.has_more && list.next_cursor !== null
+    ? list.results.length + (await countChildren(transport, pageId, list.next_cursor))
+    : list.results.length
+}
+
+const repairBody = async (
+  config: NotionConfig,
+  pageId: string,
+  order: PlacedOrder,
+  receivedAt: Date,
+) => {
+  const blocks = buildOrderBlocks(order, receivedAt)
+  if (blocks.length <= MAX_FIRST_CHUNK) {
+    return
+  }
+  const present = await countChildren(config.transport, pageId)
+  if (present < blocks.length) {
+    await appendBlocks(config, pageId, splitBlocks(blocks.slice(present)))
+  }
 }
 
 const createOrderPage = async (
@@ -140,7 +188,14 @@ export const writeOrder = async (
   order: PlacedOrder,
   receivedAt: Date,
 ): Promise<WrittenOrder> => {
-  const existing = await findOrderByKey(config, order.request.idempotencyKey)
+  const existing = await findOrderByKey(
+    config,
+    order.request.idempotencyKey,
+    order.orderNumber,
+  )
+  if (existing !== undefined) {
+    await repairBody(config, existing.pageId, order, receivedAt)
+  }
   const page: OrderPage = existing ?? {
     pageId: await createOrderPage(config, order, receivedAt),
     orderNumber: order.orderNumber,

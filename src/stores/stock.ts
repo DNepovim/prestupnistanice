@@ -12,7 +12,9 @@ type CartItem = {
 
 export const stock = atom<StockMap>({})
 
-const loadState = atom<'idle' | 'loading'>('idle')
+const isLoaded = atom(false)
+
+const pending = atom<Promise<void> | undefined>(undefined)
 
 const fetchStock = async () => {
   const response = await fetch(routes.api.stock()).catch(() => undefined)
@@ -25,13 +27,21 @@ const fetchStock = async () => {
   }
 }
 
-export const refreshStock = async () => {
-  loadState.set('loading')
-  await fetchStock()
+export const refreshStock = (): Promise<void> => {
+  const running = pending.get()
+  if (running !== undefined) {
+    return running
+  }
+  const started = fetchStock().finally(() => {
+    isLoaded.set(true)
+    pending.set(undefined)
+  })
+  pending.set(started)
+  return started
 }
 
 export const loadStock = async () => {
-  if (loadState.get() === 'idle') {
+  if (!isLoaded.get()) {
     await refreshStock()
   }
 }
