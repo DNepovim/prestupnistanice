@@ -202,12 +202,14 @@ const placeMapUrl = `${MAP_SEARCH_URL}${encodeURIComponent(e.place)}`
                         loading="lazy"
                         class="block h-auto max-h-[34rem] w-auto max-w-full object-contain"
                       />
-                      <figcaption
-                        aria-hidden="true"
-                        class:list={[LABEL, 'mt-2 [font-variant-numeric:lining-nums]']}
-                      >
-                        {index + 1} / {photos.length}
-                      </figcaption>
+                      {photos.length > 1 && (
+                        <figcaption
+                          aria-hidden="true"
+                          class:list={[LABEL, 'mt-2 [font-variant-numeric:lining-nums]']}
+                        >
+                          {index + 1} / {photos.length}
+                        </figcaption>
+                      )}
                     </figure>
                   ))}
                 </div>
