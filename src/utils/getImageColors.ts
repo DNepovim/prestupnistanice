@@ -1,6 +1,12 @@
 import type { ImageMetadata } from 'astro'
-import { colord, type HslColor } from 'colord'
+import { colord, extend, type Colord, type HslColor } from 'colord'
+import a11yPlugin from 'colord/plugins/a11y'
+import mixPlugin from 'colord/plugins/mix'
 import sharp from 'sharp'
+
+import { SOFT_TINT_ALPHA } from '@/consts'
+
+extend([mixPlugin, a11yPlugin])
 
 type ImageColors = {
   first: string
@@ -31,6 +37,10 @@ const FIRST_LIGHTNESS_RANGE = [32, 58] as const
 const SECOND_SATURATION = 65
 const SECOND_LIGHTNESS = 60
 const CENTER_WEIGHT_FALLOFF = 0.6
+const STACKED_TINT_ALPHA = 1 - (1 - SOFT_TINT_ALPHA / 100) ** 2
+const MIN_TEXT_CONTRAST = 4.7
+const DARKEN_STEP = 0.03
+const MAX_DARKEN_STEPS = 40
 
 const colorsCache = new Map<string, Promise<ImageColors | undefined>>()
 
@@ -44,6 +54,12 @@ const hueDistance = (a: number, b: number) => {
 
 const toFilePath = ({ src, fsPath }: ImageMetadata & { fsPath?: string }) =>
   fsPath ?? decodeURIComponent((src.split('?')[0] ?? src).replace(/^\/@fs/, ''))
+
+const toReadableOnOwnTint = (color: Colord, step = 0): Colord =>
+  color.contrast(colord('#ffffff').mix(color, STACKED_TINT_ALPHA)) >= MIN_TEXT_CONTRAST ||
+  step >= MAX_DARKEN_STEPS
+    ? color
+    : toReadableOnOwnTint(color.mix('#000', DARKEN_STEP), step + 1)
 
 const averageHue = (samples: Sample[]) => {
   const { x, y } = samples.reduce(
@@ -75,7 +91,8 @@ const toBins = (samples: Sample[]): Bin[] =>
     }))
     .toSorted((a, b) => b.weight - a.weight)
 
-const computeColors = async (path: string): Promise<ImageColors | undefined> => {
+const computeColors = async (image: ImageMetadata): Promise<ImageColors | undefined> => {
+  const path = toFilePath(image)
   const { data, info } = await sharp(path)
     .resize(SAMPLE_SIZE, SAMPLE_SIZE, { fit: 'inside' })
     .flatten({ background: '#ffffff' })
@@ -107,17 +124,19 @@ const computeColors = async (path: string): Promise<ImageColors | undefined> => 
     return undefined
   }
 
-  const first = colord({
-    h: top.hue,
-    s: clamp(
-      weightedMean(top.samples, ({ s }) => s),
-      FIRST_SATURATION_RANGE,
-    ),
-    l: clamp(
-      weightedMean(top.samples, ({ l }) => l),
-      FIRST_LIGHTNESS_RANGE,
-    ),
-  })
+  const first = toReadableOnOwnTint(
+    colord({
+      h: top.hue,
+      s: clamp(
+        weightedMean(top.samples, ({ s }) => s),
+        FIRST_SATURATION_RANGE,
+      ),
+      l: clamp(
+        weightedMean(top.samples, ({ l }) => l),
+        FIRST_LIGHTNESS_RANGE,
+      ),
+    }),
+  )
 
   const runnerUp = rest.find(
     (bin) =>
@@ -142,12 +161,12 @@ const computeColors = async (path: string): Promise<ImageColors | undefined> => 
 export const getImageColors = (
   image: ImageMetadata,
 ): Promise<ImageColors | undefined> => {
-  const path = toFilePath(image)
-  const cached = colorsCache.get(path)
+  const key = image.src
+  const cached = colorsCache.get(key)
   if (cached) {
     return cached
   }
-  const computed = computeColors(path).catch(() => undefined)
-  colorsCache.set(path, computed)
+  const computed = computeColors(image).catch(() => undefined)
+  colorsCache.set(key, computed)
   return computed
 }
