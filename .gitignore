@@ -155,3 +155,4 @@ deno.lock
 *.tif
 *.tiff
 .claude/tickets/
+!email/dist
