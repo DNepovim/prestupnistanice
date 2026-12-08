@@ -12,6 +12,7 @@ import EventDate from '@/components/EventDate.astro'
 import EventLink from '@/components/EventLink.astro'
 import EventTicket from '@/components/EventTicket.astro'
 import EventTitle from '@/components/EventTitle.astro'
+import Justified from '@/components/Justified.astro'
 import Markdown from '@/components/Markdown.astro'
 import PrintSheet from '@/components/PrintSheet.astro'
 import Theme from '@/components/Theme.astro'
@@ -28,6 +29,8 @@ import { tp } from '@/utils/tp'
 type Props = {
   slug: string
 }
+
+const JUSTIFY_MIN_REM = 40
 
 const EVENT_TINT_ALPHA = 40
 
@@ -122,16 +125,20 @@ const placeMapUrl = `${MAP_SEARCH_URL}${encodeURIComponent(e.place)}`
                     </dl>
                     {
                       e.description && (
-                        <p class="hyphenate m-0 mb-[1.2rem] text-base leading-relaxed @[40rem]:text-justify">
-                          {tp(e.description)}
-                        </p>
+                        <Justified min={JUSTIFY_MIN_REM}>
+                          <p class="m-0 mb-[1.2rem] text-left text-base leading-relaxed hyphens-auto @[40rem]:text-justify">
+                            {tp(e.description)}
+                          </p>
+                        </Justified>
                       )
                     }
                     {
                       body && (
                         <Markdown
                           text={body}
-                          class="text-base leading-relaxed [&_p]:mb-[1.2rem] [&_p]:text-left [&_p]:indent-0 @[40rem]:[&_p]:text-justify"
+                          indent={false}
+                          justifyMin={JUSTIFY_MIN_REM}
+                          class="text-base leading-relaxed [&_p]:mb-[1.2rem] [&_p]:text-left @[40rem]:[&_p]:text-justify"
                         />
                       )
                     }

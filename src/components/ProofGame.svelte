@@ -3,6 +3,7 @@
 
   import ProofCropMarks from '@/components/ProofCropMarks.svelte'
   import ProofResult from '@/components/ProofResult.svelte'
+  import { getHangWidth, getTrailingHang } from '@/utils/justify/hang'
   import { evaluate } from '@/utils/proofGame/evaluate'
   import {
     getLine,
@@ -50,10 +51,6 @@
   const OPEN_CLASS =
     'cursor-highlighter hover:shadow-[inset_0_-0.1em_0_color-mix(in_srgb,var(--color-gray-600)_40%,transparent)]'
 
-  const HANG_SHARE = 0.5
-
-  const HANGING = new Set(['.', ',', ';', ':', '!', '?', '“', '”', '’', ')', '-', '…'])
-
   const BUTTON_CLASS =
     'bg-brand-first-700 hover:bg-brand-first-800 px-[1.6rem] py-[0.8rem] text-sm font-semibold tracking-[0.03em] text-white transition-colors motion-reduce:transition-none'
 
@@ -72,10 +69,9 @@
   const getHang = (line: Line, word: Word) => {
     const isJustified = line.kind === 'f' || line.kind === 'm' || line.kind === 'u'
     const isLast = line.words.at(-1)?.index === word.index
-    const mark = word.text.slice(-1)
-    if (!isJustified || !isLast || word.text.length < 2 || !HANGING.has(mark))
-      return undefined
-    return { body: word.text.slice(0, -1), mark }
+    const hang = getTrailingHang(word.text)
+    if (!isJustified || !isLast || word.text.length < 2 || !hang) return undefined
+    return { body: word.text.slice(0, -1), mark: hang.char }
   }
 
   const measureHangs = () => {
@@ -83,7 +79,7 @@
       const width = element.getBoundingClientRect().width
       const size = parseFloat(window.getComputedStyle(element).fontSize)
       if (width > 0 && size > 0)
-        element.style.marginRight = `${String((-width * HANG_SHARE) / size)}em`
+        element.style.marginRight = `${String(-getHangWidth(width, element.textContent) / size)}em`
     })
   }
 

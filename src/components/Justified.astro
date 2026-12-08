@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'> & {
+  min?: number
+}
+
+const { class: className, min, ...attributes } = Astro.props
+---
+
+<div class={className} data-justify data-justify-min={min} {...attributes}>
+  <slot />
+</div>
+
+<script>
+  const start = () => {
+    if (document.querySelector('[data-justify]')) {
+      void import('@/utils/justify/client').then(({ justifyAll }) => justifyAll())
+    }
+  }
+
+  start()
+  document.addEventListener('astro:page-load', start)
+</script>

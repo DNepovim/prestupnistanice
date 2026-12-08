@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content'
 import { isNonEmptyArray } from 'narrowland'
 
 import ArrowLink from '@/components/ArrowLink.astro'
+import Justified from '@/components/Justified.astro'
 import ReviewByline from '@/components/ReviewByline.astro'
 import { NEW_WINDOW_NOTE } from '@/consts'
 import { tp } from '@/utils/tp'
@@ -27,7 +28,7 @@ const SOURCE_PLACES = {
 
 const LONG_REVIEW_LENGTH = 260
 
-const JUSTIFIED = 'hyphenate text-justify break-words hyphens-auto'
+const JUSTIFIED = 'text-justify break-words hyphens-auto'
 
 const CARD = 'border-brand-first-500 relative border border-dashed px-8 pb-6 max-sm:px-5'
 
@@ -131,6 +132,9 @@ const toParagraphs = (body: string | undefined) =>
         const paragraphs = toParagraphs(review.body)
         const isLong =
           paragraphs.length > 1 || (paragraphs[0]?.length ?? 0) > LONG_REVIEW_LENGTH
+        const reviewParagraphs = paragraphs.map((p) => (
+          <p class="whitespace-pre-line">{p}</p>
+        ))
         const dialogId = `review-${review.id}`
 
         return (
@@ -139,21 +143,24 @@ const toParagraphs = (body: string | undefined) =>
             {isNonEmptyArray(paragraphs) && (
               <div data-review-text={isLong ? '' : undefined} class="group/review">
                 <div class="relative">
-                  <div
-                    data-review-body
-                    class:list={[
-                      isLong
-                        ? [
-                            JUSTIFIED,
-                            'text-[1rem] leading-[1.5] group-data-clamped/review:line-clamp-6 [&>p+p]:mt-3',
-                          ]
-                        : 'font-alt flex flex-col gap-3 text-[1.15rem] leading-[1.5] italic',
-                    ]}
-                  >
-                    {paragraphs.map((p) => (
-                      <p class="whitespace-pre-line">{p}</p>
-                    ))}
-                  </div>
+                  {isLong ? (
+                    <Justified
+                      data-review-body
+                      class={[
+                        JUSTIFIED,
+                        'text-[1rem] leading-[1.5] group-data-clamped/review:line-clamp-6 [&>p+p]:mt-3',
+                      ]}
+                    >
+                      {reviewParagraphs}
+                    </Justified>
+                  ) : (
+                    <div
+                      data-review-body
+                      class="font-alt flex flex-col gap-3 text-[1.15rem] leading-[1.5] italic"
+                    >
+                      {reviewParagraphs}
+                    </div>
+                  )}
                   {isLong && (
                     <span
                       aria-hidden="true"
@@ -208,11 +215,11 @@ const toParagraphs = (body: string | undefined) =>
                   </form>
                 </div>
                 <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-8 pt-2 pb-8 max-sm:px-5">
-                  <div class:list={[JUSTIFIED, 'text-[1rem] leading-[1.5] [&>p+p]:mt-3']}>
-                    {paragraphs.map((p) => (
-                      <p class="whitespace-pre-line">{p}</p>
-                    ))}
-                  </div>
+                  <Justified
+                    class={[JUSTIFIED, 'text-[1rem] leading-[1.5] [&>p+p]:mt-3']}
+                  >
+                    {reviewParagraphs}
+                  </Justified>
                   <ReviewByline data={data} class="mt-4 text-right" />
                 </div>
               </dialog>
@@ -244,6 +251,7 @@ const toParagraphs = (body: string | undefined) =>
   }
 
   window.addEventListener('resize', measureAll)
+  document.addEventListener('justified', measureAll)
   document.addEventListener('astro:page-load', measureAll)
 
   document.addEventListener('click', (event) => {

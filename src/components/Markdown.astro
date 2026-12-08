@@ -1,7 +1,7 @@
 ---
 import { marked, parseInline } from 'marked'
 
-import JustifiedText from '@/components/JustifiedText.astro'
+import Justified from '@/components/Justified.astro'
 import LinkPreviewScript from '@/components/LinkPreviewScript.astro'
 import { getLinkPreviews } from '@/utils/getLinkPreviews'
 import { html } from '@/utils/html'
@@ -12,10 +12,21 @@ type Props = {
   text: string
   class?: string
   showMarks?: boolean
+  justify?: boolean
+  justifyMin?: number
+  indent?: boolean
   lang?: Lang
 }
 
-const { text, class: className, showMarks = false, lang = 'cs' } = Astro.props
+const {
+  text,
+  class: className,
+  showMarks = false,
+  justify = true,
+  justifyMin,
+  indent = true,
+  lang = 'cs',
+} = Astro.props
 
 const tp = (value: string) => typo(value, lang)
 
@@ -56,12 +67,28 @@ const splitHeadingId = (text: string) => {
   }
 }
 
+const INDENT_SPACER = '<span aria-hidden="true" class="inline-block w-12"></span>'
+
 const TAB_MARK = html`<span aria-hidden="true" class="${NP_BASE} mr-2">⇥</span>`
 const PILCROW_MARK = html`<span
   aria-hidden="true"
   class="${NP_BASE} absolute translate-x-1.5"
   >¶</span
 >`
+
+const alignClass = justify ? 'text-justify' : 'text-left'
+
+const marksClasses = `mb-[0.7em] ${alignClass} leading-[1.6] break-words hyphens-auto`
+
+const plainClasses = [
+  justify ? '' : 'hyphenate',
+  'mb-6',
+  alignClass,
+  indent && !justify ? 'indent-12' : '',
+  'break-words hyphens-auto',
+]
+  .filter(Boolean)
+  .join(' ')
 
 marked.use({
   renderer: {
@@ -72,14 +99,15 @@ marked.use({
     },
     strong: ({ text }) => html`<strong class="font-alt">${tp(text)}</strong>`,
     em: ({ text }) => html`<em class="font-alt">${tp(text)}</em>`,
-    paragraph: ({ text }) =>
-      showMarks
-        ? html`<p class="mb-[0.7em] text-justify leading-[1.6] break-words hyphens-auto">
-            ${TAB_MARK}${parseInline(tp(text))}${PILCROW_MARK}
-          </p>`
-        : html`<p class="hyphenate mb-6 text-justify indent-12 break-words hyphens-auto">
-            ${parseInline(tp(text))}
-          </p>`,
+    paragraph: ({ text }) => {
+      const content = parseInline(tp(text))
+      if (showMarks) {
+        return html`<p class="${marksClasses}">${TAB_MARK}${content}${PILCROW_MARK}</p>`
+      }
+      return html`<p class="${plainClasses}">
+        ${indent && justify ? INDENT_SPACER : ''}${content}
+      </p>`
+    },
     list(token) {
       const tag = token.ordered ? 'ol' : 'ul'
       const marker = token.ordered ? 'list-decimal' : 'list-disc'
@@ -108,10 +136,13 @@ marked.use({
 })
 ---
 
-<div
-  set:html={marked(text)}
-  class={className}
-  data-justify={showMarks ? '' : undefined}
-/>
-{showMarks && <JustifiedText />}
+{
+  justify ? (
+    <Justified class={className} min={justifyMin}>
+      <Fragment set:html={marked(text)} />
+    </Justified>
+  ) : (
+    <div class={className} set:html={marked(text)} />
+  )
+}
 <LinkPreviewScript />
