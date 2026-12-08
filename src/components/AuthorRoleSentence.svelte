@@ -58,7 +58,8 @@
     }
     const rect = popup.getBoundingClientRect()
     const wrapperRect = wrapper.getBoundingClientRect()
-    const overflowRight = rect.right - (window.innerWidth - VIEWPORT_MARGIN)
+    const overflowRight =
+      rect.right - (document.documentElement.clientWidth - VIEWPORT_MARGIN)
     const overflowLeft = VIEWPORT_MARGIN - rect.left
     shiftX = overflowRight > 0 ? -overflowRight : Math.max(overflowLeft, 0)
     isAbove =

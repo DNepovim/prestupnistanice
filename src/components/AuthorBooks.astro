@@ -92,106 +92,127 @@ const hasTabs = groups.length > 1
 <script>
   const SECTION_SELECTOR = '[data-author-books]'
 
-  const section = document.querySelector<HTMLElement>(SECTION_SELECTOR)
-  const tabs = Array.from(
-    section?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? [],
-  )
-  const panels = Array.from(
-    section?.querySelectorAll<HTMLElement>('[role="tabpanel"]') ?? [],
-  )
+  const controller = { current: new AbortController() }
 
-  const behavior = () =>
+  const getBehavior = () =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
 
-  const selectTab = (index: number) => {
-    tabs.forEach((tab, tabIndex) => {
-      const isSelected = tabIndex === index
-      tab.setAttribute('aria-selected', String(isSelected))
-      tab.tabIndex = isSelected ? 0 : -1
-    })
-    panels.forEach((panel, panelIndex) => {
-      panel.hidden = panelIndex !== index
-    })
-  }
+  const setup = () => {
+    controller.current.abort()
+    controller.current = new AbortController()
+    const { signal } = controller.current
 
-  const findIndexByHash = (hash: string) =>
-    panels.findIndex((panel) => panel.id === hash.replace(/^#/, ''))
-
-  const selectByHash = (hash: string) => {
-    const index = findIndexByHash(hash)
-    if (index === -1) {
-      return false
-    }
-    selectTab(index)
-    return true
-  }
-
-  const onTabKeydown = (event: KeyboardEvent, index: number) => {
-    const target = {
-      ArrowRight: (index + 1) % tabs.length,
-      ArrowLeft: (index - 1 + tabs.length) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1,
-    }[event.key]
-    if (target === undefined) {
+    const section = document.querySelector<HTMLElement>(SECTION_SELECTOR)
+    if (!section) {
       return
     }
-    event.preventDefault()
-    selectTab(target)
-    tabs[target]?.focus()
-    history.replaceState(null, '', `#${panels[target]?.id ?? ''}`)
-  }
+    const tabs = Array.from(section.querySelectorAll<HTMLButtonElement>('[role="tab"]'))
+    const panels = Array.from(section.querySelectorAll<HTMLElement>('[role="tabpanel"]'))
+    const tablist = section.querySelector<HTMLElement>('[role="tablist"]')
 
-  const onDocumentClick = (event: MouseEvent) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey) {
-      return
+    const selectTab = (index: number) => {
+      tabs.forEach((tab, tabIndex) => {
+        const isSelected = tabIndex === index
+        tab.setAttribute('aria-selected', String(isSelected))
+        tab.tabIndex = isSelected ? 0 : -1
+      })
+      panels.forEach((panel, panelIndex) => {
+        panel.hidden = panelIndex !== index
+      })
     }
-    const link =
-      event.target instanceof Element
-        ? event.target.closest<HTMLAnchorElement>('a[data-role-link]')
-        : null
-    if (!link || !section) {
-      return
-    }
-    event.preventDefault()
-    const hash = new URL(link.href).hash
-    selectByHash(hash)
-    history.replaceState(null, '', hash)
-    section.scrollIntoView({ behavior: behavior(), block: 'start' })
-    const selected = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true')
-    selected?.focus({ preventScroll: true })
-  }
 
-  if (section) {
+    const selectByHash = (hash: string) => {
+      const index = panels.findIndex((panel) => panel.id === hash.replace(/^#/, ''))
+      if (index === -1) {
+        return false
+      }
+      selectTab(index)
+      return true
+    }
+
+    const onTabKeydown = (event: KeyboardEvent, index: number) => {
+      const target = {
+        ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      }[event.key]
+      if (target === undefined) {
+        return
+      }
+      event.preventDefault()
+      selectTab(target)
+      tabs[target]?.focus()
+      history.replaceState(history.state, '', `#${panels[target]?.id ?? ''}`)
+    }
+
+    const onDocumentClick = (event: MouseEvent) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) {
+        return
+      }
+      const link =
+        event.target instanceof Element
+          ? event.target.closest<HTMLAnchorElement>('a[data-role-link]')
+          : null
+      if (!link) {
+        return
+      }
+      event.preventDefault()
+      const hash = new URL(link.href).hash
+      selectByHash(hash)
+      history.replaceState(history.state, '', hash)
+      section.scrollIntoView({ behavior: getBehavior(), block: 'start' })
+      tabs
+        .find((tab) => tab.getAttribute('aria-selected') === 'true')
+        ?.focus({
+          preventScroll: true,
+        })
+    }
+
     if (tabs.length > 1) {
       section.dataset.ready = ''
       panels.forEach((panel) => {
         panel.tabIndex = 0
       })
       tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => {
-          selectTab(index)
-          history.replaceState(null, '', `#${panels[index]?.id ?? ''}`)
-        })
-        tab.addEventListener('keydown', (event) => {
-          onTabKeydown(event, index)
-        })
+        tab.addEventListener(
+          'click',
+          () => {
+            selectTab(index)
+            history.replaceState(history.state, '', `#${panels[index]?.id ?? ''}`)
+          },
+          { signal },
+        )
+        tab.addEventListener(
+          'keydown',
+          (event) => {
+            onTabKeydown(event, index)
+          },
+          { signal },
+        )
       })
-      const tablist = section.querySelector<HTMLElement>('[role="tablist"]')
       if (tablist) {
         tablist.hidden = false
       }
-      const hasHash = selectByHash(location.hash)
-      if (!hasHash) {
+      if (!selectByHash(location.hash)) {
         selectTab(0)
       }
-      window.addEventListener('hashchange', () => {
-        selectByHash(location.hash)
-      })
+      window.addEventListener(
+        'hashchange',
+        () => {
+          selectByHash(location.hash)
+        },
+        { signal },
+      )
     }
     if (location.hash.startsWith(`#${section.id}`)) {
       section.scrollIntoView({ behavior: 'auto', block: 'start' })
     }
-    document.addEventListener('click', onDocumentClick)
+    document.addEventListener('click', onDocumentClick, { signal })
   }
+
+  document.addEventListener('astro:page-load', setup)
+  document.addEventListener('astro:before-swap', () => {
+    controller.current.abort()
+  })
 </script>

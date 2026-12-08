@@ -1,8 +1,7 @@
 import type { CollectionEntry } from 'astro:content'
 
-import { getRoleVerb } from '@/utils/author/roleBooks'
 import { pluralize } from '@/utils/pluralize'
-import type { RoleKey } from '@/utils/rolesMap'
+import { rolesMap, type RoleKey } from '@/utils/rolesMap'
 import { tp } from '@/utils/tp'
 
 type Gender = CollectionEntry<'author'>['data']['gender']
@@ -20,6 +19,9 @@ type RoleSentenceItem = {
 
 const NON_BREAKING_SPACE = ' '
 const BOOKS = ['knihu', 'knihy', 'knih'] as const
+
+const getRoleVerb = (role: RoleKey, gender: Gender) =>
+  rolesMap[role]?.perfect[gender] ?? ''
 
 const glueWords = (text: string) => text.replaceAll(' ', NON_BREAKING_SPACE)
 

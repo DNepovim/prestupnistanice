@@ -1,28 +1,20 @@
 import type { CollectionEntry } from 'astro:content'
 
 import { getSlugFromPath } from '@/utils/getSlugFromPath'
-import { rolesMap, type RoleKey } from '@/utils/rolesMap'
+import { ROLE_ORDER, type RoleKey } from '@/utils/rolesMap'
 
 type Book = CollectionEntry<'book'>
-type Gender = CollectionEntry<'author'>['data']['gender']
 
 export type RoleBooks = {
   role: RoleKey
   books: Book[]
 }
 
-const AUTHOR_ROLE_ORDER = [
-  'author',
-  'translate',
-  'supereditor',
-  'editor',
-  'reviewer',
-  'consultation',
-  'corrector',
-  'typesetting',
-  'cover',
-  'illustration',
-] as const satisfies readonly RoleKey[]
+const SENIORITY_SWAP = { editor: 'supereditor', supereditor: 'editor' } as const
+
+const AUTHOR_ROLE_ORDER: RoleKey[] = ROLE_ORDER.map((role) =>
+  role === 'editor' || role === 'supereditor' ? SENIORITY_SWAP[role] : role,
+)
 
 const ROLE_ANCHORS = {
   author: 'napsal',
@@ -41,9 +33,6 @@ export const BOOKS_SECTION_ID = 'knihy'
 
 export const getRoleAnchor = (role: RoleKey) =>
   `${BOOKS_SECTION_ID}-${ROLE_ANCHORS[role]}`
-
-export const getRoleVerb = (role: RoleKey, gender: Gender) =>
-  rolesMap[role]?.perfect[gender] ?? ''
 
 export const groupBooksByRole = (books: Book[], authorSlug: string): RoleBooks[] =>
   AUTHOR_ROLE_ORDER.flatMap((role) => {
