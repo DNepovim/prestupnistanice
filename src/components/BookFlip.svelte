@@ -10,6 +10,7 @@
 
   const TURN_MS = 700
   const SWIPE_THRESHOLD_PX = 40
+  const PRELOAD_SPREADS = 2
   const TURN_DELTA = { next: 1, prev: -1 } as const satisfies Record<Direction, number>
 
   let position = 0
@@ -18,6 +19,8 @@
   let reducedMotion = false
   let dragStartX: number | undefined
   let root: HTMLDivElement | undefined
+  let mounted = false
+  let preloaded: Record<string, HTMLImageElement> = {}
 
   $: shift = startsWithSpread ? 1 : 0
   $: leftOf = (spread: number) => pages[spread * 2 - 1 + shift]
@@ -36,6 +39,28 @@
     position === 0 && !startsWithSpread
       ? `strana 1 z ${String(pages.length)}`
       : `strany ${String(position * 2 + shift)}–${String(Math.min(position * 2 + shift + 1, pages.length))} z ${String(pages.length)}`
+
+  const preload = (page: Page | undefined) => {
+    if (!page || page.src in preloaded) {
+      return
+    }
+    const image = document.createElement('img')
+    image.src = page.src
+    preloaded = { ...preloaded, [page.src]: image }
+    image.decode().catch(() => undefined)
+  }
+
+  $: if (mounted) {
+    Array.from(
+      { length: PRELOAD_SPREADS * 2 + 1 },
+      (_, i) => position + i - PRELOAD_SPREADS,
+    )
+      .filter((spread) => spread >= 0 && spread <= maxPosition)
+      .forEach((spread) => {
+        preload(leftOf(spread))
+        preload(rightOf(spread))
+      })
+  }
 
   const turn = async (direction: Direction) => {
     const next = position + TURN_DELTA[direction]
@@ -96,6 +121,7 @@
       reducedMotion = motion.matches
     }
     sync()
+    mounted = true
     motion.addEventListener('change', sync)
     return () => {
       motion.removeEventListener('change', sync)
@@ -132,28 +158,32 @@
         class="bg-brand-first-50 absolute top-0 left-0 h-full w-1/2 shadow-[inset_-1.2rem_0_1.2rem_-1rem_rgba(0,0,0,0.2),-0.2rem_0.2rem_1rem_rgba(0,0,0,0.12)]"
       >
         {#if baseLeft}
-          <img
-            src={baseLeft.src}
-            width={baseLeft.width}
-            height={baseLeft.height}
-            alt={`Strana ${String(pageNumber(baseLeft))}`}
-            draggable="false"
-            class="size-full bg-white object-cover"
-          />
+          {#key baseLeft.src}
+            <img
+              src={baseLeft.src}
+              width={baseLeft.width}
+              height={baseLeft.height}
+              alt={`Strana ${String(pageNumber(baseLeft))}`}
+              draggable="false"
+              class="size-full bg-white object-cover"
+            />
+          {/key}
         {/if}
       </div>
       <div
         class="bg-brand-first-50 absolute top-0 left-1/2 h-full w-1/2 shadow-[inset_1.2rem_0_1.2rem_-1rem_rgba(0,0,0,0.2),0.2rem_0.2rem_1rem_rgba(0,0,0,0.12)]"
       >
         {#if baseRight}
-          <img
-            src={baseRight.src}
-            width={baseRight.width}
-            height={baseRight.height}
-            alt={`Strana ${String(pageNumber(baseRight))}`}
-            draggable="false"
-            class="size-full bg-white object-cover"
-          />
+          {#key baseRight.src}
+            <img
+              src={baseRight.src}
+              width={baseRight.width}
+              height={baseRight.height}
+              alt={`Strana ${String(pageNumber(baseRight))}`}
+              draggable="false"
+              class="size-full bg-white object-cover"
+            />
+          {/key}
         {/if}
       </div>
       {#if turning}
