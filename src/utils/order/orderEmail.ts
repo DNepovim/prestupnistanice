@@ -100,6 +100,7 @@ const itemsSection = (model: OrderEmailModel): Section => {
   const itemRows = model.items.map((item) =>
     itemTableRow(
       item.coverUrl,
+      item.title,
       `<strong>${escapeHtml(item.title)}</strong>${
         item.author === '' ? '' : `<br />${escapeHtml(item.author)}`
       }<br />${String(item.count)} × ${escapeHtml(item.unitPrice)}`,
@@ -216,10 +217,9 @@ const assemble = ({
 export const renderOrderEmail = (placed: PlacedOrder): RenderedEmail => {
   const model = buildOrderEmailModel(placed, SITE_URL)
   const termsUrl = `${SITE_URL.replace(/\/$/, '')}${routes.terms()}`
-  const greeting =
-    model.firstname === '' ? 'Dobrý den,' : `Dobrý den, ${model.firstname},`
+  const greeting = 'Dobrý den,'
   const intro = tp(
-    'děkujeme za vaši objednávku. Přijali jsme ji a brzy ji začneme vyřizovat. Shrnutí najdete níže.',
+    'Děkujeme za vaši objednávku. Přijali jsme ji a brzy ji začneme vyřizovat. Shrnutí najdete níže.',
   )
   const nextSteps = lines([...NEXT_STEPS[model.paymentId], CANCELLATION_STEP])
   const sections: Section[] = [

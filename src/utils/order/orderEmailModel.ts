@@ -19,7 +19,6 @@ export type EmailFact = {
 
 export type OrderEmailModel = {
   orderNumber: string
-  firstname: string
   fullName: string
   email: string
   phone: string
@@ -91,7 +90,6 @@ export const buildOrderEmailModel = (
   const { customer } = request
   return {
     orderNumber: placed.orderNumber,
-    firstname: customer.firstname.trim(),
     fullName: `${customer.firstname.trim()} ${customer.surname.trim()}`.trim(),
     email: customer.email.trim(),
     phone: customer.phone.trim(),

@@ -85,6 +85,7 @@ ${innerHtml}
 
 export const itemTableRow = (
   coverUrl: string | undefined,
+  coverAlt: string,
   detailHtml: string,
   totalHtml: string,
 ) => `      <tr>
@@ -92,7 +93,7 @@ export const itemTableRow = (
           coverUrl === undefined
             ? ''
             : `<td class="rule" width="64" valign="top" style="width: 64px; padding: 14px 14px 14px 0; border-top: ${DASHED_RULE}">
-          <img src="${escapeHtml(coverUrl)}" alt="" width="64" style="display: block; border: 0; width: 64px; height: auto" />
+          <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(coverAlt)}" width="64" style="display: block; border: 0; width: 64px; height: auto" />
         </td>`
         }
         <td class="rule" valign="top"${coverUrl === undefined ? ' colspan="2"' : ''} style="padding: 14px 12px 14px 0; border-top: ${DASHED_RULE}; ${bodyStyle(16, 24)}">${detailHtml}</td>
