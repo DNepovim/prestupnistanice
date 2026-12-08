@@ -10,7 +10,7 @@
 
   const TURN_MS = 700
   const SWIPE_THRESHOLD_PX = 40
-  const PRELOAD_SPREADS = 2
+  const PRELOAD_SPREADS = 1
   const TURN_DELTA = { next: 1, prev: -1 } as const satisfies Record<Direction, number>
 
   let position = 0
