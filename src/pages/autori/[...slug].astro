@@ -1,10 +1,11 @@
 ---
-import { Image } from 'astro:assets'
+import { getImage, Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
 import { getCollection, getEntry } from 'astro:content'
 import { isDefined, isNonEmptyString } from 'narrowland'
 
-import BooksContactSheet from '@/components/BooksContactSheet.astro'
+import AuthorBooks from '@/components/AuthorBooks.astro'
+import AuthorRoleSentence from '@/components/AuthorRoleSentence.svelte'
 import CmykBar from '@/components/CmykBar.astro'
 import Colophon from '@/components/Colophon.astro'
 import ColorBar from '@/components/ColorBar.astro'
@@ -12,15 +13,23 @@ import Markdown from '@/components/Markdown.astro'
 import PrintSheet from '@/components/PrintSheet.astro'
 import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND, SOFT_TINT_ALPHA } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
+import { routes } from '@/routes'
+import { getRoleAnchor, groupBooksByRole } from '@/utils/author/roleBooks'
+import {
+  getRoleHeading,
+  getRoleLabel,
+  getRoleSentence,
+} from '@/utils/author/roleSentence'
 import { getAuthorsSecondName } from '@/utils/getAuthorSecondName'
 import { getImageColors } from '@/utils/getImageColors'
 import { getSlugFromPath } from '@/utils/getSlugFromPath'
 import { pluralize } from '@/utils/pluralize'
-import { ROLE_ORDER, rolesMap } from '@/utils/rolesMap'
 import { getTitleFit } from '@/utils/titleFit'
 import { tp } from '@/utils/tp'
 
 type Gender = CollectionEntry<'author'>['data']['gender']
+
+const POPUP_BOOKS_LIMIT = 8
 
 const BORN_LABELS = {
   male: 'Narozen',
@@ -73,22 +82,44 @@ const portraitColors = author.image ? await getImageColors(author.image) : undef
 const firstColor = portraitColors?.first ?? books[0]?.data.color ?? undefined
 const secondColor = portraitColors?.second ?? books[0]?.data.bgColor ?? undefined
 
-const roleRows = ROLE_ORDER.flatMap((role) => {
-  const label = rolesMap[role]?.perfect[author.gender]
-  const count = allBooks.filter((book) =>
-    book.data.authors.some(
-      (a) => getSlugFromPath(a.author) === slug && a.role.includes(role),
-    ),
-  ).length
-  return label && count > 0
-    ? [{ label, value: pluralize(count, ['knihu', 'knihy', 'knih']) }]
-    : []
-})
+const roleBooks = groupBooksByRole(allBooks, slug)
+
+const roleSentenceItems = getRoleSentence(
+  roleBooks.map(({ role, books }) => ({ role, count: books.length })),
+  author.gender,
+)
+
+const popupItems = await Promise.all(
+  roleSentenceItems.map(async (item) => {
+    const sorted = (
+      roleBooks.find(({ role }) => role === item.role)?.books ?? []
+    ).toSorted((a, b) => b.data.order - a.data.order)
+    const shown = await Promise.all(
+      sorted.slice(0, POPUP_BOOKS_LIMIT).map(async (book) => ({
+        title: tp(book.data.title),
+        href: routes.books.detail(book.data.slug),
+        src: (await getImage({ src: book.data.cover, width: 160 })).src,
+      })),
+    )
+    return {
+      ...item,
+      href: `#${getRoleAnchor(item.role)}`,
+      books: shown,
+      more: sorted.length - shown.length,
+    }
+  }),
+)
+
+const bookGroups = roleBooks.map((group) => ({
+  ...group,
+  anchor: getRoleAnchor(group.role),
+  label: getRoleLabel(group.role, author.gender),
+  heading: getRoleHeading(group.role, author.gender, group.books.length),
+}))
 
 const fullName = `${author.firstname} ${author.surname}`
 const titleFit = getTitleFit(tp(fullName))
 
-const newestBook = books.toSorted((a, b) => b.data.order - a.data.order)[0]
 const totalPages = books.reduce((sum, book) => sum + (book.data.pagesCount ?? 0), 0)
 
 const colophonRows = [
@@ -159,7 +190,7 @@ const sideSlug = [
 >
   <div class="pt-4">
     <PrintSheet
-      edge={newestBook ? 'first' : 'only'}
+      edge={bookGroups.length > 0 ? 'first' : 'only'}
       regs={['r']}
       slug={topSlug}
       sideSlug={sideSlug}
@@ -227,7 +258,7 @@ const sideSlug = [
               )}
               {(colophonRows.length > 0 ||
                 isNonEmptyString(author.aboutRole) ||
-                roleRows.length > 0) && (
+                roleSentenceItems.length > 0) && (
                 <div class="grid w-full gap-4">
                   {isNonEmptyString(author.aboutRole) && (
                     <p class="font-alt text-[0.8rem] leading-[1.35] text-black italic">
@@ -235,7 +266,9 @@ const sideSlug = [
                     </p>
                   )}
                   {colophonRows.length > 0 && <Colophon rows={colophonRows} />}
-                  {roleRows.length > 0 && <Colophon rows={roleRows} />}
+                  {roleSentenceItems.length > 0 && (
+                    <AuthorRoleSentence client:idle items={popupItems} />
+                  )}
                 </div>
               )}
               <div class="mt-2 flex w-full flex-col gap-1.5">
@@ -298,13 +331,14 @@ const sideSlug = [
       </div>
     </PrintSheet>
     {
-      newestBook && (
+      bookGroups.length > 0 && (
         <PrintSheet edge="last" regs={['b']}>
           <div class="px-[0.9rem] py-8 max-md:px-[0.5rem] min-md:px-[2.6rem]">
-            <h2 class="font-head mb-7 text-[1.9rem] leading-[1.1] font-extrabold text-balance">
-              Knihy {getAuthorsSecondName(author)}
-            </h2>
-            <BooksContactSheet books={books} authorSlug={slug} />
+            <AuthorBooks
+              title={`Knihy ${getAuthorsSecondName(author)}`}
+              groups={bookGroups}
+              authorSlug={slug}
+            />
           </div>
         </PrintSheet>
       )

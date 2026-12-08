@@ -1,0 +1,197 @@
+---
+import BooksContactSheet from '@/components/BooksContactSheet.astro'
+import { BOOKS_SECTION_ID } from '@/utils/author/roleBooks'
+import type { RoleBooks } from '@/utils/author/roleBooks'
+
+type Group = RoleBooks & {
+  anchor: string
+  label: string
+  heading: string
+}
+
+type Props = {
+  title: string
+  groups: Group[]
+  authorSlug: string
+  class?: string
+}
+
+const { title, groups, authorSlug, class: className } = Astro.props
+
+const hasTabs = groups.length > 1
+---
+
+<section
+  id={BOOKS_SECTION_ID}
+  data-author-books
+  aria-labelledby="knihy-nadpis"
+  class:list={[className, 'group/tabs scroll-mt-20']}
+>
+  <h2
+    id="knihy-nadpis"
+    class="font-head mb-7 text-[1.9rem] leading-[1.1] font-extrabold text-balance"
+  >
+    {title}
+  </h2>
+  {
+    hasTabs && (
+      <div
+        role="tablist"
+        aria-label="Co autor na knihách dělal"
+        hidden
+        class="flex flex-wrap gap-x-1.5 gap-y-2"
+      >
+        {groups.map((group, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${group.anchor}`}
+            aria-controls={group.anchor}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? 0 : -1}
+            class="font-alt hover:bg-brand-first-500/10 focus-visible:outline-brand-first-500 aria-selected:bg-brand-first-700 aria-selected:border-brand-first-700 border-brand-first-300 flex min-h-10 cursor-pointer items-baseline gap-2 border border-b-0 px-3 py-2.5 text-[0.7rem] leading-none tracking-[0.1em] text-black uppercase transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 aria-selected:text-white motion-reduce:transition-none"
+          >
+            <span>{group.label}</span>
+            <span class="text-[0.85rem] tracking-normal [font-variant-numeric:lining-nums]">
+              {group.books.length}
+            </span>
+          </button>
+        ))}
+      </div>
+    )
+  }
+  <div
+    class:list={[
+      hasTabs &&
+        'group-data-[ready]/tabs:border-brand-first-700 group-data-[ready]/tabs:border-t-2',
+    ]}
+  >
+    {
+      groups.map((group, index) => (
+        <div
+          id={group.anchor}
+          role={hasTabs ? 'tabpanel' : undefined}
+          aria-labelledby={hasTabs ? `tab-${group.anchor}` : undefined}
+          class:list={[
+            'focus-visible:outline-brand-first-500 scroll-mt-20 focus-visible:outline-2 focus-visible:-outline-offset-2',
+            hasTabs && index > 0 && 'mt-10 group-data-[ready]/tabs:mt-0',
+          ]}
+        >
+          {hasTabs && (
+            <h3 class="font-head mt-2 text-[1.3rem] leading-[1.1] font-extrabold group-data-[ready]/tabs:hidden">
+              {group.heading}
+            </h3>
+          )}
+          <BooksContactSheet books={group.books} authorSlug={authorSlug} />
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const SECTION_SELECTOR = '[data-author-books]'
+
+  const section = document.querySelector<HTMLElement>(SECTION_SELECTOR)
+  const tabs = Array.from(
+    section?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? [],
+  )
+  const panels = Array.from(
+    section?.querySelectorAll<HTMLElement>('[role="tabpanel"]') ?? [],
+  )
+
+  const behavior = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+
+  const selectTab = (index: number) => {
+    tabs.forEach((tab, tabIndex) => {
+      const isSelected = tabIndex === index
+      tab.setAttribute('aria-selected', String(isSelected))
+      tab.tabIndex = isSelected ? 0 : -1
+    })
+    panels.forEach((panel, panelIndex) => {
+      panel.hidden = panelIndex !== index
+    })
+  }
+
+  const findIndexByHash = (hash: string) =>
+    panels.findIndex((panel) => panel.id === hash.replace(/^#/, ''))
+
+  const selectByHash = (hash: string) => {
+    const index = findIndexByHash(hash)
+    if (index === -1) {
+      return false
+    }
+    selectTab(index)
+    return true
+  }
+
+  const onTabKeydown = (event: KeyboardEvent, index: number) => {
+    const target = {
+      ArrowRight: (index + 1) % tabs.length,
+      ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    }[event.key]
+    if (target === undefined) {
+      return
+    }
+    event.preventDefault()
+    selectTab(target)
+    tabs[target]?.focus()
+    history.replaceState(null, '', `#${panels[target]?.id ?? ''}`)
+  }
+
+  const onDocumentClick = (event: MouseEvent) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) {
+      return
+    }
+    const link =
+      event.target instanceof Element
+        ? event.target.closest<HTMLAnchorElement>('a[data-role-link]')
+        : null
+    if (!link || !section) {
+      return
+    }
+    event.preventDefault()
+    const hash = new URL(link.href).hash
+    selectByHash(hash)
+    history.replaceState(null, '', hash)
+    section.scrollIntoView({ behavior: behavior(), block: 'start' })
+    const selected = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true')
+    selected?.focus({ preventScroll: true })
+  }
+
+  if (section) {
+    if (tabs.length > 1) {
+      section.dataset.ready = ''
+      panels.forEach((panel) => {
+        panel.tabIndex = 0
+      })
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => {
+          selectTab(index)
+          history.replaceState(null, '', `#${panels[index]?.id ?? ''}`)
+        })
+        tab.addEventListener('keydown', (event) => {
+          onTabKeydown(event, index)
+        })
+      })
+      const tablist = section.querySelector<HTMLElement>('[role="tablist"]')
+      if (tablist) {
+        tablist.hidden = false
+      }
+      const hasHash = selectByHash(location.hash)
+      if (!hasHash) {
+        selectTab(0)
+      }
+      window.addEventListener('hashchange', () => {
+        selectByHash(location.hash)
+      })
+    }
+    if (location.hash.startsWith(`#${section.id}`)) {
+      section.scrollIntoView({ behavior: 'auto', block: 'start' })
+    }
+    document.addEventListener('click', onDocumentClick)
+  }
+</script>

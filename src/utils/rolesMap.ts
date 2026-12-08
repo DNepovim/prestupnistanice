@@ -38,7 +38,7 @@ export const rolesMap: Record<
     imperfect: { male: 'navrhuje obálky', female: 'navrhuje obálky' },
   },
   typesetting: {
-    perfect: { male: 'vysázel', female: 'vysázel' },
+    perfect: { male: 'vysázel', female: 'vysázela' },
     imperfect: { male: 'sází', female: 'sází' },
   },
   reviewer: {
@@ -67,3 +67,5 @@ export const ROLE_ORDER = [
   'cover',
   'illustration',
 ] as const
+
+export type RoleKey = (typeof ROLE_ORDER)[number]
