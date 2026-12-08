@@ -246,7 +246,7 @@ Use `switch` only for executing side effects per variant, never for computing a 
 ## Conditionals
 
 Use `if` only for guards and genuinely boolean checks (`if (!entry)`,
-`if (isPromoted)`). For variant selection, use a value map (see above).
+`if (isUpcoming)`). For variant selection, use a value map (see above).
 
 ---
 
@@ -271,7 +271,7 @@ import { isDefined, isNonEmptyArray, isNotNull, isOneOf } from 'narrowland'
 `isOneOf` also narrows the type, which is how `knihy/[...slug].astro`
 distinguishes a category slug from a book slug — follow that pattern.
 
-Single comparisons that aren't about membership (`if (book.isPromoted)`, a lone
+Single comparisons that aren't about membership (`if (book.isUpcoming)`, a lone
 `!== null`) are fine as-is — reach for narrowland when it replaces a multi-part
 check or adds semantic clarity.
 

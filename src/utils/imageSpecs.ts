@@ -110,8 +110,8 @@ export const BOOK_IMAGE_SPECS = {
   },
 } as const satisfies Record<string, ImageSpec>
 
-export const getCoverTopSpec = (isPromoted: boolean) =>
-  isPromoted ? BOOK_IMAGE_SPECS.coverTopPromoted : BOOK_IMAGE_SPECS.coverTop
+export const getCoverTopSpec = (isInCarousel: boolean) =>
+  isInCarousel ? BOOK_IMAGE_SPECS.coverTopPromoted : BOOK_IMAGE_SPECS.coverTop
 
 const isTooSmall = (spec: ImageSpec, image: ImageSize) =>
   image.width < spec.minWidth || image.height < (spec.minHeight ?? 0)

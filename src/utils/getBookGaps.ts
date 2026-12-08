@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro'
 import type { CollectionEntry } from 'astro:content'
+import { isDefined } from 'narrowland'
 
 import { BOOK_IMAGE_SPECS, getCoverTopSpec, getSizeCheck } from '@/utils/imageSpecs'
 import { pluralize } from '@/utils/pluralize'
@@ -47,7 +48,7 @@ export const getBookGaps = (entry: BookEntry, galleryImages: ImageMetadata[]): G
     hasSeparateThumb ? [data.cover] : [],
   )
   const topCheck = getSizeCheck(
-    getCoverTopSpec(data.isPromoted === true),
+    getCoverTopSpec(isDefined(data.carouselOrder)),
     data.coverTop ? [data.coverTop] : [],
   )
   const sampleCheck = getSizeCheck(BOOK_IMAGE_SPECS.samplePage, samplePages)

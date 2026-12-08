@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
+import { isDefined } from 'narrowland'
 
 import BooksIndex from '@/components/BooksIndex.astro'
 import CmykBar from '@/components/CmykBar.astro'
@@ -21,7 +22,8 @@ const newBooks = bookEntries
   .toSorted((a, b) => b.data.order - a.data.order)
   .slice(0, NEW_BOOKS_COUNT)
 
-const promotedBook = bookEntries.find((book) => book.data.isPromoted) ?? bookEntries[0]
+const promotedBook =
+  bookEntries.find((book) => isDefined(book.data.carouselOrder)) ?? bookEntries[0]
 ---
 
 <Layout siteTitle="Košík" siteDescription="Objednávka knih od nakladatelství" noindex>

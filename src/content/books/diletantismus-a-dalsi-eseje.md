@@ -44,7 +44,6 @@ authors:
       - cover
 cover: ../images/books/diletantismus-a-dalsi-eseje/thumb.jpg
 coverTop: ../images/books/diletantismus-a-dalsi-eseje/wide.jpg
-isPromoted: true
 category: philosophy
 color: '#b39e73'
 bgColor: '#c9bda4'

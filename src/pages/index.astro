@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
+import { isNonEmptyArray } from 'narrowland'
 
 import ArrowLink from '@/components/ArrowLink.astro'
 import BookSheet from '@/components/BookSheet.astro'
@@ -10,30 +11,22 @@ import Upcoming from '@/components/Upcoming.astro'
 import Layout from '@/layouts/Layout.astro'
 import { routes } from '@/routes'
 import { isPastEvent } from '@/utils/eventDate'
+import { getCarouselBooks } from '@/utils/getCarouselBooks'
 import { getHomeBarItems } from '@/utils/getHomeBarItems'
 import { getSheetEdge } from '@/utils/getSheetEdge'
-import { sortCarouselBooks } from '@/utils/sortCarouselBooks'
 
 const books = (await getCollection('book')).toSorted(
   (a, b) => b.data.order - a.data.order,
 )
 
-const promotedBooks = books.filter((b) => b.data.isPromoted)
-if (promotedBooks.length === 0 && books[0]) {
-  promotedBooks.push(books[0])
-}
+const configuredCarouselBooks = getCarouselBooks(books)
+const carouselBooks = isNonEmptyArray(configuredCarouselBooks)
+  ? configuredCarouselBooks
+  : books.slice(0, 1)
 
-if (promotedBooks.length === 0) {
+if (!isNonEmptyArray(carouselBooks)) {
   return
 }
-
-const extraListBooks = books
-  .filter(
-    (b) => b.data.coverTop && !promotedBooks.some((p) => p.data.slug === b.data.slug),
-  )
-  .slice(0, 2)
-
-const carouselBooks = sortCarouselBooks([...promotedBooks, ...extraListBooks])
 
 const upcomingBooks = books.filter((b) => b.data.isUpcoming)
 
@@ -45,7 +38,7 @@ const homeBarItems = await getHomeBarItems(upcomingEvents, await getCollection('
 
 const remainingBooks = books.filter(
   (b) =>
-    !promotedBooks.some((p) => p.data.slug === b.data.slug) &&
+    !carouselBooks.some((p) => p.data.slug === b.data.slug) &&
     !upcomingBooks.some((u) => u.data.slug === b.data.slug),
 )
 

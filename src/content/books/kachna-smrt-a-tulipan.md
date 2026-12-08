@@ -4,6 +4,7 @@ title: 'Kachna, smrt a tulipán'
 originalName: 'Ente, Tod und Tulpe'
 date: 2025
 order: 17
+carouselOrder: 7
 pagesCount: 44
 width: 235
 height: 291

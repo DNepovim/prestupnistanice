@@ -80,7 +80,6 @@ const book = defineCollection({
           }),
         ),
         category: z.enum(['forKids', 'philosophy', 'novel', 'poetry']),
-        isPromoted: z.boolean().optional(),
         isUpcoming: z.boolean().optional(),
         claim: z.string().optional(),
         color: z.string().optional(),

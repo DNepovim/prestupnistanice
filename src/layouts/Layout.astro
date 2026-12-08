@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content'
 import { UMAMI_SITE_ID } from 'astro:env/client'
 import Analytics from '@vercel/analytics/astro'
+import { isDefined } from 'narrowland'
 
 import ArrowLaunchScript from '@/components/ArrowLaunchScript.astro'
 import BaseHead from '@/components/BaseHead.astro'
@@ -34,7 +35,7 @@ const books = (await getCollection('book')).toSorted(
   (a, b) => b.data.order - a.data.order,
 )
 
-const promotedBook = books.find((b) => b.data.isPromoted) ?? books[0]
+const promotedBook = books.find((b) => isDefined(b.data.carouselOrder)) ?? books[0]
 
 const {
   siteTitle,

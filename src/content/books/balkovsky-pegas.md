@@ -60,7 +60,6 @@ authors:
       - typesetting
 cover: ../images/books/balkovsky-pegas/thumb.jpg
 coverTop: ../images/books/balkovsky-pegas/wide.jpg
-isPromoted: true
 category: novel
 color: '#51609b'
 bgColor: '#ec008c'

@@ -44,7 +44,7 @@ Schema reference: the `book` collection in `src/content.config.ts`. Gap referenc
 | `kosmasUrl`, `databazeknihUrl` | the real URLs of the book pages |
 | `price` | positive number in CZK, list price |
 | `isUpcoming` | `true` for a title not yet released; then price and Kosmas are optional |
-| `isPromoted` | only on request (the homepage carousel needs a 3550 × 1420 banner) |
+| `carouselOrder` | only on request (a positive number puts the book into the homepage carousel, smaller = earlier; remove the field to take it out; the homepage carousel needs a 3550 × 1420 banner) |
 | `claim` | one or two sentences to sell the book, from the sources, not invented |
 | `color`, `bgColor` | hex strings, see Step 4 |
 | `funding*` | **only on the user's explicit request**: `fundingGoal`, `fundingRaised` (default 0), `fundingDeadline` (ISO date), `fundingUse` (list) |

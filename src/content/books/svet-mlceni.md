@@ -4,6 +4,7 @@ title: Svět mlčení
 originalName: Die Welt des Schweigens
 date: 2025
 order: 20
+carouselOrder: 6
 pagesCount: 176
 width: 130
 height: 200

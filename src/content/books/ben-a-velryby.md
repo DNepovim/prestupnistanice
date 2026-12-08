@@ -3,7 +3,6 @@ slug: ben-a-velryby
 title: Ben a velryby
 originalName: Ben und die Wale
 isUpcoming: true
-isPromoted: true
 date: 2026
 order: 23
 carouselOrder: 1

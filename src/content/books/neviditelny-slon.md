@@ -58,7 +58,6 @@ authors:
       - typesetting
 cover: ../images/books/neviditelny-slon/thumb.jpg
 coverTop: ../images/books/neviditelny-slon/wide.jpg
-isPromoted: true
 category: forKids
 color: '#434991'
 bgColor: '#e7d14c'
