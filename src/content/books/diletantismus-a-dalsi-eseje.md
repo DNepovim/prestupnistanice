@@ -3,6 +3,7 @@ slug: diletantismus-a-dalsi-eseje
 title: Diletantismus a další eseje
 date: 2026
 order: 21
+carouselOrder: 3
 pagesCount: 104
 width: 130
 height: 200

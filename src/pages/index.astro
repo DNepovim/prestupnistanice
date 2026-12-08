@@ -12,6 +12,7 @@ import { routes } from '@/routes'
 import { isPastEvent } from '@/utils/eventDate'
 import { getHomeBarItems } from '@/utils/getHomeBarItems'
 import { getSheetEdge } from '@/utils/getSheetEdge'
+import { sortCarouselBooks } from '@/utils/sortCarouselBooks'
 
 const books = (await getCollection('book')).toSorted(
   (a, b) => b.data.order - a.data.order,
@@ -31,6 +32,8 @@ const extraListBooks = books
     (b) => b.data.coverTop && !promotedBooks.some((p) => p.data.slug === b.data.slug),
   )
   .slice(0, 2)
+
+const carouselBooks = sortCarouselBooks([...promotedBooks, ...extraListBooks])
 
 const upcomingBooks = books.filter((b) => b.data.isUpcoming)
 
@@ -67,7 +70,7 @@ const philosophyBooks = remainingBooks
   <HomeBar items={homeBarItems} />
 
   <Section isFull>
-    <PromotedCarousel books={[...promotedBooks, ...extraListBooks]} />
+    <PromotedCarousel books={carouselBooks} />
   </Section>
 
   <Upcoming books={upcomingBooks} />

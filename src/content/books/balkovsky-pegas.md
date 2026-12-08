@@ -3,6 +3,7 @@ slug: balkovsky-pegas
 title: Balkovský Pegas
 date: 2025
 order: 19
+carouselOrder: 4
 pagesCount: 216
 width: 154
 height: 222

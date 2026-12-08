@@ -3,6 +3,7 @@ slug: neviditelny-slon
 title: Neviditelný slon
 date: 2025
 order: 18
+carouselOrder: 5
 pagesCount: 108
 width: 200
 height: 240

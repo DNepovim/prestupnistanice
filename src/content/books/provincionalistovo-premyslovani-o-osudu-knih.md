@@ -4,6 +4,7 @@ title: Provincionalistovo přemyšlování o osudu knih
 date: 2026
 releaseNote: vyjde v prosinci 2026
 order: 22
+carouselOrder: 2
 pagesCount: 128
 width: 120
 height: 200

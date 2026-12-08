@@ -6,6 +6,7 @@ isUpcoming: true
 isPromoted: true
 date: 2026
 order: 23
+carouselOrder: 1
 authors:
   - author: src/content/authors/ingrid-mennen.md
     slug: ingrid-mennen

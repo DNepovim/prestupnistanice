@@ -34,6 +34,14 @@ const book = defineCollection({
         date: z.number(),
         releaseNote: z.string().optional(),
         order: z.number(),
+        carouselOrder: z
+          .number()
+          .int()
+          .positive()
+          .optional()
+          .describe(
+            'Pořadí slidu v carouselu na homepage, menší = dříve; knihy bez hodnoty následují za nimi podle order sestupně.',
+          ),
         pagesCount: z.number().optional(),
         width: z.number().optional(),
         height: z.number().optional(),
