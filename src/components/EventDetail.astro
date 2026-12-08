@@ -189,8 +189,7 @@ const placeMapUrl = `${MAP_SEARCH_URL}${encodeURIComponent(e.place)}`
           {
             isNonEmptyArray(photos) && (
               <section aria-label="Fotografie z události" class="mt-12">
-                <p class={LABEL}>Fotografie</p>
-                <div class="mt-[0.9rem] grid grid-cols-1 items-start gap-[1.6rem] @[36rem]:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
+                <div class="grid grid-cols-1 items-start gap-[1.6rem] @[36rem]:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
                   {photos.map((photo, index) => (
                     <figure class="border-brand-first-500 m-0 w-fit max-w-full border bg-white p-1 pb-5 shadow-[0_0.2rem_0.7rem_rgba(0,0,0,0.4)] min-md:p-1.5 min-md:pb-7">
                       <Image
