@@ -1,0 +1,194 @@
+---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+import { isDefined } from 'narrowland'
+
+import ArrowLink from '@/components/ArrowLink.astro'
+import CropMarks from '@/components/CropMarks.astro'
+import RegistrationMark from '@/components/RegistrationMark.astro'
+import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND } from '@/consts'
+import { CATEGORIES, routes } from '@/routes'
+import { formatPrice } from '@/utils/formatPrice'
+import { getReadableTextColor } from '@/utils/getReadableTextColor'
+import { pluralize } from '@/utils/pluralize'
+import { getTitleFit } from '@/utils/titleFit'
+import { tp } from '@/utils/tp'
+
+const TITLE_MAX_REM = 1.9
+const PAGE_UNITS = ['strana', 'strany', 'stran'] as const
+
+const COVER_CLASSES = {
+  plain:
+    'left-[calc(50cqw-var(--w)/2)] [--w:min(calc(84cqh*var(--ar)),74cqw)] max-sm:[--w:min(calc(94cqh*var(--ar)),80cqw)]',
+  withDetail:
+    'left-[7cqw] [--w:min(calc(84cqh*var(--ar)),44cqw)] max-sm:left-[5cqw] max-sm:[--w:min(calc(94cqh*var(--ar)),60cqw)]',
+} as const
+
+type Props = {
+  book: CollectionEntry<'book'>
+  claim?: string
+}
+
+const { book, claim } = Astro.props
+const { data } = book
+
+const panelColor = data.color ?? FALLBACK_COLOR_FIRST
+const sheetColor = data.bgColor ?? FALLBACK_COLOR_SECOND
+const categoryLabel = CATEGORIES[data.category].name
+const isSoon = data.isUpcoming === true
+const kicker = isSoon && data.releaseNote ? 'Připravujeme' : categoryLabel
+const headline = data.releaseNote ?? (isSoon ? 'Připravujeme' : undefined)
+const slideDetail = data.slideDetail
+const coverClasses = COVER_CLASSES[slideDetail ? 'withDetail' : 'plain']
+
+const titleFit = getTitleFit(tp(data.title), {
+  maxFontRem: TITLE_MAX_REM,
+  referenceWidthRem: 20,
+})
+
+const facts = [
+  categoryLabel,
+  data.pagesCount ? pluralize(data.pagesCount, PAGE_UNITS) : undefined,
+  data.width && data.height
+    ? `${String(data.width)} × ${String(data.height)} mm`
+    : undefined,
+  data.price ? formatPrice(data.price) : undefined,
+].filter(isDefined)
+
+const proofStyle = [
+  `--proof-panel:${panelColor}`,
+  `--proof-sheet:${sheetColor}`,
+  `--proof-on-panel:${getReadableTextColor(panelColor)}`,
+  `--proof-on-sheet:${getReadableTextColor(sheetColor)}`,
+  `--ar:${String(data.cover.width / data.cover.height)}`,
+].join(';')
+---
+
+<div
+  class="[container-type:size] relative max-sm:aspect-square sm:aspect-5/2"
+  style={proofStyle}
+>
+  <CropMarks class="hidden sm:block" />
+  <div
+    class="absolute inset-0 flex border border-gray-200 bg-(color:--proof-sheet) text-(color:--proof-on-sheet) shadow-2xl before:pointer-events-none before:absolute before:inset-[0.55rem] before:border before:border-dashed before:border-current/55 max-sm:flex-col max-sm:before:hidden sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,min(27rem,45%))] sm:grid-rows-[minmax(0,1fr)]"
+  >
+    <div
+      class="[container-type:size] relative min-h-0 min-w-0 overflow-hidden max-sm:order-2 max-sm:flex-1 sm:col-start-1 sm:row-start-1"
+    >
+      <div
+        class:list={[
+          'absolute top-1/2 isolate aspect-(--ar) w-(--w) -translate-y-1/2',
+          coverClasses,
+        ]}
+      >
+        {
+          !slideDetail && (
+            <>
+              <span
+                aria-hidden="true"
+                class="absolute inset-0 -z-10 translate-x-[0.95rem] translate-y-[0.5rem] rotate-[2.4deg] bg-white shadow-[0_0.2rem_0.8rem_rgba(0,0,0,0.14)]"
+              />
+              <span
+                aria-hidden="true"
+                class="absolute inset-0 -z-10 translate-x-[-0.55rem] translate-y-[0.9rem] -rotate-2 bg-white shadow-[0_0.2rem_0.8rem_rgba(0,0,0,0.14)]"
+              />
+            </>
+          )
+        }
+        <Image
+          alt=""
+          src={data.cover}
+          width={420}
+          widths={[420, 840]}
+          sizes="(min-width: 640px) 24rem, 70vw"
+          class="size-full shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.18)]"
+        />
+        {
+          !slideDetail && (
+            <RegistrationMark class="top-1/2 left-[calc(100%+0.3rem)] size-[1.1rem] -translate-y-1/2 opacity-60" />
+          )
+        }
+        <RegistrationMark
+          class="top-[calc(100%+0.35rem)] left-[0.1rem] size-[1.1rem] opacity-60"
+        />
+      </div>
+      {
+        slideDetail && (
+          <div
+            aria-hidden="true"
+            class="absolute right-[3cqw] bottom-[9cqh] w-[52cqw] rotate-[2.6deg] bg-white p-[0.55rem] shadow-[0_0.3rem_1.2rem_rgba(0,0,0,0.24)] max-sm:right-[4cqw] max-sm:bottom-[3cqh] max-sm:w-[57cqw] max-sm:p-[0.4rem]"
+          >
+            <Image
+              alt=""
+              src={slideDetail}
+              width={450}
+              widths={[450, 900]}
+              sizes="(min-width: 640px) 24rem, 60vw"
+              class="block aspect-5/3 w-full object-cover"
+            />
+          </div>
+        )
+      }
+    </div>
+
+    <div
+      class="text-(color:--proof-on-panel) max-sm:contents sm:col-start-2 sm:row-start-1 sm:flex sm:min-w-0 sm:flex-col sm:items-start sm:justify-center sm:gap-[clamp(0.5rem,1.6cqw,1rem)] sm:bg-(color:--proof-panel) sm:py-[clamp(1rem,2.2cqw,2.2rem)] sm:pr-[clamp(1.2rem,2.4cqw,2.4rem)] sm:pl-[clamp(1.4rem,3.2cqw,3.2rem)]"
+    >
+      <div
+        class="flex flex-col gap-[clamp(0.5rem,1.6cqw,1rem)] max-sm:order-1 max-sm:gap-0 max-sm:px-4 max-sm:pt-3 max-sm:pb-1 max-sm:text-right max-sm:text-(color:--proof-on-sheet)"
+      >
+        <p
+          class="font-alt flex items-center gap-2.5 text-[0.72rem] leading-[1.2] font-semibold tracking-[0.12em] uppercase before:h-[3px] before:w-9 before:bg-current max-sm:justify-end max-sm:text-[0.62rem] max-sm:before:hidden"
+        >
+          {kicker}
+        </p>
+        {
+          headline && (
+            <p class="font-head font-liga text-[clamp(1.3rem,3.7cqw,2.5rem)] leading-[1.04] font-extrabold tracking-[-0.015em] max-sm:text-[1.1rem] max-sm:leading-[1.1]">
+              {tp(headline)}
+            </p>
+          )
+        }
+      </div>
+      {
+        claim && (
+          <p
+            title={claim}
+            class="font-alt line-clamp-4 border-t border-dashed border-current/60 pt-3 text-[clamp(0.78rem,1.3cqw,0.98rem)] leading-[1.5] italic max-lg:line-clamp-3 max-md:hidden max-sm:hidden"
+          >
+            {claim}
+          </p>
+        )
+      }
+      <ul
+        class="font-alt flex flex-wrap gap-x-5 gap-y-1 text-[0.7rem] leading-[1.2] font-semibold tracking-[0.1em] uppercase lining-nums max-lg:hidden"
+      >
+        {facts.map((fact) => <li>{fact}</li>)}
+      </ul>
+      <ArrowLink
+        tone="current"
+        class="relative z-10 mr-7 max-sm:hidden"
+        href={routes.books.detail(data.slug)}
+      >
+        Více o knize
+      </ArrowLink>
+    </div>
+
+    <h2
+      class="max-sm:[container-type:inline-size] max-sm:order-3 max-sm:bg-(color:--proof-panel) max-sm:px-4 max-sm:py-3 max-sm:text-center max-sm:text-(color:--proof-on-panel) sm:col-start-1 sm:row-start-1 sm:h-0 sm:overflow-hidden"
+    >
+      <a
+        data-carousel-cover
+        href={routes.books.detail(data.slug)}
+        style={`--title-w:${titleFit.widthEm.toFixed(3)};--title-max:${String(TITLE_MAX_REM)}rem`}
+        class="font-head font-liga block [font-size:min(var(--title-max),calc(100cqw/var(--title-w)))] leading-[1.05] font-extrabold tracking-[-0.02em] after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-2 focus-visible:after:outline-black"
+      >
+        {
+          titleFit.lines.map((line) => (
+            <span class="block whitespace-nowrap">{line}</span>
+          ))
+        }
+      </a>
+    </h2>
+  </div>
+</div>

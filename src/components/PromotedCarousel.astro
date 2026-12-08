@@ -8,6 +8,8 @@ import CmykBar from '@/components/CmykBar.astro'
 import ColorBar from '@/components/ColorBar.astro'
 import CropMarks from '@/components/CropMarks.astro'
 import FloatingImage from '@/components/FloatingImage.svelte'
+import ProofSlide from '@/components/ProofSlide.astro'
+import RegistrationMark from '@/components/RegistrationMark.astro'
 import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND, SOFT_TINT_ALPHA } from '@/consts'
 import { routes } from '@/routes'
 import { getColorScale } from '@/utils/geColorScale'
@@ -92,21 +94,9 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                 aria-label={`${String(index + 1)} z ${String(books.length)}: ${book.data.title}`}
               >
                 {REGISTRATION_MARKS.map((position) => (
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 4 4"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="0.12"
-                    class:list={[
-                      'pointer-events-none absolute size-[1.4rem] text-gray-400 max-sm:hidden',
-                      position,
-                    ]}
-                  >
-                    <circle cx="2" cy="2" r="0.95" />
-                    <circle cx="2" cy="2" r="0.38" />
-                    <path d="M0 2H4M2 0V4" />
-                  </svg>
+                  <RegistrationMark
+                    class:list={['size-[1.4rem] text-gray-400 max-sm:hidden', position]}
+                  />
                 ))}
                 <div class="relative opacity-30 transition-opacity duration-500 group-[.is-snapped]:opacity-100 motion-reduce:transition-none">
                   <div class="font-alt absolute inset-x-6 -top-[2.6rem] hidden h-[2.6rem] items-center justify-between gap-6 text-[0.75rem] leading-none font-semibold tracking-[0.1em] whitespace-nowrap text-black uppercase sm:flex">
@@ -122,28 +112,28 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                       ))}
                     </span>
                   </div>
-                  <a
-                    class="relative block"
-                    data-carousel-cover
-                    href={routes.books.detail(book.data.slug)}
-                  >
-                    <h2 class="sr-only">{book.data.title}</h2>
-                    {cleanClaim && (
-                      <div class="font-alt absolute right-0 bottom-0 z-10 m-4 hidden max-w-1/2 text-right text-xl text-white italic sm:block">
-                        <span class="bg-black/50 box-decoration-clone px-2 py-0.5 leading-relaxed">
-                          {cleanClaim}
-                        </span>
-                      </div>
-                    )}
-                    <Image
-                      alt=""
-                      src={book.data.cover}
-                      width={300}
-                      height={300}
-                      class="aspect-square w-full border border-gray-200 shadow-2xl sm:hidden"
-                      fit="cover"
-                    />
-                    {book.data.coverTop && (
+                  {book.data.coverTop ? (
+                    <a
+                      class="relative block"
+                      data-carousel-cover
+                      href={routes.books.detail(book.data.slug)}
+                    >
+                      <h2 class="sr-only">{book.data.title}</h2>
+                      {cleanClaim && (
+                        <div class="font-alt absolute right-0 bottom-0 z-10 m-4 hidden max-w-1/2 text-right text-xl text-white italic sm:block">
+                          <span class="bg-black/50 box-decoration-clone px-2 py-0.5 leading-relaxed">
+                            {cleanClaim}
+                          </span>
+                        </div>
+                      )}
+                      <Image
+                        alt=""
+                        src={book.data.cover}
+                        width={300}
+                        height={300}
+                        class="aspect-square w-full border border-gray-200 shadow-2xl sm:hidden"
+                        fit="cover"
+                      />
                       <Image
                         alt=""
                         src={book.data.coverTop}
@@ -152,9 +142,11 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                         height={535}
                         class="hidden aspect-5/2 w-full border border-gray-200 object-cover shadow-2xl sm:block"
                       />
-                    )}
-                    <CropMarks class="hidden sm:block" />
-                  </a>
+                      <CropMarks class="hidden sm:block" />
+                    </a>
+                  ) : (
+                    <ProofSlide book={book} claim={cleanClaim ?? undefined} />
+                  )}
                   <div class="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-6 max-sm:px-0 sm:mt-[2.1rem] sm:justify-between">
                     <div class="max-sm:hidden">
                       <ColorBar
@@ -239,6 +231,15 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                   <AuthorSmall slug={a.slug.id} roles={a.role} />
                 ))}
               </div>
+            )}
+            {!book.data.coverTop && (
+              <ArrowLink
+                tone="current"
+                class="mr-7 self-start text-black"
+                href={routes.books.detail(book.data.slug)}
+              >
+                Více o knize
+              </ArrowLink>
             )}
           </div>
         )

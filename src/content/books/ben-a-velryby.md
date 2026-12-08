@@ -3,6 +3,7 @@ slug: ben-a-velryby
 title: Ben a velryby
 originalName: Ben und die Wale
 isUpcoming: true
+isPromoted: true
 date: 2026
 order: 23
 authors:
@@ -17,6 +18,7 @@ authors:
     role:
       - illustration
 coverImage: ../images/books/ben-a-velryby/cover.png
+slideDetail: ../images/books/ben-a-velryby/slide-detail.jpg
 category: forKids
 color: '#2f6360'
 bgColor: '#98bcae'

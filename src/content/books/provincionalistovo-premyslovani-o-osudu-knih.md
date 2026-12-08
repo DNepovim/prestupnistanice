@@ -42,6 +42,7 @@ authors:
     role:
       - cover
 coverImage: ../images/books/provincionalistovo-premyslovani-o-osudu-knih/cover.png
+slideDetail: ../images/books/provincionalistovo-premyslovani-o-osudu-knih/slide-detail.jpg
 samplePages:
   - >-
     ../images/books/provincionalistovo-premyslovani-o-osudu-knih/preview/26Premyslovani_anotace_3.png
@@ -64,6 +65,7 @@ samplePages:
   - >-
     ../images/books/provincionalistovo-premyslovani-o-osudu-knih/preview/26Premyslovani_anotace_13.png
 isUpcoming: true
+isPromoted: true
 category: philosophy
 color: '#3d2619'
 bgColor: '#c4a784'

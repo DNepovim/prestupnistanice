@@ -46,6 +46,7 @@ const book = defineCollection({
         cover: image().optional(),
         coverImage: image().optional(),
         coverTop: image().optional(),
+        slideDetail: image().optional(),
         samplePages: z.array(image()).optional(),
         sampleStartsWithSpread: z.boolean().optional(),
         authors: z.array(
