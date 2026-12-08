@@ -1,19 +1,14 @@
 ---
 import { Image } from 'astro:assets'
-import { Icon } from 'astro-icon/components'
 import { isNonEmptyArray } from 'narrowland'
 
-import ArrowLink from '@/components/ArrowLink.astro'
-import EventDate from '@/components/EventDate.astro'
 import EventLink from '@/components/EventLink.astro'
-import EventTicket from '@/components/EventTicket.astro'
-import EventTitle from '@/components/EventTitle.astro'
+import EventSummary from '@/components/EventSummary.astro'
 import Markdown from '@/components/Markdown.astro'
 import Theme from '@/components/Theme.astro'
 import { TIME_ZONE } from '@/consts'
 import { routes } from '@/routes'
 import { getEventColors } from '@/utils/getEventColors'
-import { getEventGuestsLabel } from '@/utils/getEventGuests'
 import type { HomeBarItem } from '@/utils/getHomeBarItems'
 import { tp } from '@/utils/tp'
 
@@ -154,79 +149,7 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
                     class={PANEL_CLASS}
                   >
                     {item.kind === 'event' ? (
-                      <EventTicket class="my-6 px-4 py-6 min-md:px-8 min-md:py-8">
-                        <div class="grid gap-x-8 gap-y-6 min-md:grid-cols-[11rem_minmax(0,1fr)] min-md:items-center">
-                          <EventDate
-                            date={item.date}
-                            time={item.time}
-                            ink={colors?.secondColor}
-                            class="mx-auto"
-                          />
-                          <div class="flex min-w-0 flex-col gap-3">
-                            <EventTitle
-                              as="p"
-                              title={item.title}
-                              secondColor={colors?.secondColor}
-                              class="mb-3 text-[2rem] leading-[1.05] min-md:text-[2.6rem]"
-                            />
-                            <p class="font-alt flex items-start gap-2 text-sm leading-relaxed">
-                              <Icon
-                                name="ph:map-pin-light"
-                                class="mt-0.5 size-4 shrink-0"
-                                aria-hidden="true"
-                              />
-                              <span>{tp(item.place)}</span>
-                            </p>
-                            {item.excerpt && (
-                              <p class="hyphenate text-base leading-relaxed text-black">
-                                {tp(item.excerpt)}
-                              </p>
-                            )}
-                            {isNonEmptyArray(item.guests) && (
-                              <p class="font-alt text-sm leading-relaxed">
-                                <span class="text-xs font-semibold tracking-[0.12em] uppercase">
-                                  {getEventGuestsLabel(item.guests)}
-                                </span>{' '}
-                                {item.guests.map(({ slug, name }, index) => (
-                                  <>
-                                    {index > 0 && ', '}
-                                    <a
-                                      href={routes.authors.detail(slug)}
-                                      class="font-semibold text-black underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
-                                    >
-                                      {name}
-                                    </a>
-                                  </>
-                                ))}
-                              </p>
-                            )}
-                            <ArrowLink
-                              href={routes.events.detail(item.slug)}
-                              aria-label={`Více o události ${item.title}`}
-                              tone="current"
-                              class="mr-7 flex min-h-11 items-center self-start text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
-                            >
-                              Více o události
-                            </ArrowLink>
-                            {item.book && (
-                              <a
-                                href={routes.books.detail(item.book.slug)}
-                                class="text-brand-first-500 group/book font-alt flex min-h-11 items-center gap-3 self-start text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
-                              >
-                                <Image
-                                  src={item.book.cover}
-                                  alt=""
-                                  width={96}
-                                  class="h-14 w-auto shrink-0 shadow-[0.2rem_0.9rem_0.9rem_-0.6rem_rgba(0,0,0,0.3)] transition-transform duration-300 group-hover/book:-rotate-3 motion-reduce:transition-none"
-                                />
-                                <span class="underline underline-offset-4">
-                                  {tp(item.book.title)}
-                                </span>
-                              </a>
-                            )}
-                          </div>
-                        </div>
-                      </EventTicket>
+                      <EventSummary event={item} />
                     ) : (
                       <div
                         class:list={[
