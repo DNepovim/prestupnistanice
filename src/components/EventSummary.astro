@@ -94,16 +94,16 @@ const detailLink = routes.events.detail(event.slug)
             <span class="text-xs font-semibold tracking-[0.12em] uppercase">
               {getEventGuestsLabel(event.guests)}
             </span>{' '}
-            {event.guests.map(({ slug, name }, index) => (
-              <>
-                {index > 0 && ', '}
+            {event.guests.map(({ slug, name }, index, guests) => (
+              <span class="inline-flex">
                 <a
                   href={routes.authors.detail(slug)}
                   class="font-semibold text-black underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
                 >
                   {name}
                 </a>
-              </>
+                {index < guests.length - 1 && <span class="mr-[0.25em]">,</span>}
+              </span>
             ))}
           </p>
         )

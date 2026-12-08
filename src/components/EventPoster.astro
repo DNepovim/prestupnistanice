@@ -50,16 +50,18 @@ const { name: placeName, address: placeAddress } = splitEventPlace(e.place)
 
 const detailLink = routes.events.detail(e.slug)
 
-const summary = {
-  slug: e.slug,
-  title: e.title,
-  date: e.date,
-  time: e.time,
-  place: e.place,
-  excerpt: getEventExcerpt(body, e.description),
-  guests: await getEventGuests(e),
-  book,
-}
+const summary = isTile
+  ? undefined
+  : {
+      slug: e.slug,
+      title: e.title,
+      date: e.date,
+      time: e.time,
+      place: e.place,
+      excerpt: getEventExcerpt(body, e.description),
+      guests: await getEventGuests(e),
+      book,
+    }
 ---
 
 <li
@@ -75,7 +77,7 @@ const summary = {
       secondColor={isPast ? undefined : secondColor}
     >
       {
-        isTile ? (
+        isTile || !summary ? (
           <div class="relative">
             <EventTicket
               hasMark={false}
