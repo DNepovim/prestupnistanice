@@ -17,11 +17,19 @@ type RoleSentenceItem = {
   separator: string
 }
 
-const NON_BREAKING_SPACE = ' '
+const NON_BREAKING_SPACE = '\u00a0'
 const BOOKS = ['knihu', 'knihy', 'knih'] as const
+const BOOKS_DATIVE = ['knize', 'knihám', 'knihám'] as const
 
-const getRoleVerb = (role: RoleKey, gender: Gender) =>
-  rolesMap[role]?.perfect[gender] ?? ''
+const COVER_PHRASES = {
+  male: 'navrhl obálku',
+  female: 'navrhla obálku',
+} as const satisfies Record<Gender, string>
+
+const getRolePhrase = (role: RoleKey, gender: Gender) =>
+  role === 'cover' ? COVER_PHRASES[gender] : (rolesMap[role]?.perfect[gender] ?? '')
+
+const getRoleNouns = (role: RoleKey) => (role === 'cover' ? BOOKS_DATIVE : BOOKS)
 
 const glueWords = (text: string) => text.replaceAll(' ', NON_BREAKING_SPACE)
 
@@ -38,14 +46,14 @@ const getSeparator = (index: number, total: number) => {
 export const getRoleHeading = (role: RoleKey, gender: Gender, count: number) =>
   tp(
     capitalizeFirst(
-      `${glueWords(getRoleVerb(role, gender))} ${pluralize(count, BOOKS, NON_BREAKING_SPACE)}`,
+      `${glueWords(getRolePhrase(role, gender))} ${pluralize(count, getRoleNouns(role), NON_BREAKING_SPACE)}`,
     ),
   )
 
 export const getRoleSentence = (roles: RoleCount[], gender: Gender): RoleSentenceItem[] =>
   roles.map(({ role, count }, index) => {
-    const verb = glueWords(getRoleVerb(role, gender))
-    const amount = pluralize(count, BOOKS, NON_BREAKING_SPACE)
+    const verb = glueWords(getRolePhrase(role, gender))
+    const amount = pluralize(count, getRoleNouns(role), NON_BREAKING_SPACE)
     const isLastOfMany = roles.length > 1 && index === roles.length - 1
     const text = isLastOfMany
       ? `${amount}${NON_BREAKING_SPACE}${verb}`
@@ -58,4 +66,4 @@ export const getRoleSentence = (roles: RoleCount[], gender: Gender): RoleSentenc
   })
 
 export const getRoleLabel = (role: RoleKey, gender: Gender) =>
-  tp(capitalizeFirst(glueWords(getRoleVerb(role, gender))))
+  tp(capitalizeFirst(glueWords(getRolePhrase(role, gender))))

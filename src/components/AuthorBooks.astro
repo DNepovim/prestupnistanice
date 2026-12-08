@@ -39,7 +39,7 @@ const hasTabs = groups.length > 1
         role="tablist"
         aria-label="Co autor na knihách dělal"
         hidden
-        class="flex flex-wrap gap-x-1.5 gap-y-2"
+        class="mb-3 grid grid-cols-2 gap-1.5 min-md:mb-0 min-md:flex min-md:items-end min-md:gap-1"
       >
         {groups.map((group, index) => (
           <button
@@ -49,10 +49,10 @@ const hasTabs = groups.length > 1
             aria-controls={group.anchor}
             aria-selected={index === 0 ? 'true' : 'false'}
             tabindex={index === 0 ? 0 : -1}
-            class="font-alt hover:bg-brand-first-500/10 focus-visible:outline-brand-first-500 aria-selected:bg-brand-first-700 aria-selected:border-brand-first-700 border-brand-first-300 flex min-h-10 cursor-pointer items-baseline gap-2 border border-b-0 px-3 py-2.5 text-[0.7rem] leading-none tracking-[0.1em] text-black uppercase transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 aria-selected:text-white motion-reduce:transition-none"
+            class="font-alt group/tab border-brand-first-300 bg-brand-first-50 hover:bg-brand-first-100 focus-visible:outline-brand-first-500 aria-selected:border-brand-first-700 aria-selected:bg-brand-first-700 relative flex min-h-11 cursor-pointer items-center justify-between gap-2 border px-2.5 py-2 text-left text-[0.68rem] leading-[1.2] tracking-[0.06em] text-black uppercase transition-colors odd:last:col-span-2 focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-offset-2 aria-selected:text-white motion-reduce:transition-none min-md:min-h-12 min-md:max-w-52 min-md:min-w-0 min-md:flex-1 min-md:border-b-0 min-md:py-2.5 min-md:aria-selected:z-10 min-md:aria-selected:-mb-0.5 min-md:aria-selected:min-h-14 min-md:aria-selected:pb-3"
           >
             <span>{group.label}</span>
-            <span class="text-[0.85rem] tracking-normal [font-variant-numeric:lining-nums]">
+            <span class="border-brand-first-500 min-w-6 shrink-0 border px-1 py-0.5 text-center text-[0.8rem] leading-[1.2] tracking-normal [font-variant-numeric:lining-nums] group-aria-selected/tab:border-white">
               {group.books.length}
             </span>
           </button>
