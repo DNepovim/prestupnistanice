@@ -1,10 +1,12 @@
 import type { APIRoute } from 'astro'
+import { waitUntil } from '@vercel/functions'
 
 import { hasJsonContentType, isTooLarge, readJsonBody } from '@/utils/api/guards'
 import { json } from '@/utils/api/json'
 import { createOrderNumber } from '@/utils/order/orderNumber'
 import { orderRequestSchema } from '@/utils/order/orderSchema'
 import { priceOrder } from '@/utils/order/priceOrder'
+import { sendOrderEmails } from '@/utils/order/sendOrderEmails'
 import { submitOrder } from '@/utils/order/submitOrder'
 import { isBotRequest } from '@/utils/security/isBotRequest'
 import { createRateLimiter } from '@/utils/security/rateLimit'
@@ -63,11 +65,15 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       return json({ error: 'out-of-stock', message: shortage }, 409)
     }
 
-    const placed = await submitOrder({
+    const { placed, isDuplicate, notionUrl } = await submitOrder({
       orderNumber: createOrderNumber(),
       summary: priced.summary,
       request: parsed.data,
     })
+
+    if (!isDuplicate) {
+      waitUntil(sendOrderEmails(placed, notionUrl))
+    }
 
     return json({ orderNumber: placed.orderNumber, summary: placed.summary }, 200)
   } catch {

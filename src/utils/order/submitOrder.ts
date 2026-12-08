@@ -12,7 +12,15 @@ import {
 import { writeOrder } from '@/utils/order/notion/writeOrder'
 import type { PlacedOrder } from '@/utils/order/orderSchema'
 
-const storeOrder = async (order: PlacedOrder): Promise<PlacedOrder> => {
+type SubmittedOrder = {
+  placed: PlacedOrder
+  isDuplicate: boolean
+  notionUrl?: string
+}
+
+const NOTION_PAGE_URL = 'https://www.notion.so/'
+
+const storeOrder = async (order: PlacedOrder): Promise<SubmittedOrder> => {
   if (notionConfig === undefined) {
     if (ENV_NAME === 'production') {
       console.error(
@@ -23,7 +31,7 @@ const storeOrder = async (order: PlacedOrder): Promise<PlacedOrder> => {
     console.info(
       `Order ${order.orderNumber} (Notion is not configured): ${String(order.summary.items.length)} items`,
     )
-    return order
+    return { placed: order, isDuplicate: false }
   }
   const config = notionConfig
   const receivedAt = new Date()
@@ -32,7 +40,11 @@ const storeOrder = async (order: PlacedOrder): Promise<PlacedOrder> => {
       retryOnce(() => writeOrder(config, order, receivedAt)),
       NOTION_DEADLINE_MS,
     )
-    return { ...order, orderNumber: written.orderNumber }
+    return {
+      placed: { ...order, orderNumber: written.orderNumber },
+      isDuplicate: written.isDuplicate,
+      notionUrl: `${NOTION_PAGE_URL}${written.pageId.replaceAll('-', '')}`,
+    }
   } catch (error) {
     console.error(
       `Notion order write failed for ${order.orderNumber}: ${describeError(error)}`,
@@ -56,8 +68,8 @@ const registerNewsletterConsent = async (order: PlacedOrder) => {
   }
 }
 
-export const submitOrder = async (order: PlacedOrder): Promise<PlacedOrder> => {
-  const placed = await storeOrder(order)
-  await registerNewsletterConsent(placed)
-  return placed
+export const submitOrder = async (order: PlacedOrder): Promise<SubmittedOrder> => {
+  const stored = await storeOrder(order)
+  await registerNewsletterConsent(stored.placed)
+  return stored
 }

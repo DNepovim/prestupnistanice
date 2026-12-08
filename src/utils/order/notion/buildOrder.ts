@@ -25,7 +25,7 @@ const textProperty = (value: string) =>
 const optionalProperties = (entries: Record<string, object | undefined>) =>
   Object.fromEntries(Object.entries(entries).filter(([, value]) => value !== undefined))
 
-const getAddress = ({ customer }: PlacedOrder['request']) =>
+export const getAddress = ({ customer }: PlacedOrder['request']) =>
   customer.street.trim() === ''
     ? ''
     : [
@@ -35,7 +35,7 @@ const getAddress = ({ customer }: PlacedOrder['request']) =>
         .filter((part) => part !== '')
         .join(', ')
 
-const getHandover = ({ request }: PlacedOrder) => {
+export const getHandover = ({ request }: PlacedOrder) => {
   if (request.delivery === 'osobni-prevzeti') {
     return request.pickupLocation === null ? '' : PICKUP_LOCATIONS[request.pickupLocation]
   }
@@ -47,7 +47,7 @@ const getHandover = ({ request }: PlacedOrder) => {
     : ''
 }
 
-const hasCompany = ({ customer }: PlacedOrder['request']) =>
+export const hasCompany = ({ customer }: PlacedOrder['request']) =>
   customer.needsInvoice && customer.isCompany
 
 export const buildOrderProperties = (order: PlacedOrder) => {
