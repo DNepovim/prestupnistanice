@@ -41,7 +41,7 @@ const direction = hasArrowLeft ? 'left' : 'right'
   class:list={[
     className,
     colors.text,
-    'font-alt group max-xl:tap-area relative',
+    'font-alt group/arrow max-xl:tap-area relative',
     isUppercase
       ? [isSmall ? 'text-xs' : 'text-sm', 'tracking-wider uppercase']
       : 'text-base',
@@ -63,7 +63,7 @@ const direction = hasArrowLeft ? 'left' : 'right'
     data-arrow={direction}
     class:list={[
       colors.bg,
-      'absolute bottom-1/2 block h-[1px] w-4 translate-y-1/2 transition-all duration-500 group-hover:w-[calc(100%+2rem)]',
+      'absolute bottom-1/2 block h-[1px] w-4 translate-y-1/2 transition-all duration-500 group-hover/arrow:w-[calc(100%+2rem)]',
       hasArrowLeft ? '-left-[29px]' : '-right-[29px]',
     ]}></span>
 </Tag>

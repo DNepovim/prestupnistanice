@@ -167,7 +167,7 @@ const proofStyle = [
       </ul>
       <ArrowLink
         tone="current"
-        class="relative z-10 mr-7 max-sm:hidden"
+        class="relative z-30 mr-7 max-sm:hidden"
         href={routes.books.detail(data.slug)}
       >
         Více o knize
@@ -181,7 +181,7 @@ const proofStyle = [
         data-carousel-cover
         href={routes.books.detail(data.slug)}
         style={`--title-w:${titleFit.widthEm.toFixed(3)};--title-max:${String(TITLE_MAX_REM)}rem`}
-        class="font-head font-liga block [font-size:min(var(--title-max),calc(100cqw/var(--title-w)))] leading-[1.05] font-extrabold tracking-[-0.02em] after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-2 focus-visible:after:outline-black"
+        class="font-head font-liga block [font-size:min(var(--title-max),calc(100cqw/var(--title-w)))] leading-[1.05] font-extrabold tracking-[-0.02em] after:absolute after:inset-0 after:z-20 focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-2 focus-visible:after:outline-black"
       >
         {
           titleFit.lines.map((line) => (
