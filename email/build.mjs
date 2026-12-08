@@ -23,14 +23,38 @@ const emails = [
 
 const frame = await readFile(join(emailDir, 'arch.html'), 'utf8')
 
+const NEWSLETTER_ONLY = /<!--newsletter-->[\s\S]*?<!--\/newsletter-->/g
+const NEWSLETTER_MARKERS = /\n?<!--\/?newsletter-->(?=\n)|<!--\/?newsletter-->/g
+
 const render = ({ title, preheader }, content) =>
   frame
+    .replace(NEWSLETTER_MARKERS, '')
     .replaceAll('[[title]]', title)
     .replaceAll('[[preheader]]', preheader)
     .replace('[[content]]', () => content.trimEnd())
     .replaceAll('[[siteUrl]]', SITE_URL)
 
+const generatedPath = join(
+  emailDir,
+  '..',
+  'src',
+  'utils',
+  'email',
+  'archFrame.generated.ts',
+)
+
+const [head = '', tail = ''] = frame.replace(NEWSLETTER_ONLY, '').split('[[content]]')
+
+const quote = (value) =>
+  `'${value.replaceAll('\\', '\\\\').replaceAll("'", "\\'").replaceAll('\n', '\\n')}'`
+
+await mkdir(join(emailDir, '..', 'src', 'utils', 'email'), { recursive: true })
 await mkdir(distDir, { recursive: true })
+await writeFile(
+  generatedPath,
+  `export const ARCH_HEAD = ${quote(head)}\n\nexport const ARCH_TAIL = ${quote(tail)}\n`,
+)
+console.log('src/utils/email/archFrame.generated.ts')
 
 await Promise.all(
   emails.map(async (email) => {

@@ -8,3 +8,4 @@ src/assets/logo/train
 email/dist
 email/*.html
 email/logo.svg
+src/utils/email/archFrame.generated.ts

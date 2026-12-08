@@ -54,6 +54,7 @@
         .sheet td,
         .sheet span,
         .sheet h1,
+        .sheet h2,
         .sheet strong {
           color: #f4f1ea !important;
         }
@@ -78,6 +79,9 @@
         }
         .cmyk-3 {
           background-color: #8a8a8a !important;
+        }
+        .box {
+          background-color: #2a2c34 !important;
         }
         .rule,
         .more-row {
@@ -268,10 +272,11 @@
                               color: #000000;
                             "
                           >
-                            <a class="lnk" href="[[siteUrl]]/ochrana-osobnich-udaju" style="color: #2f6360; text-decoration: underline; display: inline-block; padding: 6px 0">Zásady ochrany osobních údajů</a><br />
-                            <a class="lnk" href="{{ unsubscribe_link }}" style="color: #2f6360; text-decoration: underline; display: inline-block; padding: 6px 0">Odhlásit odběr novinek</a>
+                            <a class="lnk" href="[[siteUrl]]/ochrana-osobnich-udaju" style="color: #2f6360; text-decoration: underline; display: inline-block; padding: 6px 0">Zásady ochrany osobních údajů</a><!--newsletter--><br />
+                            <a class="lnk" href="{{ unsubscribe_link }}" style="color: #2f6360; text-decoration: underline; display: inline-block; padding: 6px 0">Odhlásit odběr novinek</a><!--/newsletter-->
                           </td>
                         </tr>
+<!--newsletter-->
                         <tr>
                           <td
                             style="
@@ -285,6 +290,7 @@
                             <p class="sender-line" style="margin: 0"></p>
                           </td>
                         </tr>
+<!--/newsletter-->
                       </table>
                     </td>
                   </tr>
