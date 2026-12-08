@@ -43,6 +43,11 @@ export const envConfig = {
       access: 'secret',
       optional: true,
     }),
+    RESEND_API_KEY: envField.string({
+      context: 'server',
+      access: 'secret',
+      optional: true,
+    }),
     SENDER_PENDING_GROUP_ID: envField.string({
       context: 'server',
       access: 'secret',

@@ -2,7 +2,7 @@ import { CONTACT_EMAIL } from '@/consts'
 import {
   sendTransactionalEmail,
   type TransactionalResult,
-} from '@/utils/email/senderTransactional'
+} from '@/utils/email/resendTransactional'
 import { emailSchema } from '@/utils/newsletter/emailSchema'
 import { renderOrderEmail, renderOrderNotice } from '@/utils/order/orderEmail'
 import type { PlacedOrder } from '@/utils/order/orderSchema'
@@ -23,9 +23,9 @@ const sendCustomerEmail = async (
     return INVALID_EMAIL
   }
   const { subject, html, text } = renderOrderEmail(placed)
-  const { firstname, surname } = placed.request.customer
   return sendTransactionalEmail({
-    to: { email: customerEmail, name: `${firstname} ${surname}`.trim() },
+    to: customerEmail,
+    idempotencyKey: `order-${placed.orderNumber}-customer`,
     subject,
     html,
     text,
@@ -39,7 +39,8 @@ const sendNoticeEmail = async (
 ): Promise<TransactionalResult> => {
   const { subject, html, text } = renderOrderNotice(placed, notionUrl)
   return sendTransactionalEmail({
-    to: { email: CONTACT_EMAIL },
+    to: CONTACT_EMAIL,
+    idempotencyKey: `order-${placed.orderNumber}-notice`,
     subject,
     html,
     text,
