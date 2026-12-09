@@ -64,6 +64,3 @@ export const getRoleSentence = (roles: RoleCount[], gender: Gender): RoleSentenc
       separator: getSeparator(index, roles.length),
     }
   })
-
-export const getRoleLabel = (role: RoleKey, gender: Gender) =>
-  tp(capitalizeFirst(glueWords(getRolePhrase(role, gender))))

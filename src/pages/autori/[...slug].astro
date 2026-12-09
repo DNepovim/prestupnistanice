@@ -4,8 +4,8 @@ import type { CollectionEntry } from 'astro:content'
 import { getCollection, getEntry } from 'astro:content'
 import { isDefined, isNonEmptyString } from 'narrowland'
 
-import AuthorBooks from '@/components/AuthorBooks.astro'
 import AuthorRoleSentence from '@/components/AuthorRoleSentence.svelte'
+import BooksContactSheet from '@/components/BooksContactSheet.astro'
 import CmykBar from '@/components/CmykBar.astro'
 import Colophon from '@/components/Colophon.astro'
 import ColorBar from '@/components/ColorBar.astro'
@@ -14,12 +14,9 @@ import PrintSheet from '@/components/PrintSheet.astro'
 import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND, SOFT_TINT_ALPHA } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
 import { routes } from '@/routes'
-import { getRoleAnchor, groupBooksByRole } from '@/utils/author/roleBooks'
-import {
-  getRoleHeading,
-  getRoleLabel,
-  getRoleSentence,
-} from '@/utils/author/roleSentence'
+import { getCoAuthorLine } from '@/utils/author/coAuthorLine'
+import { groupBooksByRole } from '@/utils/author/roleBooks'
+import { getRoleHeading, getRoleSentence } from '@/utils/author/roleSentence'
 import { getAuthorsSecondName } from '@/utils/getAuthorSecondName'
 import { getImageColors } from '@/utils/getImageColors'
 import { getSlugFromPath } from '@/utils/getSlugFromPath'
@@ -30,6 +27,7 @@ import { tp } from '@/utils/tp'
 type Gender = CollectionEntry<'author'>['data']['gender']
 
 const POPUP_BOOKS_LIMIT = 8
+const POPUP_COVER_WIDTH = 160
 
 const BORN_LABELS = {
   male: 'Narozen',
@@ -91,35 +89,42 @@ const roleSentenceItems = getRoleSentence(
 
 const popupItems = await Promise.all(
   roleSentenceItems.map(async (item) => {
-    const sorted = (
-      roleBooks.find(({ role }) => role === item.role)?.books ?? []
-    ).toSorted((a, b) => b.data.order - a.data.order)
+    const group = roleBooks.find(({ role }) => role === item.role)
+    const sorted = (group?.books ?? []).toSorted((a, b) => b.data.order - a.data.order)
     const shown = await Promise.all(
-      sorted.slice(0, POPUP_BOOKS_LIMIT).map(async (book) => ({
-        title: tp(book.data.title),
-        href: routes.books.detail(book.data.slug),
-        src: (await getImage({ src: book.data.cover, width: 160 })).src,
-      })),
+      sorted.slice(0, POPUP_BOOKS_LIMIT).map(async (book) => {
+        const cover = await getImage({ src: book.data.cover, width: POPUP_COVER_WIDTH })
+        return {
+          title: tp(book.data.title),
+          href: routes.books.detail(book.data.slug),
+          src: cover.src,
+          width: POPUP_COVER_WIDTH,
+          height: Math.round(
+            (POPUP_COVER_WIDTH * book.data.cover.height) / book.data.cover.width,
+          ),
+          date: book.data.isUpcoming
+            ? (book.data.releaseNote ?? 'připravujeme')
+            : String(book.data.date),
+          color: book.data.color ?? FALLBACK_COLOR_FIRST,
+          coAuthors: await getCoAuthorLine(book, slug),
+        }
+      }),
     )
     return {
-      ...item,
-      href: `#${getRoleAnchor(item.role)}`,
+      role: item.role,
+      text: item.text,
+      separator: item.separator,
+      label: getRoleHeading(item.role, author.gender, sorted.length),
       books: shown,
       more: sorted.length - shown.length,
     }
   }),
 )
 
-const bookGroups = roleBooks.map((group) => ({
-  ...group,
-  anchor: getRoleAnchor(group.role),
-  label: getRoleLabel(group.role, author.gender),
-  heading: getRoleHeading(group.role, author.gender, group.books.length),
-}))
-
 const fullName = `${author.firstname} ${author.surname}`
 const titleFit = getTitleFit(tp(fullName))
 
+const newestBook = books.toSorted((a, b) => b.data.order - a.data.order)[0]
 const totalPages = books.reduce((sum, book) => sum + (book.data.pagesCount ?? 0), 0)
 
 const colophonRows = [
@@ -190,7 +195,7 @@ const sideSlug = [
 >
   <div class="pt-4">
     <PrintSheet
-      edge={bookGroups.length > 0 ? 'first' : 'only'}
+      edge={newestBook ? 'first' : 'only'}
       regs={['r']}
       slug={topSlug}
       sideSlug={sideSlug}
@@ -203,7 +208,7 @@ const sideSlug = [
       >
         {
           (
-            <aside class="flex flex-col items-start gap-4 min-md:sticky min-md:top-6 min-md:self-start">
+            <aside class="relative z-10 flex flex-col items-start gap-4 min-md:sticky min-md:top-6 min-md:self-start">
               {author.image ? (
                 <Image
                   src={author.image}
@@ -331,14 +336,13 @@ const sideSlug = [
       </div>
     </PrintSheet>
     {
-      bookGroups.length > 0 && (
+      newestBook && (
         <PrintSheet edge="last" regs={['b']}>
           <div class="px-[0.9rem] py-8 max-md:px-[0.5rem] min-md:px-[2.6rem]">
-            <AuthorBooks
-              title={`Knihy ${getAuthorsSecondName(author)}`}
-              groups={bookGroups}
-              authorSlug={slug}
-            />
+            <h2 class="font-head mb-7 text-[1.9rem] leading-[1.1] font-extrabold text-balance">
+              Knihy {getAuthorsSecondName(author)}
+            </h2>
+            <BooksContactSheet offsetShadow books={books} authorSlug={slug} />
           </div>
         </PrintSheet>
       )

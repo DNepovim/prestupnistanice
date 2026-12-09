@@ -5,13 +5,18 @@
     title: string
     href: string
     src: string
+    width: number
+    height: number
+    date: string
+    color: string
+    coAuthors?: string
   }
 
   type Item = {
     role: string
     text: string
     separator: string
-    href: string
+    label: string
     books: PopupBook[]
     more: number
   }
@@ -24,9 +29,14 @@
 
   const VIEWPORT_MARGIN = 12
   const CLOSE_DELAY_MS = 160
+  const ARROW_EDGE = 16
+  const ARROW_REACH = 200
 
   let openRole = $state<string | undefined>()
+  let isPinned = $state(false)
+  let isPlaced = $state(false)
   let shiftX = $state(0)
+  let arrowX = $state(ARROW_EDGE)
   let isAbove = $state(false)
   let isRestoringFocus = false
   let closeTimer: ReturnType<typeof setTimeout> | undefined
@@ -40,6 +50,8 @@
   const close = () => {
     cancelClose()
     openRole = undefined
+    isPinned = false
+    isPlaced = false
   }
 
   const scheduleClose = () => {
@@ -50,6 +62,7 @@
   const place = async (role: string) => {
     shiftX = 0
     isAbove = false
+    isPlaced = false
     await tick()
     const popup = popups[role]
     const wrapper = wrappers[role]
@@ -65,6 +78,14 @@
     isAbove =
       rect.bottom > window.innerHeight - VIEWPORT_MARGIN &&
       wrapperRect.top > rect.height + VIEWPORT_MARGIN
+    arrowX = Math.max(
+      ARROW_EDGE,
+      Math.min(
+        Math.min(wrapperRect.width, ARROW_REACH) / 2 - shiftX,
+        rect.width - ARROW_EDGE,
+      ),
+    )
+    isPlaced = true
   }
 
   const open = (role: string) => {
@@ -73,6 +94,7 @@
       return
     }
     openRole = role
+    isPinned = false
     void place(role)
   }
 
@@ -83,7 +105,7 @@
   }
 
   const onPointerLeave = (event: PointerEvent) => {
-    if (event.pointerType === 'mouse') {
+    if (event.pointerType === 'mouse' && !isPinned) {
       scheduleClose()
     }
   }
@@ -91,24 +113,24 @@
   const onFocusOut = (event: FocusEvent, role: string) => {
     const wrapper = wrappers[role]
     if (
-      wrapper &&
-      event.relatedTarget instanceof Node &&
-      wrapper.contains(event.relatedTarget)
+      isPinned ||
+      (wrapper &&
+        event.relatedTarget instanceof Node &&
+        wrapper.contains(event.relatedTarget))
     ) {
       return
     }
     close()
   }
 
-  const onLinkClick = (event: MouseEvent, role: string) => {
+  const onItemClick = (event: MouseEvent, role: string) => {
     const isTouch = event instanceof PointerEvent && event.pointerType === 'touch'
-    if (!isTouch || openRole === role) {
+    if (openRole === role && (isPinned || isTouch)) {
       close()
       return
     }
-    event.preventDefault()
-    event.stopPropagation()
     open(role)
+    isPinned = true
   }
 
   const onDocumentKeydown = (event: KeyboardEvent) => {
@@ -116,13 +138,13 @@
       return
     }
     const wrapper = wrappers[openRole]
-    const focusedLink =
+    const focusedItem =
       wrapper?.contains(document.activeElement) === true
-        ? wrapper.querySelector('a')
+        ? wrapper.querySelector('button')
         : null
     close()
     isRestoringFocus = true
-    focusedLink?.focus()
+    focusedItem?.focus()
     isRestoringFocus = false
   }
 
@@ -159,59 +181,97 @@
         onFocusOut(event, item.role)
       }}
     >
-      <a
-        href={item.href}
-        data-role-link
-        onclickcapture={(event) => {
-          onLinkClick(event, item.role)
+      <button
+        type="button"
+        aria-expanded={openRole === item.role}
+        aria-controls={`role-books-${item.role}`}
+        onclick={(event) => {
+          onItemClick(event, item.role)
         }}
-        class="decoration-brand-first-500 hover:bg-brand-first-500/10 focus-visible:outline-brand-first-500 [overflow-wrap:normal] underline decoration-dotted decoration-2 underline-offset-[0.28em] transition-colors hover:decoration-solid focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
-        >{item.text}</a
+        class={[
+          'decoration-brand-first-500 hover:bg-brand-first-500/10 focus-visible:outline-brand-first-500 inline cursor-pointer p-0 text-left [overflow-wrap:normal] underline decoration-dotted decoration-2 underline-offset-[0.28em] transition-colors hover:decoration-solid focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none',
+          openRole === item.role && 'bg-brand-first-500/10 decoration-solid',
+        ]}>{item.text}</button
       >{#if openRole === item.role}
         <span
+          id={`role-books-${item.role}`}
           bind:this={popups[item.role]}
           role="group"
-          aria-label={`Knihy: ${item.text}`}
-          style={`transform:translateX(${String(shiftX)}px)`}
+          aria-label={`Knihy: ${item.label}`}
+          style={`transform:translateX(${String(shiftX)}px);--ax:${String(arrowX)}px`}
           class={[
-            'bg-paper border-brand-first-300 absolute left-0 z-40 block w-[min(19.5rem,calc(100vw-1.5rem))] border p-3 text-left shadow-[0_0.4rem_1.6rem_rgba(0,0,0,0.22)]',
-            isAbove ? 'bottom-full mb-2' : 'top-full mt-2',
+            '@container absolute left-0 z-40 block w-[min(29rem,calc(100vw-1.5rem))] border-2 border-black bg-white text-left text-[0.95rem] leading-[1.3] font-medium tracking-normal whitespace-normal text-black normal-case no-underline shadow-[0.55rem_0.55rem_0_var(--color-brand-second-500)]',
+            isAbove ? 'bottom-full mb-3' : 'top-full mt-3',
+            !isPlaced && 'invisible',
           ]}
         >
-          <span role="list" class="grid grid-cols-4 items-start gap-x-2.5 gap-y-3">
-            {#each item.books as book (book.href)}
-              <span role="listitem" class="group/pop relative flex flex-col gap-1.5">
-                <span class="flex h-[5.6rem] items-end">
+          <span
+            aria-hidden="true"
+            class={[
+              'absolute left-(--ax) size-[0.9rem] -translate-x-1/2 rotate-45 border-2 border-black',
+              isAbove
+                ? '-bottom-[calc(0.45rem+2px)] border-t-0 border-l-0 bg-brand-first-700'
+                : '-top-[calc(0.45rem+2px)] border-r-0 border-b-0 bg-brand-second-500',
+            ]}
+          ></span>
+          <span
+            class="bg-brand-second-500 relative flex justify-between gap-4 border-b-2 border-black px-3.5 py-2 text-[0.64rem] leading-[1.2] font-bold tracking-[0.1em] text-white uppercase"
+          >
+            <span>{item.label}</span>
+            <span aria-hidden="true" class="[font-variant-numeric:lining-nums]"
+              >{item.books.length}/{item.books.length + item.more}</span
+            >
+          </span>
+          <span
+            role="list"
+            class="grid grid-cols-4 @max-[27rem]:grid-cols-3 @max-[22rem]:grid-cols-2"
+          >
+            {#each item.books as book, index (book.href)}
+              <span
+                role="listitem"
+                style={`--c1:${book.color}`}
+                class="group/cell border-brand-first-300 relative grid content-start gap-1 border-r border-b border-dashed p-2"
+              >
+                <span
+                  aria-hidden="true"
+                  class="text-[0.62rem] leading-none font-bold tracking-[0.08em] [font-variant-numeric:lining-nums]"
+                  >{String(index + 1).padStart(2, '0')}</span
+                >
+                <span
+                  class="relative grid h-[5.8rem] place-items-center bg-[color-mix(in_srgb,var(--c1)_9%,white)] before:absolute before:top-[0.2rem] before:left-[0.2rem] before:size-[0.45rem] before:border-t before:border-l before:border-black/50 before:content-[''] after:absolute after:right-[0.2rem] after:bottom-[0.2rem] after:size-[0.45rem] after:border-r after:border-b after:border-black/50 after:content-['']"
+                >
                   <img
                     src={book.src}
                     alt=""
-                    width="120"
-                    loading="lazy"
+                    width={book.width}
+                    height={book.height}
+                    loading="eager"
                     decoding="async"
-                    class="h-auto max-h-full w-auto max-w-full shadow-[0_0.15rem_0.6rem_rgba(0,0,0,0.2)] transition-transform duration-200 group-hover/pop:-translate-y-0.5 motion-reduce:transition-none"
+                    class="h-auto max-h-[4.8rem] w-auto max-w-[calc(100%-1rem)] shadow-[0.3rem_0.3rem_0_var(--c1)] outline outline-1 outline-black transition-[box-shadow,translate] duration-200 group-focus-within/cell:translate-x-[0.1rem] group-focus-within/cell:translate-y-[0.1rem] group-focus-within/cell:shadow-[0.14rem_0.14rem_0_var(--c1)] group-hover/cell:translate-x-[0.1rem] group-hover/cell:translate-y-[0.1rem] group-hover/cell:shadow-[0.14rem_0.14rem_0_var(--c1)] motion-reduce:transition-none"
                   />
                 </span>
                 <a
                   href={book.href}
-                  class="font-head focus-visible:outline-brand-first-500 line-clamp-3 text-[0.72rem] leading-[1.15] font-extrabold break-words hyphens-auto text-black after:absolute after:inset-0 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+                  class="font-head line-clamp-3 text-[0.78rem] leading-[1.12] font-extrabold tracking-[-0.005em] break-words hyphens-auto text-black after:absolute after:inset-0 after:z-10 hover:underline focus-visible:outline-0 focus-visible:after:shadow-[inset_0_0_0_6px_white] focus-visible:after:outline-3 focus-visible:after:-outline-offset-3 focus-visible:after:outline-black"
+                  >{book.title}</a
                 >
-                  {book.title}
-                </a>
+                {#if book.coAuthors}
+                  <span class="text-[0.64rem] leading-[1.25] italic"
+                    >{book.coAuthors}</span
+                  >
+                {/if}
+                <span
+                  class="border-brand-first-500 self-start border-b-2 pb-0.5 text-[0.66rem] leading-none font-semibold tracking-[0.06em] [font-variant-numeric:lining-nums]"
+                  >{book.date}</span
+                >
               </span>
             {/each}
           </span>
           <span
-            class="border-brand-first-300/60 mt-3 flex items-baseline justify-between gap-3 border-t border-dashed pt-2 text-[0.65rem] leading-none tracking-[0.1em] uppercase"
+            class="bg-brand-first-700 flex items-center justify-between gap-3 border-t-2 border-black px-3.5 py-2 text-[0.64rem] leading-[1.2] font-bold tracking-[0.1em] text-white uppercase"
           >
             <span>{item.more > 0 ? `+ další ${String(item.more)}` : ''}</span>
-            <a
-              href={item.href}
-              data-role-link
-              onclick={close}
-              class="focus-visible:outline-brand-first-500 py-1 text-black underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              Zobrazit v seznamu
-            </a>
+            <span aria-hidden="true">{isPinned ? 'Esc zavře' : 'Klik připne'}</span>
           </span>
         </span>
       {/if}</span
