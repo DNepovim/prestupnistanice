@@ -152,7 +152,6 @@ const review = defineCollection({
           siteName: z.string(),
           title: z.string(),
           reviewer: z.string(),
-          reviewerAuthor: reference('author').optional(),
           quote: z.string(),
           pdf: z.string().startsWith('/'),
           preview: image(),

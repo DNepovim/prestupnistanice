@@ -34,6 +34,8 @@ const getHostLink = () => {
     : undefined
 }
 
+const ITEM = "whitespace-nowrap not-last:after:ml-[0.4em] not-last:after:content-['·']"
+
 const hostLink = getHostLink()
 const { reviewer, date } = data
 const rating = data.type === 'pdf' ? undefined : data.rating
@@ -53,7 +55,7 @@ const hasContent = reviewer !== undefined || date !== undefined || rating !== un
       ]}
     >
       {reviewer && (
-        <b class="font-semibold whitespace-nowrap">
+        <b class={`font-semibold ${ITEM}`}>
           {authorUrl ? (
             <a
               href={authorUrl}
@@ -67,8 +69,7 @@ const hasContent = reviewer !== undefined || date !== undefined || rating !== un
         </b>
       )}
       {hostLink && (
-        <span class="whitespace-nowrap">
-          {reviewer && '· '}
+        <span class={ITEM}>
           <a
             href={hostLink.url}
             target="_blank"
@@ -81,14 +82,12 @@ const hasContent = reviewer !== undefined || date !== undefined || rating !== un
         </span>
       )}
       {date && (
-        <span class="whitespace-nowrap">
-          {(reviewer ?? hostLink) && '· '}
+        <span class={ITEM}>
           <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
         </span>
       )}
       {rating !== undefined && (
-        <span class="whitespace-nowrap">
-          {(reviewer ?? hostLink ?? date) && '· '}
+        <span class={ITEM}>
           <span aria-hidden="true" class="tracking-[0.1em]">
             {formatStars(rating)}
           </span>

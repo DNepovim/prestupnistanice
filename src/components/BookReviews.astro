@@ -362,6 +362,8 @@ const toParagraphs = (body: string | undefined) =>
   document.addEventListener(JUSTIFIED_EVENT, measureAll)
   document.addEventListener('astro:page-load', measureAll)
 
+  const PDF_VIEWER_PARAMS = '#navpanes=0&view=FitH'
+
   const CAN_EMBED_PDF = '(min-width: 48rem) and (hover: hover)'
 
   const mountPdf = (dialog: HTMLDialogElement) => {
@@ -378,7 +380,7 @@ const toParagraphs = (body: string | undefined) =>
       return
     }
     const iframe = document.createElement('iframe')
-    iframe.src = frame.dataset['pdfFrame'] ?? ''
+    iframe.src = `${frame.dataset['pdfFrame'] ?? ''}${PDF_VIEWER_PARAMS}`
     iframe.title = frame.dataset['pdfTitle'] ?? ''
     iframe.className = 'size-full border-0'
     frame.append(iframe)
