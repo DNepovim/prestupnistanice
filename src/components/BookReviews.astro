@@ -146,7 +146,7 @@ const toParagraphs = (body: string | undefined) =>
                   {isLong ? (
                     <Justified
                       data-review-body
-                      class={[
+                      class:list={[
                         JUSTIFIED,
                         'text-[1rem] leading-[1.5] group-data-clamped/review:line-clamp-6 [&>p+p]:mt-3',
                       ]}
@@ -216,7 +216,7 @@ const toParagraphs = (body: string | undefined) =>
                 </div>
                 <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-8 pt-2 pb-8 max-sm:px-5">
                   <Justified
-                    class={[JUSTIFIED, 'text-[1rem] leading-[1.5] [&>p+p]:mt-3']}
+                    class:list={[JUSTIFIED, 'text-[1rem] leading-[1.5] [&>p+p]:mt-3']}
                   >
                     {reviewParagraphs}
                   </Justified>
@@ -232,6 +232,8 @@ const toParagraphs = (body: string | undefined) =>
 }
 
 <script>
+  import { JUSTIFIED_EVENT } from '@/utils/justify/events'
+
   const measure = (root: HTMLElement) => {
     const body = root.querySelector<HTMLElement>('[data-review-body]')
     const opener = root.querySelector<HTMLButtonElement>('[data-review-open]')
@@ -251,7 +253,7 @@ const toParagraphs = (body: string | undefined) =>
   }
 
   window.addEventListener('resize', measureAll)
-  document.addEventListener('justified', measureAll)
+  document.addEventListener(JUSTIFIED_EVENT, measureAll)
   document.addEventListener('astro:page-load', measureAll)
 
   document.addEventListener('click', (event) => {

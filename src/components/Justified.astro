@@ -8,7 +8,7 @@ type Props = HTMLAttributes<'div'> & {
 const { class: className, min, ...attributes } = Astro.props
 ---
 
-<div class={className} data-justify data-justify-min={min} {...attributes}>
+<div class:list={[className]} data-justify data-justify-min={min} {...attributes}>
   <slot />
 </div>
 

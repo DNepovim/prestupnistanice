@@ -167,7 +167,7 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
                           <p class="font-head text-3xl leading-[1.1] font-extrabold">
                             {tp(item.title)}
                           </p>
-                          <Markdown text={item.text} />
+                          <Markdown text={item.text} justify={false} />
                           <a
                             href={routes.news.detail(item.slug)}
                             aria-label={`Celá novinka ${item.title}`}

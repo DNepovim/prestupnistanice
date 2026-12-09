@@ -2,6 +2,7 @@ import { isNonEmptyArray, isOneOf } from 'narrowland'
 import type { Patterns } from 'tex-linebreak'
 import { createHyphenator, justifyContent, unjustifyContent } from 'tex-linebreak'
 
+import { JUSTIFIED_EVENT } from './events'
 import { getHangWidth, getTrailingHang } from './hang'
 
 type PatternLang = 'cs' | 'de' | 'en'
@@ -25,8 +26,20 @@ const getPatternLang = (): PatternLang => {
   return isOneOf(lang, ['en', 'de']) ? lang : 'cs'
 }
 
-const loadHyphenator = async (): Promise<Hyphenator> =>
-  createHyphenator((await PATTERN_LOADERS[getPatternLang()]()).default)
+const hyphenators = new Map<PatternLang, Promise<Hyphenator>>()
+
+const loadHyphenator = () => {
+  const lang = getPatternLang()
+  const cached = hyphenators.get(lang)
+  if (cached) {
+    return cached
+  }
+  const created = PATTERN_LOADERS[lang]().then(({ default: patterns }) =>
+    createHyphenator(patterns),
+  )
+  hyphenators.set(lang, created)
+  return created
+}
 
 const mark = (node: Node) => {
   Reflect.set(node, MARKER, true)
@@ -143,6 +156,11 @@ const getSizeContainer = (element: HTMLElement): HTMLElement => {
     : parent
 }
 
+const getContentWidth = (element: HTMLElement) => {
+  const { paddingLeft, paddingRight } = getComputedStyle(element)
+  return element.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight)
+}
+
 const getMinWidth = (container: HTMLElement) =>
   Number(container.getAttribute('data-justify-min') ?? 0) *
   parseFloat(getComputedStyle(document.documentElement).fontSize)
@@ -152,13 +170,33 @@ const justifyParagraphs = (paragraphs: HTMLElement[], hyphenator: Hyphenator) =>
   paragraphs.forEach(hangParagraph)
 }
 
+type Job = { container: HTMLElement; sizeContainer: HTMLElement; check: () => void }
+
+const jobs = new Map<HTMLElement, Job>()
+
+const resizeObserver = new ResizeObserver(() => {
+  jobs.forEach(({ check }) => {
+    check()
+  })
+})
+
+const pruneJobs = () => {
+  jobs.forEach(({ container, sizeContainer }, key) => {
+    if (!container.isConnected) {
+      resizeObserver.unobserve(container)
+      resizeObserver.unobserve(sizeContainer)
+      jobs.delete(key)
+    }
+  })
+}
+
 const activate = (container: HTMLElement, hyphenator: Hyphenator) => {
   const paragraphs = Array.from(container.querySelectorAll('p')).filter(
     (paragraph) => !hasLineBreaks(paragraph),
   )
   const sizeContainer = getSizeContainer(container)
   const getKey = () =>
-    `${String(container.clientWidth)}/${String(sizeContainer.clientWidth)}`
+    `${String(container.clientWidth)}/${String(getContentWidth(sizeContainer))}`
   const state = { key: '', timer: 0 }
 
   const run = () => {
@@ -166,22 +204,24 @@ const activate = (container: HTMLElement, hyphenator: Hyphenator) => {
     paragraphs.forEach(resetParagraph)
     const isFits =
       container.clientWidth > 0 &&
-      sizeContainer.clientWidth >= getMinWidth(container) &&
+      getContentWidth(sizeContainer) >= getMinWidth(container) &&
       isNonEmptyArray(paragraphs)
     container.toggleAttribute('data-justify-active', isFits)
     if (!isFits) {
       return
     }
     justifyParagraphs(paragraphs, hyphenator)
-    container.dispatchEvent(new CustomEvent('justified', { bubbles: true }))
+    container.dispatchEvent(new CustomEvent(JUSTIFIED_EVENT, { bubbles: true }))
   }
 
-  const resizeObserver = new ResizeObserver(() => {
+  const check = () => {
     if (getKey() !== state.key) {
       window.clearTimeout(state.timer)
       state.timer = window.setTimeout(run, DEBOUNCE_MS)
     }
-  })
+  }
+
+  jobs.set(container, { container, sizeContainer, check })
   resizeObserver.observe(container)
   resizeObserver.observe(sizeContainer)
   run()
@@ -222,7 +262,35 @@ const handleCopy = (event: ClipboardEvent) => {
 
 document.addEventListener('copy', handleCopy)
 
+const pending = new Map<Element, () => void>()
+
+const intersectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries
+      .filter((entry) => entry.isIntersecting)
+      .forEach(({ target }) => {
+        intersectionObserver.unobserve(target)
+        pending.get(target)?.()
+        pending.delete(target)
+      })
+  },
+  { rootMargin: PREFETCH_MARGIN },
+)
+
+const prune = () => {
+  pruneJobs()
+  pending.forEach((_start, target) => {
+    if (!target.isConnected) {
+      intersectionObserver.unobserve(target)
+      pending.delete(target)
+    }
+  })
+}
+
+document.addEventListener('astro:page-load', prune)
+
 export const justifyAll = async () => {
+  prune()
   const containers = Array.from(
     document.querySelectorAll<HTMLElement>('[data-justify]'),
   ).filter((container) => !container.hasAttribute('data-justify-ready'))
@@ -233,20 +301,10 @@ export const justifyAll = async () => {
     container.setAttribute('data-justify-ready', '')
   })
   const [hyphenator] = await Promise.all([loadHyphenator(), document.fonts.ready])
-  const observer = new IntersectionObserver(
-    (entries, self) => {
-      entries
-        .filter((entry) => entry.isIntersecting)
-        .forEach(({ target }) => {
-          self.unobserve(target)
-          if (target instanceof HTMLElement) {
-            activate(target, hyphenator)
-          }
-        })
-    },
-    { rootMargin: PREFETCH_MARGIN },
-  )
   containers.forEach((container) => {
-    observer.observe(container)
+    pending.set(container, () => {
+      activate(container, hyphenator)
+    })
+    intersectionObserver.observe(container)
   })
 }
