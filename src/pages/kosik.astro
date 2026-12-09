@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content'
-import { isDefined } from 'narrowland'
 
 import BooksIndex from '@/components/BooksIndex.astro'
 import CmykBar from '@/components/CmykBar.astro'
@@ -10,6 +9,7 @@ import PrintSheet from '@/components/PrintSheet.astro'
 import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
 import { getCartIndex } from '@/utils/cart/getCartIndex'
+import { getCarouselBooks } from '@/utils/getCarouselBooks'
 import { isOnSale } from '@/utils/isOnSale'
 import { tp } from '@/utils/tp'
 
@@ -22,8 +22,7 @@ const newBooks = bookEntries
   .toSorted((a, b) => b.data.order - a.data.order)
   .slice(0, NEW_BOOKS_COUNT)
 
-const promotedBook =
-  bookEntries.find((book) => isDefined(book.data.carouselOrder)) ?? bookEntries[0]
+const promotedBook = getCarouselBooks(bookEntries)[0] ?? bookEntries[0]
 ---
 
 <Layout siteTitle="Košík" siteDescription="Objednávka knih od nakladatelství" noindex>

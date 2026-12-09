@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content'
 import { UMAMI_SITE_ID } from 'astro:env/client'
 import Analytics from '@vercel/analytics/astro'
-import { isDefined } from 'narrowland'
 
 import ArrowLaunchScript from '@/components/ArrowLaunchScript.astro'
 import BaseHead from '@/components/BaseHead.astro'
@@ -13,6 +12,7 @@ import Header from '@/components/Header.astro'
 import { DEFAULT_PAGE_TINT_ALPHA } from '@/consts'
 import { getCartIndex } from '@/utils/cart/getCartIndex'
 import { getColorScale } from '@/utils/geColorScale'
+import { getCarouselBooks } from '@/utils/getCarouselBooks'
 import type { Lang } from '@/utils/locale/lang'
 import { siteText } from '@/utils/locale/siteText'
 
@@ -35,7 +35,7 @@ const books = (await getCollection('book')).toSorted(
   (a, b) => b.data.order - a.data.order,
 )
 
-const promotedBook = books.find((b) => isDefined(b.data.carouselOrder)) ?? books[0]
+const promotedBook = getCarouselBooks(books)[0] ?? books[0]
 
 const {
   siteTitle,
