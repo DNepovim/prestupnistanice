@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
 import { isNonEmptyArray } from 'narrowland'
 
@@ -34,6 +35,15 @@ const CARD = 'border-brand-first-500 relative border border-dashed px-8 pb-6 max
 
 const SOURCE_TAG =
   'font-alt text-brand-first-700 absolute -top-[0.6rem] left-6 bg-white px-3 text-[0.75rem] leading-snug font-semibold tracking-[0.08em] uppercase'
+
+const DIALOG =
+  'border-brand-first-500 group/dialog m-auto max-h-[85vh] translate-y-2 flex-col overflow-hidden border border-dashed bg-white p-0 text-black opacity-0 transition-[opacity,translate,overlay,display] transition-discrete duration-200 ease-out backdrop:bg-black/0 backdrop:transition-[background-color,overlay,display] backdrop:transition-discrete backdrop:duration-200 open:flex open:translate-y-0 open:opacity-100 open:backdrop:bg-black/50 motion-reduce:transition-none motion-reduce:backdrop:transition-none starting:open:translate-y-2 starting:open:opacity-0 starting:open:backdrop:bg-black/0'
+
+const CLOSE_BUTTON =
+  'text-brand-first-700 hover:text-brand-first-500 focus-visible:outline-brand-first-500 flex size-11 cursor-pointer items-center justify-center text-[1.2rem] leading-none focus-visible:outline-2 focus-visible:-outline-offset-2'
+
+const PDF_LINK =
+  'font-alt text-brand-first-700 hover:text-brand-first-500 focus-visible:outline-brand-first-500 text-[0.75rem] leading-snug font-semibold tracking-[0.08em] uppercase underline underline-offset-[0.2em] focus-visible:outline-2 focus-visible:outline-offset-4'
 
 const BYLINE_OVERLAY =
   'absolute right-4 bottom-0 max-w-[calc(100%-2rem)] translate-y-1/2 bg-white px-3 text-right'
@@ -129,6 +139,102 @@ const toParagraphs = (body: string | undefined) =>
           )
         }
 
+        if (data.type === 'pdf') {
+          const dialogId = `review-${review.id}`
+          return (
+            <li class={[CARD, 'pt-9'].join(' ')}>
+              <span class={SOURCE_TAG}>{SOURCE_LABELS[data.source]}</span>
+              <blockquote class="font-alt text-[1.15rem] leading-[1.5] italic">
+                <p>{tp(data.quote)}</p>
+              </blockquote>
+              <p class="mt-2 pr-8 text-right">
+                <ArrowLink
+                  href={data.pdf}
+                  target="_blank"
+                  rel="noopener"
+                  tone="first"
+                  isSmall
+                  data-pdf-open={dialogId}
+                  aria-haspopup="dialog"
+                >
+                  Číst více
+                  <span class="sr-only">
+                    {`: ${data.title}`} {NEW_WINDOW_NOTE}
+                  </span>
+                </ArrowLink>
+              </p>
+              <ReviewByline data={data} class={BYLINE_OVERLAY} />
+              <dialog
+                id={dialogId}
+                data-review-dialog
+                data-pdf-dialog
+                aria-labelledby={`${dialogId}-title`}
+                class={[
+                  DIALOG,
+                  'h-[min(90dvh,60rem)] max-h-none w-[min(60rem,calc(100%-1rem))]',
+                ].join(' ')}
+              >
+                <div class="flex shrink-0 items-center justify-between gap-4 pl-8 max-sm:pl-5">
+                  <h3
+                    id={`${dialogId}-title`}
+                    class="font-head text-[1.1rem] leading-[1.2] font-bold"
+                  >
+                    {tp(data.title)}
+                  </h3>
+                  <form method="dialog">
+                    <button
+                      type="submit"
+                      aria-label="Zavřít recenzi"
+                      class={CLOSE_BUTTON}
+                    >
+                      <span aria-hidden="true">✕</span>
+                    </button>
+                  </form>
+                </div>
+                <div
+                  data-pdf-frame={data.pdf}
+                  data-pdf-title={`${data.title} (${data.siteName}, PDF)`}
+                  class="bg-brand-first-50 min-h-0 flex-1 group-data-[fallback]/dialog:hidden"
+                />
+                <div class="bg-brand-first-50 hidden min-h-0 flex-1 flex-col items-center gap-4 overflow-y-auto overscroll-contain p-4 group-data-[fallback]/dialog:flex">
+                  <a
+                    href={data.pdf}
+                    target="_blank"
+                    rel="noopener"
+                    class="font-alt bg-brand-first-700 focus-visible:outline-brand-first-500 flex min-h-12 w-full shrink-0 items-center justify-center px-6 text-center text-[0.9rem] font-semibold tracking-[0.08em] text-white uppercase focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    Otevřít PDF
+                    <span class="sr-only">{NEW_WINDOW_NOTE}</span>
+                  </a>
+                  <Image
+                    src={data.preview}
+                    alt={`Náhled strany týdeníku s článkem ${data.title}`}
+                    widths={[600, 900]}
+                    sizes="(min-width: 48rem) 900px, 100vw"
+                    loading="lazy"
+                    class="h-auto w-full max-w-[40rem] border border-black/10"
+                  />
+                </div>
+                <p class="flex shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-1 px-8 py-3 max-sm:px-5">
+                  <a
+                    href={data.pdf}
+                    target="_blank"
+                    rel="noopener"
+                    class={`${PDF_LINK} group-data-[fallback]/dialog:hidden`}
+                  >
+                    Otevřít PDF v novém okně
+                    <span class="sr-only">{NEW_WINDOW_NOTE}</span>
+                  </a>
+                  <a href={data.url} target="_blank" rel="noopener" class={PDF_LINK}>
+                    Zdroj: {data.siteName}
+                    <span class="sr-only">{NEW_WINDOW_NOTE}</span>
+                  </a>
+                </p>
+              </dialog>
+            </li>
+          )
+        }
+
         const paragraphs = toParagraphs(review.body)
         const isLong =
           paragraphs.length > 1 || (paragraphs[0]?.length ?? 0) > LONG_REVIEW_LENGTH
@@ -191,7 +297,7 @@ const toParagraphs = (body: string | undefined) =>
                 data-review-dialog
                 aria-labelledby={data.source ? `${dialogId}-source` : undefined}
                 aria-label={data.source ? undefined : `Recenze: ${data.reviewer}`}
-                class="border-brand-first-500 m-auto max-h-[85vh] w-[min(42rem,calc(100%-2rem))] translate-y-2 flex-col overflow-hidden border border-dashed bg-white p-0 text-black opacity-0 transition-[opacity,translate,overlay,display] transition-discrete duration-200 ease-out backdrop:bg-black/0 backdrop:transition-[background-color,overlay,display] backdrop:transition-discrete backdrop:duration-200 open:flex open:translate-y-0 open:opacity-100 open:backdrop:bg-black/50 motion-reduce:transition-none motion-reduce:backdrop:transition-none starting:open:translate-y-2 starting:open:opacity-0 starting:open:backdrop:bg-black/0"
+                class={[DIALOG, 'w-[min(42rem,calc(100%-2rem))]'].join(' ')}
               >
                 <div class="flex shrink-0 items-center justify-between pl-8 max-sm:pl-5">
                   {data.source ? (
@@ -208,7 +314,7 @@ const toParagraphs = (body: string | undefined) =>
                     <button
                       type="submit"
                       aria-label="Zavřít recenzi"
-                      class="text-brand-first-700 hover:text-brand-first-500 focus-visible:outline-brand-first-500 flex size-11 cursor-pointer items-center justify-center text-[1.2rem] leading-none focus-visible:outline-2 focus-visible:-outline-offset-2"
+                      class={CLOSE_BUTTON}
                     >
                       <span aria-hidden="true">✕</span>
                     </button>
@@ -256,9 +362,41 @@ const toParagraphs = (body: string | undefined) =>
   document.addEventListener(JUSTIFIED_EVENT, measureAll)
   document.addEventListener('astro:page-load', measureAll)
 
+  const CAN_EMBED_PDF = '(min-width: 48rem) and (hover: hover)'
+
+  const mountPdf = (dialog: HTMLDialogElement) => {
+    const frame = dialog.querySelector<HTMLElement>('[data-pdf-frame]')
+    if (!frame) {
+      return
+    }
+    if (!window.matchMedia(CAN_EMBED_PDF).matches) {
+      dialog.dataset['fallback'] = ''
+      return
+    }
+    delete dialog.dataset['fallback']
+    if (frame.childElementCount > 0) {
+      return
+    }
+    const iframe = document.createElement('iframe')
+    iframe.src = frame.dataset['pdfFrame'] ?? ''
+    iframe.title = frame.dataset['pdfTitle'] ?? ''
+    iframe.className = 'size-full border-0'
+    frame.append(iframe)
+  }
+
   document.addEventListener('click', (event) => {
     const { target } = event
     if (!(target instanceof Element)) {
+      return
+    }
+    const pdfOpener = target.closest<HTMLElement>('[data-pdf-open]')
+    if (pdfOpener) {
+      const dialog = document.getElementById(pdfOpener.dataset['pdfOpen'] ?? '')
+      if (dialog instanceof HTMLDialogElement) {
+        event.preventDefault()
+        mountPdf(dialog)
+        dialog.showModal()
+      }
       return
     }
     const opener = target.closest<HTMLElement>('[data-review-open]')

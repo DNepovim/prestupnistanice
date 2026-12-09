@@ -135,13 +135,30 @@ const linkReview = z.object({
 
 const review = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/reviews' }),
-  schema: z.preprocess(
-    (data) =>
-      typeof data === 'object' && data !== null && !('type' in data)
-        ? { ...data, type: 'text' }
-        : data,
-    z.discriminatedUnion('type', [textReview, linkReview]),
-  ),
+  schema: ({ image }) =>
+    z.preprocess(
+      (data) =>
+        typeof data === 'object' && data !== null && !('type' in data)
+          ? { ...data, type: 'text' }
+          : data,
+      z.discriminatedUnion('type', [
+        textReview,
+        linkReview,
+        z.object({
+          ...reviewBase,
+          type: z.literal('pdf'),
+          source: reviewSource,
+          url: z.string().url(),
+          siteName: z.string(),
+          title: z.string(),
+          reviewer: z.string(),
+          reviewerAuthor: reference('author').optional(),
+          quote: z.string(),
+          pdf: z.string().startsWith('/'),
+          preview: image(),
+        }),
+      ]),
+    ),
 })
 
 const event = defineCollection({

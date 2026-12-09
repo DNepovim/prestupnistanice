@@ -11,21 +11,32 @@ type Props = {
 
 const { data, class: className } = Astro.props
 
+const DATE_FORMATS = {
+  text: { day: 'numeric', month: 'numeric', year: 'numeric' },
+  link: { day: 'numeric', month: 'numeric', year: 'numeric' },
+  pdf: { month: 'long', year: 'numeric' },
+} as const satisfies Record<typeof data.type, Intl.DateTimeFormatOptions>
+
 const formatDate = (date: Date) =>
-  date.toLocaleDateString('cs-CZ', {
-    day: 'numeric',
-    month: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-  })
+  date.toLocaleDateString('cs-CZ', { ...DATE_FORMATS[data.type], timeZone: 'UTC' })
 
 const formatStars = (rating: number) =>
   `${'★'.repeat(Math.floor(rating))}${rating % 1 === 0 ? '' : '½'}${'☆'.repeat(5 - Math.ceil(rating))}`
 
 const getHost = (url: string) => new URL(url).host.replace(/^www\./, '')
 
-const hostUrl = data.type === 'text' ? data.url : undefined
-const { reviewer, date, rating } = data
+const getHostLink = () => {
+  if (data.type === 'pdf') {
+    return { url: data.url, label: data.siteName }
+  }
+  return data.type === 'text' && data.url
+    ? { url: data.url, label: getHost(data.url) }
+    : undefined
+}
+
+const hostLink = getHostLink()
+const { reviewer, date } = data
+const rating = data.type === 'pdf' ? undefined : data.rating
 const authorUrl =
   data.type === 'text' && data.reviewerAuthor
     ? routes.authors.detail(getSlugFromPath(data.reviewerAuthor.id))
@@ -55,29 +66,29 @@ const hasContent = reviewer !== undefined || date !== undefined || rating !== un
           )}
         </b>
       )}
-      {hostUrl && (
+      {hostLink && (
         <span class="whitespace-nowrap">
           {reviewer && '· '}
           <a
-            href={hostUrl}
+            href={hostLink.url}
             target="_blank"
             rel="noopener"
             class="underline underline-offset-[0.15em]"
           >
-            {getHost(hostUrl)}
+            {hostLink.label}
             <span class="sr-only">(otevře se v novém okně)</span>
           </a>
         </span>
       )}
       {date && (
         <span class="whitespace-nowrap">
-          {(reviewer ?? hostUrl) && '· '}
+          {(reviewer ?? hostLink) && '· '}
           <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
         </span>
       )}
       {rating !== undefined && (
         <span class="whitespace-nowrap">
-          {(reviewer ?? hostUrl ?? date) && '· '}
+          {(reviewer ?? hostLink ?? date) && '· '}
           <span aria-hidden="true" class="tracking-[0.1em]">
             {formatStars(rating)}
           </span>
