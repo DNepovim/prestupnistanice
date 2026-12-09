@@ -14,7 +14,8 @@ type RoleCount = {
 type RoleSentenceItem = {
   role: RoleKey
   text: string
-  separator: string
+  joiner: string
+  trailing: string
 }
 
 const NON_BREAKING_SPACE = '\u00a0'
@@ -36,12 +37,10 @@ const glueWords = (text: string) => text.replaceAll(' ', NON_BREAKING_SPACE)
 const capitalizeFirst = (text: string) =>
   text.charAt(0).toLocaleUpperCase('cs') + text.slice(1)
 
-const getSeparator = (index: number, total: number) => {
-  if (index === 0) {
-    return ''
-  }
-  return index === total - 1 ? ` a${NON_BREAKING_SPACE}` : ', '
-}
+const getJoiner = (index: number, total: number) =>
+  total > 1 && index === total - 1 ? `a${NON_BREAKING_SPACE}` : ''
+
+const getTrailing = (index: number, total: number) => (index < total - 2 ? ',' : '')
 
 export const getRoleHeading = (role: RoleKey, gender: Gender, count: number) =>
   tp(
@@ -61,6 +60,7 @@ export const getRoleSentence = (roles: RoleCount[], gender: Gender): RoleSentenc
     return {
       role,
       text: tp(index === 0 ? capitalizeFirst(text) : text),
-      separator: getSeparator(index, roles.length),
+      joiner: getJoiner(index, roles.length),
+      trailing: getTrailing(index, roles.length),
     }
   })

@@ -17,8 +17,10 @@ import { routes } from '@/routes'
 import { getCoAuthorLine } from '@/utils/author/coAuthorLine'
 import { groupBooksByRole } from '@/utils/author/roleBooks'
 import { getRoleHeading, getRoleSentence } from '@/utils/author/roleSentence'
+import { getColorScale } from '@/utils/geColorScale'
 import { getAuthorsSecondName } from '@/utils/getAuthorSecondName'
 import { getImageColors } from '@/utils/getImageColors'
+import { getReadableTextColor } from '@/utils/getReadableTextColor'
 import { getSlugFromPath } from '@/utils/getSlugFromPath'
 import { pluralize } from '@/utils/pluralize'
 import { getTitleFit } from '@/utils/titleFit'
@@ -80,6 +82,13 @@ const portraitColors = author.image ? await getImageColors(author.image) : undef
 const firstColor = portraitColors?.first ?? books[0]?.data.color ?? undefined
 const secondColor = portraitColors?.second ?? books[0]?.data.bgColor ?? undefined
 
+const headerTone = getReadableTextColor(
+  getColorScale(secondColor ?? FALLBACK_COLOR_SECOND, 'c', true)['c-500'],
+)
+const footerTone = getReadableTextColor(
+  getColorScale(firstColor ?? FALLBACK_COLOR_FIRST, 'c', true)['c-700'],
+)
+
 const roleBooks = groupBooksByRole(allBooks, slug)
 
 const roleSentenceItems = getRoleSentence(
@@ -113,7 +122,8 @@ const popupItems = await Promise.all(
     return {
       role: item.role,
       text: item.text,
-      separator: item.separator,
+      joiner: item.joiner,
+      trailing: item.trailing,
       label: getRoleHeading(item.role, author.gender, sorted.length),
       books: shown,
       more: sorted.length - shown.length,
@@ -272,7 +282,12 @@ const sideSlug = [
                   )}
                   {colophonRows.length > 0 && <Colophon rows={colophonRows} />}
                   {roleSentenceItems.length > 0 && (
-                    <AuthorRoleSentence client:idle items={popupItems} />
+                    <AuthorRoleSentence
+                      client:idle
+                      items={popupItems}
+                      headerTone={headerTone}
+                      footerTone={footerTone}
+                    />
                   )}
                 </div>
               )}
