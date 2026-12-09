@@ -105,9 +105,15 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                       {bookAuthors[index]?.map((author, authorIndex) => (
                         <>
                           {authorIndex > 0 && <span aria-hidden="true">·</span>}
-                          <a class={SLUG_LINK} href={author.href}>
-                            {author.name}
-                          </a>
+                          <FloatingImage
+                            client:visible
+                            src={author.image}
+                            alt={author.name}
+                          >
+                            <a class={SLUG_LINK} href={author.href}>
+                              {author.name}
+                            </a>
+                          </FloatingImage>
                         </>
                       ))}
                     </span>

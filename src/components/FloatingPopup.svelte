@@ -13,6 +13,14 @@
   const onLeave = () => {
     visible = false
   }
+  const portal = (node: HTMLElement) => {
+    document.body.append(node)
+    return {
+      destroy: () => {
+        node.remove()
+      },
+    }
+  }
   const onMove = (e: MouseEvent) => {
     hasMouseMoved = true
     x = e.clientX + offsetX
@@ -35,6 +43,7 @@
       class="pointer-events-none fixed z-50 shadow-2xl transition-opacity opacity-100"
       style={`left:${left};top:${top}`}
       aria-hidden="true"
+      use:portal
     >
       <slot name="popup" />
     </div>
