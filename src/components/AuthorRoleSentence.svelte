@@ -29,6 +29,8 @@
 
   type Point = { x: number; y: number }
 
+  type Viewport = { left: number; top: number; right: number; bottom: number }
+
   type Placement = {
     left: number
     top: number
@@ -64,7 +66,6 @@
   const STACKED_GAP = 10
   const ARROW_EDGE = 18
   const ARROW_REACH = 200
-  const BRIDGE_PADDING = 6
   const CLOSE_DELAY_MS = 300
   const TRANSIT_GRACE_MS = 450
   const SWITCH_DELAY_MS = 120
@@ -75,10 +76,12 @@
   let isShown = $state(false)
   let isRestoringFocus = false
   let isPointerInside = false
-  let isInTransit = false
+  let hoverRole: string | undefined
+  let lastPoint: Point | undefined
   let exitPoint: Point | undefined
   let closeTimer: ReturnType<typeof setTimeout> | undefined
   let switchTimer: ReturnType<typeof setTimeout> | undefined
+  let settleTimer: ReturnType<typeof setTimeout> | undefined
   const wrappers: Partial<Record<string, HTMLElement>> = {}
   const popups: Partial<Record<string, HTMLElement>> = {}
 
@@ -91,14 +94,24 @@
   const clearTimers = () => {
     clearTimeout(closeTimer)
     clearTimeout(switchTimer)
+    clearTimeout(settleTimer)
   }
 
   onDestroy(clearTimers)
 
+  $effect(() => {
+    const visual = window.visualViewport
+    visual?.addEventListener('resize', replace)
+    visual?.addEventListener('scroll', replace)
+    return () => {
+      visual?.removeEventListener('resize', replace)
+      visual?.removeEventListener('scroll', replace)
+    }
+  })
+
   const close = () => {
     clearTimers()
     exitPoint = undefined
-    isInTransit = false
     openRole = undefined
     placement = undefined
     isShown = false
@@ -133,22 +146,29 @@
       ],
     })[side] satisfies [Point, Point]
 
-  const getViewport = () => ({
-    width: document.documentElement.clientWidth,
-    height: window.visualViewport?.height ?? document.documentElement.clientHeight,
-  })
+  const getViewport = () => {
+    const visual = window.visualViewport
+    const left = visual?.offsetLeft ?? 0
+    const top = visual?.offsetTop ?? 0
+    return {
+      left,
+      top,
+      right: left + (visual?.width ?? document.documentElement.clientWidth),
+      bottom: top + (visual?.height ?? document.documentElement.clientHeight),
+    }
+  }
 
   const computeWidth = (
     item: Item,
     wrapper: HTMLElement,
     itemRect: DOMRect,
-    viewportWidth: number,
+    viewport: Viewport,
   ) => {
     const rootFont = getRootFontSize()
     const desired = getLayout(item.books.length).rem * rootFont
     const columnRight = wrapper.closest('aside')?.getBoundingClientRect().right
     const spaceRight =
-      viewportWidth - (columnRight ?? itemRect.right) - SIDE_GAP - VIEWPORT_MARGIN
+      viewport.right - (columnRight ?? itemRect.right) - SIDE_GAP - VIEWPORT_MARGIN
     const fitsRight =
       columnRight !== undefined && spaceRight >= POPUP_LAYOUTS[1].rem * rootFont
     return {
@@ -156,7 +176,7 @@
       columnRight: columnRight ?? itemRect.right,
       width: fitsRight
         ? Math.min(desired, spaceRight)
-        : Math.min(desired, viewportWidth - 2 * VIEWPORT_MARGIN),
+        : Math.min(desired, viewport.right - viewport.left - 2 * VIEWPORT_MARGIN),
     }
   }
 
@@ -172,9 +192,9 @@
       item,
       wrapper,
       itemRect,
-      viewport.width,
+      viewport,
     )
-    const fullHeight = viewport.height - 2 * VIEWPORT_MARGIN
+    const fullHeight = viewport.bottom - viewport.top - 2 * VIEWPORT_MARGIN
     flushSync(() => {
       placement = {
         left: 0,
@@ -192,8 +212,8 @@
       const height = Math.min(naturalHeight, fullHeight)
       const top = clamp(
         itemRect.top - SIDE_GAP,
-        VIEWPORT_MARGIN,
-        viewport.height - VIEWPORT_MARGIN - height,
+        viewport.top + VIEWPORT_MARGIN,
+        viewport.bottom - VIEWPORT_MARGIN - height,
       )
       placement = {
         left,
@@ -206,17 +226,12 @@
           ARROW_EDGE,
           height - ARROW_EDGE,
         ),
-        bridge: {
-          left: itemRect.right - left,
-          top: itemRect.top - BRIDGE_PADDING - top,
-          width: left - itemRect.right,
-          height: itemRect.height + 2 * BRIDGE_PADDING,
-        },
+        bridge: { left: 0, top: 0, width: 0, height: 0 },
       }
       return
     }
-    const spaceBelow = viewport.height - itemRect.bottom - STACKED_GAP - VIEWPORT_MARGIN
-    const spaceAbove = itemRect.top - STACKED_GAP - VIEWPORT_MARGIN
+    const spaceBelow = viewport.bottom - itemRect.bottom - STACKED_GAP - VIEWPORT_MARGIN
+    const spaceAbove = itemRect.top - viewport.top - STACKED_GAP - VIEWPORT_MARGIN
     const side: Side =
       naturalHeight <= spaceBelow ||
       (naturalHeight > spaceAbove && spaceBelow >= spaceAbove)
@@ -226,8 +241,8 @@
     const height = Math.min(naturalHeight, maxHeight)
     const left = clamp(
       itemRect.left,
-      VIEWPORT_MARGIN,
-      viewport.width - VIEWPORT_MARGIN - width,
+      viewport.left + VIEWPORT_MARGIN,
+      viewport.right - VIEWPORT_MARGIN - width,
     )
     placement = {
       left,
@@ -257,6 +272,7 @@
     if (openRole === role) {
       return
     }
+    exitPoint = undefined
     openRole = role
     isShown = false
     place(role)
@@ -271,27 +287,37 @@
     }
   }
 
+  const armSettle = () => {
+    clearTimeout(settleTimer)
+    settleTimer = setTimeout(() => {
+      if (hoverRole !== undefined && hoverRole !== openRole) {
+        open(hoverRole)
+      }
+    }, SWITCH_DELAY_MS)
+  }
+
   const onItemPointerEnter = (role: string, event: PointerEvent) => {
     if (event.pointerType !== 'mouse') {
       return
     }
-    clearTimeout(switchTimer)
+    hoverRole = role
     if (openRole === role) {
       clearTimeout(closeTimer)
+      clearTimeout(settleTimer)
       exitPoint = undefined
-      isInTransit = false
       return
     }
     if (openRole === undefined) {
       open(role)
       return
     }
-    if (isInTransit) {
-      return
+    armSettle()
+  }
+
+  const onItemPointerLeave = (role: string, event: PointerEvent) => {
+    if (event.pointerType === 'mouse' && hoverRole === role) {
+      hoverRole = undefined
     }
-    switchTimer = setTimeout(() => {
-      open(role)
-    }, SWITCH_DELAY_MS)
   }
 
   const onWrapperPointerEnter = (event: PointerEvent) => {
@@ -310,21 +336,33 @@
     scheduleClose()
   }
 
+  const getDistanceToRect = (point: Point, rect: DOMRect) =>
+    Math.hypot(
+      Math.max(rect.left - point.x, 0, point.x - rect.right),
+      Math.max(rect.top - point.y, 0, point.y - rect.bottom),
+    )
+
   const onDocumentPointerMove = (event: PointerEvent) => {
     const popup = openRole === undefined ? undefined : popups[openRole]
-    if (event.pointerType !== 'mouse' || !exitPoint || !popup || !placement) {
+    if (event.pointerType !== 'mouse' || !popup || !placement) {
       return
     }
-    const [edgeA, edgeB] = getNearEdge(popup.getBoundingClientRect(), placement.side)
-    isInTransit = isInsideTriangle(
-      { x: event.clientX, y: event.clientY },
-      exitPoint,
-      edgeA,
-      edgeB,
-    )
-    if (isInTransit) {
+    const point = { x: event.clientX, y: event.clientY }
+    const previous = lastPoint
+    lastPoint = point
+    if (hoverRole !== undefined && hoverRole !== openRole) {
+      armSettle()
+    }
+    if (!exitPoint) {
+      return
+    }
+    const rect = popup.getBoundingClientRect()
+    const [edgeA, edgeB] = getNearEdge(rect, placement.side)
+    const isApproaching =
+      previous !== undefined &&
+      getDistanceToRect(point, rect) < getDistanceToRect(previous, rect)
+    if (isApproaching && isInsideTriangle(point, exitPoint, edgeA, edgeB)) {
       clearTimeout(closeTimer)
-      clearTimeout(switchTimer)
       closeTimer = setTimeout(close, TRANSIT_GRACE_MS)
     }
   }
@@ -333,7 +371,6 @@
     if (event.pointerType === 'mouse') {
       clearTimers()
       exitPoint = undefined
-      isInTransit = false
     }
   }
 
@@ -357,9 +394,10 @@
   }
 
   const onItemClick = (event: MouseEvent, role: string) => {
-    const isTouch = event instanceof PointerEvent && event.pointerType === 'touch'
-    const isKeyboard = event.detail === 0
-    if (openRole === role && (isTouch || isKeyboard)) {
+    const isToggle =
+      event.detail === 0 ||
+      (event instanceof PointerEvent && event.pointerType !== 'mouse')
+    if (openRole === role && isToggle) {
       close()
       return
     }
@@ -424,6 +462,9 @@
           aria-controls={`role-books-${item.role}`}
           onpointerenter={(event) => {
             onItemPointerEnter(item.role, event)
+          }}
+          onpointerleave={(event) => {
+            onItemPointerLeave(item.role, event)
           }}
           onclick={(event) => {
             onItemClick(event, item.role)
