@@ -2,7 +2,6 @@
 slug: provincionalistovo-premyslovani-o-osudu-knih
 title: Provincionalistovo přemyšlování o osudu knih
 date: 2026
-releaseNote: vyjde v prosinci 2026
 order: 22
 carouselOrder: 2
 pagesCount: 128
@@ -11,7 +10,7 @@ height: 200
 font: Baskerville
 isbn: 978-80-909036-7-8
 kosmasUrl: https://www.kosmas.cz/knihy/576801/provincionalistovo-premyslovani-o-osudu-knih/
-price: 158
+price: 190
 authors:
   - author: src/content/authors/petr-blaha.md
     slug: petr-blaha
@@ -65,7 +64,6 @@ samplePages:
     ../images/books/provincionalistovo-premyslovani-o-osudu-knih/preview/26Premyslovani_anotace_12.png
   - >-
     ../images/books/provincionalistovo-premyslovani-o-osudu-knih/preview/26Premyslovani_anotace_13.png
-isUpcoming: true
 category: philosophy
 color: '#3d2619'
 bgColor: '#c4a784'
