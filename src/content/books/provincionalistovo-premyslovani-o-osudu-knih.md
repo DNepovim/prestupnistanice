@@ -65,6 +65,7 @@ samplePages:
   - >-
     ../images/books/provincionalistovo-premyslovani-o-osudu-knih/preview/26Premyslovani_anotace_13.png
 category: philosophy
+isJustReleased: true
 color: '#3d2619'
 bgColor: '#c4a784'
 claim: >-

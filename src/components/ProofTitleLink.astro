@@ -1,0 +1,24 @@
+---
+import { getTitleFit } from '@/utils/titleFit'
+
+type Props = {
+  href: string
+  titleFit: ReturnType<typeof getTitleFit>
+  maxRem: number
+  class?: string
+}
+
+const { href, titleFit, maxRem, class: className } = Astro.props
+---
+
+<a
+  data-carousel-cover
+  href={href}
+  style={`--title-w:${titleFit.widthEm.toFixed(3)};--title-max:${String(maxRem)}rem`}
+  class:list={[
+    className,
+    'font-head font-liga block [font-size:min(var(--title-max),calc(100cqw/var(--title-w)))] leading-[1.05] font-extrabold tracking-[-0.02em] after:absolute after:inset-0 after:z-20 focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-2 focus-visible:after:outline-black',
+  ]}
+>
+  {titleFit.lines.map((line) => <span class="block whitespace-nowrap">{line}</span>)}
+</a>

@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+
+import RegistrationMark from '@/components/RegistrationMark.astro'
+
+type Props = {
+  cover: CollectionEntry<'book'>['data']['cover']
+  slideDetail?: CollectionEntry<'book'>['data']['slideDetail']
+  coverClass: string
+}
+
+const { cover, slideDetail, coverClass } = Astro.props
+---
+
+<div
+  class:list={[
+    'absolute top-1/2 isolate z-10 aspect-(--ar) w-(--w) -translate-y-1/2 -rotate-[2.5deg]',
+    coverClass,
+  ]}
+>
+  {
+    !slideDetail && (
+      <>
+        <span
+          aria-hidden="true"
+          class="absolute inset-0 -z-10 translate-x-[0.95rem] translate-y-[0.5rem] rotate-[2.4deg] bg-white shadow-[0_0.2rem_0.8rem_rgba(0,0,0,0.14)]"
+        />
+        <span
+          aria-hidden="true"
+          class="absolute inset-0 -z-10 translate-x-[-0.55rem] translate-y-[0.9rem] -rotate-2 bg-white shadow-[0_0.2rem_0.8rem_rgba(0,0,0,0.14)]"
+        />
+      </>
+    )
+  }
+  <Image
+    alt=""
+    src={cover}
+    width={420}
+    widths={[420, 840]}
+    sizes="(min-width: 640px) 24rem, 70vw"
+    class="size-full shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.18)]"
+  />
+  {
+    !slideDetail && (
+      <RegistrationMark class="top-1/2 left-[calc(100%+0.3rem)] size-[1.1rem] -translate-y-1/2 opacity-60" />
+    )
+  }
+  <RegistrationMark
+    class="top-[calc(100%+0.35rem)] left-[0.1rem] size-[1.1rem] opacity-60"
+  />
+  <slot />
+</div>
+{
+  slideDetail && (
+    <div
+      aria-hidden="true"
+      class="absolute right-[3cqw] bottom-[9cqh] w-[55cqw] rotate-[2.6deg] bg-white p-[0.55rem] shadow-[0_0.3rem_1.2rem_rgba(0,0,0,0.24)] max-sm:right-[4cqw] max-sm:bottom-[3cqh] max-sm:w-[57cqw] max-sm:p-[0.4rem]"
+    >
+      <Image
+        alt=""
+        src={slideDetail}
+        width={450}
+        widths={[450, 900]}
+        sizes="(min-width: 640px) 24rem, 60vw"
+        class="block aspect-5/3 w-full object-cover"
+      />
+    </div>
+  )
+}

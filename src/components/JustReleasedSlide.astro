@@ -1,0 +1,117 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { Icon } from 'astro-icon/components'
+
+import CropMarks from '@/components/CropMarks.astro'
+import ProofCover from '@/components/ProofCover.astro'
+import ProofTitleLink from '@/components/ProofTitleLink.astro'
+import { CATEGORIES, routes } from '@/routes'
+import { formatPrice } from '@/utils/formatPrice'
+import { getProofStyle } from '@/utils/getProofStyle'
+import { getTitleFit } from '@/utils/titleFit'
+import { tp } from '@/utils/tp'
+
+const TITLE_MAX_REM = 2.3
+
+const COVER_CLASSES = {
+  plain:
+    'left-[calc(50cqw-var(--w)/2)] [--w:min(calc(90cqh*var(--ar)),66cqw)] max-sm:[--w:min(calc(88cqh*var(--ar)),70cqw)]',
+  withDetail:
+    'left-[6cqw] [--w:min(calc(90cqh*var(--ar)),46cqw)] max-sm:left-[5cqw] max-sm:[--w:min(calc(88cqh*var(--ar)),56cqw)]',
+} as const
+
+type Props = {
+  book: CollectionEntry<'book'>
+  authors?: string[]
+  claim?: string
+}
+
+const { book, authors = [], claim } = Astro.props
+const { data } = book
+
+const slideDetail = data.slideDetail
+const coverClasses = COVER_CLASSES[slideDetail ? 'withDetail' : 'plain']
+const href = routes.books.detail(data.slug)
+const kicker = `${CATEGORIES[data.category].name} · ${String(data.date)}`
+
+const titleFit = getTitleFit(tp(data.title), {
+  maxFontRem: TITLE_MAX_REM,
+  referenceWidthRem: 22,
+})
+---
+
+<div
+  class="[container-type:size] relative max-sm:aspect-square sm:aspect-5/2"
+  style={getProofStyle(data)}
+>
+  <CropMarks class="hidden sm:block" />
+  <div
+    class="absolute inset-0 flex bg-(color:--proof-panel) text-(color:--proof-on-panel) shadow-2xl max-sm:flex-col sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,min(31rem,50%))] sm:grid-rows-[minmax(0,1fr)]"
+  >
+    <div
+      class="[container-type:size] relative min-h-0 min-w-0 overflow-hidden max-sm:order-2 max-sm:flex-1 sm:col-start-1 sm:row-start-1"
+    >
+      <span
+        aria-hidden="true"
+        class="absolute top-1/2 left-1/2 aspect-square h-[118cqh] -translate-1/2 rounded-full bg-(color:--proof-sheet)"
+      ></span>
+      <ProofCover cover={data.cover} slideDetail={slideDetail} coverClass={coverClasses}>
+        <span
+          class="font-alt absolute top-[9%] -left-[8%] z-20 -rotate-[8deg] border-y-2 border-dashed border-(color:--proof-sheet) bg-(color:--proof-panel) px-4 py-1.5 text-[clamp(0.7rem,1.5cqw,0.95rem)] leading-none font-bold tracking-[0.16em] whitespace-nowrap text-(color:--proof-on-panel) uppercase shadow-[0_0.25rem_0.8rem_rgba(0,0,0,0.3)] max-sm:px-2.5 max-sm:py-1 max-sm:text-[0.66rem]"
+        >
+          Právě vyšlo
+        </span>
+      </ProofCover>
+    </div>
+
+    <div
+      class="max-sm:contents sm:[container-type:inline-size] sm:col-start-2 sm:row-start-1 sm:flex sm:min-w-0 sm:flex-col sm:items-start sm:justify-center sm:gap-4 sm:py-[1.6rem] sm:pr-[2.2rem] sm:pl-[2.4rem]"
+    >
+      <p
+        class="font-alt flex items-center gap-2.5 text-[0.72rem] leading-[1.2] font-semibold tracking-[0.12em] uppercase before:h-[3px] before:w-9 before:bg-current max-sm:hidden"
+      >
+        {kicker}
+      </p>
+      <h2
+        class="max-sm:[container-type:inline-size] max-sm:order-3 max-sm:bg-(color:--proof-sheet) max-sm:px-4 max-sm:py-3 max-sm:text-center max-sm:text-(color:--proof-on-sheet) sm:w-full"
+      >
+        <ProofTitleLink href={href} titleFit={titleFit} maxRem={TITLE_MAX_REM} />
+      </h2>
+      {
+        authors.length > 0 && (
+          <p class="font-alt text-[1rem] leading-[1.3] italic max-sm:hidden">
+            {authors.join(', ')}
+          </p>
+        )
+      }
+      {
+        claim && (
+          <p
+            title={claim}
+            class="font-alt line-clamp-3 border-t border-dashed border-current/60 pt-3 text-[0.92rem] leading-[1.5] italic max-lg:hidden"
+          >
+            {claim}
+          </p>
+        )
+      }
+      <div
+        class="flex items-center gap-x-6 gap-y-2 max-sm:order-1 max-sm:justify-between max-sm:px-4 max-sm:pt-3 max-sm:pb-1 sm:flex-wrap"
+      >
+        {
+          data.price !== undefined && (
+            <p class="font-head font-liga text-[2.6rem] leading-none font-extrabold tracking-[-0.02em] whitespace-nowrap max-sm:text-[1.9rem]">
+              {formatPrice(data.price)}
+            </p>
+          )
+        }
+        <a
+          href={href}
+          class="font-alt relative z-30 inline-flex min-h-11 items-center gap-2 bg-(color:--proof-sheet) px-5 text-sm leading-none font-bold tracking-wider text-(color:--proof-on-sheet) uppercase shadow-[0.25rem_0.25rem_0_rgba(0,0,0,0.35)] transition-transform hover:-translate-x-px hover:-translate-y-px focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(color:--proof-on-panel) motion-reduce:transition-none max-sm:px-4"
+        >
+          Koupit knihu
+          <Icon name="ph:arrow-right-bold" class="size-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

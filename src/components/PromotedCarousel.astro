@@ -8,11 +8,13 @@ import CmykBar from '@/components/CmykBar.astro'
 import ColorBar from '@/components/ColorBar.astro'
 import CropMarks from '@/components/CropMarks.astro'
 import FloatingImage from '@/components/FloatingImage.svelte'
+import JustReleasedSlide from '@/components/JustReleasedSlide.astro'
 import ProofSlide from '@/components/ProofSlide.astro'
 import RegistrationMark from '@/components/RegistrationMark.astro'
 import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND, SOFT_TINT_ALPHA } from '@/consts'
 import { routes } from '@/routes'
 import { getColorScale } from '@/utils/geColorScale'
+import { getSlideVariant } from '@/utils/getSlideVariant'
 import { tp } from '@/utils/tp'
 
 import AuthorSmall from './AuthorSmall.astro'
@@ -84,6 +86,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
             const cleanClaim = isDefined(book.data.claim)
               ? tp(book.data.claim.replace(/[*>#]/g, ''))
               : null
+            const slideVariant = getSlideVariant(book.data)
             return (
               <div
                 class="group relative min-w-0 flex-[0_0_var(--slide-size)] border-y border-gray-200 [background-color:color-mix(in_srgb,var(--tint-bg,white)_var(--scope-tint-alpha),white)] px-[calc(var(--slide-spacing)/2)] pt-[2.6rem] pb-5 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:border-l before:border-dashed before:border-gray-300 max-sm:py-4"
@@ -118,7 +121,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                       ))}
                     </span>
                   </div>
-                  {book.data.coverTop ? (
+                  {slideVariant === 'photo' ? (
                     <a
                       class="relative block"
                       data-carousel-cover
@@ -150,6 +153,12 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                       />
                       <CropMarks class="hidden sm:block" />
                     </a>
+                  ) : slideVariant === 'released' ? (
+                    <JustReleasedSlide
+                      book={book}
+                      authors={bookAuthors[index]?.map((author) => author.name)}
+                      claim={cleanClaim ?? undefined}
+                    />
                   ) : (
                     <ProofSlide book={book} claim={cleanClaim ?? undefined} />
                   )}
@@ -238,7 +247,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                 ))}
               </div>
             )}
-            {!book.data.coverTop && (
+            {getSlideVariant(book.data) !== 'photo' && (
               <ArrowLink
                 tone="current"
                 class="mr-7 self-start text-black"

@@ -81,6 +81,12 @@ const book = defineCollection({
         ),
         category: z.enum(['forKids', 'philosophy', 'novel', 'poetry']),
         isUpcoming: z.boolean().optional(),
+        isJustReleased: z
+          .boolean()
+          .optional()
+          .describe(
+            'Právě vydaná kniha: v carouselu na homepage dostane výrazný slide „Právě vyšlo“; po čase příznak smazat.',
+          ),
         claim: z.string().optional(),
         color: z.string().optional(),
         bgColor: z.string().optional(),
