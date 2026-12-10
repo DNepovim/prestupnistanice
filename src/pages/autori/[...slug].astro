@@ -17,10 +17,8 @@ import { routes } from '@/routes'
 import { getCoAuthorLine } from '@/utils/author/coAuthorLine'
 import { groupBooksByRole } from '@/utils/author/roleBooks'
 import { getRoleHeading, getRoleSentence } from '@/utils/author/roleSentence'
-import { getColorScale } from '@/utils/geColorScale'
 import { getAuthorsSecondName } from '@/utils/getAuthorSecondName'
 import { getImageColors } from '@/utils/getImageColors'
-import { getReadableTextColor } from '@/utils/getReadableTextColor'
 import { getSlugFromPath } from '@/utils/getSlugFromPath'
 import { pluralize } from '@/utils/pluralize'
 import { getTitleFit } from '@/utils/titleFit'
@@ -28,7 +26,6 @@ import { tp } from '@/utils/tp'
 
 type Gender = CollectionEntry<'author'>['data']['gender']
 
-const POPUP_BOOKS_LIMIT = 8
 const POPUP_COVER_WIDTH = 160
 
 const BORN_LABELS = {
@@ -82,13 +79,6 @@ const portraitColors = author.image ? await getImageColors(author.image) : undef
 const firstColor = portraitColors?.first ?? books[0]?.data.color ?? undefined
 const secondColor = portraitColors?.second ?? books[0]?.data.bgColor ?? undefined
 
-const headerTone = getReadableTextColor(
-  getColorScale(secondColor ?? FALLBACK_COLOR_SECOND, 'c', true)['c-500'],
-)
-const footerTone = getReadableTextColor(
-  getColorScale(firstColor ?? FALLBACK_COLOR_FIRST, 'c', true)['c-700'],
-)
-
 const roleBooks = groupBooksByRole(allBooks, slug)
 
 const roleSentenceItems = getRoleSentence(
@@ -101,7 +91,7 @@ const popupItems = await Promise.all(
     const group = roleBooks.find(({ role }) => role === item.role)
     const sorted = (group?.books ?? []).toSorted((a, b) => b.data.order - a.data.order)
     const shown = await Promise.all(
-      sorted.slice(0, POPUP_BOOKS_LIMIT).map(async (book) => {
+      sorted.map(async (book) => {
         const cover = await getImage({ src: book.data.cover, width: POPUP_COVER_WIDTH })
         return {
           title: tp(book.data.title),
@@ -126,7 +116,6 @@ const popupItems = await Promise.all(
       trailing: item.trailing,
       label: getRoleHeading(item.role, author.gender, sorted.length),
       books: shown,
-      more: sorted.length - shown.length,
     }
   }),
 )
@@ -282,12 +271,7 @@ const sideSlug = [
                   )}
                   {colophonRows.length > 0 && <Colophon rows={colophonRows} />}
                   {roleSentenceItems.length > 0 && (
-                    <AuthorRoleSentence
-                      client:idle
-                      items={popupItems}
-                      headerTone={headerTone}
-                      footerTone={footerTone}
-                    />
+                    <AuthorRoleSentence client:idle items={popupItems} />
                   )}
                 </div>
               )}

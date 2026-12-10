@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onDestroy, tick } from 'svelte'
+  import { flushSync, onDestroy } from 'svelte'
 
   type PopupBook = {
     title: string
@@ -19,131 +19,326 @@
     trailing: string
     label: string
     books: PopupBook[]
-    more: number
   }
-
-  type Tone = 'black' | 'white'
 
   type Props = {
     items: Item[]
-    headerTone: Tone
-    footerTone: Tone
   }
 
-  const { items, headerTone, footerTone }: Props = $props()
+  type Side = 'right' | 'below' | 'above'
 
-  const TONE_CLASSES = {
-    black: 'text-black',
-    white: 'text-white',
-  } as const satisfies Record<Tone, string>
+  type Point = { x: number; y: number }
+
+  type Placement = {
+    left: number
+    top: number
+    width: number
+    maxHeight: number
+    side: Side
+    arrow: number
+    bridge: { left: number; top: number; width: number; height: number }
+  }
+
+  const { items }: Props = $props()
 
   const COLUMN_COUNTS = [1, 2, 3, 4] as const
 
   const POPUP_LAYOUTS = {
-    1: {
-      width: 'w-[min(14.5rem,calc(100vw-1.5rem))]',
-      grid: 'grid-cols-1',
-    },
-    2: {
-      width: 'w-[min(14.5rem,calc(100vw-1.5rem))]',
-      grid: 'grid-cols-2',
-    },
-    3: {
-      width: 'w-[min(21.75rem,calc(100vw-1.5rem))]',
-      grid: 'grid-cols-3',
-    },
-    4: {
-      width: 'w-[min(29rem,calc(100vw-1.5rem))]',
-      grid: 'grid-cols-4 @max-[27rem]:grid-cols-3 @max-[22rem]:grid-cols-2',
-    },
+    1: { rem: 14.5, grid: 'grid-cols-1' },
+    2: { rem: 14.5, grid: 'grid-cols-2' },
+    3: { rem: 21.75, grid: 'grid-cols-3' },
+    4: { rem: 29, grid: 'grid-cols-4 @max-[27rem]:grid-cols-3 @max-[22rem]:grid-cols-2' },
   } as const
+
+  const HIDDEN_SHIFT = {
+    right: '-translate-x-2',
+    below: '-translate-y-2',
+    above: 'translate-y-2',
+  } as const satisfies Record<Side, string>
 
   const getLayout = (bookCount: number) =>
     POPUP_LAYOUTS[COLUMN_COUNTS[Math.min(bookCount, COLUMN_COUNTS.length) - 1] ?? 1]
 
   const VIEWPORT_MARGIN = 12
-  const CLOSE_DELAY_MS = 160
-  const ARROW_EDGE = 16
+  const SIDE_GAP = 12
+  const STACKED_GAP = 10
+  const ARROW_EDGE = 18
   const ARROW_REACH = 200
+  const BRIDGE_PADDING = 6
+  const CLOSE_DELAY_MS = 300
+  const TRANSIT_GRACE_MS = 450
+  const SWITCH_DELAY_MS = 120
+  const EAGER_COVERS = 8
 
   let openRole = $state<string | undefined>()
-  let isPinned = $state(false)
-  let isPlaced = $state(false)
-  let shiftX = $state(0)
-  let arrowX = $state(ARROW_EDGE)
-  let isAbove = $state(false)
+  let placement = $state<Placement | undefined>()
+  let isShown = $state(false)
   let isRestoringFocus = false
+  let isPointerInside = false
+  let isInTransit = false
+  let exitPoint: Point | undefined
   let closeTimer: ReturnType<typeof setTimeout> | undefined
+  let switchTimer: ReturnType<typeof setTimeout> | undefined
   const wrappers: Partial<Record<string, HTMLElement>> = {}
   const popups: Partial<Record<string, HTMLElement>> = {}
 
-  onDestroy(() => {
-    clearTimeout(closeTimer)
-  })
+  const clamp = (value: number, min: number, max: number) =>
+    Math.max(min, Math.min(value, max))
 
-  const cancelClose = () => {
+  const getRootFontSize = () =>
+    Number.parseFloat(window.getComputedStyle(document.documentElement).fontSize)
+
+  const clearTimers = () => {
     clearTimeout(closeTimer)
+    clearTimeout(switchTimer)
   }
 
+  onDestroy(clearTimers)
+
   const close = () => {
-    cancelClose()
+    clearTimers()
+    exitPoint = undefined
+    isInTransit = false
     openRole = undefined
-    isPinned = false
-    isPlaced = false
+    placement = undefined
+    isShown = false
   }
 
   const scheduleClose = () => {
-    cancelClose()
+    clearTimeout(closeTimer)
     closeTimer = setTimeout(close, CLOSE_DELAY_MS)
   }
 
-  const place = async (role: string) => {
-    shiftX = 0
-    isAbove = false
-    isPlaced = false
-    await tick()
-    const popup = popups[role]
+  const cross = (a: Point, b: Point, c: Point) =>
+    (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)
+
+  const isInsideTriangle = (point: Point, a: Point, b: Point, c: Point) => {
+    const signs = [cross(a, b, point), cross(b, c, point), cross(c, a, point)]
+    return signs.every((value) => value >= 0) || signs.every((value) => value <= 0)
+  }
+
+  const getNearEdge = (rect: DOMRect, side: Side): [Point, Point] =>
+    ({
+      right: [
+        { x: rect.left, y: rect.top },
+        { x: rect.left, y: rect.bottom },
+      ],
+      below: [
+        { x: rect.left, y: rect.top },
+        { x: rect.right, y: rect.top },
+      ],
+      above: [
+        { x: rect.left, y: rect.bottom },
+        { x: rect.right, y: rect.bottom },
+      ],
+    })[side] satisfies [Point, Point]
+
+  const getViewport = () => ({
+    width: document.documentElement.clientWidth,
+    height: window.visualViewport?.height ?? document.documentElement.clientHeight,
+  })
+
+  const computeWidth = (
+    item: Item,
+    wrapper: HTMLElement,
+    itemRect: DOMRect,
+    viewportWidth: number,
+  ) => {
+    const rootFont = getRootFontSize()
+    const desired = getLayout(item.books.length).rem * rootFont
+    const columnRight = wrapper.closest('aside')?.getBoundingClientRect().right
+    const spaceRight =
+      viewportWidth - (columnRight ?? itemRect.right) - SIDE_GAP - VIEWPORT_MARGIN
+    const fitsRight =
+      columnRight !== undefined && spaceRight >= POPUP_LAYOUTS[1].rem * rootFont
+    return {
+      fitsRight,
+      columnRight: columnRight ?? itemRect.right,
+      width: fitsRight
+        ? Math.min(desired, spaceRight)
+        : Math.min(desired, viewportWidth - 2 * VIEWPORT_MARGIN),
+    }
+  }
+
+  const place = (role: string) => {
+    const item = items.find((candidate) => candidate.role === role)
     const wrapper = wrappers[role]
-    if (!popup || !wrapper) {
+    const itemRect = wrapper?.querySelector('button')?.getBoundingClientRect()
+    if (!item || !wrapper || !itemRect) {
       return
     }
-    const rect = popup.getBoundingClientRect()
-    const wrapperRect = wrapper.getBoundingClientRect()
-    const overflowRight =
-      rect.right - (document.documentElement.clientWidth - VIEWPORT_MARGIN)
-    const overflowLeft = VIEWPORT_MARGIN - rect.left
-    shiftX = overflowRight > 0 ? -overflowRight : Math.max(overflowLeft, 0)
-    isAbove =
-      rect.bottom > window.innerHeight - VIEWPORT_MARGIN &&
-      wrapperRect.top > rect.height + VIEWPORT_MARGIN
-    arrowX = Math.max(
-      ARROW_EDGE,
-      Math.min(
-        Math.min(wrapperRect.width, ARROW_REACH) / 2 - shiftX,
-        rect.width - ARROW_EDGE,
-      ),
+    const viewport = getViewport()
+    const { fitsRight, columnRight, width } = computeWidth(
+      item,
+      wrapper,
+      itemRect,
+      viewport.width,
     )
-    isPlaced = true
+    const fullHeight = viewport.height - 2 * VIEWPORT_MARGIN
+    flushSync(() => {
+      placement = {
+        left: 0,
+        top: 0,
+        width,
+        maxHeight: fullHeight,
+        side: 'right',
+        arrow: ARROW_EDGE,
+        bridge: { left: 0, top: 0, width: 0, height: 0 },
+      }
+    })
+    const naturalHeight = popups[role]?.offsetHeight ?? fullHeight
+    if (fitsRight) {
+      const left = columnRight + SIDE_GAP
+      const height = Math.min(naturalHeight, fullHeight)
+      const top = clamp(
+        itemRect.top - SIDE_GAP,
+        VIEWPORT_MARGIN,
+        viewport.height - VIEWPORT_MARGIN - height,
+      )
+      placement = {
+        left,
+        top,
+        width,
+        maxHeight: fullHeight,
+        side: 'right',
+        arrow: clamp(
+          itemRect.top + itemRect.height / 2 - top,
+          ARROW_EDGE,
+          height - ARROW_EDGE,
+        ),
+        bridge: {
+          left: itemRect.right - left,
+          top: itemRect.top - BRIDGE_PADDING - top,
+          width: left - itemRect.right,
+          height: itemRect.height + 2 * BRIDGE_PADDING,
+        },
+      }
+      return
+    }
+    const spaceBelow = viewport.height - itemRect.bottom - STACKED_GAP - VIEWPORT_MARGIN
+    const spaceAbove = itemRect.top - STACKED_GAP - VIEWPORT_MARGIN
+    const side: Side =
+      naturalHeight <= spaceBelow ||
+      (naturalHeight > spaceAbove && spaceBelow >= spaceAbove)
+        ? 'below'
+        : 'above'
+    const maxHeight = Math.min(fullHeight, side === 'below' ? spaceBelow : spaceAbove)
+    const height = Math.min(naturalHeight, maxHeight)
+    const left = clamp(
+      itemRect.left,
+      VIEWPORT_MARGIN,
+      viewport.width - VIEWPORT_MARGIN - width,
+    )
+    placement = {
+      left,
+      top:
+        side === 'below'
+          ? itemRect.bottom + STACKED_GAP
+          : itemRect.top - STACKED_GAP - height,
+      width,
+      maxHeight,
+      side,
+      arrow: clamp(
+        itemRect.left + Math.min(itemRect.width, ARROW_REACH) / 2 - left,
+        ARROW_EDGE,
+        width - ARROW_EDGE,
+      ),
+      bridge: {
+        left: 0,
+        top: side === 'below' ? -STACKED_GAP : height,
+        width,
+        height: STACKED_GAP,
+      },
+    }
   }
 
   const open = (role: string) => {
-    cancelClose()
+    clearTimers()
     if (openRole === role) {
       return
     }
     openRole = role
-    isPinned = false
-    void place(role)
+    isShown = false
+    place(role)
+    window.requestAnimationFrame(() => {
+      isShown = openRole === role
+    })
   }
 
-  const onPointerEnter = (role: string, event: PointerEvent) => {
-    if (event.pointerType === 'mouse') {
-      open(role)
+  const replace = () => {
+    if (openRole !== undefined) {
+      place(openRole)
     }
   }
 
-  const onPointerLeave = (event: PointerEvent) => {
-    if (event.pointerType === 'mouse' && !isPinned) {
+  const onItemPointerEnter = (role: string, event: PointerEvent) => {
+    if (event.pointerType !== 'mouse') {
+      return
+    }
+    clearTimeout(switchTimer)
+    if (openRole === role) {
+      clearTimeout(closeTimer)
+      exitPoint = undefined
+      isInTransit = false
+      return
+    }
+    if (openRole === undefined) {
+      open(role)
+      return
+    }
+    if (isInTransit) {
+      return
+    }
+    switchTimer = setTimeout(() => {
+      open(role)
+    }, SWITCH_DELAY_MS)
+  }
+
+  const onWrapperPointerEnter = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse') {
+      isPointerInside = true
+    }
+  }
+
+  const onWrapperPointerLeave = (event: PointerEvent) => {
+    if (event.pointerType !== 'mouse') {
+      return
+    }
+    isPointerInside = false
+    clearTimeout(switchTimer)
+    exitPoint = { x: event.clientX, y: event.clientY }
+    scheduleClose()
+  }
+
+  const onDocumentPointerMove = (event: PointerEvent) => {
+    const popup = openRole === undefined ? undefined : popups[openRole]
+    if (event.pointerType !== 'mouse' || !exitPoint || !popup || !placement) {
+      return
+    }
+    const [edgeA, edgeB] = getNearEdge(popup.getBoundingClientRect(), placement.side)
+    isInTransit = isInsideTriangle(
+      { x: event.clientX, y: event.clientY },
+      exitPoint,
+      edgeA,
+      edgeB,
+    )
+    if (isInTransit) {
+      clearTimeout(closeTimer)
+      clearTimeout(switchTimer)
+      closeTimer = setTimeout(close, TRANSIT_GRACE_MS)
+    }
+  }
+
+  const onPopupPointerEnter = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse') {
+      clearTimers()
+      exitPoint = undefined
+      isInTransit = false
+    }
+  }
+
+  const onPopupPointerLeave = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse') {
       scheduleClose()
     }
   }
@@ -151,7 +346,7 @@
   const onFocusOut = (event: FocusEvent, role: string) => {
     const wrapper = wrappers[role]
     if (
-      isPinned ||
+      isPointerInside ||
       (wrapper &&
         event.relatedTarget instanceof Node &&
         wrapper.contains(event.relatedTarget))
@@ -163,12 +358,12 @@
 
   const onItemClick = (event: MouseEvent, role: string) => {
     const isTouch = event instanceof PointerEvent && event.pointerType === 'touch'
-    if (openRole === role && (isPinned || isTouch)) {
+    const isKeyboard = event.detail === 0
+    if (openRole === role && (isTouch || isKeyboard)) {
       close()
       return
     }
     open(role)
-    isPinned = true
   }
 
   const onDocumentKeydown = (event: KeyboardEvent) => {
@@ -194,7 +389,12 @@
   }
 </script>
 
-<svelte:document onpointerdown={onDocumentPointerDown} onkeydown={onDocumentKeydown} />
+<svelte:document
+  onpointerdown={onDocumentPointerDown}
+  onpointermove={onDocumentPointerMove}
+  onkeydown={onDocumentKeydown}
+/>
+<svelte:window onresize={replace} onscroll={replace} />
 
 <p class="font-alt text-[0.95rem] leading-[1.9] font-medium text-black">
   {#each items as item, index (item.role)}
@@ -203,10 +403,8 @@
         bind:this={wrappers[item.role]}
         role="presentation"
         class="relative"
-        onpointerenter={(event) => {
-          onPointerEnter(item.role, event)
-        }}
-        onpointerleave={onPointerLeave}
+        onpointerenter={onWrapperPointerEnter}
+        onpointerleave={onWrapperPointerLeave}
         onfocusin={(event) => {
           if (
             !isRestoringFocus &&
@@ -224,6 +422,9 @@
           type="button"
           aria-expanded={openRole === item.role}
           aria-controls={`role-books-${item.role}`}
+          onpointerenter={(event) => {
+            onItemPointerEnter(item.role, event)
+          }}
           onclick={(event) => {
             onItemClick(event, item.role)
           }}
@@ -231,52 +432,59 @@
             'decoration-brand-first-500 hover:bg-brand-first-500/10 focus-visible:outline-brand-first-500 inline cursor-pointer p-0 text-left [overflow-wrap:normal] underline decoration-dotted decoration-2 underline-offset-[0.28em] transition-colors hover:decoration-solid focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none',
             openRole === item.role && 'bg-brand-first-500/10 decoration-solid',
           ]}>{item.text}</button
-        >{#if openRole === item.role}
+        >{#if openRole === item.role && placement}
           <span
             id={`role-books-${item.role}`}
             bind:this={popups[item.role]}
             role="group"
             aria-label={`Knihy: ${item.label}`}
-            style={`transform:translateX(${String(shiftX)}px);--ax:${String(arrowX)}px`}
+            onpointerenter={onPopupPointerEnter}
+            onpointerleave={onPopupPointerLeave}
+            style={`left:${String(placement.left)}px;top:${String(placement.top)}px;width:${String(placement.width)}px;max-height:${String(placement.maxHeight)}px`}
             class={[
-              getLayout(item.books.length).width,
-              '@container absolute left-0 z-40 block border-2 border-black bg-white text-left text-[0.95rem] leading-[1.3] font-medium tracking-normal whitespace-normal text-black normal-case no-underline shadow-[0.55rem_0.55rem_0_var(--color-brand-second-500)]',
-              isAbove ? 'bottom-full mb-3' : 'top-full mt-3',
-              !isPlaced && 'invisible',
+              '@container fixed z-40 flex flex-col border-2 border-black bg-white text-left text-[0.95rem] leading-[1.3] font-medium tracking-normal whitespace-normal text-black normal-case no-underline shadow-[0.5rem_0.5rem_0_var(--color-brand-second-200)] transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none',
+              isShown
+                ? 'translate-0 opacity-100'
+                : ['opacity-0', HIDDEN_SHIFT[placement.side]],
             ]}
           >
             <span
               aria-hidden="true"
+              style={`left:${String(placement.bridge.left)}px;top:${String(placement.bridge.top)}px;width:${String(placement.bridge.width)}px;height:${String(placement.bridge.height)}px`}
+              class="absolute"
+            ></span>
+            <span
+              aria-hidden="true"
+              style={placement.side === 'right'
+                ? `top:${String(placement.arrow)}px`
+                : `left:${String(placement.arrow)}px`}
               class={[
-                'absolute left-(--ax) size-[0.9rem] -translate-x-1/2 rotate-45 border-2 border-black',
-                isAbove
-                  ? '-bottom-[calc(0.45rem+2px)] border-t-0 border-l-0 bg-brand-first-700'
-                  : '-top-[calc(0.45rem+2px)] border-r-0 border-b-0 bg-brand-second-500',
+                'absolute size-[0.9rem] border-2 border-black bg-white',
+                placement.side === 'right' &&
+                  '-left-[calc(0.45rem+2px)] -translate-y-1/2 -rotate-45 border-r-0 border-b-0',
+                placement.side === 'below' &&
+                  '-top-[calc(0.45rem+2px)] -translate-x-1/2 rotate-45 border-r-0 border-b-0',
+                placement.side === 'above' &&
+                  '-bottom-[calc(0.45rem+2px)] -translate-x-1/2 rotate-45 border-t-0 border-l-0',
               ]}
             ></span>
             <span
+              class="bg-brand-second-100 relative shrink-0 border-b border-black px-3.5 py-2 text-[0.64rem] leading-[1.2] font-bold tracking-[0.1em] text-black uppercase"
+              >{item.label}</span
+            >
+            <span
+              role="list"
               class={[
-                'bg-brand-second-500 relative flex justify-between gap-4 border-b-2 border-black px-3.5 py-2 text-[0.64rem] leading-[1.2] font-bold tracking-[0.1em] uppercase',
-                TONE_CLASSES[headerTone],
+                'grid min-h-0 flex-1 content-start overflow-y-auto overscroll-contain',
+                getLayout(item.books.length).grid,
               ]}
             >
-              <span>{item.label}</span>
-              <span aria-hidden="true" class="[font-variant-numeric:lining-nums]"
-                >{item.books.length}/{item.books.length + item.more}</span
-              >
-            </span>
-            <span role="list" class={['grid', getLayout(item.books.length).grid]}>
-              {#each item.books as book, index (book.href)}
+              {#each item.books as book, bookIndex (book.href)}
                 <span
                   role="listitem"
                   style={`--c1:${book.color}`}
                   class="group/cell border-brand-first-300 relative grid content-start gap-1 border-r border-b border-dashed p-2"
                 >
-                  <span
-                    aria-hidden="true"
-                    class="text-[0.62rem] leading-none font-bold tracking-[0.08em] [font-variant-numeric:lining-nums]"
-                    >{String(index + 1).padStart(2, '0')}</span
-                  >
                   <span
                     class="relative grid h-[5.8rem] place-items-center bg-[color-mix(in_srgb,var(--c1)_9%,white)] before:absolute before:top-[0.2rem] before:left-[0.2rem] before:size-[0.45rem] before:border-t before:border-l before:border-black/50 before:content-[''] after:absolute after:right-[0.2rem] after:bottom-[0.2rem] after:size-[0.45rem] after:border-r after:border-b after:border-black/50 after:content-['']"
                   >
@@ -285,7 +493,7 @@
                       alt=""
                       width={book.width}
                       height={book.height}
-                      loading="eager"
+                      loading={bookIndex < EAGER_COVERS ? 'eager' : 'lazy'}
                       decoding="async"
                       class="h-auto max-h-[4.8rem] w-auto max-w-[calc(100%-1rem)] shadow-[0.3rem_0.3rem_0_var(--c1)] outline outline-1 outline-black transition-[box-shadow,translate] duration-200 group-focus-within/cell:translate-x-[0.1rem] group-focus-within/cell:translate-y-[0.1rem] group-focus-within/cell:shadow-[0.14rem_0.14rem_0_var(--c1)] group-hover/cell:translate-x-[0.1rem] group-hover/cell:translate-y-[0.1rem] group-hover/cell:shadow-[0.14rem_0.14rem_0_var(--c1)] motion-reduce:transition-none"
                     />
@@ -301,23 +509,16 @@
                     >
                   {/if}
                   <span
-                    class="border-brand-first-500 self-start border-b-2 pb-0.5 text-[0.66rem] leading-none font-semibold tracking-[0.06em] [font-variant-numeric:lining-nums]"
+                    class="text-brand-first-700 text-[0.62rem] leading-[1.25] font-normal tracking-[0.04em] [font-variant-numeric:lining-nums]"
                     >{book.date}</span
                   >
                 </span>
               {/each}
             </span>
             <span
-              class={[
-                'bg-brand-first-700 flex items-center justify-between gap-3 border-t-2 border-black px-3.5 py-2 text-[0.64rem] leading-[1.2] font-bold tracking-[0.1em] uppercase',
-                TONE_CLASSES[footerTone],
-              ]}
-            >
-              <span>{item.more > 0 ? `+ další ${String(item.more)}` : ''}</span>
-              <span aria-hidden="true" class="pointer-coarse:hidden"
-                >{isPinned ? 'Esc zavře' : 'Klik připne'}</span
-              >
-            </span>
+              aria-hidden="true"
+              class="bg-brand-first-50 h-2.5 shrink-0 border-t border-black"
+            ></span>
           </span>
         {/if}</span
       >{item.trailing}</span
