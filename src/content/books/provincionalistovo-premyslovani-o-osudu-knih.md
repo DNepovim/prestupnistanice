@@ -3,7 +3,7 @@ slug: provincionalistovo-premyslovani-o-osudu-knih
 title: Provincionalistovo přemyšlování o osudu knih
 date: 2026
 order: 22
-carouselOrder: 2
+carouselOrder: 1
 pagesCount: 128
 width: 120
 height: 200

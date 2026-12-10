@@ -5,7 +5,7 @@ originalName: Ben und die Wale
 isUpcoming: true
 date: 2026
 order: 23
-carouselOrder: 1
+carouselOrder: 2
 authors:
   - author: src/content/authors/ingrid-mennen.md
     slug: ingrid-mennen
