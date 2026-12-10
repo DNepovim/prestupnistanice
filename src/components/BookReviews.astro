@@ -141,6 +141,7 @@ const toParagraphs = (body: string | undefined) =>
 
         if (data.type === 'pdf') {
           const dialogId = `review-${review.id}`
+          const pdfUrl = `${data.pdf}${data.pdfView ?? ''}`
           return (
             <li class={[CARD, 'pt-9'].join(' ')}>
               <span class={SOURCE_TAG}>{SOURCE_LABELS[data.source]}</span>
@@ -149,7 +150,7 @@ const toParagraphs = (body: string | undefined) =>
               </blockquote>
               <p class="mt-2 pr-8 text-right">
                 <ArrowLink
-                  href={data.pdf}
+                  href={pdfUrl}
                   target="_blank"
                   rel="noopener"
                   tone="first"
@@ -192,13 +193,13 @@ const toParagraphs = (body: string | undefined) =>
                   </form>
                 </div>
                 <div
-                  data-pdf-frame={data.pdf}
+                  data-pdf-frame={pdfUrl}
                   data-pdf-title={`${data.title} (${data.siteName}, PDF)`}
                   class="bg-brand-first-50 min-h-0 flex-1 group-data-[fallback]/dialog:hidden"
                 />
                 <div class="bg-brand-first-50 hidden min-h-0 flex-1 flex-col items-center gap-4 overflow-y-auto overscroll-contain p-4 group-data-[fallback]/dialog:flex">
                   <a
-                    href={data.pdf}
+                    href={pdfUrl}
                     target="_blank"
                     rel="noopener"
                     class="font-alt bg-brand-first-700 focus-visible:outline-brand-first-500 flex min-h-12 w-full shrink-0 items-center justify-center px-6 text-center text-[0.9rem] font-semibold tracking-[0.08em] text-white uppercase focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -208,7 +209,7 @@ const toParagraphs = (body: string | undefined) =>
                   </a>
                   <Image
                     src={data.preview}
-                    alt={`Náhled strany týdeníku s článkem ${data.title}`}
+                    alt={`Náhled článku ${data.title} z týdeníku`}
                     widths={[600, 900]}
                     sizes="(min-width: 48rem) 900px, 100vw"
                     loading="lazy"
@@ -217,7 +218,7 @@ const toParagraphs = (body: string | undefined) =>
                 </div>
                 <p class="flex shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-1 px-8 py-3 max-sm:px-5">
                   <a
-                    href={data.pdf}
+                    href={pdfUrl}
                     target="_blank"
                     rel="noopener"
                     class={`${PDF_LINK} group-data-[fallback]/dialog:hidden`}
@@ -362,8 +363,6 @@ const toParagraphs = (body: string | undefined) =>
   document.addEventListener(JUSTIFIED_EVENT, measureAll)
   document.addEventListener('astro:page-load', measureAll)
 
-  const PDF_VIEWER_PARAMS = '#navpanes=0&view=FitH'
-
   const CAN_EMBED_PDF = '(min-width: 48rem) and (hover: hover)'
 
   const mountPdf = (dialog: HTMLDialogElement) => {
@@ -380,7 +379,7 @@ const toParagraphs = (body: string | undefined) =>
       return
     }
     const iframe = document.createElement('iframe')
-    iframe.src = `${frame.dataset['pdfFrame'] ?? ''}${PDF_VIEWER_PARAMS}`
+    iframe.src = frame.dataset['pdfFrame'] ?? ''
     iframe.title = frame.dataset['pdfTitle'] ?? ''
     iframe.className = 'size-full border-0'
     frame.append(iframe)

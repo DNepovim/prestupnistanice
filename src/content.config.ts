@@ -154,6 +154,7 @@ const review = defineCollection({
           reviewer: z.string(),
           quote: z.string(),
           pdf: z.string().startsWith('/'),
+          pdfView: z.string().startsWith('#').optional(),
           preview: image(),
         }),
       ]),
