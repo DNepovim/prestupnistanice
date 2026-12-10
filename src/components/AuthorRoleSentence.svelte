@@ -68,12 +68,14 @@
   const ARROW_REACH = 200
   const CLOSE_DELAY_MS = 300
   const TRANSIT_GRACE_MS = 450
-  const SWITCH_DELAY_MS = 120
+  const INTENT_DELAY_MS = 40
+  const TRANSIT_WAIT_MS = 130
   const EAGER_COVERS = 8
 
   let openRole = $state<string | undefined>()
   let placement = $state<Placement | undefined>()
   let isShown = $state(false)
+  let isSwitching = $state(false)
   let isRestoringFocus = false
   let isPointerInside = false
   let hoverRole: string | undefined
@@ -112,6 +114,7 @@
   const close = () => {
     clearTimers()
     exitPoint = undefined
+    isSwitching = false
     openRole = undefined
     placement = undefined
     isShown = false
@@ -273,8 +276,9 @@
       return
     }
     exitPoint = undefined
+    isSwitching = openRole !== undefined
     openRole = role
-    isShown = false
+    isShown = isSwitching
     place(role)
     window.requestAnimationFrame(() => {
       isShown = openRole === role
@@ -287,13 +291,26 @@
     }
   }
 
-  const armSettle = () => {
+  const isHeadingToPopup = (point: Point) => {
+    const popup = openRole === undefined ? undefined : popups[openRole]
+    if (!popup || !placement || !exitPoint || !lastPoint) {
+      return false
+    }
+    const rect = popup.getBoundingClientRect()
+    const [edgeA, edgeB] = getNearEdge(rect, placement.side)
+    return (
+      getDistanceToRect(point, rect) < getDistanceToRect(lastPoint, rect) &&
+      isInsideTriangle(point, exitPoint, edgeA, edgeB)
+    )
+  }
+
+  const scheduleSwitch = (role: string, delay: number) => {
     clearTimeout(settleTimer)
     settleTimer = setTimeout(() => {
-      if (hoverRole !== undefined && hoverRole !== openRole) {
-        open(hoverRole)
+      if (hoverRole === role && openRole !== role) {
+        open(role)
       }
-    }, SWITCH_DELAY_MS)
+    }, delay)
   }
 
   const onItemPointerEnter = (role: string, event: PointerEvent) => {
@@ -311,7 +328,12 @@
       open(role)
       return
     }
-    armSettle()
+    scheduleSwitch(
+      role,
+      isHeadingToPopup({ x: event.clientX, y: event.clientY })
+        ? TRANSIT_WAIT_MS
+        : INTENT_DELAY_MS,
+    )
   }
 
   const onItemPointerLeave = (role: string, event: PointerEvent) => {
@@ -348,20 +370,12 @@
       return
     }
     const point = { x: event.clientX, y: event.clientY }
-    const previous = lastPoint
+    const isHeading = exitPoint !== undefined && isHeadingToPopup(point)
     lastPoint = point
-    if (hoverRole !== undefined && hoverRole !== openRole) {
-      armSettle()
-    }
-    if (!exitPoint) {
-      return
-    }
-    const rect = popup.getBoundingClientRect()
-    const [edgeA, edgeB] = getNearEdge(rect, placement.side)
-    const isApproaching =
-      previous !== undefined &&
-      getDistanceToRect(point, rect) < getDistanceToRect(previous, rect)
-    if (isApproaching && isInsideTriangle(point, exitPoint, edgeA, edgeB)) {
+    if (isHeading) {
+      if (hoverRole !== undefined && hoverRole !== openRole) {
+        scheduleSwitch(hoverRole, TRANSIT_WAIT_MS)
+      }
       clearTimeout(closeTimer)
       closeTimer = setTimeout(close, TRANSIT_GRACE_MS)
     }
@@ -483,7 +497,8 @@
             onpointerleave={onPopupPointerLeave}
             style={`left:${String(placement.left)}px;top:${String(placement.top)}px;width:${String(placement.width)}px;max-height:${String(placement.maxHeight)}px`}
             class={[
-              '@container fixed z-40 flex flex-col border-2 border-black bg-white text-left text-[0.95rem] leading-[1.3] font-medium tracking-normal whitespace-normal text-black normal-case no-underline shadow-[0.5rem_0.5rem_0_var(--color-brand-second-200)] transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none',
+              '@container fixed z-40 flex flex-col border-2 border-black bg-white text-left text-[0.95rem] leading-[1.3] font-medium tracking-normal whitespace-normal text-black normal-case no-underline shadow-[0.5rem_0.5rem_0_var(--color-brand-second-200)] transition-[opacity,translate] duration-150 ease-out motion-reduce:transition-none',
+              isSwitching && 'transition-none',
               isShown
                 ? 'translate-0 opacity-100'
                 : ['opacity-0', HIDDEN_SHIFT[placement.side]],
