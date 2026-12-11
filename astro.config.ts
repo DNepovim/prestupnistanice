@@ -15,7 +15,12 @@ const { SITE_URL } = loadEnv(process.env.SITE_URL ?? '', process.cwd(), '')
 const { VERCEL_URL } = loadEnv(process.env.VERCEL_URL ?? '', process.cwd(), '')
 const { ENV_NAME } = loadEnv(process.env.ENV_NAME ?? '', process.cwd(), '')
 
-const EXCLUDED_FROM_SITEMAP = ['/interni/', '/dekujeme']
+const EXCLUDED_FROM_SITEMAP = [
+  '/interni/',
+  '/dekujeme',
+  '/kosik',
+  '/newsletter/potvrzeno',
+]
 
 const isPublicPage = (page: string) =>
   !EXCLUDED_FROM_SITEMAP.some((path) => page.includes(path))

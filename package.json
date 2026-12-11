@@ -15,7 +15,8 @@
     "format:check": "prettier --check '**/*.{ts,tsx,js,cjs,json,svg}'",
     "format:write": "prettier --write --cache '**/*.{ts,tsx,js,cjs,json,svg}'",
     "knip": "knip",
-    "check": "pnpm lint:check && pnpm format:check && pnpm typecheck && pnpm knip"
+    "check": "pnpm lint:check && pnpm format:check && pnpm typecheck && pnpm knip",
+    "check:headers": "node scripts/check-headers.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.4",

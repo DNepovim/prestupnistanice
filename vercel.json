@@ -16,7 +16,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "base-uri 'self'; form-action 'self'; default-src 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://cloud.umami.is; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: ; frame-src 'self' https://b2c.cpost.cz; connect-src 'self' https://api-gateway.umami.dev https://vitals.vercel-insights.com; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "base-uri 'self'; form-action 'self'; default-src 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src 'self' https://b2c.cpost.cz; connect-src 'self' https://gateway.umami.is; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "Cross-Origin-Opener-Policy",
@@ -24,7 +24,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+          "value": "camera=(), microphone=(), geolocation=()"
         },
         {
           "key": "Referrer-Policy",
@@ -49,7 +49,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "base-uri 'self'; form-action 'self'; default-src 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://cloud.umami.is; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: ; frame-src 'self' https://b2c.cpost.cz; connect-src 'self' https://api-gateway.umami.dev https://vitals.vercel-insights.com; frame-ancestors 'self'; upgrade-insecure-requests"
+          "value": "base-uri 'self'; form-action 'self'; default-src 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src 'self' https://b2c.cpost.cz; connect-src 'self' https://gateway.umami.is; frame-ancestors 'self'; upgrade-insecure-requests"
         },
         {
           "key": "X-Frame-Options",
@@ -76,6 +76,42 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, s-maxage=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/api/(objednavka|prihlaseni-k-odberu)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/email/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, s-maxage=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(dekujeme|kosik|newsletter/potvrzeno)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/dekujeme",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
         }
       ]
     }
