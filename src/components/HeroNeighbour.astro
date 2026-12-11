@@ -64,6 +64,7 @@ const { side, book, slug } = Astro.props
       {slug && (
         <div
           aria-hidden="true"
+          data-decorative
           class:list={[
             'pointer-events-none absolute top-4 bottom-4 w-6',
             SIDE_SLUG_CLASSES[side],

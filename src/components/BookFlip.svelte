@@ -138,7 +138,7 @@
   >
     <button
       type="button"
-      class="border-white/70 text-white flex min-h-11 min-w-11 shrink-0 items-center justify-center border px-2 py-3 text-lg font-semibold [grid-area:prev] disabled:opacity-30 min-sm:px-4"
+      class="border-current/70 text-inherit flex min-h-11 min-w-11 shrink-0 items-center justify-center border px-2 py-3 text-lg font-semibold [grid-area:prev] disabled:opacity-30 min-sm:px-4"
       disabled={position === 0}
       aria-label="Předchozí strana"
       on:click={() => turn('prev')}
@@ -226,7 +226,7 @@
     </div>
     <button
       type="button"
-      class="border-white/70 text-white flex min-h-11 min-w-11 shrink-0 items-center justify-center border px-2 py-3 text-lg font-semibold [grid-area:next] disabled:opacity-30 min-sm:px-4"
+      class="border-current/70 text-inherit flex min-h-11 min-w-11 shrink-0 items-center justify-center border px-2 py-3 text-lg font-semibold [grid-area:next] disabled:opacity-30 min-sm:px-4"
       disabled={position >= maxPosition}
       aria-label="Další strana"
       on:click={() => turn('next')}
@@ -234,7 +234,7 @@
       <span aria-hidden="true">→</span>
     </button>
     <span
-      class="font-alt text-white text-center text-[0.75rem] font-medium [grid-area:label]"
+      class="font-alt text-center text-inherit text-[0.75rem] font-medium [grid-area:label]"
       aria-live="polite"
     >
       {label}

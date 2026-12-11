@@ -132,6 +132,7 @@ const {
       slug && (
         <span
           aria-hidden="true"
+          data-decorative
           class="font-alt text-brand-second-200 pointer-events-none absolute -top-(--mk-s) left-4 flex h-(--mk-l) max-w-[calc(50%-2rem)] items-center overflow-hidden text-[0.62rem] tracking-[0.06em] text-ellipsis whitespace-nowrap max-md:h-(--mk-s) max-md:text-[0.5rem] max-md:leading-none"
         >
           {slug}
@@ -142,6 +143,7 @@ const {
       sideSlug && (
         <div
           aria-hidden="true"
+          data-decorative
           class:list={[
             'pointer-events-none absolute top-4 bottom-4 -left-(--mk-h) hidden w-6 -translate-x-1/2 min-md:block',
             revealSideSlugOnScroll && 'side-slug-reveal',
