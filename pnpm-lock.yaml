@@ -74,9 +74,6 @@ importers:
       hyphenation.en-us:
         specifier: ^0.2.1
         version: 0.2.1
-      hyphenopoly:
-        specifier: ^6.1.0
-        version: 6.1.0
       marked:
         specifier: ^16.4.0
         version: 16.4.0
@@ -2288,10 +2285,6 @@ packages:
 
   hyphenation.en-us@0.2.1:
     resolution: {integrity: sha512-ItXYgvIpfN8rfXl/GTBQC7DsSb5PPsKh9gGzViK/iWzCS5mvjDebFJ6xCcIYo8dal+nSp2rUzvTT7BosrKlL8A==}
-
-  hyphenopoly@6.1.0:
-    resolution: {integrity: sha512-exXJMFxLaNAHxl5gQ9JSKNak3M4asJpPonHgctniD7d4Ql6Ba1QQaw7tDBzaoJ8Qmpr4QL5Afo98zESBtvQ0qA==}
-    engines: {node: '>=22'}
 
   hypher@0.2.5:
     resolution: {integrity: sha512-kUTpuyzBWWDO2VakmjHC/cxesg4lKQP+Fdc+7lrK4yvjNjkV9vm5UTZMDAwOyyHTOpbkYrAMlNZHG61NnE9vYQ==}
@@ -6574,8 +6567,6 @@ snapshots:
   hyphenation.en-us@0.2.1:
     dependencies:
       hypher: 0.2.5
-
-  hyphenopoly@6.1.0: {}
 
   hypher@0.2.5: {}
 

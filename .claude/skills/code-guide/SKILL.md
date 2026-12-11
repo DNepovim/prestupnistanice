@@ -206,7 +206,7 @@ custom properties yourself.
 - Render markdown with `components/Markdown.astro`; its `marked` renderer already
   applies `tp()` and the right Tailwind classes per node. Change markdown styling
   there, not with global CSS
-- Add the `hyphenate` class to long-form prose so Hyphenopoly hyphenates it
+- Add `hyphens-auto` (with `break-words`) to long-form prose; native hyphenation uses the `lang` of `<html>`
 - All user-facing copy is Czech
 
 ---

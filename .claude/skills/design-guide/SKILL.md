@@ -122,14 +122,14 @@ Patterns:
   not italic, `leading-[0.82]`), followed by `¶`.
 - **Body**: `1rem`, `leading-[1.6]`, **justified** with `hyphens-auto`;
   paragraphs `mb-[0.7em]` and marked with `⇥` / `¶` on the book page
-  (`showMarks`). Elsewhere: `indent-12`, `mb-6`, class `hyphenate`.
+  (`showMarks`). Elsewhere: `indent-12`, `mb-6`, `hyphens-auto`.
 - **Numerals**: `oldstyle-nums` in running/heading context (index numbers),
   `lining-nums` for data (prices, years, pages, ISBN).
 - Base `html` size is `18px`; sizes are in `rem`, micro-type never below
   `0.55rem`.
 - All Czech copy goes through `tp()` (typopo) — non-breaking spaces after
-  one-letter prepositions, proper quotes and dashes. Hyphenation via
-  `Hyphenopoly` on `.hyphenate`.
+  one-letter prepositions, proper quotes and dashes. Hyphenation is native
+  (`hyphens-auto` with `lang`).
 
 ## Imagery
 

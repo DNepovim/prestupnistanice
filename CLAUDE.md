@@ -55,7 +55,7 @@ Books optionally carry `color` / `bgColor`. `src/utils/geColorScale.ts` expands 
 
 - `tp()` (`src/utils/tp.ts`) wraps `typopo`'s `fixTypos(s, 'cs')` — run user-authored strings (titles, claims, markdown text) through it before rendering.
 - `Markdown.astro` renders markdown with `marked` using a custom renderer that applies Tailwind classes and `tp()` per node; the `html` tagged template in `src/utils/html.ts` builds those strings. Change markdown styling there, not with global CSS.
-- Hyphenopoly is loaded in `Layout.astro` and hyphenates any element with the `hyphenate` class.
+- Hyphenation is native: put `hyphens-auto` (with `break-words`) on prose; the `lang` attribute on `<html>` selects the Czech dictionary. There is no hyphenation JS.
 
 ### Islands and search
 
