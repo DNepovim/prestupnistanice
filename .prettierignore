@@ -9,3 +9,4 @@ email/dist
 email/*.html
 email/logo.svg
 src/utils/email/archFrame.generated.ts
+.claude/cairn.json

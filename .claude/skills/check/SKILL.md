@@ -22,6 +22,8 @@ Run each from the repo root:
 
 Or all at once: `pnpm check`.
 
+CI (`.github/workflows/ci.yml`) runs exactly these commands, so a green local run means a green CI check.
+
 `format:check` and `format:write` share a glob (`**/*.{ts,tsx,js,cjs,json,svg}`),
 so anything the check flags, the write fixes. Generated and vendored output is
 excluded via `.prettierignore` (`public`, `dist`, `.astro`, `.vercel`).

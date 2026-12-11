@@ -25,6 +25,8 @@ There is no test framework in this repo — don't assume one exists.
 
 **After every task run the `check` skill (lint, Prettier, types, Knip) and fix all errors.** `pnpm check` is green on a clean tree — any failure is yours.
 
+GitHub Actions (`.github/workflows/ci.yml`, `audit.yml`) runs the same four checks plus `astro sync`, `pnpm build` and `pnpm audit --prod --audit-level=high` on every pull request and push to `main`; Node comes from `.nvmrc`, pnpm from `packageManager`.
+
 ## Skills
 
 `.claude/skills/` holds thirteen project skills: **`check`** (the static-check suite and how to fix each failure), **`code-guide`** (style and pattern reference — consult before writing or reviewing code), **`design-guide`** (the site's visual language), **`design-variants`** (design a new feature as an Artifact with ten original, configurable variants in the site design), **`commit`** (gate on checks, then Conventional Commit(s) on the current branch), **`ship`** (`commit`, then branch + PR or push to `main`), **`create-author`** (create an author entity from user-provided sources: extraction, approval, portrait, build and gap report), **`create-book`** (the same for a book: images, colours, credits, missing authors via `create-author`), and five ticket-workflow skills (`ticket-shape`, `ticket-build`, `ticket-review`, `ticket-ship`, `ticket-standup`; see "Pracovní postup s tickety").
