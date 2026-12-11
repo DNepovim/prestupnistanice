@@ -43,13 +43,13 @@ const { side, book, slug } = Astro.props
   book && (
     <a
       href={routes.books.detail(book.data.slug)}
-      aria-label={book.data.title}
       data-slide={side}
       class:list={[
         'hero-neighbour group absolute top-0 hidden aspect-[5/2] w-full min-xl:block',
         SIDE_CLASSES[side],
       ]}
     >
+      <span class="sr-only">{book.data.title}</span>
       {SIDE_CORNERS[side].map((corner) => (
         <span
           aria-hidden="true"

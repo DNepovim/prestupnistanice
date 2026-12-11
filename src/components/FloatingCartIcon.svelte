@@ -145,12 +145,13 @@
 </script>
 
 {#if !isHidden}
-  <div
+  <aside
     class={[
       'fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-10 origin-bottom-right transition-[opacity,scale] duration-200 motion-reduce:transition-none',
       isFooterRevealed && 'pointer-events-none opacity-0',
       isLeaving && 'pointer-events-none scale-90 opacity-0 delay-300 duration-300',
     ]}
+    aria-label="Košík"
     inert={isFooterRevealed || isLeaving}
     in:fade={{ duration: duration(200) }}
   >
@@ -374,5 +375,5 @@
         </span>
       {/key}
     </span>
-  </div>
+  </aside>
 {/if}

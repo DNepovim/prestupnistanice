@@ -126,10 +126,8 @@ const config = {
       {text.skipLink}
     </a>
 
-    {!isBare && <Footer {lang} />}
-
     <div
-      class="relative z-0 flex flex-1 flex-col has-[[aria-expanded=true]]:z-20 has-[[role=dialog]]:z-20"
+      class="relative z-10 flex flex-1 flex-col has-[[aria-expanded=true]]:z-20 has-[[role=dialog]]:z-20"
     >
       {!isBare && <Header tinted={tintedHeader} {lang} />}
 
@@ -142,6 +140,7 @@ const config = {
         )
       }
     </div>
+    {!isBare && <Footer {lang} />}
     {!isBare && <div aria-hidden="true" data-footer-spacer />}
     <Analytics />
     <ArrowLaunchScript />

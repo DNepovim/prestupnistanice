@@ -21,10 +21,10 @@ const labelLetters = Array.from('nakladatelství')
     isHeader ? 'text-base max-md:text-[4vw]' : 'inline-block text-[0.95rem]',
   ]}
   href="/"
-  aria-label={label}
   lang={lang === 'cs' ? undefined : 'cs'}
   hreflang={lang === 'cs' ? undefined : 'cs'}
 >
+  <span class="sr-only">{label}</span>
   <span
     aria-hidden="true"
     class:list={[

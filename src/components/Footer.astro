@@ -491,7 +491,6 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
       `${String(overflow - Math.max(0, uncovered - window.innerHeight))}px`,
     )
     document.documentElement.style.setProperty('--footer-progress', String(progress))
-    footer.inert = progress === 0
   }
 
   const resizeObserver = new ResizeObserver(update)
@@ -610,7 +609,12 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
       event.target.getBoundingClientRect().top - content.getBoundingClientRect().top
     const slide = Math.min(overflow, Math.max(0, offsetInFooter - window.innerHeight / 3))
     const bottom = document.documentElement.scrollHeight - window.innerHeight
-    window.scrollTo({ top: bottom - overflow + slide })
+    window.scrollTo({
+      top: bottom - overflow + slide,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth',
+    })
   })
   setup()
 </script>

@@ -85,7 +85,9 @@ const VALUE =
         <div class="before:border-brand-first-500 after:bg-brand-first-500 relative flex flex-col gap-1.5 before:absolute before:top-[0.37rem] before:right-full before:w-(--kg) before:border-t after:absolute after:top-[calc(0.37rem-0.15rem)] after:right-[calc(100%+var(--kg)-0.15rem)] after:size-[0.3rem] after:rounded-full max-md:hidden">
           <dt class={LABEL}>ISBN</dt>
           <dd class:list={[VALUE, 'text-[0.95rem]']}>{isbn}</dd>
-          <Barcode isbn={isbn} class="mt-1 h-[1.4rem] w-[6.5rem]" />
+          <dd class="mt-1 flex">
+            <Barcode isbn={isbn} class="h-[1.4rem] w-[6.5rem]" />
+          </dd>
         </div>
       )
     }

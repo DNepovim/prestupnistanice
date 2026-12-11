@@ -85,8 +85,8 @@
     {tp('Souhrn')}
   </h2>
 
-  <dl class="font-alt flex flex-col gap-3 text-[0.8rem] leading-[1.3]">
-    <div class="flex flex-col gap-1">
+  <div class="font-alt flex flex-col gap-3 text-[0.8rem] leading-[1.3]">
+    <dl class="flex flex-col gap-3">
       <div class="flex items-baseline gap-2">
         <dt class="min-w-0">{tp(pluralize(totals.booksCount, BOOK_UNITS))}</dt>
         <i class={[leader, COLOR_TRANSITION]} aria-hidden="true"></i>
@@ -94,47 +94,43 @@
           {formatPrice(totals.booksTotal)}
         </dd>
       </div>
-    </div>
-    <div class="flex flex-col gap-1">
-      <div class="flex items-baseline gap-2">
+      <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <dt class="min-w-0">{tp('Doprava')}</dt>
         <i class={[leader, COLOR_TRANSITION]} aria-hidden="true"></i>
         <dd class="font-head text-[0.9rem] font-bold whitespace-nowrap lining-nums">
           {formatPrice(totals.deliveryPrice)}
         </dd>
+        <dd class="basis-full text-[0.75rem] text-black">{tp(deliveryName)}</dd>
+        {#if handover !== undefined}
+          <dd class="basis-full text-[0.75rem] text-black">{tp(handover)}</dd>
+        {/if}
       </div>
-      <p class="text-[0.75rem] text-black">{tp(deliveryName)}</p>
-      {#if handover !== undefined}
-        <p class="text-[0.75rem] text-black">{tp(handover)}</p>
-      {/if}
-    </div>
-    <div class="flex flex-col gap-1">
-      <div class="flex items-baseline gap-2">
+      <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <dt class="min-w-0">{tp('Platba')}</dt>
         <i class={[leader, COLOR_TRANSITION]} aria-hidden="true"></i>
         <dd class="font-head text-[0.9rem] font-bold whitespace-nowrap lining-nums">
           {formatPrice(totals.paymentPrice)}
         </dd>
+        <dd class="basis-full text-[0.75rem] text-black">{tp(paymentName)}</dd>
       </div>
-      <p class="text-[0.75rem] text-black">{tp(paymentName)}</p>
-    </div>
-    <div
-      class={[
-        'mt-4 flex items-baseline gap-2 text-[0.95rem] font-bold',
-        COLOR_TRANSITION,
-      ]}
-    >
-      <dt class="min-w-0">{tp('Celkem')}</dt>
-      <i class={[leader, COLOR_TRANSITION]} aria-hidden="true"></i>
-      <dd
-        class="font-head text-[1.4rem] font-extrabold whitespace-nowrap text-black lining-nums"
-        aria-live="polite"
+      <div
+        class={[
+          'mt-4 flex items-baseline gap-2 text-[0.95rem] font-bold',
+          COLOR_TRANSITION,
+        ]}
       >
-        {formatPrice(totals.total)}
-      </dd>
-    </div>
+        <dt class="min-w-0">{tp('Celkem')}</dt>
+        <i class={[leader, COLOR_TRANSITION]} aria-hidden="true"></i>
+        <dd
+          class="font-head text-[1.4rem] font-extrabold whitespace-nowrap text-black lining-nums"
+          aria-live="polite"
+        >
+          {formatPrice(totals.total)}
+        </dd>
+      </div>
+    </dl>
     <p class="text-[0.75rem] text-black">{tp('Nejsme plátci DPH.')}</p>
-  </dl>
+  </div>
 
   {#if contactLines.length > 0}
     <p class="font-display text-[0.8rem] leading-[1.5] text-black">

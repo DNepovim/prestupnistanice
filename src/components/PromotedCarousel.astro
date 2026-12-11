@@ -281,27 +281,21 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
           books.map((book, index) => (
             <button
               type="button"
-              class="group/cell relative block aspect-square cursor-pointer opacity-30 transition-[opacity,translate,box-shadow] duration-500 motion-reduce:transition-none [&.is-active]:opacity-100 [&.is-hovered]:-translate-y-0.5 [&.is-hovered]:opacity-100 [&.is-hovered]:shadow-[0_0.5rem_1.1rem_color-mix(in_srgb,var(--book-color)_45%,transparent)]"
+              class="group/cell font-alt relative block aspect-square cursor-pointer opacity-30 transition-[opacity,translate,box-shadow] duration-500 before:absolute before:top-0 before:left-0 before:-translate-y-full before:pb-0.5 before:text-[0.75rem] before:leading-none before:font-semibold before:tracking-[0.1em] before:text-black before:content-[attr(data-number)] motion-reduce:transition-none [&.is-active]:opacity-100 [&.is-hovered]:-translate-y-0.5 [&.is-hovered]:opacity-100 [&.is-hovered]:shadow-[0_0.5rem_1.1rem_color-mix(in_srgb,var(--book-color)_45%,transparent)]"
               data-book-item={index}
               data-carousel-step
               data-carousel-sync
               data-index={index}
               style={getRowStyle(book)}
-              aria-label={book.data.title}
+              data-number={String(index + 1).padStart(2, '0')}
             >
               <Image
                 src={book.data.cover}
-                alt=""
+                alt={book.data.title}
                 width={160}
                 height={160}
                 class="size-full object-cover"
               />
-              <span
-                aria-hidden="true"
-                class="font-alt absolute top-0 left-0 -translate-y-full pb-0.5 text-[0.75rem] leading-none font-semibold tracking-[0.1em] text-black"
-              >
-                {String(index + 1).padStart(2, '0')}
-              </span>
             </button>
           ))
         }
