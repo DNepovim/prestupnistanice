@@ -34,6 +34,18 @@ you touched, do it explicitly:
 `pnpm exec prettier --write 'src/**/*.{astro,svelte}'`. Six components currently
 have drift, so don't run that repo-wide unless you intend that diff.
 
+## E2E and accessibility (not part of `pnpm check`)
+
+Playwright runs separately, over the production build (CI: `.github/workflows/e2e.yml`):
+
+```
+pnpm e2e:install            # once, installs chromium-headless-shell
+pnpm build && pnpm a11y     # axe scan of every page and interactive state, 1280 and 390 px
+pnpm build && pnpm test:e2e # e2e scenarios with mocked API
+```
+
+`pnpm a11y` fails on any `serious`/`critical` finding missing from `e2e/a11y-baseline.json`, and on a baseline entry that no longer occurs (remove it with `pnpm a11y:baseline`). `moderate`/`minor` findings are only printed. Fix the cause rather than growing the baseline.
+
 ## How to fix
 
 1. **Prettier** — run `pnpm format:write`; it rewrites to the configured style

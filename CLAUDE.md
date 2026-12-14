@@ -14,14 +14,18 @@ Package manager is **pnpm**.
 | :-- | :-- |
 | `pnpm dev` | `astro dev` — Astro on `localhost:4321`. |
 | `pnpm build` | `astro build` |
-| `pnpm preview` | Serve `./dist` |
+| `pnpm preview` | Does not work with the Vercel adapter (output is `dist/client`); use `pnpm test:e2e` / `pnpm a11y`, which serve `dist/client` with `e2e/serve.ts` on port 4540 |
 | `pnpm typecheck` | `tsc` (no emit config — whole repo, `astro/tsconfigs/strict`) |
 | `pnpm lint:fix` / `lint:check` | ESLint over `src/**` |
 | `pnpm format:write` / `format:check` | Prettier |
 | `pnpm knip` | Dead-code / unused-dependency check |
-| `pnpm check` | All four checks in sequence (fails fast) |
+| `pnpm check` | All four checks in sequence (fails fast); e2e is not part of it |
+| `pnpm e2e:install` | Install the Chromium headless shell for Playwright (once) |
+| `pnpm test:e2e` | Playwright e2e scenarios over the build with mocked API (`pnpm build` first) |
+| `pnpm a11y` | axe (WCAG 2.2 AA) over every built page at 1280 and 390 px plus interactive states (`pnpm build` first); findings outside `e2e/a11y-baseline.json` fail |
+| `pnpm a11y:baseline` | Regenerate `e2e/a11y-baseline.json` from the current state (the baseline should only shrink) |
 
-There is no test framework in this repo — don't assume one exists.
+Tests are Playwright only (`e2e/`, `playwright.config.ts`): e2e scenarios (`*.e2e.spec.ts`) and axe accessibility scans (`*.a11y.spec.ts`) run against `dist/client` served by `e2e/serve.ts` (Node 22.18+), with `/api/*` and `/dekujeme` stubbed via `page.route`. Run `pnpm build && pnpm a11y` and `pnpm build && pnpm test:e2e`. CI runs them in `.github/workflows/e2e.yml`. There are no unit tests.
 
 **After every task run the `check` skill (lint, Prettier, types, Knip) and fix all errors.** `pnpm check` is green on a clean tree — any failure is yours.
 
@@ -29,7 +33,7 @@ GitHub Actions (`.github/workflows/ci.yml`, `audit.yml`) runs the same four chec
 
 ## Skills
 
-`.claude/skills/` holds thirteen project skills: **`check`** (the static-check suite and how to fix each failure), **`code-guide`** (style and pattern reference — consult before writing or reviewing code), **`design-guide`** (the site's visual language), **`design-variants`** (design a new feature as an Artifact with ten original, configurable variants in the site design), **`commit`** (gate on checks, then Conventional Commit(s) on the current branch), **`ship`** (`commit`, then branch + PR or push to `main`), **`create-author`** (create an author entity from user-provided sources: extraction, approval, portrait, build and gap report), **`create-book`** (the same for a book: images, colours, credits, missing authors via `create-author`), and five ticket-workflow skills (`ticket-shape`, `ticket-build`, `ticket-review`, `ticket-ship`, `ticket-standup`; see "Pracovní postup s tickety").
+`.claude/skills/` holds thirteen project skills: **`check`** (the static-check suite and how to fix each failure, plus how to run e2e and a11y locally), **`code-guide`** (style and pattern reference — consult before writing or reviewing code), **`design-guide`** (the site's visual language), **`design-variants`** (design a new feature as an Artifact with ten original, configurable variants in the site design), **`commit`** (gate on checks, then Conventional Commit(s) on the current branch), **`ship`** (`commit`, then branch + PR or push to `main`), **`create-author`** (create an author entity from user-provided sources: extraction, approval, portrait, build and gap report), **`create-book`** (the same for a book: images, colours, credits, missing authors via `create-author`), and five ticket-workflow skills (`ticket-shape`, `ticket-build`, `ticket-review`, `ticket-ship`, `ticket-standup`; see "Pracovní postup s tickety").
 
 ## Architecture
 

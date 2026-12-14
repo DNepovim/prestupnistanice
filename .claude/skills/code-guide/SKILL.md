@@ -298,5 +298,5 @@ check or adds semantic clarity.
 ## Checks
 
 After every task run the **`check`** skill (lint, Prettier, types, Knip) and fix
-all errors. There is no test framework in this repo — do not add test files or
-assume one exists.
+all errors. The only tests are the Playwright e2e and axe specs in `e2e/` (see `check`); there
+are no unit tests, so do not add any.
