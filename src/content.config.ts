@@ -1,5 +1,6 @@
-import { defineCollection, reference, z } from 'astro:content'
+import { defineCollection, reference } from 'astro:content'
 import { glob } from 'astro/loaders'
+import { z } from 'astro/zod'
 
 const author = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/authors' }),
@@ -48,8 +49,8 @@ const book = defineCollection({
         paper: z.string().optional(),
         font: z.string().optional(),
         isbn: z.string().optional(),
-        kosmasUrl: z.string().url().optional(),
-        databazeknihUrl: z.string().url().optional(),
+        kosmasUrl: z.url().optional(),
+        databazeknihUrl: z.url().optional(),
         price: z.number().positive().optional(),
         cover: image().optional(),
         coverImage: image().optional(),
@@ -99,7 +100,7 @@ const book = defineCollection({
         const photo = data.cover ?? data.coverImage
         if (!photo) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: 'custom',
             message: 'Kniha potřebuje obálku nebo fotku knihy',
           })
           return z.NEVER
@@ -119,7 +120,7 @@ const textReview = z.object({
   ...reviewBase,
   type: z.literal('text'),
   source: reviewSource.optional(),
-  url: z.string().url().optional(),
+  url: z.url().optional(),
   reviewer: z.string(),
   reviewerAuthor: reference('author').optional(),
   rating: z.number().min(1).max(5).optional(),
@@ -130,7 +131,7 @@ const linkReview = z.object({
   ...reviewBase,
   type: z.literal('link'),
   source: reviewSource,
-  url: z.string().url(),
+  url: z.url(),
   title: z.string().optional(),
   description: z.string().optional(),
   siteName: z.string().optional(),
@@ -154,7 +155,7 @@ const review = defineCollection({
           ...reviewBase,
           type: z.literal('pdf'),
           source: reviewSource,
-          url: z.string().url(),
+          url: z.url(),
           siteName: z.string(),
           title: z.string(),
           reviewer: z.string(),
@@ -179,7 +180,7 @@ const event = defineCollection({
       book: reference('book').optional(),
       authors: z.array(reference('author')).optional(),
       images: z.array(image()).optional(),
-      facebookUrl: z.string().url().optional(),
+      facebookUrl: z.url().optional(),
       description: z.string().optional(),
     }),
 })

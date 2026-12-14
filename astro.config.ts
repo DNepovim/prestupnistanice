@@ -27,6 +27,7 @@ const isPublicPage = (page: string) =>
 
 export default defineConfig({
   env: envConfig,
+  compressHTML: true,
   site: SITE_URL ?? (VERCEL_URL ? `https://${VERCEL_URL}` : 'http://localhost:4321/'),
 
   integrations: [
@@ -44,7 +45,6 @@ export default defineConfig({
   ],
 
   vite: {
-    // @ts-expect-error vite versions incompatibility
     plugins: [...tailwindcss(), iconPaths()],
   },
 
