@@ -11,13 +11,17 @@
     "email:build": "node email/build.mjs",
     "email:assets": "node email/export-assets.mjs",
     "typecheck": "tsc",
-    "lint:check": "eslint './src/**/*.{ts,tsx,js,cjs,mjs,svelte,astro}'",
-    "lint:fix": "eslint --fix --cache './src/**/*.{ts,tsx,js,cjs,mjs,svelte,astro}'",
+    "lint:check": "eslint './src/**/*.{ts,tsx,js,cjs,mjs,svelte,astro}' './e2e/**/*.ts' playwright.config.ts",
+    "lint:fix": "eslint --fix --cache './src/**/*.{ts,tsx,js,cjs,mjs,svelte,astro}' './e2e/**/*.ts' playwright.config.ts",
     "format:check": "prettier --check '**/*.{ts,tsx,js,cjs,json,svg}'",
     "format:write": "prettier --write --cache '**/*.{ts,tsx,js,cjs,json,svg}'",
     "knip": "knip",
     "check": "pnpm lint:check && pnpm format:check && pnpm typecheck && pnpm knip",
-    "check:headers": "node scripts/check-headers.mjs"
+    "check:headers": "node scripts/check-headers.mjs",
+    "test:e2e": "playwright test --project=e2e",
+    "a11y": "playwright test --project=a11y-desktop --project=a11y-mobile",
+    "a11y:baseline": "A11Y_RECORD=1 playwright test --project=a11y-desktop --project=a11y-mobile && node e2e/write-baseline.ts && prettier --write e2e/a11y-baseline.json",
+    "e2e:install": "playwright install chromium-headless-shell"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.4",
@@ -54,9 +58,11 @@
   },
   "devDependencies": {
     "@astrojs/ts-plugin": "^1.10.4",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.39.1",
     "@ianvs/prettier-plugin-sort-imports": "^4.7.0",
     "@iconify-json/ph": "^1.2.2",
+    "@playwright/test": "^1.66.0",
     "@types/fontkit": "^2.0.9",
     "@types/node": "^22.18.0",
     "@types/typopo": "^2.5.4",

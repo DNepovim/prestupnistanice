@@ -156,3 +156,7 @@ deno.lock
 *.tiff
 .claude/tickets/
 !email/dist
+
+# Playwright
+playwright-report/
+test-results/

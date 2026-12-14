@@ -8,7 +8,13 @@ import svelteParser from 'svelte-eslint-parser'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig(
-  globalIgnores(['.astro/*', 'dist/*', '.vercel/*']),
+  globalIgnores([
+    '.astro/*',
+    'dist/*',
+    '.vercel/*',
+    'playwright-report/*',
+    'test-results/*',
+  ]),
   eslint.configs.recommended,
   tseslint.configs.strictTypeChecked,
   tseslint.configs.stylisticTypeChecked,
@@ -73,6 +79,15 @@ export default defineConfig(
           alwaysTryTypes: true,
           project: ['./tsconfig.json'],
         },
+      },
+    },
+  },
+  {
+    files: ['e2e/**', 'playwright.config.ts'],
+    languageOptions: {
+      globals: {
+        process: 'readonly',
+        console: 'readonly',
       },
     },
   },

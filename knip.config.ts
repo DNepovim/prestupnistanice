@@ -12,8 +12,8 @@ export default {
     ],
     project: ['src/**/*'],
   },
-  entry: ['middleware.ts', 'email/*.mjs'],
-  project: ['src/**/*'],
+  entry: ['middleware.ts', 'email/*.mjs', 'e2e/*.spec.ts', 'e2e/serve.ts'],
+  project: ['src/**/*', 'e2e/**/*.ts'],
   ignoreIssues: {
     'src/stores/cart.ts': ['exports'],
     'src/components/EventCard.astro': ['files'],

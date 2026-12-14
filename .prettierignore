@@ -10,3 +10,5 @@ email/*.html
 email/logo.svg
 src/utils/email/archFrame.generated.ts
 .claude/cairn.json
+playwright-report/
+test-results/
