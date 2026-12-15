@@ -93,4 +93,5 @@ export type OrderResult = z.infer<typeof orderResultSchema>
 
 export type PlacedOrder = OrderResult & {
   request: OrderRequest
+  token?: string
 }

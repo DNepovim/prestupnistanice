@@ -1,0 +1,91 @@
+---
+import { FIELD_LABEL } from '@/components/order/styles'
+import { CONTACT_EMAIL } from '@/consts'
+import { formatPrice } from '@/utils/formatPrice'
+import type { OrderStatusView } from '@/utils/order/orderStatusView'
+import { tp } from '@/utils/tp'
+
+type Props = {
+  view: OrderStatusView
+}
+
+const { view } = Astro.props
+
+const LEADER =
+  'border-brand-first-300/60 min-w-2 flex-1 -translate-y-[0.2em] self-end border-b border-dotted'
+const PRICE =
+  'font-head text-[0.95rem] font-bold whitespace-nowrap text-black lining-nums'
+const RULE = 'border-brand-first-300/60 border-t border-dashed'
+
+const facts = [
+  { label: 'Doprava', value: view.delivery },
+  { label: 'Místo převzetí', value: view.handover },
+  { label: 'Platba', value: view.payment },
+].filter(({ value }) => value !== '')
+---
+
+<div class="flex flex-col gap-10">
+  <div class="flex flex-col gap-3">
+    <p class={FIELD_LABEL}>
+      {tp('Objednávka')}
+      <span class="lining-nums">{view.orderNumber}</span>
+    </p>
+    <h2
+      class="font-head text-[1.9rem] leading-[1.08] font-extrabold tracking-[-0.02em] text-black"
+    >
+      {tp(view.statusTitle)}
+    </h2>
+    <p class="font-alt max-w-[34rem] text-base leading-[1.5] text-black italic">
+      {tp(view.statusSentence)}
+    </p>
+  </div>
+
+  <section aria-labelledby="h-items" class="flex flex-col gap-4">
+    <h2 id="h-items" class={FIELD_LABEL}>{tp('Objednané knihy')}</h2>
+    <ul class="flex flex-col">
+      {
+        view.items.map((item) => (
+          <li class:list={[RULE, 'flex items-center gap-4 py-4']}>
+            <div class="flex min-w-0 flex-1 flex-col gap-1">
+              <p class="font-head text-[1.3rem] leading-[1.1] font-extrabold text-black">
+                {tp(item.title)}
+              </p>
+              <p class="font-alt text-[0.8rem] text-black lining-nums">
+                {`${String(item.count)} × ${formatPrice(item.unitPrice)}`}
+              </p>
+            </div>
+            <p class={PRICE}>{formatPrice(item.count * item.unitPrice)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <dl class="font-alt flex max-w-[40rem] flex-col gap-3 text-[0.85rem] text-black">
+    {
+      facts.map(({ label, value }) => (
+        <div class="flex flex-col gap-1">
+          <dt class={FIELD_LABEL}>{tp(label)}</dt>
+          <dd class="text-[0.95rem]">{tp(value)}</dd>
+        </div>
+      ))
+    }
+    <div class="mt-3 flex items-baseline gap-2 font-bold">
+      <dt>{tp('Celkem')}</dt>
+      <i class={LEADER} aria-hidden="true"></i>
+      <dd class="font-head text-[1.5rem] font-extrabold whitespace-nowrap lining-nums">
+        {formatPrice(view.total)}
+      </dd>
+    </div>
+  </dl>
+
+  <section aria-labelledby="h-contact" class="flex max-w-[40rem] flex-col gap-3">
+    <h2 id="h-contact" class={FIELD_LABEL}>{tp('Kontakt')}</h2>
+    <p class="font-display text-[0.95rem] leading-[1.5] text-black">
+      {tp('S dotazy k objednávce nám napište na')}
+      <a href={`mailto:${CONTACT_EMAIL}`} class="underline underline-offset-2"
+        >{CONTACT_EMAIL}</a
+      >{tp(', uveďte číslo objednávky.')}
+    </p>
+  </section>
+</div>

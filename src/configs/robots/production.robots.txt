@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /interni/
+Disallow: /objednavka/
 
 Sitemap: {{SITEMAP_URL}}

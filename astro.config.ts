@@ -18,6 +18,7 @@ const { ENV_NAME } = loadEnv(process.env.ENV_NAME ?? '', process.cwd(), '')
 const EXCLUDED_FROM_SITEMAP = [
   '/interni/',
   '/dekujeme',
+  '/objednavka/',
   '/kosik',
   '/newsletter/potvrzeno',
 ]
@@ -55,8 +56,5 @@ export default defineConfig({
 
   adapter: vercel({
     maxDuration: 60,
-    webAnalytics: {
-      enabled: true,
-    },
   }),
 })

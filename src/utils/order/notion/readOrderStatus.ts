@@ -56,6 +56,7 @@ export const readOrderStatus = async (
       statusSchema.safeParse(page.properties[ORDER_PROPERTIES.status]).data?.status
         ?.name ?? '',
     notifiedStatus: readRichText(page, ORDER_PROPERTIES.notifiedStatus),
+    token: readRichText(page, ORDER_PROPERTIES.token),
   }
 }
 

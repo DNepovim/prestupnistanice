@@ -41,7 +41,7 @@ const storeOrder = async (order: PlacedOrder): Promise<SubmittedOrder> => {
       NOTION_DEADLINE_MS,
     )
     return {
-      placed: { ...order, orderNumber: written.orderNumber },
+      placed: { ...order, orderNumber: written.orderNumber, token: written.token },
       isDuplicate: written.isDuplicate,
       notionUrl: `${NOTION_PAGE_URL}${written.pageId.replaceAll('-', '')}`,
     }

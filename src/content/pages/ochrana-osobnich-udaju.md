@@ -58,7 +58,8 @@ Kopii záruk vám na požádání poskytneme e-mailem.
    - `order:v1`: rozpracovaná objednávka (kontaktní a doručovací údaje, abyste je nemuseli vyplňovat znovu),
    - `order-result:v1`: potvrzení odeslané objednávky pro stránku „Děkujeme“.
 3. Tyto položky můžete kdykoli smazat v nastavení prohlížeče. Nejsou přístupné třetím stranám.
-4. Písma i ikony se na webu servírují z naší vlastní domény. Jedinou externí službou je při výběru výdejního místa mapa **České pošty**, která zaznamená vaši IP adresu a údaje o prohlížeči.
+4. **Stránka stavu objednávky.** E-mail o objednávce obsahuje odkaz s dlouhým náhodným kódem, který otevře stránku se stavem vaší objednávky. Stránka zobrazuje číslo objednávky, stav, objednané knihy, cenu, způsob dopravy a platby; neobsahuje vaše jméno, adresu, e-mail ani telefon. Na této stránce se neměří návštěvnost (Umami ani Vercel Web Analytics se nenačítají) a nepředává se z ní odkazující adresa. Kdo odkaz zná, stránku uvidí, proto jej nesdílejte.
+5. Písma i ikony se na webu servírují z naší vlastní domény. Jedinou externí službou je při výběru výdejního místa mapa **České pošty**, která zaznamená vaši IP adresu a údaje o prohlížeči.
 
 ## 7. Vaše práva {#prava}
 

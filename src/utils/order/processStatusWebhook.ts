@@ -12,6 +12,7 @@ export type StatusOrder = {
   email: string
   status: string
   notifiedStatus: string
+  token?: string
 }
 
 export type StatusEmail = {
@@ -94,6 +95,7 @@ const notify = async (deps: StatusWebhookDeps, order: StatusOrder) => {
         orderNumber: order.orderNumber,
         status,
         siteUrl: deps.siteUrl,
+        token: order.token,
       }),
     }),
   )

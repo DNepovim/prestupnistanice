@@ -128,6 +128,16 @@ const staticChecks = (assetPath) => [
     },
   },
   {
+    name: 'order status with an invalid token /objednavka/',
+    path: '/objednavka/neplatny-token',
+    status: 404,
+    headers: {
+      'x-robots-tag': 'noindex, nofollow, noarchive',
+      'cache-control': 'no-store',
+      'referrer-policy': 'no-referrer',
+    },
+  },
+  {
     name: 'robots.txt',
     path: '/robots.txt',
     status: 200,

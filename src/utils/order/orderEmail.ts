@@ -1,5 +1,3 @@
-import { SITE_URL } from 'astro:env/server'
-
 import type { PaymentId } from '@/configs/shipping'
 import { BANK_ACCOUNT, BILLING, CONTACT_EMAIL } from '@/consts'
 import { routes } from '@/routes'
@@ -23,6 +21,7 @@ import {
   type OrderEmailModel,
 } from '@/utils/order/orderEmailModel'
 import type { PlacedOrder } from '@/utils/order/orderSchema'
+import { buildStatusLinkSection } from '@/utils/order/orderStatusLink'
 import { tp } from '@/utils/tp'
 
 type RenderedEmail = {
@@ -177,6 +176,7 @@ const orderNumberBox = (model: OrderEmailModel): Section => ({
 })
 
 type Assembly = {
+  siteUrl: string
   subject: string
   preheader: string
   eyebrow: string
@@ -190,6 +190,7 @@ const SPACER_ROW =
 const SELLER_TEXT = `Přestupní stanice, nakladatelství\n${BILLING.name}, ${BILLING.street}, ${BILLING.city}, IČO ${BILLING.ico}\n${CONTACT_EMAIL}`
 
 const assemble = ({
+  siteUrl,
   subject,
   preheader,
   eyebrow,
@@ -208,15 +209,15 @@ const assemble = ({
       title: subject,
       preheader,
       content,
-      siteUrl: SITE_URL.replace(/\/$/, ''),
+      siteUrl: siteUrl.replace(/\/$/, ''),
     }),
     text: [title, ...sections.map((section) => section.text), SELLER_TEXT].join('\n\n'),
   }
 }
 
-export const renderOrderEmail = (placed: PlacedOrder): RenderedEmail => {
-  const model = buildOrderEmailModel(placed, SITE_URL)
-  const termsUrl = `${SITE_URL.replace(/\/$/, '')}${routes.terms()}`
+export const renderOrderEmail = (placed: PlacedOrder, siteUrl: string): RenderedEmail => {
+  const model = buildOrderEmailModel(placed, siteUrl)
+  const termsUrl = `${siteUrl.replace(/\/$/, '')}${routes.terms()}`
   const greeting = 'Dobrý den,'
   const intro = tp(
     'Děkujeme za vaši objednávku. Přijali jsme ji a brzy ji začneme vyřizovat. Shrnutí najdete níže.',
@@ -234,6 +235,7 @@ export const renderOrderEmail = (placed: PlacedOrder): RenderedEmail => {
     ...factsSection('Fakturační údaje', model.invoiceFacts),
     ...noteSection(model, 'Vaše poznámka'),
     ...linesSection('Co bude dál', nextSteps),
+    ...buildStatusLinkSection(siteUrl, placed.token),
   ]
   const closing = tp(
     `Máte dotaz k objednávce? Napište nám na ${CONTACT_EMAIL} a uveďte číslo objednávky.`,
@@ -247,6 +249,7 @@ export const renderOrderEmail = (placed: PlacedOrder): RenderedEmail => {
     text: `${closing}\n\nObchodní podmínky: ${termsUrl}`,
   }
   return assemble({
+    siteUrl,
     subject: `Přestupní stanice: objednávka ${model.orderNumber} přijata`,
     preheader: tp(
       `Přijali jsme vaši objednávku ${model.orderNumber}, celkem ${model.total}.`,
@@ -259,9 +262,10 @@ export const renderOrderEmail = (placed: PlacedOrder): RenderedEmail => {
 
 export const renderOrderNotice = (
   placed: PlacedOrder,
+  siteUrl: string,
   notionUrl?: string,
 ): RenderedEmail => {
-  const model = buildOrderEmailModel(placed, SITE_URL)
+  const model = buildOrderEmailModel(placed, siteUrl)
   const contact: EmailFact[] = [
     { label: 'Jméno', value: model.fullName },
     { label: 'E-mail', value: model.email },
@@ -279,6 +283,7 @@ export const renderOrderNotice = (
     ...factsSection('Notion', notionFacts),
   ]
   return assemble({
+    siteUrl,
     subject: `Nová objednávka ${model.orderNumber}, ${plainPrice(model.totalAmount)}, ${model.paymentName}`,
     preheader: `${model.fullName}, ${model.total}`,
     eyebrow: 'Nová objednávka',

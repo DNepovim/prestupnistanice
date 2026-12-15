@@ -1,6 +1,6 @@
 import { z } from 'astro/zod'
 
-import { queryDatabase, readTitle } from '@/utils/notion/query'
+import { queryDatabase, readRichText, readTitle } from '@/utils/notion/query'
 import { richText } from '@/utils/notion/richText'
 import type { NotionConfig } from '@/utils/notion/transport'
 import {
@@ -10,6 +10,7 @@ import {
 } from '@/utils/order/notion/buildOrder'
 import { ITEM_PROPERTIES, ORDER_PROPERTIES } from '@/utils/order/notion/properties'
 import type { PlacedOrder } from '@/utils/order/orderSchema'
+import { createOrderToken } from '@/utils/order/orderToken'
 import { fetchStockRows } from '@/utils/stock/fetchStock'
 
 const MAX_FIRST_CHUNK = 100
@@ -19,6 +20,7 @@ type CreatedPage = { id: string }
 type OrderPage = {
   pageId: string
   orderNumber: string
+  token: string | undefined
 }
 
 type WrittenOrder = OrderPage & {
@@ -33,6 +35,8 @@ const sequence = <T>(tasks: readonly (() => Promise<T>)[]): Promise<T[]> =>
     async (done, task) => [...(await done), await task()],
     Promise.resolve([]),
   )
+
+const emptyToUndefined = (value: string) => (value === '' ? undefined : value)
 
 const findOrderByKey = async (
   { transport, ordersDatabaseId }: NotionConfig,
@@ -50,7 +54,11 @@ const findOrderByKey = async (
   })
   return page === undefined
     ? undefined
-    : { pageId: page.id, orderNumber: readTitle(page, ORDER_PROPERTIES.number) }
+    : {
+        pageId: page.id,
+        orderNumber: readTitle(page, ORDER_PROPERTIES.number),
+        token: emptyToUndefined(readRichText(page, ORDER_PROPERTIES.token)),
+      }
 }
 
 const createPage = async (
@@ -123,17 +131,31 @@ const createOrderPage = async (
   config: NotionConfig,
   order: PlacedOrder,
   receivedAt: Date,
+  token: string,
 ): Promise<string> => {
   const [firstChunk = [], ...restChunks] = splitBlocks(
     buildOrderBlocks(order, receivedAt),
   )
   const pageId = await createPage(config, {
     parent: { database_id: config.ordersDatabaseId },
-    properties: buildOrderProperties(order),
+    properties: buildOrderProperties(order, token),
     children: firstChunk,
   })
   await appendBlocks(config, pageId, restChunks)
   return pageId
+}
+
+const createNewOrder = async (
+  config: NotionConfig,
+  order: PlacedOrder,
+  receivedAt: Date,
+): Promise<OrderPage> => {
+  const token = createOrderToken()
+  return {
+    pageId: await createOrderPage(config, order, receivedAt, token),
+    orderNumber: order.orderNumber,
+    token,
+  }
 }
 
 const getItemTitle = (orderNumber: string, title: string) => `${orderNumber} · ${title}`
@@ -196,10 +218,7 @@ export const writeOrder = async (
   if (existing !== undefined) {
     await repairBody(config, existing.pageId, order, receivedAt)
   }
-  const page: OrderPage = existing ?? {
-    pageId: await createOrderPage(config, order, receivedAt),
-    orderNumber: order.orderNumber,
-  }
+  const page: OrderPage = existing ?? (await createNewOrder(config, order, receivedAt))
   await ensureItems(config, order, page.orderNumber, page.pageId)
   return { ...page, isDuplicate: existing !== undefined }
 }

@@ -1,0 +1,96 @@
+---
+import CmykBar from '@/components/CmykBar.astro'
+import OrderStatusView from '@/components/order/OrderStatusView.astro'
+import PrintSheet from '@/components/PrintSheet.astro'
+import { CONTACT_EMAIL } from '@/consts'
+import Layout from '@/layouts/Layout.astro'
+import { notionConfig } from '@/utils/notion/config'
+import { describeError } from '@/utils/notion/transport'
+import { readOrderViewByToken } from '@/utils/order/notion/readOrderView'
+import { isOrderToken } from '@/utils/order/orderToken'
+import { allowStatusLookup } from '@/utils/order/statusRateLimit'
+import { tp } from '@/utils/tp'
+
+export const prerender = false
+
+const NOT_FOUND = {
+  status: 404,
+  title: 'Objednávku jsme nenašli',
+  text: 'Odkaz nemusí být úplný, nebo objednávka neexistuje.',
+}
+
+const RATE_LIMITED = {
+  status: 429,
+  title: 'Příliš mnoho pokusů',
+  text: 'Zkuste to prosím za chvíli.',
+}
+
+const UNAVAILABLE = {
+  status: 503,
+  title: 'Stav se nepodařilo načíst',
+  text: 'Zkuste to prosím za chvíli.',
+}
+
+const loadView = async (token: string | undefined) => {
+  if (!isOrderToken(token) || notionConfig === undefined) {
+    return NOT_FOUND
+  }
+  try {
+    return (await readOrderViewByToken(notionConfig, token)) ?? NOT_FOUND
+  } catch (error) {
+    console.error(`Order status read failed: ${describeError(error)}`)
+    return UNAVAILABLE
+  }
+}
+
+const outcome = allowStatusLookup(Astro.clientAddress)
+  ? await loadView(Astro.params.token)
+  : RATE_LIMITED
+
+Astro.response.headers.set('Cache-Control', 'no-store')
+Astro.response.headers.set('Referrer-Policy', 'no-referrer')
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive')
+
+if ('status' in outcome) {
+  Astro.response.status = outcome.status
+}
+---
+
+<Layout
+  siteTitle="Stav objednávky"
+  siteDescription="Stav objednávky knih"
+  noindex
+  analytics={false}
+>
+  <PrintSheet edge="only" wide slug="Objednávka · stav" regs={['r']}>
+    <div
+      class="px-[0.9rem] py-[2.2rem] max-md:px-[0.5rem] min-md:px-[2.6rem] min-md:py-[2.5rem]"
+    >
+      <h1
+        class="font-head mb-8 text-[2.6rem] leading-[1.04] font-extrabold tracking-[-0.02em] text-black min-md:text-[3.4rem]"
+      >
+        {tp('Stav objednávky')}
+      </h1>
+      {
+        'status' in outcome ? (
+          <div class="flex max-w-[34rem] flex-col gap-3">
+            <h2 class="font-head text-[1.9rem] leading-[1.08] font-extrabold text-black">
+              {tp(outcome.title)}
+            </h2>
+            <p class="font-alt text-base leading-[1.5] text-black italic">
+              {tp(outcome.text)}
+              {tp('Napište nám na')}
+              <a href={`mailto:${CONTACT_EMAIL}`} class="underline underline-offset-2">
+                {CONTACT_EMAIL}
+              </a>
+              .
+            </p>
+          </div>
+        ) : (
+          <OrderStatusView view={outcome} />
+        )
+      }
+      <CmykBar class="mt-12 max-w-76" />
+    </div>
+  </PrintSheet>
+</Layout>

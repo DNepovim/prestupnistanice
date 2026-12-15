@@ -20,6 +20,7 @@ export const ORDER_PROPERTIES = {
   key: 'Klíč',
   newsletter: 'Newsletter',
   notifiedStatus: 'Naposledy oznámený stav',
+  token: 'Token',
 } as const
 
 export const ITEM_PROPERTIES = {

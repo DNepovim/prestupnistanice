@@ -1,3 +1,5 @@
+import { SITE_URL } from 'astro:env/server'
+
 import { CONTACT_EMAIL } from '@/consts'
 import {
   sendTransactionalEmail,
@@ -22,7 +24,7 @@ const sendCustomerEmail = async (
   if (customerEmail === undefined) {
     return INVALID_EMAIL
   }
-  const { subject, html, text } = renderOrderEmail(placed)
+  const { subject, html, text } = renderOrderEmail(placed, SITE_URL)
   return sendTransactionalEmail({
     to: customerEmail,
     idempotencyKey: `order-${placed.orderNumber}-customer`,
@@ -37,7 +39,7 @@ const sendNoticeEmail = async (
   customerEmail: string | undefined,
   notionUrl: string | undefined,
 ): Promise<TransactionalResult> => {
-  const { subject, html, text } = renderOrderNotice(placed, notionUrl)
+  const { subject, html, text } = renderOrderNotice(placed, SITE_URL, notionUrl)
   return sendTransactionalEmail({
     to: CONTACT_EMAIL,
     idempotencyKey: `order-${placed.orderNumber}-notice`,

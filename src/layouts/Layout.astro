@@ -20,6 +20,7 @@ type Props = {
   siteTitle?: string
   siteDescription: string
   noindex?: boolean
+  analytics?: boolean
   firstColor?: string
   secondColor?: string
   keepHue?: boolean
@@ -41,6 +42,7 @@ const {
   siteTitle,
   siteDescription,
   noindex = false,
+  analytics = true,
   firstColor,
   secondColor,
   keepHue = false,
@@ -106,7 +108,11 @@ const config = {
         --color-brand-second-950: var(--color-second-950);
       }
     </style>
-    <script is:inline defer src={config.url} data-website-id={config.websiteId}></script>
+    {
+      analytics && (
+        <script is:inline defer src={config.url} data-website-id={config.websiteId} />
+      )
+    }
   </head>
   <body
     style={`--page-tint-alpha:${String(tintAlpha)}%`}
@@ -140,7 +146,7 @@ const config = {
     </div>
     {!isBare && <Footer {lang} />}
     {!isBare && <div aria-hidden="true" data-footer-spacer />}
-    <Analytics />
+    {analytics && <Analytics />}
     <ArrowLaunchScript />
     <BotProtection />
   </body>

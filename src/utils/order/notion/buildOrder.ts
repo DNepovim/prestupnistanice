@@ -50,7 +50,7 @@ export const getHandover = ({ request }: PlacedOrder) => {
 export const hasCompany = ({ customer }: PlacedOrder['request']) =>
   customer.needsInvoice && customer.isCompany
 
-export const buildOrderProperties = (order: PlacedOrder) => {
+export const buildOrderProperties = (order: PlacedOrder, token: string) => {
   const { request, summary, orderNumber } = order
   const { customer } = request
   const company = hasCompany(request)
@@ -70,6 +70,7 @@ export const buildOrderProperties = (order: PlacedOrder) => {
     [ORDER_PROPERTIES.invoice]: { checkbox: customer.needsInvoice },
     [ORDER_PROPERTIES.newsletter]: { checkbox: customer.newsletter },
     [ORDER_PROPERTIES.key]: { rich_text: richText(request.idempotencyKey) },
+    [ORDER_PROPERTIES.token]: { rich_text: richText(token) },
     ...optionalProperties({
       [ORDER_PROPERTIES.phone]:
         customer.phone.trim() === ''
