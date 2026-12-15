@@ -37,6 +37,8 @@ const createWorld = (initial: Partial<StatusOrder> = {}) => {
     siteUrl: 'https://example.test',
     readOrder: () => Promise.resolve(state.order),
     sendEmail: (email) => {
+      const headers = new Headers({ 'Idempotency-Key': email.idempotencyKey })
+      expect(headers.get('Idempotency-Key')).toBe(email.idempotencyKey)
       const alreadySent = state.sent.some(
         ({ idempotencyKey }) => idempotencyKey === email.idempotencyKey,
       )
@@ -62,7 +64,7 @@ test('změna na Odesláno pošle jeden e-mail a opakovaná událost další nepo
   expect(state.sent).toHaveLength(1)
   const [email] = state.sent
   expect(email?.to).toBe('jana@example.test')
-  expect(email?.idempotencyKey).toBe('order-2026-0042-status-Odesláno')
+  expect(email?.idempotencyKey).toBe('order-2026-0042-status-shipped')
   expect(email?.subject).toContain('2026-0042')
   expect(email?.text).toContain('odesláno')
   expect(email?.html).toContain('2026-0042')
@@ -119,4 +121,24 @@ test('ověřovací žádost vrátí 200 a bez tokenu v prostředí endpoint vrac
     ),
   ).toBe(200)
   expect(await deliver({ ...deps, secret: undefined })).toBe(503)
+})
+
+test('klíč idempotence je ASCII a e-mail odejde pro všechny tři stavy', async () => {
+  const sent = await Promise.all(
+    ['Zaplaceno', 'Odesláno', 'Zrušeno'].map(async (status) => {
+      const { state, deps } = createWorld({ status })
+      expect(await deliver(deps)).toBe(200)
+      return state.sent
+    }),
+  )
+
+  expect(sent.map((emails) => emails.length)).toEqual([1, 1, 1])
+  expect(sent.flat().map(({ idempotencyKey }) => idempotencyKey)).toEqual([
+    'order-2026-0042-status-paid',
+    'order-2026-0042-status-shipped',
+    'order-2026-0042-status-cancelled',
+  ])
+  sent.flat().forEach(({ idempotencyKey }) => {
+    expect(idempotencyKey).toMatch(/^[\x20-\x7E]+$/)
+  })
 })

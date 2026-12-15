@@ -2,7 +2,7 @@ import { isOneOf } from 'narrowland'
 
 import type { TransactionalResult } from '@/utils/email/resendTransactional'
 import { emailSchema } from '@/utils/newsletter/emailSchema'
-import { NOTIFIABLE_STATUSES } from '@/utils/order/notion/properties'
+import { NOTIFIABLE_STATUSES, STATUS_KEYS } from '@/utils/order/notion/properties'
 import { renderOrderStatusEmail } from '@/utils/order/orderStatusEmail'
 import { verifyNotionSignature } from '@/utils/order/verifyNotionSignature'
 
@@ -89,7 +89,7 @@ const notify = async (deps: StatusWebhookDeps, order: StatusOrder) => {
   const sent = await safely(() =>
     deps.sendEmail({
       to: parsedEmail.data,
-      idempotencyKey: `order-${order.orderNumber}-status-${status}`,
+      idempotencyKey: `order-${order.orderNumber}-status-${STATUS_KEYS[status]}`,
       ...renderOrderStatusEmail({
         orderNumber: order.orderNumber,
         status,

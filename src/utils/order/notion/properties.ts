@@ -42,6 +42,12 @@ export const NOTIFIABLE_STATUSES = ['Zaplaceno', 'Odesláno', 'Zrušeno'] as con
 
 export type NotifiableStatus = (typeof NOTIFIABLE_STATUSES)[number]
 
+export const STATUS_KEYS = {
+  Zaplaceno: 'paid',
+  Odesláno: 'shipped',
+  Zrušeno: 'cancelled',
+} as const satisfies Record<NotifiableStatus, string>
+
 export const STATUS_MESSAGES = {
   Zaplaceno: {
     title: 'Platba přijata',
