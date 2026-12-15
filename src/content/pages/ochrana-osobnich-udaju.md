@@ -10,7 +10,7 @@ Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, I
 
 ## 2. Jaké údaje, proč a na jakém právním základě {#ucely}
 
-1. **Vyřízení objednávky a plnění smlouvy.** Zpracováváme jméno a příjmení, doručovací adresu nebo výdejní místo, e-mail, telefon (je-li uveden), obsah objednávky, zvolenou dopravu a platbu, případnou poznámku k objednávce a u firemních kupujících IČO, DIČ a název firmy. Právní základ: plnění smlouvy, čl. 6 odst. 1 písm. b) GDPR. Bez těchto údajů nelze objednávku vyřídit.
+1. **Vyřízení objednávky a plnění smlouvy.** Zpracováváme jméno a příjmení, doručovací adresu nebo výdejní místo, e-mail, telefon (je-li uveden), obsah objednávky, zvolenou dopravu a platbu, případnou poznámku k objednávce a u firemních kupujících IČO, DIČ a název firmy. E-mail používáme také k oznámení o změně stavu objednávky (zaplaceno, odesláno, zrušeno). Právní základ: plnění smlouvy, čl. 6 odst. 1 písm. b) GDPR. Bez těchto údajů nelze objednávku vyřídit.
 2. **Účetnictví a daně.** Doklady o prodeji (v rozsahu jména, adresy, obsahu a ceny objednávky) uchováváme a předáváme účetnímu, jak ukládají právní předpisy. Právní základ: plnění právní povinnosti, čl. 6 odst. 1 písm. c) GDPR.
 3. **Uplatnění a obrana právních nároků** (reklamace, odstoupení od smlouvy, spory). Právní základ: oprávněný zájem, čl. 6 odst. 1 písm. f) GDPR.
 4. **Komunikace.** Odpovídáme na vaše e-maily a dotazy. Právní základ: oprávněný zájem nebo opatření před uzavřením smlouvy, čl. 6 odst. 1 písm. f) a b) GDPR.
@@ -24,7 +24,7 @@ Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, I
 - **Česká pošta, s. p.** (Balíkovna), doručování zásilek (jméno, adresa nebo výdejní místo, telefon a e-mail příjemce, u dobírky i částka) a výběr výdejního místa v mapě Balíkovny, která se na webu načítá z domény Pošty; Česká pošta je v Česku;
 - **Vercel Inc.** (USA), hosting webu, provoz serverových funkcí, které objednávky a přihlášení k odběru přijímají, ochrana formulářů před automatizovanými roboty (Vercel BotID) a měření návštěvnosti (Vercel Web Analytics);
 - **Notion Labs, Inc.** (USA), interní úložiště objednávek a skladových zásob (jméno, kontaktní a doručovací údaje, obsah objednávky, firemní údaje a poznámka k objednávce);
-- **Plus Five Five, Inc.**, provozovatel služby **Resend** (USA), odesílání transakčních e-mailů: potvrzení objednávky zákazníkovi a interní oznámení o nové objednávce;
+- **Plus Five Five, Inc.**, provozovatel služby **Resend** (USA), odesílání transakčních e-mailů: potvrzení objednávky zákazníkovi, e-maily zákazníkovi o změně stavu objednávky (zaplaceno, odesláno, zrušeno) a interní oznámení o nové objednávce;
 - **Umami Software, Inc.** (USA), anonymizovaná statistika návštěvnosti (Umami Cloud);
 - **poskytovatel e-mailové služby**, doručování a příjem e-mailů na adresách správce;
 - **externí účetní**, vedení účetnictví a daní;

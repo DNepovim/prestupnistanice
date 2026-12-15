@@ -183,6 +183,14 @@ const apiChecks = [
     headers: { 'cache-control': 'no-store' },
   },
   {
+    name: 'API notion webhook (unsigned)',
+    path: '/api/notion-webhook',
+    init: { method: 'POST', body: '{}' },
+    status: [401, 503],
+    headers: { 'cache-control': 'no-store' },
+    absent: ['set-cookie'],
+  },
+  {
     name: 'API stock',
     path: '/api/sklad',
     status: 200,

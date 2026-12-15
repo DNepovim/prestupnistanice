@@ -80,7 +80,7 @@
       ]
     },
     {
-      "source": "/api/(objednavka|prihlaseni-k-odberu)",
+      "source": "/api/(objednavka|prihlaseni-k-odberu|notion-webhook)",
       "headers": [
         {
           "key": "Cache-Control",

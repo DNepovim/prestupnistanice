@@ -38,6 +38,11 @@ export const envConfig = {
       access: 'secret',
       optional: true,
     }),
+    NOTION_WEBHOOK_VERIFICATION_TOKEN: envField.string({
+      context: 'server',
+      access: 'secret',
+      optional: true,
+    }),
     SENDER_API_TOKEN: envField.string({
       context: 'server',
       access: 'secret',

@@ -82,5 +82,6 @@ export const routes = {
     order: () => '/api/objednavka',
     newsletter: () => '/api/prihlaseni-k-odberu',
     stock: () => '/api/sklad',
+    notionWebhook: () => '/api/notion-webhook',
   },
 }

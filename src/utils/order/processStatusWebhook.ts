@@ -1,0 +1,141 @@
+import { isOneOf } from 'narrowland'
+
+import type { TransactionalResult } from '@/utils/email/resendTransactional'
+import { emailSchema } from '@/utils/newsletter/emailSchema'
+import { NOTIFIABLE_STATUSES } from '@/utils/order/notion/properties'
+import { renderOrderStatusEmail } from '@/utils/order/orderStatusEmail'
+import { verifyNotionSignature } from '@/utils/order/verifyNotionSignature'
+
+export type StatusOrder = {
+  pageId: string
+  orderNumber: string
+  email: string
+  status: string
+  notifiedStatus: string
+}
+
+export type StatusEmail = {
+  to: string
+  subject: string
+  html: string
+  text: string
+  idempotencyKey: string
+}
+
+export type StatusWebhookDeps = {
+  secret: string | undefined
+  siteUrl: string
+  readOrder: (pageId: string) => Promise<StatusOrder | undefined>
+  sendEmail: (email: StatusEmail) => Promise<TransactionalResult>
+  markNotified: (pageId: string, status: string) => Promise<void>
+}
+
+type WebhookRequest = {
+  rawBody: string
+  signature: string | null
+}
+
+const OK = 200
+const UNAUTHORIZED = 401
+const UNAVAILABLE = 503
+
+const PERMANENT_EMAIL_FAILURE = /^http 4(?!29)\d\d$/
+
+const parseJson = (text: string): unknown => {
+  try {
+    return JSON.parse(text)
+  } catch {
+    return undefined
+  }
+}
+
+const readVerificationToken = (payload: unknown) =>
+  typeof payload === 'object' &&
+  payload !== null &&
+  'verification_token' in payload &&
+  typeof payload.verification_token === 'string'
+    ? payload.verification_token
+    : undefined
+
+const readPageId = (payload: unknown) =>
+  typeof payload === 'object' &&
+  payload !== null &&
+  'entity' in payload &&
+  typeof payload.entity === 'object' &&
+  payload.entity !== null &&
+  'id' in payload.entity &&
+  typeof payload.entity.id === 'string'
+    ? payload.entity.id
+    : undefined
+
+const safely = async <T>(task: () => Promise<T>): Promise<T | Error> => {
+  try {
+    return await task()
+  } catch (error) {
+    return error instanceof Error ? error : new Error('unknown error')
+  }
+}
+
+const notify = async (deps: StatusWebhookDeps, order: StatusOrder) => {
+  const parsedEmail = emailSchema.safeParse(order.email)
+  if (!parsedEmail.success) {
+    console.warn(`Order ${order.orderNumber} status email skipped: no valid email`)
+    return OK
+  }
+  const { status } = order
+  if (!isOneOf(status, NOTIFIABLE_STATUSES) || status === order.notifiedStatus) {
+    return OK
+  }
+  const sent = await safely(() =>
+    deps.sendEmail({
+      to: parsedEmail.data,
+      idempotencyKey: `order-${order.orderNumber}-status-${status}`,
+      ...renderOrderStatusEmail({
+        orderNumber: order.orderNumber,
+        status,
+        siteUrl: deps.siteUrl,
+      }),
+    }),
+  )
+  if (sent instanceof Error || !sent.ok) {
+    const code = sent instanceof Error ? sent.name : sent.code
+    console.error(`Order ${order.orderNumber} status email failed: ${code}`)
+    return !(sent instanceof Error) && PERMANENT_EMAIL_FAILURE.test(sent.code)
+      ? OK
+      : UNAVAILABLE
+  }
+  const marked = await safely(() => deps.markNotified(order.pageId, status))
+  if (marked instanceof Error) {
+    console.error(`Order ${order.orderNumber} status marking failed: ${marked.name}`)
+    return UNAVAILABLE
+  }
+  return OK
+}
+
+export const processStatusWebhook = async (
+  deps: StatusWebhookDeps,
+  { rawBody, signature }: WebhookRequest,
+): Promise<number> => {
+  const payload = parseJson(rawBody)
+  const verificationToken = readVerificationToken(payload)
+  if (verificationToken !== undefined) {
+    console.info(`Notion webhook verification token: ${verificationToken}`)
+    return OK
+  }
+  if (deps.secret === undefined || deps.secret === '') {
+    return UNAVAILABLE
+  }
+  if (!verifyNotionSignature(rawBody, signature, deps.secret)) {
+    return UNAUTHORIZED
+  }
+  const pageId = readPageId(payload)
+  if (pageId === undefined) {
+    return OK
+  }
+  const order = await safely(() => deps.readOrder(pageId))
+  if (order instanceof Error) {
+    console.error(`Notion order read failed: ${order.name}`)
+    return UNAVAILABLE
+  }
+  return order === undefined ? OK : notify(deps, order)
+}

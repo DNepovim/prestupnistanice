@@ -19,6 +19,7 @@ export const ORDER_PROPERTIES = {
   note: 'Poznámka',
   key: 'Klíč',
   newsletter: 'Newsletter',
+  notifiedStatus: 'Naposledy oznámený stav',
 } as const
 
 export const ITEM_PROPERTIES = {
@@ -36,6 +37,26 @@ export const STOCK_PROPERTIES = {
 } as const
 
 export const ORDER_STATUS_NEW = 'Nová'
+
+export const NOTIFIABLE_STATUSES = ['Zaplaceno', 'Odesláno', 'Zrušeno'] as const
+
+export type NotifiableStatus = (typeof NOTIFIABLE_STATUSES)[number]
+
+export const STATUS_MESSAGES = {
+  Zaplaceno: {
+    title: 'Platba přijata',
+    sentence:
+      'Stav vaší objednávky je nyní zaplaceno. Děkujeme, vaši platbu jsme přijali.',
+  },
+  Odesláno: {
+    title: 'Objednávka odeslána',
+    sentence: 'Stav vaší objednávky je nyní odesláno. Zásilka je na cestě k vám.',
+  },
+  Zrušeno: {
+    title: 'Objednávka zrušena',
+    sentence: 'Stav vaší objednávky je nyní zrušeno. Objednávku už nevyřizujeme.',
+  },
+} as const satisfies Record<NotifiableStatus, { title: string; sentence: string }>
 
 export const DELIVERY_LABELS = {
   balikovna: 'Balíkovna – výdejna',
