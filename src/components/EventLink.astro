@@ -17,8 +17,7 @@ const { href, isBack = false, class: className, ...props } = Astro.props
     className,
   ]}
   {...props}
->
-  <span><slot /></span>
+><span><slot /></span>
   <svg
     aria-hidden="true"
     width="18"
@@ -30,5 +29,4 @@ const { href, isBack = false, class: className, ...props } = Astro.props
     class:list={[isBack && '-scale-x-100']}
   >
     <path d="M1 6h16M13 1l4 5-4 5"></path>
-  </svg>
-</a>
+  </svg></a>

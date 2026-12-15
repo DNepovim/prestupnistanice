@@ -34,15 +34,13 @@ const authors = await getEntries(
   <article class="jus flex w-64 justify-end gap-4 max-xl:max-w-full min-md:mb-12">
     {
       (
-        <a href={link} class="block shrink-0" tabindex="-1" aria-hidden="true">
-          <Image
+        <a href={link} class="block shrink-0" tabindex="-1" aria-hidden="true"><Image
             alt=""
             src={b.cover}
             width={157.5}
             height={225}
             class="w-24 -rotate-2 rounded-md border border-gray-200 shadow-2xl"
-          />
-        </a>
+          /></a>
       )
     }
 
@@ -54,8 +52,7 @@ const authors = await getEntries(
           >{tp(b.title)}
           <span
             class="bg-brand-first-500 absolute bottom-0 left-0 h-[1px] w-0 transition-all duration-600 group-hover:w-full"
-          ></span>
-        </a>
+          ></span></a>
       </h2>
       {b.releaseNote && <p class="text-sm text-black">{tp(b.releaseNote)}</p>}
       <div class="text-black">
@@ -71,9 +68,7 @@ const authors = await getEntries(
                 <a
                   class="group font-alt whitespace-nowrap transition-colors hover:text-black"
                   href={routes.authors.detail(getSlugFromPath(a.data.slug))}
-                >
-                  {a.data.firstname} {a.data.surname}
-                </a>
+                >{a.data.firstname} {a.data.surname}</a>
               </FloatingImage>
             </>
           ))

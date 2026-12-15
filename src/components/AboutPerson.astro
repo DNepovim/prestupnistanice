@@ -24,9 +24,7 @@ const { slug, name, image, description, lang = 'cs' } = Astro.props
       <a
         class="hover:text-brand-first-500 transition-colors after:absolute after:inset-0"
         href={routes.authors.detail(slug)}
-      >
-        {name}
-      </a>
+      >{name}</a>
     </p>
     {
       isNonEmptyString(description) && (

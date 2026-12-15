@@ -34,8 +34,7 @@ const { label, items } = Astro.props
         ]}
         aria-current={isActive ? 'page' : undefined}
         href={href}
-      >
-        {isActive &&
+      >{isActive &&
           Object.values(CORNERS).map((corner) => (
             <span
               aria-hidden="true"
@@ -55,8 +54,7 @@ const { label, items } = Astro.props
           >
             {String(count).padStart(2, '0')}
           </sup>
-        </span>
-      </a>
+        </span></a>
     ))
   }
 </nav>

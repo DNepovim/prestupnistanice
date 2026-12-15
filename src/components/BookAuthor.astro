@@ -39,14 +39,12 @@ const bio = author.claim ?? entry.body?.replace(/[*>#]/g, '').trim()
     tabindex="-1"
     aria-hidden="true"
     class="shrink-0"
-  >
-    <Portrait
+  ><Portrait
       image={author.image}
       size={240}
       revealOnHover
       class="w-[7.2rem] shadow-[0_0.15rem_0.7rem_rgba(0,0,0,0.14)] max-sm:w-[5.2rem] min-md:max-lg:w-[5.2rem]"
-    />
-  </a>
+    /></a>
   <div class="min-w-0 flex-1">
     {
       roleText && (

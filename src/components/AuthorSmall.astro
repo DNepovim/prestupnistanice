@@ -35,8 +35,7 @@ const hasRole = isNonEmptyArray(roles ?? []) || isNonEmptyString(role)
 <a
   class="group flex items-center gap-4 rounded-md px-4 py-2 transition-colors"
   href={routes.authors.detail(slug)}
->
-  {
+>{
     author.image ? (
       <Image
         src={author.image}
@@ -99,5 +98,4 @@ const hasRole = isNonEmptyArray(roles ?? []) || isNonEmptyString(role)
         <div class="mt-1 text-sm text-black">{tp(description)}</div>
       )
     }
-  </div>
-</a>
+  </div></a>

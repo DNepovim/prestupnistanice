@@ -48,8 +48,7 @@ const { side, book, slug } = Astro.props
         'hero-neighbour group absolute top-0 hidden aspect-[5/2] w-full min-xl:block',
         SIDE_CLASSES[side],
       ]}
-    >
-      <span class="sr-only">{book.data.title}</span>
+    ><span class="sr-only">{book.data.title}</span>
       {SIDE_CORNERS[side].map((corner) => (
         <span
           aria-hidden="true"
@@ -92,8 +91,7 @@ const { side, book, slug } = Astro.props
             />
           )}
         </div>
-      </Theme>
-    </a>
+      </Theme></a>
   )
 }
 

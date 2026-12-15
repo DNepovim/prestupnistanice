@@ -18,16 +18,12 @@ const linkClass =
 
 <Layout siteTitle={siteTitle} siteDescription={siteDescription} noindex isBare>
   <nav class="mx-auto flex max-w-[70rem] flex-wrap gap-x-6 gap-y-2 px-6 pt-6">
-    <a href={routes.homepage()} class={linkClass}>
-      <Icon name="ph:arrow-left" class="size-4" />
-      Přestupní stanice
-    </a>
+    <a href={routes.homepage()} class={linkClass}><Icon name="ph:arrow-left" class="size-4" />
+      Přestupní stanice</a>
     {
       !isIndex && (
-        <a href={routes.internal.index()} class={linkClass}>
-          <Icon name="ph:squares-four" class="size-4" />
-          Interní stránky
-        </a>
+        <a href={routes.internal.index()} class={linkClass}><Icon name="ph:squares-four" class="size-4" />
+          Interní stránky</a>
       )
     }
   </nav>

@@ -55,44 +55,28 @@ const hasContent = reviewer !== undefined || date !== undefined || rating !== un
       ]}
     >
       {reviewer && (
-        <b class={`font-semibold ${ITEM}`}>
-          {authorUrl ? (
+        <b class={`font-semibold ${ITEM}`}>{authorUrl ? (
             <a
               href={authorUrl}
               class="focus-visible:outline-brand-first-500 underline underline-offset-[0.15em] focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              {reviewer}
-            </a>
+            >{reviewer}</a>
           ) : (
             reviewer
-          )}
-        </b>
+          )}</b>
       )}
       {hostLink && (
-        <span class={ITEM}>
-          <a
+        <span class={ITEM}><a
             href={hostLink.url}
             target="_blank"
             rel="noopener"
             class="underline underline-offset-[0.15em]"
-          >
-            {hostLink.label}
-            <span class="sr-only">(otevře se v novém okně)</span>
-          </a>
-        </span>
+          >{hostLink.label}<span class="sr-only">(otevře se v novém okně)</span></a></span>
       )}
       {date && (
-        <span class={ITEM}>
-          <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
-        </span>
+        <span class={ITEM}><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time></span>
       )}
       {rating !== undefined && (
-        <span class={ITEM}>
-          <span aria-hidden="true" class="tracking-[0.1em]">
-            {formatStars(rating)}
-          </span>
-          <span class="sr-only">{`Hodnocení ${rating.toLocaleString('cs-CZ')} z 5`}</span>
-        </span>
+        <span class={ITEM}><span aria-hidden="true" class="tracking-[0.1em]">{formatStars(rating)}</span><span class="sr-only">{`Hodnocení ${rating.toLocaleString('cs-CZ')} z 5`}</span></span>
       )}
     </p>
   )

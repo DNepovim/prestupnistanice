@@ -45,9 +45,7 @@ const headCell = 'px-3 py-2 text-left font-head text-xs uppercase tracking-wide'
     {completeCount} z {rows.length}
     {subject} je kompletních, celkem chybí {totalMissing} podkladů a {totalTooSmall} obrázků
     je příliš malých.
-    <a href={routes.internal.imageSpecs()} class="underline underline-offset-2">
-      Požadované rozměry
-    </a>
+    <a href={routes.internal.imageSpecs()} class="underline underline-offset-2">Požadované rozměry</a>
   </p>
   <div class="overflow-x-auto">
     <table class="w-full border-collapse text-sm">
@@ -74,9 +72,7 @@ const headCell = 'px-3 py-2 text-left font-head text-xs uppercase tracking-wide'
           rowsWithMissing.map(({ href, title, note, gaps, missing, tooSmall }) => (
             <tr class="border-brand-first-100 hover:bg-brand-first-50/50 border-b">
               <td class="px-3 py-2">
-                <a href={href} class="font-head underline-offset-2 hover:underline">
-                  {title}
-                </a>
+                <a href={href} class="font-head underline-offset-2 hover:underline">{title}</a>
                 {note && <span class="text-brand-first-600 ml-2 text-xs">{note}</span>}
               </td>
               {gaps.map((gap) => (

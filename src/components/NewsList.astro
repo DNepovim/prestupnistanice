@@ -91,9 +91,7 @@ const items = await Promise.all(
                       <a
                         href={routes.news.detail(data.slug)}
                         class="underline-offset-[0.18em] hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
-                      >
-                        {tp(data.title)}
-                      </a>
+                      >{tp(data.title)}</a>
                     </h2>
                     {data.image && (
                       <figure class="m-0 mb-3">
@@ -121,9 +119,7 @@ const items = await Promise.all(
                             <a
                               href={routes.books.detail(book.slug)}
                               class="relative z-10 underline underline-offset-[0.18em]"
-                            >
-                              {tp(book.title)}
-                            </a>
+                            >{tp(book.title)}</a>
                           </span>
                         )}
                         {isNonEmptyArray(authors) && (
@@ -135,9 +131,7 @@ const items = await Promise.all(
                                 <a
                                   href={routes.authors.detail(author.slug)}
                                   class="relative z-10 underline underline-offset-[0.18em]"
-                                >
-                                  {author.firstname} {author.surname}
-                                </a>
+                                >{author.firstname} {author.surname}</a>
                               </>
                             ))}
                           </span>

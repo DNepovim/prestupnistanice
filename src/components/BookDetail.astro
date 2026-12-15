@@ -383,9 +383,7 @@ const sideSlug = [
                       <a
                         class="transition-colors hover:text-black max-xl:py-1"
                         href={routes.authors.detail(a.slug)}
-                      >
-                        {getFullName(a)}
-                      </a>
+                      >{getFullName(a)}</a>
                     </FloatingImage>
                   </>
                 ))}
@@ -455,10 +453,8 @@ const sideSlug = [
                 href="#podpora"
                 data-funding-link
                 class="font-alt bg-brand-first-700 hover:bg-brand-first-800 focus-visible:outline-brand-first-500 mt-3 inline-flex min-h-11 items-center justify-center gap-[0.4em] px-5 py-3 text-sm leading-none font-semibold tracking-[0.03em] whitespace-nowrap text-white transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-3"
-              >
-                <Icon name="ph:heart" class="size-4" aria-hidden="true" />
-                Podpořit
-              </a>
+              ><Icon name="ph:heart" class="size-4" aria-hidden="true" />
+                Podpořit</a>
             )
           }
           {

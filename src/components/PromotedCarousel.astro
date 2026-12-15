@@ -113,9 +113,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                             src={author.image}
                             alt={author.name}
                           >
-                            <a class={SLUG_LINK} href={author.href}>
-                              {author.name}
-                            </a>
+                            <a class={SLUG_LINK} href={author.href}>{author.name}</a>
                           </FloatingImage>
                         </>
                       ))}
@@ -126,8 +124,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                       class="relative block"
                       data-carousel-cover
                       href={routes.books.detail(book.data.slug)}
-                    >
-                      <h2 class="sr-only">{book.data.title}</h2>
+                    ><h2 class="sr-only">{book.data.title}</h2>
                       {cleanClaim && (
                         <div class="font-alt absolute right-0 bottom-0 z-10 m-4 hidden max-w-1/2 text-right text-xl text-white italic sm:block">
                           <span class="bg-black/50 box-decoration-clone px-2 py-0.5 leading-relaxed">
@@ -151,8 +148,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                         height={535}
                         class="hidden aspect-5/2 w-full border border-gray-200 object-cover shadow-2xl sm:block"
                       />
-                      <CropMarks class="hidden sm:block" />
-                    </a>
+                      <CropMarks class="hidden sm:block" /></a>
                   ) : slideVariant === 'released' ? (
                     <JustReleasedSlide
                       book={book}
@@ -338,9 +334,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                           <a
                             class="pointer-events-auto transition-colors hover:text-black max-xl:py-1"
                             href={author.href}
-                          >
-                            {author.name}
-                          </a>
+                          >{author.name}</a>
                         </FloatingImage>
                       </>
                     ))}

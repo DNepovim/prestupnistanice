@@ -89,8 +89,7 @@ const sideSlug = `${String(b.date)} · ${CATEGORIES[b.category].name}`
               class="-mt-[calc(var(--sheet-py)+3mm)] -ml-[calc(var(--sheet-px)+3mm)] block justify-self-start max-xl:mt-0 max-xl:ml-0"
               tabindex="-1"
               aria-hidden="true"
-            >
-              {b.coverTop && (
+            >{b.coverTop && (
                 <Image
                   alt=""
                   src={b.coverTop}
@@ -112,8 +111,7 @@ const sideSlug = `${String(b.date)} · ${CATEGORIES[b.category].name}`
                   'h-auto max-h-[16rem] w-auto max-w-[11rem] shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.18)]',
                   b.coverTop && 'max-sm:hidden',
                 ]}
-              />
-            </a>
+              /></a>
           )
         }
 
@@ -123,8 +121,7 @@ const sideSlug = `${String(b.date)} · ${CATEGORIES[b.category].name}`
               style={`--title-w:${titleFit.widthEm.toFixed(3)};--title-max:${String(TITLE_MAX_REM)}rem`}
               class="font-head font-liga relative [font-size:min(var(--title-max),calc(100cqw/var(--title-w)))] leading-[1.04] font-extrabold tracking-[-0.02em] text-black"
             >
-              <a href={link} class="block w-fit max-xl:min-h-11">
-                {
+              <a href={link} class="block w-fit max-xl:min-h-11">{
                   titleFit.lines.map((line, index) => (
                     <span class="block whitespace-nowrap">
                       {line}
@@ -138,8 +135,7 @@ const sideSlug = `${String(b.date)} · ${CATEGORIES[b.category].name}`
                       )}
                     </span>
                   ))
-                }
-              </a>
+                }</a>
             </h2>
           </div>
 
@@ -156,9 +152,7 @@ const sideSlug = `${String(b.date)} · ${CATEGORIES[b.category].name}`
                     <a
                       class="transition-colors hover:text-black max-xl:py-1"
                       href={routes.authors.detail(a.slug)}
-                    >
-                      {a.firstname} {a.surname}
-                    </a>
+                    >{a.firstname} {a.surname}</a>
                   </FloatingImage>
                 </>
               ))
