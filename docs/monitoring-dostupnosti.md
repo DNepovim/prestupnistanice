@@ -13,7 +13,7 @@ Níže `https://DOMÉNA` znamená produkční adresu webu. Je to hodnota proměn
 | Web: košík          | HTTP(s) | `https://DOMÉNA/kosik`     | stránka s objednávkou se načítá                                  |
 | Web: sklad          | Keyword | `https://DOMÉNA/api/sklad` | odpověď obsahuje slovo `dostupnost`, tedy čte se sklad z Notionu |
 
-Kromě toho se u každého monitoru hlídá platnost SSL certifikátu a domény (viz krok 6). Kontrolují se jen veřejné adresy, které neobsahují osobní údaje, proto se Zásady ochrany osobních údajů nemění.
+Kromě toho se u každého monitoru hlídá platnost SSL certifikátu a domény (viz krok 5). Kontrolují se jen veřejné adresy, které neobsahují osobní údaje, proto se Zásady ochrany osobních údajů nemění.
 
 ## Ověřeno v kódu: monitor nic neblokuje
 
@@ -23,12 +23,12 @@ Zjištěno v repozitáři (stav k prosinci 2026):
 - Ochrana BotID (Vercel) hlídá výhradně dva požadavky `POST`: `/api/objednavka` a `/api/prihlaseni-k-odberu` (seznam `protect` v `src/components/BotProtection.astro`, kontrola `isBotRequest` jen v těchto dvou souborech). Čtení stránek ani `GET /api/sklad` BotID neprochází.
 - `middleware.ts` (Basic přihlášení) platí jen pro `/interni/...`, monitorované adresy se ho netýkají.
 
-Monitor posílá 1 požadavek za 5 minut na každou adresu, takže ho aplikace sama neblokuje. Zbývá jen platformní ochrana Vercelu (WAF), viz krok 7.
+Monitor posílá 1 požadavek za 5 minut na každou adresu, takže ho aplikace sama neblokuje. Zbývá jen platformní ochrana Vercelu (WAF), viz krok 6.
 
 ## Hlavičky a cache
 
 - Stránky (`/`, `/knihy`, `/kosik`) mají podle `vercel.json` `Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400`. Odpověď tedy může až 10 minut (a při chybě i déle) přijít z CDN, i když server pod ní nefunguje. Výpadek pozadí se proto na stránkách projeví se zpožděním. Úplný výpadek webu nebo domény monitor zachytí.
-- `/api/sklad` posílá z kódu (`src/pages/api/sklad.ts`) `content-type: application/json`, `cache-control: public, max-age=30` a `vercel-cdn-cache-control: max-age=60, stale-while-revalidate=300`. Odpověď je cachovaná na CDN 60 sekund a dalších 300 sekund se může zobrazit zastaralá (stale-while-revalidate). **Krátký výpadek Notionu proto monitor nemusí zachytit**; to kryje e-mailový alert ze selhání, který web posílá sám (ticket #142: selhání objednávky, e-mailu, newsletteru a skladu).
+- `/api/sklad` posílá z kódu (`src/pages/api/sklad.ts`) `content-type: application/json`, `cache-control: public, max-age=30` a `vercel-cdn-cache-control: max-age=60, stale-while-revalidate=300`. U této adresy platí tyto vlastní hlavičky z kódu, obecná pravidla `/(.*)` z `vercel.json` se u ní nepoužijí. Odpověď je cachovaná na CDN 60 sekund a dalších 300 sekund se může zobrazit zastaralá (stale-while-revalidate). **Krátký výpadek Notionu proto monitor nemusí zachytit**; to kryje e-mailový alert ze selhání, který web posílá sám (upozornění o selhání objednávky, e-mailu, newsletteru nebo skladu).
 - Odpověď `/api/sklad` je objekt, kde každá kniha má klíče `skladem` a `dostupnost`. Prázdná odpověď `{}` (Notion nenastaven nebo nedostupný a nic v paměti) slovo `dostupnost` neobsahuje, a monitor tedy zahlásí chybu. To je žádoucí.
 
 ## Nastavení krok za krokem
@@ -49,14 +49,13 @@ Monitor posílá 1 požadavek za 5 minut na každou adresu, takže ho aplikace s
    - **Keyword to Monitor** (Keyword Value): `dostupnost`
    - **Alert When**: `Keyword Not Exists`
    - **Monitoring Interval**: `5 minutes`, **Alert Contacts To Notify**: váš e-mail
-5. Nastavte, že alert nechodí hned po jediném selhání: u každého monitoru v **Advanced Settings** (pokud je volba v plánu Free dostupná) ponechte výchozí chování. Falešné poplachy z jednorázové chyby sítě UptimeRobot sám před odesláním ověřuje.
-6. Platnost SSL a domény: u monitorů (stačí u `https://DOMÉNA/`) zapněte upozornění na vypršení certifikátu a domény, volba se v UptimeRobotu jmenuje **SSL expiry reminders** a **Domain expiry reminders** (nebo samostatný monitor typu **Domain/SSL**, podle aktuální verze rozhraní). Zvolte upozornění předem, např. 30, 14 a 7 dní, a pošlete je na stejný e-mail.
-7. Pokud některý monitor hlásí `403` nebo vznikají falešné poplachy, Vercel firewall (WAF, ochrana botů) monitor blokuje. Řešení:
+5. Platnost SSL a domény: u monitorů (stačí u `https://DOMÉNA/`) zapněte upozornění na vypršení certifikátu a domény, volba se v UptimeRobotu jmenuje **SSL expiry reminders** a **Domain expiry reminders** (nebo samostatný monitor typu **Domain/SSL**, podle aktuální verze rozhraní). Zvolte upozornění předem, např. 30, 14 a 7 dní, a pošlete je na stejný e-mail.
+6. Pokud některý monitor hlásí `403` nebo vznikají falešné poplachy, Vercel firewall (WAF, ochrana botů) monitor blokuje. Řešení:
    1. Najděte aktuální seznam IP adres UptimeRobotu v jeho oficiální dokumentaci: <https://uptimerobot.com/help/> (hledejte „UptimeRobot IP addresses“, případně přímo stránku s IP adresami, která je v dokumentaci odkazovaná). Seznam si nepřepisujte odjinud, mění se.
    2. Ve Vercelu otevřete Project, **Firewall**, **Configure** a vytvořte pravidlo, které pro tyto IP adresy povolí průchod (**Bypass**, případně **Add Rule** s akcí `Bypass`). Přesné názvy voleb se podle plánu Vercelu liší.
    3. Uložte a publikujte změnu (**Review Changes**, **Publish**). V UptimeRobotu u monitoru zkontrolujte, že se vrátil do stavu **Up**.
-8. Volitelně veřejná stavová stránka: v UptimeRobotu **Status Pages**, **Add Status Page**, vyberte monitory a uložte. Adresa bude na doméně UptimeRobotu (`stats.uptimerobot.com/...`). Vlastní doména (např. `stav.DOMÉNA`) je dostupná až v placeném plánu, ten není součástí zadání.
-9. Až bude web na produkční doméně, otestujte alert: u jednoho monitoru dočasně změňte adresu na neexistující (např. `/neexistuje-test`), počkejte na e-mail o výpadku (do 10 minut), pak adresu vraťte a ověřte e-mail o obnovení.
+7. Volitelně veřejná stavová stránka: v UptimeRobotu **Status Pages**, **Add Status Page**, vyberte monitory a uložte. Adresa bude na doméně UptimeRobotu (`stats.uptimerobot.com/...`). Vlastní doména (např. `stav.DOMÉNA`) je dostupná až v placeném plánu, ten není součástí zadání.
+8. Až bude web na produkční doméně, otestujte alert: u jednoho monitoru dočasně změňte adresu na neexistující (např. `/neexistuje-test`), počkejte na e-mail o výpadku (do 10 minut), pak adresu vraťte a ověřte e-mail o obnovení.
 
 ## Jak číst výpadek
 
@@ -68,16 +67,16 @@ Monitor posílá 1 požadavek za 5 minut na každou adresu, takže ho aplikace s
 
 ## Co dělat, když…
 
-| Situace                                             | Co udělat                                                                                                                                                                       |
-| :-------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Padají všechny čtyři monitory                       | Otevřete <https://www.vercel-status.com> a zkontrolujte, zda Vercel nemá incident. Pokud ano, počkejte; nic jiného nepomůže. Pokud ne, jděte na poslední deploy (viz níže).     |
-| Padá jen `/api/sklad` (Keyword not found)           | Zkontrolujte <https://status.notion.com>. Zkuste adresu otevřít v prohlížeči. Pokud Notion funguje, podívejte se do logů Vercelu (viz níže); většinou jde o chybu čtení skladu. |
-| Padá jen `/knihy` nebo `/kosik`                     | Otevřete stránku v prohlížeči. Pokud chyba trvá, otevřete logy Vercelu a poslední deploy.                                                                                       |
-| Monitor hlásí `403`, prohlížeč stránku otevře       | Vercel firewall blokuje UptimeRobot: výjimka podle kroku 7.                                                                                                                     |
-| Přišel alert z webu (ticket #142), monitory jsou Up | Selhala objednávka, e-mail, newsletter nebo čtení skladu, ale web běží. Postupujte podle textu alertu; podrobnosti hledejte v logech Vercelu.                                   |
-| Výpadek začal hned po nasazení                      | Vercel, Project, **Deployments**: u předchozího funkčního deploye zvolte **Promote to Production** (rollback). Potom opravte chybu a nasaďte znovu.                             |
-| Chyba není vidět ve Vercelu, doména neodpovídá      | Zkontrolujte platnost domény u registrátora a DNS záznamy (Vercel, Project, **Settings**, **Domains**).                                                                         |
-| Upozornění na vypršení SSL nebo domény              | Domény prodlužte u registrátora. Certifikát obnovuje Vercel sám; pokud upozornění přetrvá, zkontrolujte **Domains** ve Vercelu.                                                 |
+| Situace                                         | Co udělat                                                                                                                                                                       |
+| :---------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Padají všechny čtyři monitory                   | Otevřete <https://www.vercel-status.com> a zkontrolujte, zda Vercel nemá incident. Pokud ano, počkejte; nic jiného nepomůže. Pokud ne, jděte na poslední deploy (viz níže).     |
+| Padá jen `/api/sklad` (Keyword not found)       | Zkontrolujte <https://status.notion.com>. Zkuste adresu otevřít v prohlížeči. Pokud Notion funguje, podívejte se do logů Vercelu (viz níže); většinou jde o chybu čtení skladu. |
+| Padá jen `/knihy` nebo `/kosik`                 | Otevřete stránku v prohlížeči. Pokud chyba trvá, otevřete logy Vercelu a poslední deploy.                                                                                       |
+| Monitor hlásí `403`, prohlížeč stránku otevře   | Vercel firewall blokuje UptimeRobot: výjimka podle kroku 6.                                                                                                                     |
+| Přišel e-mailový alert z webu, monitory jsou Up | Selhala objednávka, e-mail, newsletter nebo čtení skladu, ale web běží. Postupujte podle textu alertu; podrobnosti hledejte v logech Vercelu.                                   |
+| Výpadek začal hned po nasazení                  | Vercel, Project, **Deployments**: u předchozího funkčního deploye zvolte **Promote to Production** (rollback). Potom opravte chybu a nasaďte znovu.                             |
+| Chyba není vidět ve Vercelu, doména neodpovídá  | Zkontrolujte platnost domény u registrátora a DNS záznamy (Vercel, Project, **Settings**, **Domains**).                                                                         |
+| Upozornění na vypršení SSL nebo domény          | Domény prodlužte u registrátora. Certifikát obnovuje Vercel sám; pokud upozornění přetrvá, zkontrolujte **Domains** ve Vercelu.                                                 |
 
 ### Kde najít logy a poslední deploy
 
@@ -89,5 +88,5 @@ Monitor posílá 1 požadavek za 5 minut na každou adresu, takže ho aplikace s
 
 - Založit účet a čtyři monitory podle kroků 1 až 4 (až bude web na produkční doméně; do té doby lze zkoušet na preview adrese).
 - Nastavit e-mail pro alerty a potvrdit ho.
-- Zapnout upozornění na SSL a doménu (krok 6) a případně stavovou stránku (krok 8).
-- Vytvořit výjimku ve Vercel firewallu, pokud ji monitor bude potřebovat (krok 7).
+- Zapnout upozornění na SSL a doménu (krok 5) a případně stavovou stránku (krok 7).
+- Vytvořit výjimku ve Vercel firewallu, pokud ji monitor bude potřebovat (krok 6).
