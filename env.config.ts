@@ -68,6 +68,11 @@ export const envConfig = {
       access: 'secret',
       optional: true,
     }),
+    SENTRY_DSN: envField.string({
+      context: 'server',
+      access: 'secret',
+      optional: true,
+    }),
     UMAMI_SITE_ID: envField.string({
       context: 'client',
       access: 'public',

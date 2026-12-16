@@ -1,7 +1,7 @@
 ---
 title: Zásady ochrany osobních údajů
 slug: ochrana-osobnich-udaju
-validFrom: 2026-12-11
+validFrom: 2026-12-16
 ---
 
 ## 1. Správce a kontakt {#spravce}
@@ -15,7 +15,7 @@ Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, I
 3. **Uplatnění a obrana právních nároků** (reklamace, odstoupení od smlouvy, spory). Právní základ: oprávněný zájem, čl. 6 odst. 1 písm. f) GDPR.
 4. **Komunikace.** Odpovídáme na vaše e-maily a dotazy. Právní základ: oprávněný zájem nebo opatření před uzavřením smlouvy, čl. 6 odst. 1 písm. f) a b) GDPR.
 5. **Newsletter.** K odběru novinek se můžete přihlásit dvěma způsoby. Buď zadáním e-mailu do formuláře v patičce webu: na adresu pošleme potvrzovací e-mail a odběr začne až po kliknutí na potvrzovací odkaz (dvojí potvrzení). Nebo zaškrtnutím souhlasu s novinkami při objednávce: váš e-mail z objednávky pak přidáme do seznamu odběratelů. V obou případech zpracováváme váš e-mail a údaje o souhlasu (zdroj a čas udělení) na základě **souhlasu** podle čl. 6 odst. 1 písm. a) GDPR. Souhlas můžete kdykoli odvolat odkazem pro odhlášení v každém zaslaném e-mailu nebo e-mailem na adresu správce.
-6. **Provoz a měření návštěvnosti webu.** Anonymizovaná statistika návštěvnosti a technické údaje o načítání webu (viz článek 6). Právní základ: oprávněný zájem, čl. 6 odst. 1 písm. f) GDPR.
+6. **Provoz a měření návštěvnosti webu.** Anonymizovaná statistika návštěvnosti, technické údaje o načítání webu (viz článek 6) a technická diagnostika neočekávaných chyb serveru (text chyby, výpis volání programu a adresa stránky bez osobních údajů zákazníků, viz článek 3). Právní základ: oprávněný zájem, čl. 6 odst. 1 písm. f) GDPR.
 
 ## 3. Příjemci a zpracovatelé {#prijemci}
 
@@ -27,6 +27,7 @@ Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, I
 - **Notion Labs, Inc.** (USA), interní úložiště objednávek a skladových zásob (jméno, kontaktní a doručovací údaje, obsah objednávky, firemní údaje a poznámka k objednávce);
 - **Plus Five Five, Inc.**, provozovatel služby **Resend** (USA), odesílání transakčních e-mailů: potvrzení objednávky zákazníkovi, e-maily zákazníkovi o změně stavu objednávky (zaplaceno, odesláno, zrušeno) a interní oznámení o nové objednávce;
 - **Umami Software, Inc.** (USA), anonymizovaná statistika návštěvnosti (Umami Cloud);
+- **Functional Software, Inc.** (USA), provozovatel služby **Sentry**, technická diagnostika neočekávaných chyb na serveru. Odesílá se jen text chyby, výpis volání programu (stack trace) a adresa stránky ve zmaskované podobě; jména, adresy, e-maily, telefony, obsah objednávek, kód v adrese stavu objednávky, IP adresy ani cookies se neodesílají. Data o chybách jsou uložena v Evropské unii (Frankfurt);
 - **poskytovatel e-mailové služby**, doručování a příjem e-mailů na adresách správce;
 - **externí účetní**, vedení účetnictví a daní;
 - **UAB „Sender.lt“** (provozovatel služby Sender.net, Lvivo g. 25, Vilnius, Litva, Evropská unie), uchovávání seznamu odběratelů a rozesílání newsletteru, pouze pokud se přihlásíte k odběru.
@@ -39,6 +40,7 @@ Někteří zpracovatelé sídlí nebo zpracovávají údaje ve Spojených státe
 
 - **Vercel** a **Resend** (Plus Five Five, Inc.) jsou do rámce EU–USA zapsáni; Resend ukládá data ve Spojených státech a smlouva o zpracování údajů, včetně standardních smluvních doložek, je s ním uzavřena při registraci služby;
 - **Notion Labs** a **Umami** zpracovávají údaje na základě standardních smluvních doložek;
+- **Functional Software** (Sentry) ukládá data o chybách v Evropské unii; účet a přístup k nim spravuje ve Spojených státech, kde se použijí standardní smluvní doložky a u zapsaných poskytovatelů rámec EU–USA;
 - **Sender.net** sídlí v Litvě a údaje zpracovává v Evropské unii, případní podzpracovatelé v USA jsou zapsáni do rámce EU–USA, jinak se použijí standardní smluvní doložky.
 
 Kopii záruk vám na požádání poskytneme e-mailem.
@@ -48,6 +50,7 @@ Kopii záruk vám na požádání poskytneme e-mailem.
 - údaje z objednávky **nejdéle 3 roky** od poslední objednávky (obecná promlčecí lhůta), pokud neudělíte souhlas k dalšímu zpracování; údaje, které musíme uchovat jako účetní nebo daňový doklad, uchováváme po delší zákonnou dobu níže;
 - účetní a daňové doklady po dobu stanovenou zákonem, obvykle **5 let** (účetní doklady, zákon č. 563/1991 Sb., o účetnictví) a **10 let** (účetní závěrky a daňové doklady, zákon č. 563/1991 Sb. a zákon č. 235/2004 Sb., o dani z přidané hodnoty);
 - údaje pro newsletter, pokud se přihlásíte k odběru, do odvolání souhlasu;
+- data o chybách ve službě Sentry **30 dní**;
 - e-mailová komunikace po dobu nezbytnou k vyřízení věci a promlčecí lhůty;
 - údaje v úložišti prohlížeče uchovává váš prohlížeč, dokud je nesmažete (viz článek 6).
 

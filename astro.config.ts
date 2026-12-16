@@ -3,6 +3,7 @@ import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
 import svelte from '@astrojs/svelte'
 import vercel from '@astrojs/vercel'
+import sentry from '@sentry/astro'
 import tailwindcss from '@tailwindcss/vite'
 import icon from 'astro-icon'
 import { defineConfig } from 'astro/config'
@@ -14,6 +15,8 @@ import { iconPaths } from './icon-paths.plugin.ts'
 const { SITE_URL } = loadEnv(process.env.SITE_URL ?? '', process.cwd(), '')
 const { VERCEL_URL } = loadEnv(process.env.VERCEL_URL ?? '', process.cwd(), '')
 const { ENV_NAME } = loadEnv(process.env.ENV_NAME ?? '', process.cwd(), '')
+
+const hasSentryAuthToken = Boolean(process.env.SENTRY_AUTH_TOKEN)
 
 const EXCLUDED_FROM_SITEMAP = [
   '/interni/',
@@ -43,6 +46,11 @@ export default defineConfig({
       }),
     icon(),
     svelte(),
+    sentry({
+      enabled: { client: false, server: true },
+      telemetry: false,
+      sourcemaps: { upload: hasSentryAuthToken, injectDebugIds: hasSentryAuthToken },
+    }),
   ],
 
   vite: {
