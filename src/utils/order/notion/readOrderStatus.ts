@@ -17,6 +17,10 @@ const statusSchema = z.object({
   status: z.object({ name: z.string() }).nullable(),
 })
 
+const selectSchema = z.object({
+  select: z.object({ name: z.string() }).nullable(),
+})
+
 const emailPropertySchema = z.object({ email: z.string().nullable() })
 
 const normalizeId = (id: string) => id.replaceAll('-', '')
@@ -56,6 +60,10 @@ export const readOrderStatus = async (
       statusSchema.safeParse(page.properties[ORDER_PROPERTIES.status]).data?.status
         ?.name ?? '',
     notifiedStatus: readRichText(page, ORDER_PROPERTIES.notifiedStatus),
+    delivery:
+      selectSchema.safeParse(page.properties[ORDER_PROPERTIES.delivery]).data?.select
+        ?.name ?? '',
+    handover: readRichText(page, ORDER_PROPERTIES.handover),
     token: readRichText(page, ORDER_PROPERTIES.token),
   }
 }

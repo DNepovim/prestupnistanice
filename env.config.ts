@@ -43,6 +43,11 @@ export const envConfig = {
       access: 'secret',
       optional: true,
     }),
+    PICKUP_MANAGER_EMAILS: envField.string({
+      context: 'server',
+      access: 'secret',
+      optional: true,
+    }),
     SENDER_API_TOKEN: envField.string({
       context: 'server',
       access: 'secret',

@@ -3,8 +3,19 @@ import { isOneOf } from 'narrowland'
 import type { FailureAlert } from '@/utils/alert/failureEmail'
 import type { TransactionalResult } from '@/utils/email/resendTransactional'
 import { emailSchema } from '@/utils/newsletter/emailSchema'
-import { NOTIFIABLE_STATUSES, STATUS_KEYS } from '@/utils/order/notion/properties'
+import {
+  DELIVERY_LABELS,
+  NOTIFIABLE_STATUSES,
+  STATUS_KEYS,
+  type NotifiableStatus,
+} from '@/utils/order/notion/properties'
 import { renderOrderStatusEmail } from '@/utils/order/orderStatusEmail'
+import { renderPickupManagerStatusEmail } from '@/utils/order/pickupManagerEmail'
+import {
+  findPickupId,
+  getPickupManagerEmail,
+  type PickupManagerEmails,
+} from '@/utils/order/pickupManagers'
 import { verifyNotionSignature } from '@/utils/order/verifyNotionSignature'
 
 export type StatusOrder = {
@@ -13,6 +24,8 @@ export type StatusOrder = {
   email: string
   status: string
   notifiedStatus: string
+  delivery: string
+  handover: string
   token?: string
 }
 
@@ -27,6 +40,7 @@ export type StatusEmail = {
 export type StatusWebhookDeps = {
   secret: string | undefined
   siteUrl: string
+  managerEmails: PickupManagerEmails
   readOrder: (pageId: string) => Promise<StatusOrder | undefined>
   sendEmail: (email: StatusEmail) => Promise<TransactionalResult>
   markNotified: (pageId: string, status: string) => Promise<void>
@@ -79,14 +93,49 @@ const safely = async <T>(task: () => Promise<T>): Promise<T | Error> => {
   }
 }
 
+const notifyManager = async (
+  deps: StatusWebhookDeps,
+  order: StatusOrder,
+  status: NotifiableStatus,
+) => {
+  const pickupId = findPickupId(order.handover)
+  const to =
+    order.delivery === DELIVERY_LABELS['osobni-prevzeti'] && pickupId !== undefined
+      ? getPickupManagerEmail(deps.managerEmails, pickupId)
+      : undefined
+  if (pickupId === undefined || to === undefined) {
+    return
+  }
+  const sent = await safely(() =>
+    deps.sendEmail({
+      to,
+      idempotencyKey: `order-${order.orderNumber}-manager-status-${STATUS_KEYS[status]}`,
+      ...renderPickupManagerStatusEmail({
+        orderNumber: order.orderNumber,
+        status,
+        pickupId,
+        siteUrl: deps.siteUrl,
+      }),
+    }),
+  )
+  if (sent instanceof Error || !sent.ok) {
+    deps.reportFailure({
+      area: 'order-email-manager',
+      code: sent instanceof Error ? sent.name : sent.code,
+      orderNumber: order.orderNumber,
+    })
+  }
+}
+
 const notify = async (deps: StatusWebhookDeps, order: StatusOrder) => {
+  const { status } = order
+  if (!isOneOf(status, NOTIFIABLE_STATUSES) || status === order.notifiedStatus) {
+    return OK
+  }
+  await notifyManager(deps, order, status)
   const parsedEmail = emailSchema.safeParse(order.email)
   if (!parsedEmail.success) {
     console.warn(`Order ${order.orderNumber} status email skipped: no valid email`)
-    return OK
-  }
-  const { status } = order
-  if (!isOneOf(status, NOTIFIABLE_STATUSES) || status === order.notifiedStatus) {
     return OK
   }
   const sent = await safely(() =>

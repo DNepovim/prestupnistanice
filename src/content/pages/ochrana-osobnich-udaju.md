@@ -22,6 +22,7 @@ Správcem osobních údajů je fyzická osoba podnikající **Jakub Skalák**, I
 Údaje předáváme jen tehdy, je-li to nutné. Příjemci a zpracovatelé jsou:
 
 - **Česká pošta, s. p.** (Balíkovna), doručování zásilek (jméno, adresa nebo výdejní místo, telefon a e-mail příjemce, u dobírky i částka) a výběr výdejního místa v mapě Balíkovny, která se na webu načítá z domény Pošty; Česká pošta je v Česku;
+- **správce výdejního místa** (Praha-Karlín nebo Řevnice), při osobním převzetí obdrží e-mailem jméno zákazníka a obsah objednávky (knihy, počet kusů a způsob platby) a poté informace o změně stavu objednávky, aby mohl objednávku připravit a předat;
 - **Vercel Inc.** (USA), hosting webu, provoz serverových funkcí, které objednávky a přihlášení k odběru přijímají, ochrana formulářů před automatizovanými roboty (Vercel BotID) a měření návštěvnosti (Vercel Web Analytics);
 - **Notion Labs, Inc.** (USA), interní úložiště objednávek a skladových zásob (jméno, kontaktní a doručovací údaje, obsah objednávky, firemní údaje a poznámka k objednávce);
 - **Plus Five Five, Inc.**, provozovatel služby **Resend** (USA), odesílání transakčních e-mailů: potvrzení objednávky zákazníkovi, e-maily zákazníkovi o změně stavu objednávky (zaplaceno, odesláno, zrušeno) a interní oznámení o nové objednávce;

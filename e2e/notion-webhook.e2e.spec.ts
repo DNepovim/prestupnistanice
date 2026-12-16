@@ -28,6 +28,8 @@ const createWorld = (initial: Partial<StatusOrder> = {}) => {
       email: 'jana@example.test',
       status: 'Odesláno',
       notifiedStatus: '',
+      delivery: 'Balíkovna – výdejna',
+      handover: '',
       ...initial,
     },
     sent: [],
@@ -36,6 +38,7 @@ const createWorld = (initial: Partial<StatusOrder> = {}) => {
   const deps: StatusWebhookDeps = {
     secret: SECRET,
     siteUrl: 'https://example.test',
+    managerEmails: {},
     readOrder: () => Promise.resolve(state.order),
     sendEmail: (email) => {
       const headers = new Headers({ 'Idempotency-Key': email.idempotencyKey })
