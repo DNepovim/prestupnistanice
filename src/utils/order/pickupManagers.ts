@@ -33,8 +33,7 @@ export const parsePickupManagerEmails = (
     return value === undefined ? [] : [{ id, result: emailSchema.safeParse(value) }]
   })
   if (emails.some(({ result }) => !result.success)) {
-    console.warn('PICKUP_MANAGER_EMAILS contains an invalid email')
-    return EMPTY
+    console.warn('PICKUP_MANAGER_EMAILS contains an invalid email, it was skipped')
   }
   return Object.fromEntries(
     emails.flatMap(({ id, result }) => (result.success ? [[id, result.data]] : [])),

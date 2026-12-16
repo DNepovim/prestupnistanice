@@ -115,6 +115,9 @@ test('parsování env: platné, prázdné, neplatný JSON a neplatný e-mail', (
   expect(parsePickupManagerEmails('{nejde')).toEqual({})
   expect(parsePickupManagerEmails('["a"]')).toEqual({})
   expect(parsePickupManagerEmails('{"revnice":"neni-email"}')).toEqual({})
+  expect(
+    parsePickupManagerEmails(`{"revnice":"neni-email","praha-karlin":"${KARLIN}"}`),
+  ).toEqual({ 'praha-karlin': KARLIN })
   expect(parsePickupManagerEmails('{"revnice":42}')).toEqual({})
 })
 
@@ -310,4 +313,26 @@ test('selhání e-mailu správci nezastaví zákaznický e-mail ani zápis stavu
   expect(state.alerts).toEqual([
     { area: 'order-email-manager', code: 'http 500', orderNumber: '2026-0042' },
   ])
+})
+
+test('zdržení e-mailu správci nezdrží zákaznický e-mail ani zápis stavu', async () => {
+  const { state, deps } = createStatusWorld()
+  const gate = Promise.withResolvers<boolean>()
+  const done = deliver({
+    ...deps,
+    sendEmail: async (email) => {
+      if (email.to === REVNICE) {
+        await gate.promise
+      }
+      return deps.sendEmail(email)
+    },
+  })
+
+  await expect.poll(() => state.marks).toEqual(['Zaplaceno'])
+  expect(state.sent.some(({ to }) => to === 'jana@example.test')).toBe(true)
+  expect(state.sent.some(({ to }) => to === REVNICE)).toBe(false)
+
+  gate.resolve(true)
+  expect(await done).toBe(200)
+  expect(state.sent.some(({ to }) => to === REVNICE)).toBe(true)
 })

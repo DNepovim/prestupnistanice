@@ -127,12 +127,11 @@ const notifyManager = async (
   }
 }
 
-const notify = async (deps: StatusWebhookDeps, order: StatusOrder) => {
-  const { status } = order
-  if (!isOneOf(status, NOTIFIABLE_STATUSES) || status === order.notifiedStatus) {
-    return OK
-  }
-  await notifyManager(deps, order, status)
+const notifyCustomer = async (
+  deps: StatusWebhookDeps,
+  order: StatusOrder,
+  status: NotifiableStatus,
+) => {
   const parsedEmail = emailSchema.safeParse(order.email)
   if (!parsedEmail.success) {
     console.warn(`Order ${order.orderNumber} status email skipped: no valid email`)
@@ -171,6 +170,18 @@ const notify = async (deps: StatusWebhookDeps, order: StatusOrder) => {
     return UNAVAILABLE
   }
   return OK
+}
+
+const notify = async (deps: StatusWebhookDeps, order: StatusOrder) => {
+  const { status } = order
+  if (!isOneOf(status, NOTIFIABLE_STATUSES) || status === order.notifiedStatus) {
+    return OK
+  }
+  const [, customerStatus] = await Promise.all([
+    notifyManager(deps, order, status),
+    notifyCustomer(deps, order, status),
+  ])
+  return customerStatus
 }
 
 export const processStatusWebhook = async (
