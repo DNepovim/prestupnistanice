@@ -1,5 +1,6 @@
 import { ENV_NAME } from 'astro:env/server'
 
+import { reportFailure } from '@/utils/alert/reportFailure'
 import { emailSchema } from '@/utils/newsletter/emailSchema'
 import { subscribeFromOrder } from '@/utils/newsletter/subscribe'
 import { notionConfig } from '@/utils/notion/config'
@@ -23,9 +24,12 @@ const NOTION_PAGE_URL = 'https://www.notion.so/'
 const storeOrder = async (order: PlacedOrder): Promise<SubmittedOrder> => {
   if (notionConfig === undefined) {
     if (ENV_NAME === 'production') {
-      console.error(
-        `Order ${order.orderNumber} rejected: Notion is not configured in production`,
-      )
+      reportFailure({
+        area: 'order-store',
+        code: 'not-configured',
+        orderNumber: order.orderNumber,
+        detail: 'Notion is not configured in production',
+      })
       throw new Error('Notion is not configured')
     }
     console.info(
@@ -46,9 +50,12 @@ const storeOrder = async (order: PlacedOrder): Promise<SubmittedOrder> => {
       notionUrl: `${NOTION_PAGE_URL}${written.pageId.replaceAll('-', '')}`,
     }
   } catch (error) {
-    console.error(
-      `Notion order write failed for ${order.orderNumber}: ${describeError(error)}`,
-    )
+    reportFailure({
+      area: 'order-store',
+      code: error instanceof Error ? error.name : 'unknown error',
+      orderNumber: order.orderNumber,
+      detail: describeError(error),
+    })
     throw error
   }
 }
@@ -60,11 +67,14 @@ const registerNewsletterConsent = async (order: PlacedOrder) => {
   }
   const result = await subscribeFromOrder(email.data)
   if (result.status === 'rejected' || result.status === 'unavailable') {
-    console.error(
-      `Newsletter subscription failed for order ${order.orderNumber}: ${
-        result.status === 'rejected' ? `http ${String(result.httpStatus)}` : result.reason
-      }`,
-    )
+    reportFailure({
+      area: 'newsletter',
+      code:
+        result.status === 'rejected'
+          ? `http ${String(result.httpStatus)}`
+          : result.reason,
+      orderNumber: order.orderNumber,
+    })
   }
 }
 

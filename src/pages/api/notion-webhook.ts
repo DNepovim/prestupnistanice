@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro'
 import { NOTION_WEBHOOK_VERIFICATION_TOKEN, SITE_URL } from 'astro:env/server'
 
+import { reportFailure } from '@/utils/alert/reportFailure'
 import { sendTransactionalEmail } from '@/utils/email/resendTransactional'
 import { notionConfig } from '@/utils/notion/config'
 import {
@@ -23,6 +24,7 @@ export const POST: APIRoute = async ({ request }) => {
           ? Promise.reject(NOT_CONFIGURED)
           : readOrderStatus(notionConfig, pageId),
       sendEmail: sendTransactionalEmail,
+      reportFailure,
       markNotified: (pageId, orderStatus) =>
         notionConfig === undefined
           ? Promise.reject(NOT_CONFIGURED)

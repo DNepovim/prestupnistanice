@@ -1,5 +1,6 @@
 import { isOneOf } from 'narrowland'
 
+import type { FailureAlert } from '@/utils/alert/failureEmail'
 import type { TransactionalResult } from '@/utils/email/resendTransactional'
 import { emailSchema } from '@/utils/newsletter/emailSchema'
 import { NOTIFIABLE_STATUSES, STATUS_KEYS } from '@/utils/order/notion/properties'
@@ -29,6 +30,7 @@ export type StatusWebhookDeps = {
   readOrder: (pageId: string) => Promise<StatusOrder | undefined>
   sendEmail: (email: StatusEmail) => Promise<TransactionalResult>
   markNotified: (pageId: string, status: string) => Promise<void>
+  reportFailure: (alert: FailureAlert) => void
 }
 
 type WebhookRequest = {
@@ -101,14 +103,22 @@ const notify = async (deps: StatusWebhookDeps, order: StatusOrder) => {
   )
   if (sent instanceof Error || !sent.ok) {
     const code = sent instanceof Error ? sent.name : sent.code
-    console.error(`Order ${order.orderNumber} status email failed: ${code}`)
+    deps.reportFailure({
+      area: 'order-status-email',
+      code,
+      orderNumber: order.orderNumber,
+    })
     return !(sent instanceof Error) && PERMANENT_EMAIL_FAILURE.test(sent.code)
       ? OK
       : UNAVAILABLE
   }
   const marked = await safely(() => deps.markNotified(order.pageId, status))
   if (marked instanceof Error) {
-    console.error(`Order ${order.orderNumber} status marking failed: ${marked.name}`)
+    deps.reportFailure({
+      area: 'order-status-mark',
+      code: marked.name,
+      orderNumber: order.orderNumber,
+    })
     return UNAVAILABLE
   }
   return OK
@@ -136,7 +146,7 @@ export const processStatusWebhook = async (
   }
   const order = await safely(() => deps.readOrder(pageId))
   if (order instanceof Error) {
-    console.error(`Notion order read failed: ${order.name}`)
+    deps.reportFailure({ area: 'order-status-read', code: order.name })
     return UNAVAILABLE
   }
   return order === undefined ? OK : notify(deps, order)

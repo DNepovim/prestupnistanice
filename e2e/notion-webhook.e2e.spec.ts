@@ -1,6 +1,7 @@
 import { createHmac } from 'node:crypto'
 import { expect, test } from '@playwright/test'
 
+import type { FailureAlert } from '@/utils/alert/failureEmail'
 import {
   processStatusWebhook,
   type StatusEmail,
@@ -50,6 +51,7 @@ const createWorld = (initial: Partial<StatusOrder> = {}) => {
       state.order = { ...state.order, notifiedStatus: status }
       return Promise.resolve()
     },
+    reportFailure: () => undefined,
   }
   return { state, deps }
 }
@@ -141,4 +143,35 @@ test('klíč idempotence je ASCII a e-mail odejde pro všechny tři stavy', asyn
   sent.flat().forEach(({ idempotencyKey }) => {
     expect(idempotencyKey).toMatch(/^[\x20-\x7E]+$/)
   })
+})
+
+test('selhání stavového e-mailu, označení i čtení objednávky hlásí reportFailure bez osobních údajů', async () => {
+  const { deps } = createWorld()
+  const reports: FailureAlert[] = []
+  const reporting = {
+    ...deps,
+    reportFailure: (alert: FailureAlert) => {
+      reports.push(alert)
+    },
+  }
+
+  await deliver({
+    ...reporting,
+    sendEmail: () => Promise.resolve({ ok: false, code: 'http 500' }),
+  })
+  await deliver({
+    ...reporting,
+    markNotified: () => Promise.reject(new TypeError('jana@example.test')),
+  })
+  await deliver({
+    ...reporting,
+    readOrder: () => Promise.reject(new RangeError('Praha 110 00')),
+  })
+
+  expect(reports).toEqual([
+    { area: 'order-status-email', code: 'http 500', orderNumber: '2026-0042' },
+    { area: 'order-status-mark', code: 'TypeError', orderNumber: '2026-0042' },
+    { area: 'order-status-read', code: 'RangeError' },
+  ])
+  expect(JSON.stringify(reports)).not.toContain('example.test')
 })

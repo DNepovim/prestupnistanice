@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro'
 
+import { reportFailure } from '@/utils/alert/reportFailure'
 import { hasJsonContentType, isTooLarge, readJsonBody } from '@/utils/api/guards'
 import { json } from '@/utils/api/json'
 import { emailSchema, newsletterRequestSchema } from '@/utils/newsletter/emailSchema'
@@ -70,7 +71,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   }
 
   if (result.status === 'unavailable') {
-    console.error(`Newsletter subscription failed: ${result.reason}`)
+    reportFailure({ area: 'newsletter', code: result.reason })
     return json(
       {
         error: 'upstream-error',

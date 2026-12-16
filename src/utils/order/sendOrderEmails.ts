@@ -1,6 +1,7 @@
 import { SITE_URL } from 'astro:env/server'
 
 import { CONTACT_EMAIL } from '@/consts'
+import { reportFailure } from '@/utils/alert/reportFailure'
 import {
   sendTransactionalEmail,
   type TransactionalResult,
@@ -11,10 +12,14 @@ import type { PlacedOrder } from '@/utils/order/orderSchema'
 
 const INVALID_EMAIL: TransactionalResult = { ok: false, code: 'invalid customer email' }
 
-const logFailure = (orderNumber: string, kind: string, result: TransactionalResult) => {
-  if (!result.ok) {
-    console.error(`Order ${orderNumber} ${kind} email failed: ${result.code}`)
-  }
+type EmailKind = 'customer' | 'notice'
+
+const reportEmailFailure = (orderNumber: string, kind: EmailKind, code: string) => {
+  reportFailure({
+    area: kind === 'customer' ? 'order-email-customer' : 'order-email-notice',
+    code,
+    orderNumber,
+  })
 }
 
 const sendCustomerEmail = async (
@@ -52,14 +57,19 @@ const sendNoticeEmail = async (
 
 const settle = async (
   orderNumber: string,
-  kind: string,
+  kind: EmailKind,
   task: () => Promise<TransactionalResult>,
 ) => {
   try {
-    logFailure(orderNumber, kind, await task())
+    const result = await task()
+    if (!result.ok) {
+      reportEmailFailure(orderNumber, kind, result.code)
+    }
   } catch (error) {
-    console.error(
-      `Order ${orderNumber} ${kind} email failed: ${error instanceof Error ? error.name : 'unknown error'}`,
+    reportEmailFailure(
+      orderNumber,
+      kind,
+      error instanceof Error ? error.name : 'unknown error',
     )
   }
 }
