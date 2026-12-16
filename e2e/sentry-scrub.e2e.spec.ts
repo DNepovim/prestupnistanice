@@ -155,3 +155,74 @@ test('mimo produkci nebo bez DSN se nic neodesílá', () => {
     createSentryOptions({ dsn: undefined, envName: 'production' }).dsn,
   ).toBeUndefined()
 })
+
+test('kontexty a mechanismus jsou zmaskované, neznámé pole nepřežije', () => {
+  const event = {
+    ...createEvent(),
+    unknown_field: 'jana@example.test',
+    contexts: {
+      trace: {
+        trace_id: 't',
+        span_id: 's',
+        data: { target: `/objednavka/${TOKEN}`, mail: 'jana@example.test' },
+      },
+      runtime: { name: 'node' },
+      cloud_resource: { host: 'jana@example.test' },
+    },
+    exception: {
+      values: [
+        {
+          type: 'Error',
+          value: 'x',
+          mechanism: {
+            type: 'auto',
+            handled: false,
+            data: { route: `/objednavka/${TOKEN}` },
+          },
+        },
+      ],
+    },
+  }
+  const scrubbed = scrubSentryEvent(event)
+  const serialized = JSON.stringify(scrubbed)
+
+  expect(serialized).not.toContain(TOKEN)
+  expect(serialized).not.toContain('jana@example.test')
+  expect(serialized).not.toContain('unknown_field')
+  expect(scrubbed.contexts).toEqual({
+    trace: {
+      trace_id: 't',
+      span_id: 's',
+      data: { target: '/objednavka/[token]', mail: '[email]' },
+    },
+    runtime: { name: 'node' },
+  })
+  expect(scrubbed.exception?.values?.[0]?.mechanism?.data).toEqual({
+    route: '/objednavka/[token]',
+  })
+})
+
+test('cesty balíčků ve stack trace zůstanou, e-maily v textu se maskují', () => {
+  const frames = [
+    { filename: 'node_modules/@notionhq/client/build/Client.js', function: 'a' },
+    { abs_path: '/var/task/node_modules/@vercel/functions/index.js', function: 'b' },
+  ]
+  const scrubbed = scrubSentryEvent({
+    type: undefined,
+    message: 'a@b.cz, (a@b.cz) a ?email=a@b.cz',
+    exception: { values: [{ stacktrace: { frames } }] },
+  })
+
+  expect(
+    JSON.parse(JSON.stringify(scrubbed.exception?.values?.[0]?.stacktrace?.frames)),
+  ).toEqual(frames)
+  expect(scrubbed.message).toBe('[email], ([email]) a ')
+})
+
+test('cyklická data nezpůsobí pád', () => {
+  const cycle: Record<string, unknown> = { mail: 'a@b.cz' }
+  cycle.self = cycle
+  const scrubbed = scrubSentryEvent({ type: undefined, extra: cycle })
+
+  expect(JSON.stringify(scrubbed)).not.toContain('a@b.cz')
+})

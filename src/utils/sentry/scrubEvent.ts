@@ -7,7 +7,8 @@ type SentryEvent = Parameters<NonNullable<SentryOptions['beforeSend']>>[0]
 type SentryBreadcrumb = Parameters<NonNullable<SentryOptions['beforeBreadcrumb']>>[0]
 type Dictionary = Record<string, unknown>
 
-const WHITESPACE_PATTERN = /(\s+)/
+const EMAIL_PATTERN =
+  /[^\s@()<>,;:'"/]{1,64}@[^\s@()<>,;:'"/]{1,255}\.[^\s@()<>,;:'"/]{1,63}/g
 const QUERY_PATTERN = /\?\S+/g
 const URL_SUFFIX_PATTERN = /[?#]/
 const ORDER_PATH = routes.orderStatus('')
@@ -16,38 +17,38 @@ const TOKEN_PATTERN = new RegExp(
   'g',
 )
 
+const MAX_DEPTH = 6
 const SAFE_REQUEST_HEADERS = new Set(['accept', 'content-type', 'user-agent'])
+const SAFE_CONTEXTS = new Set(['runtime', 'os', 'trace'])
 
 const isDictionary = (value: unknown): value is Dictionary =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
-const maskEmail = (part: string) =>
-  part.includes('@') && part.includes('.') ? '[email]' : part
+const maskToken = (text: string) => text.replaceAll(TOKEN_PATTERN, '$1[token]')
+
+const stripUrlSuffix = (url: string) => url.split(URL_SUFFIX_PATTERN, 1)[0] ?? ''
 
 const scrubText = (text: string) =>
-  text
-    .split(WHITESPACE_PATTERN)
-    .map(maskEmail)
-    .join('')
-    .replaceAll(TOKEN_PATTERN, `$1[token]`)
-    .replaceAll(QUERY_PATTERN, '')
+  maskToken(text.replaceAll(QUERY_PATTERN, '').replaceAll(EMAIL_PATTERN, '[email]'))
 
-const scrubUrl = (url: string) => scrubText(url.split(URL_SUFFIX_PATTERN, 1)[0] ?? '')
+const scrubUrl = (url: string) => scrubText(stripUrlSuffix(url))
 
-const scrubValue = (value: unknown): unknown => {
+const scrubPath = (path: string) => maskToken(stripUrlSuffix(path))
+
+const scrubValue = (value: unknown, depth: number): unknown => {
   if (typeof value === 'string') return scrubText(value)
-  if (Array.isArray(value)) return value.map(scrubValue)
-  if (isDictionary(value)) return scrubDictionary(value)
+  if (depth >= MAX_DEPTH && typeof value === 'object' && value !== null) {
+    return '[truncated]'
+  }
+  if (Array.isArray(value)) return value.map((item) => scrubValue(item, depth + 1))
+  if (isDictionary(value)) return scrubDictionary(value, depth + 1)
   return value
 }
 
-const scrubDictionary = (dictionary: Dictionary): Dictionary =>
+const scrubDictionary = (dictionary: Dictionary, depth = 0): Dictionary =>
   Object.fromEntries(
-    Object.entries(dictionary).map(([key, value]) => [key, scrubValue(value)]),
+    Object.entries(dictionary).map(([key, value]) => [key, scrubValue(value, depth)]),
   )
-
-const scrubOptionalUrl = (url: string | undefined) =>
-  url === undefined ? undefined : scrubUrl(url)
 
 const scrubOptionalText = (text: string | undefined) =>
   text === undefined ? undefined : scrubText(text)
@@ -56,8 +57,8 @@ const scrubFrame = <Frame extends { filename?: string; abs_path?: string }>(
   frame: Frame,
 ): Frame => ({
   ...frame,
-  filename: scrubOptionalUrl(frame.filename),
-  abs_path: scrubOptionalUrl(frame.abs_path),
+  filename: frame.filename === undefined ? undefined : scrubPath(frame.filename),
+  abs_path: frame.abs_path === undefined ? undefined : scrubPath(frame.abs_path),
   vars: undefined,
 })
 
@@ -69,6 +70,17 @@ const scrubException = (
 ) => ({
   ...exception,
   value: scrubOptionalText(exception.value),
+  mechanism: exception.mechanism && {
+    ...exception.mechanism,
+    data:
+      exception.mechanism.data &&
+      Object.fromEntries(
+        Object.entries(exception.mechanism.data).map(([key, value]) => [
+          key,
+          typeof value === 'string' ? scrubText(value) : value,
+        ]),
+      ),
+  },
   stacktrace: exception.stacktrace && {
     ...exception.stacktrace,
     frames: exception.stacktrace.frames?.map(scrubFrame),
@@ -84,44 +96,56 @@ const scrubHeaders = (headers: Record<string, string>) =>
 
 const scrubRequest = (request: NonNullable<SentryEvent['request']>) => ({
   method: request.method,
-  url: scrubOptionalUrl(request.url),
+  url: request.url === undefined ? undefined : scrubUrl(request.url),
   headers: request.headers && scrubHeaders(request.headers),
 })
 
-export const scrubBreadcrumb = (
-  breadcrumb: SentryBreadcrumb,
-): SentryBreadcrumb | null => {
-  if (breadcrumb.category === 'console') return null
-  const { data } = breadcrumb
-  return {
-    ...breadcrumb,
-    message: scrubOptionalText(breadcrumb.message),
-    data: data && {
-      ...scrubDictionary(data),
-      ...Object.fromEntries(
-        ['url', 'from', 'to']
-          .map((key) => [key, data[key]] as const)
-          .filter(
-            (entry): entry is readonly [string, string] => typeof entry[1] === 'string',
-          )
-          .map(([key, value]) => [key, scrubUrl(value)]),
-      ),
-    },
-  }
-}
+const scrubContexts = (contexts: NonNullable<SentryEvent['contexts']>) =>
+  Object.fromEntries(
+    Object.entries(contexts)
+      .filter(([name]) => SAFE_CONTEXTS.has(name))
+      .map(([name, context]) => [name, context && scrubDictionary(context)]),
+  )
+
+const URL_DATA_KEYS = new Set(['url', 'from', 'to'])
+
+const scrubBreadcrumbData = (data: Dictionary) =>
+  Object.fromEntries(
+    Object.entries(data).map(([key, value]) => [
+      key,
+      URL_DATA_KEYS.has(key) && typeof value === 'string'
+        ? scrubUrl(value)
+        : scrubValue(value, 1),
+    ]),
+  )
+
+export const scrubBreadcrumb = (breadcrumb: SentryBreadcrumb): SentryBreadcrumb | null =>
+  breadcrumb.category === 'console'
+    ? null
+    : {
+        ...breadcrumb,
+        message: scrubOptionalText(breadcrumb.message),
+        data: breadcrumb.data && scrubBreadcrumbData(breadcrumb.data),
+      }
 
 export const scrubSentryEvent = (event: SentryEvent): SentryEvent => ({
-  ...event,
+  type: event.type,
+  event_id: event.event_id,
+  timestamp: event.timestamp,
+  platform: event.platform,
+  level: event.level,
+  environment: event.environment,
+  release: event.release,
+  sdk: event.sdk,
+  modules: event.modules,
+  fingerprint: event.fingerprint,
   message: scrubOptionalText(event.message),
   logentry: event.logentry && {
-    ...event.logentry,
     message: scrubOptionalText(event.logentry.message),
-    params: undefined,
   },
-  transaction: scrubOptionalUrl(event.transaction),
-  server_name: undefined,
-  user: undefined,
+  transaction: event.transaction === undefined ? undefined : scrubUrl(event.transaction),
   request: event.request && scrubRequest(event.request),
+  contexts: event.contexts && scrubContexts(event.contexts),
   tags:
     event.tags &&
     Object.fromEntries(
@@ -132,7 +156,6 @@ export const scrubSentryEvent = (event: SentryEvent): SentryEvent => ({
     ),
   extra: event.extra && scrubDictionary(event.extra),
   exception: event.exception && {
-    ...event.exception,
     values: event.exception.values?.map(scrubException),
   },
   breadcrumbs: event.breadcrumbs

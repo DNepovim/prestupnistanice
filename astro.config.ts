@@ -49,6 +49,9 @@ export default defineConfig({
     sentry({
       enabled: { client: false, server: true },
       telemetry: false,
+      errorHandler: (error) => {
+        console.warn(`[sentry] source maps upload failed: ${error.message}`)
+      },
       sourcemaps: { upload: hasSentryAuthToken, injectDebugIds: hasSentryAuthToken },
     }),
   ],

@@ -1,6 +1,6 @@
 # Sentry: hlášení neočekávaných chyb serveru
 
-Cíl: dozvědět se o neočekávané chybě na serveru (API, stránky vykreslované na serveru, objednávky) dřív než od zákazníka, s textem chyby a výpisem volání programu (stack trace), ale bez osobních údajů zákazníků. Služba **Sentry** (Functional Software, Inc.) se zapíná jen v produkci a jen na serveru. Do prohlížeče se nedostává žádný kód Sentry, neukládá nic do cookies a nemění se CSP.
+Cíl: dozvědět se o neočekávané chybě na serveru (API, stránky vykreslované na serveru, objednávky) dřív než od zákazníka, s textem chyby a výpisem volání programu (stack trace), a s maskováním osobních údajů zákazníků (e-mailů, kódů v adrese stavu objednávky) ještě před odesláním; text chyby ale zpravidla žádné osobní údaje neobsahuje. Služba **Sentry** (Functional Software, Inc.) se zapíná jen v produkci a jen na serveru. Do prohlížeče se nedostává žádný kód Sentry, neukládá nic do cookies a nemění se CSP.
 
 ## Co kam jde
 
@@ -13,6 +13,13 @@ Cíl: dozvědět se o neočekávané chybě na serveru (API, stránky vykreslova
 
 Sentry se neodesílá, dokud neplatí obojí: je nastavená proměnná `SENTRY_DSN` a prostředí je produkční (`ENV_NAME=production`). Na preview a lokálně se nic neodesílá, build ani web bez těchto proměnných fungují normálně.
 
+## Technické poznámky
+
+- Ve verzi 11 SDK nahrazuje `sendDefaultPii` volba `dataCollection`; v kódu je vše vypnuté.
+- Integrace přidává do `<head>` stránek tři meta tagy `sentry-*` (cca 240 B na stránku, bez osobních údajů).
+- Je-li nastavený `SENTRY_AUTH_TOKEN`, přibude do klientských JS souborů krátký snippet s debug ID (celkem cca 2,5 KB). Bez tokenu se klientský JS nemění.
+- Selhání nahrání source maps (neplatný token, chybějící `SENTRY_ORG` nebo `SENTRY_PROJECT`) neshodí build, jen vypíše varování `[sentry] source maps upload failed` do logu buildu. Stack trace pak budou nečitelné; opravte proměnné a nasaďte znovu.
+
 ## Co se maskuje, než událost odejde
 
 Maskování běží přímo ve webu (`src/utils/sentry/scrubEvent.ts`), takže osobní údaje opustí server už zmaskované, nezávisle na nastavení účtu:
@@ -23,6 +30,7 @@ Maskování běží přímo ve webu (`src/utils/sentry/scrubEvent.ts`), takže o
 - celý údaj o uživateli (včetně IP adresy) se odstraní,
 - z hlaviček požadavku zůstanou jen `accept`, `content-type` a `user-agent`; cookies, `authorization`, `x-forwarded-for`, `forwarded`, `referer` a další se neposílají,
 - hodnoty proměnných ve stack trace, těla požadavků, query parametry a cookies se neposílají,
+- do události se kopírují jen známá bezpečná pole (zpráva, výjimky, stack trace, zmaskované tagy, doplňková data, kontexty `runtime`, `os`, `trace`, zmaskovaný mechanismus); neznámá pole se zahazují,
 - záznamy z konzole (breadcrumbs) se zahazují, adresy v ostatních se maskují.
 
 Chyby uložené v Sentry se mažou po 30 dnech (to platí pro nastavení projektu níže, viz krok 5).
