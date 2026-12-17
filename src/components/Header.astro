@@ -96,8 +96,13 @@ const navigations = [
 <style>
   @supports (animation-timeline: scroll()) {
     @keyframes header-fade-out {
+      99% {
+        pointer-events: auto;
+      }
+
       to {
         opacity: 0;
+        pointer-events: none;
       }
     }
 
@@ -108,7 +113,8 @@ const navigations = [
     }
 
     .site-header:has([aria-expanded='true']) .header-content,
-    .site-header:has([role='dialog']) .header-content {
+    .site-header:has([role='dialog']) .header-content,
+    .site-header:has(:focus-visible) .header-content {
       animation: none;
     }
   }
