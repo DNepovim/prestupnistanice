@@ -108,7 +108,7 @@ marked.use({
       </p>`
     },
     text: (token) =>
-      'tokens' in token && token.tokens ? parseInline(tp(token.text)) : token.text,
+      'tokens' in token && token.tokens ? parseInline(tp(token.text)) : false,
     list(token) {
       const tag = token.ordered ? 'ol' : 'ul'
       const marker = token.ordered ? 'list-decimal' : 'list-disc'
