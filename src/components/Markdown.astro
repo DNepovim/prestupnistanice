@@ -107,6 +107,8 @@ marked.use({
         ${indent && justify ? INDENT_SPACER : ''}${content}
       </p>`
     },
+    text: (token) =>
+      'tokens' in token && token.tokens ? parseInline(tp(token.text)) : token.text,
     list(token) {
       const tag = token.ordered ? 'ol' : 'ul'
       const marker = token.ordered ? 'list-decimal' : 'list-disc'
