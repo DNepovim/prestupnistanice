@@ -2,7 +2,7 @@
 import CmykBar from '@/components/CmykBar.astro'
 import OrderStatusView from '@/components/order/OrderStatusView.astro'
 import PrintSheet from '@/components/PrintSheet.astro'
-import { CONTACT_EMAIL } from '@/consts'
+import { SHOP_EMAIL } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
 import { notionConfig } from '@/utils/notion/config'
 import { describeError } from '@/utils/notion/transport'
@@ -80,8 +80,8 @@ if ('status' in outcome) {
             <p class="font-alt text-base leading-[1.5] text-black italic">
               {tp(outcome.text)}
               {tp('Napište nám na')}
-              <a href={`mailto:${CONTACT_EMAIL}`} class="underline underline-offset-2">
-                {CONTACT_EMAIL}
+              <a href={`mailto:${SHOP_EMAIL}`} class="underline underline-offset-2">
+                {SHOP_EMAIL}
               </a>
               .
             </p>

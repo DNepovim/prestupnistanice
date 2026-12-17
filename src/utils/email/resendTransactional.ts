@@ -1,11 +1,13 @@
 import { ENV_NAME, RESEND_API_KEY } from 'astro:env/server'
 
+import { SHOP_EMAIL } from '@/consts'
+
 const RESEND_SEND_URL = 'https://api.resend.com/emails'
 const RESEND_TIMEOUT_MS = 6000
 const RETRY_DELAYS_MS = [500, 1500] as const
 const TOO_MANY_REQUESTS_STATUS = 429
 const SERVER_ERROR_STATUS = 500
-const SENDER = 'Přestupní stanice <objednavky@knihyps.cz>'
+const SENDER = `Přestupní stanice <${SHOP_EMAIL}>`
 
 type TransactionalEmail = {
   to: string
@@ -46,7 +48,7 @@ const post = async (apiKey: string, email: TransactionalEmail): Promise<Attempt>
       subject: email.subject,
       html: email.html,
       text: email.text,
-      ...(email.replyTo === undefined ? {} : { reply_to: email.replyTo }),
+      reply_to: email.replyTo ?? SHOP_EMAIL,
     }),
     signal: AbortSignal.timeout(RESEND_TIMEOUT_MS),
   }).catch((error: unknown) => (error instanceof Error ? error.name : 'network error'))

@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL } from '@/consts'
+import { SHOP_EMAIL } from '@/consts'
 import {
   boxRow,
   eyebrowRow,
@@ -53,7 +53,7 @@ export const renderOrderStatusEmail = ({
       `${greeting}\n\n${message}`,
       `Číslo objednávky: ${orderNumber}`,
       ...statusLink.map(({ text }) => text),
-      `Přestupní stanice, nakladatelství\n${CONTACT_EMAIL}`,
+      `Přestupní stanice, nakladatelství\n${SHOP_EMAIL}`,
     ].join('\n\n'),
   }
 }

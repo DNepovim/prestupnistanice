@@ -11,10 +11,11 @@ type Props = {
   name: string
   image?: ImageMetadata
   description?: string
+  email?: string
   lang?: Lang
 }
 
-const { slug, name, image, description, lang = 'cs' } = Astro.props
+const { slug, name, image, description, email, lang = 'cs' } = Astro.props
 ---
 
 <div class="group/person relative flex items-start gap-4">
@@ -23,13 +24,25 @@ const { slug, name, image, description, lang = 'cs' } = Astro.props
     <p class="font-head text-[1.15rem] leading-tight font-extrabold">
       <a
         class="hover:text-brand-first-500 transition-colors after:absolute after:inset-0"
-        href={routes.authors.detail(slug)}
-      >{name}</a>
+        href={routes.authors.detail(slug)}>{name}</a
+      >
     </p>
     {
       isNonEmptyString(description) && (
         <p class="font-alt mt-1 text-[0.8rem] leading-[1.35] text-black italic">
           {typo(description, lang)}
+        </p>
+      )
+    }
+    {
+      isNonEmptyString(email) && (
+        <p class="font-alt relative mt-1 text-[0.8rem] leading-[1.35]">
+          <a
+            class="hover:text-brand-first-500 underline underline-offset-2 transition-colors"
+            href={`mailto:${email}`}
+          >
+            {email}
+          </a>
         </p>
       )
     }

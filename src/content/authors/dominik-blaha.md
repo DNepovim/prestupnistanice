@@ -4,6 +4,7 @@ name: Dominik Bláha
 firstname: Dominik
 firstnameSecond: Dominika
 surname: Bláha
+email: dominik.blaha@knihyps.cz
 surnameSecond: Bláhy
 firstnameSeventh: Dominikem
 surnameSeventh: Bláhou

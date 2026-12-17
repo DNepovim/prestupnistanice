@@ -1,5 +1,5 @@
 import type { PaymentId } from '@/configs/shipping'
-import { BANK_ACCOUNT, BILLING, CONTACT_EMAIL } from '@/consts'
+import { BANK_ACCOUNT, BILLING, SHOP_EMAIL } from '@/consts'
 import { routes } from '@/routes'
 import {
   boxRow,
@@ -58,7 +58,7 @@ const NEXT_STEPS = {
   hotovost: ['O termínu a místě převzetí vás budeme předem informovat, ozveme se vám.'],
 } as const satisfies Record<PaymentId, string[]>
 
-const CANCELLATION_STEP = `Objednávku můžete stornovat e-mailem na ${CONTACT_EMAIL} do jedné hodiny od jejího odeslání.`
+const CANCELLATION_STEP = `Objednávku můžete stornovat e-mailem na ${SHOP_EMAIL} do jedné hodiny od jejího odeslání.`
 
 const lines = (values: readonly string[]) => values.map((value) => tp(value))
 
@@ -187,7 +187,7 @@ type Assembly = {
 const SPACER_ROW =
   '<tr><td style="padding: 0 0 28px 0; font-size: 0; line-height: 0">&nbsp;</td></tr>'
 
-const SELLER_TEXT = `Přestupní stanice, nakladatelství\n${BILLING.name}, ${BILLING.street}, ${BILLING.city}, IČO ${BILLING.ico}\n${CONTACT_EMAIL}`
+const SELLER_TEXT = `Přestupní stanice, nakladatelství\n${BILLING.name}, ${BILLING.street}, ${BILLING.city}, IČO ${BILLING.ico}\n${SHOP_EMAIL}`
 
 const assemble = ({
   siteUrl,
@@ -238,12 +238,12 @@ export const renderOrderEmail = (placed: PlacedOrder, siteUrl: string): Rendered
     ...buildStatusLinkSection(siteUrl, placed.token),
   ]
   const closing = tp(
-    `Máte dotaz k objednávce? Napište nám na ${CONTACT_EMAIL} a uveďte číslo objednávky.`,
+    `Máte dotaz k objednávce? Napište nám na ${SHOP_EMAIL} a uveďte číslo objednávky.`,
   )
-  const mailLink = linkHtml(`mailto:${CONTACT_EMAIL}`, CONTACT_EMAIL)
+  const mailLink = linkHtml(`mailto:${SHOP_EMAIL}`, SHOP_EMAIL)
   const closingSection: Section = {
     html: paragraphRow(
-      `${escapeHtml(closing).replace(CONTACT_EMAIL, mailLink)}<br /><br />${linkHtml(termsUrl, 'Obchodní podmínky')}`,
+      `${escapeHtml(closing).replace(SHOP_EMAIL, mailLink)}<br /><br />${linkHtml(termsUrl, 'Obchodní podmínky')}`,
       30,
     ),
     text: `${closing}\n\nObchodní podmínky: ${termsUrl}`,

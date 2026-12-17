@@ -1,5 +1,5 @@
 import { PICKUP_LOCATIONS, type PickupId } from '@/configs/shipping'
-import { CONTACT_EMAIL } from '@/consts'
+import { SHOP_EMAIL } from '@/consts'
 import {
   boxRow,
   eyebrowRow,
@@ -90,7 +90,7 @@ const renderManagerEmail = ({
       tp(heading),
       introText,
       ...allFacts.map(factText),
-      `Přestupní stanice, nakladatelství\n${CONTACT_EMAIL}`,
+      `Přestupní stanice, nakladatelství\n${SHOP_EMAIL}`,
     ].join('\n\n'),
   }
 }

@@ -4,6 +4,7 @@ name: Jakub Skalák
 firstname: Jakub
 firstnameSecond: Jakuba
 surname: Skalák
+email: jakub.skalak@knihyps.cz
 surnameSecond: Skaláka
 firstnameSeventh: Jakubem
 surnameSeventh: Skalákem

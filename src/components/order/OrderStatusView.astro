@@ -1,6 +1,6 @@
 ---
 import { FIELD_LABEL } from '@/components/order/styles'
-import { CONTACT_EMAIL } from '@/consts'
+import { SHOP_EMAIL } from '@/consts'
 import { formatPrice } from '@/utils/formatPrice'
 import type { OrderStatusView } from '@/utils/order/orderStatusView'
 import { tp } from '@/utils/tp'
@@ -83,8 +83,8 @@ const facts = [
     <h2 id="h-contact" class={FIELD_LABEL}>{tp('Kontakt')}</h2>
     <p class="font-display text-[0.95rem] leading-[1.5] text-black">
       {tp('S dotazy k objednávce nám napište na')}
-      <a href={`mailto:${CONTACT_EMAIL}`} class="underline underline-offset-2"
-        >{CONTACT_EMAIL}</a
+      <a href={`mailto:${SHOP_EMAIL}`} class="underline underline-offset-2"
+        >{SHOP_EMAIL}</a
       >{tp(', uveďte číslo objednávky.')}
     </p>
   </section>

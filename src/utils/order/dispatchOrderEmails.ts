@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL } from '@/consts'
+import { SHOP_EMAIL } from '@/consts'
 import type { FailureAlert } from '@/utils/alert/failureEmail'
 import type { TransactionalResult } from '@/utils/email/resendTransactional'
 import { emailSchema } from '@/utils/newsletter/emailSchema'
@@ -62,7 +62,7 @@ const sendNoticeEmail = async (
 ): Promise<TransactionalResult> => {
   const { subject, html, text } = renderOrderNotice(placed, deps.siteUrl, notionUrl)
   return deps.sendEmail({
-    to: CONTACT_EMAIL,
+    to: SHOP_EMAIL,
     idempotencyKey: `order-${placed.orderNumber}-notice`,
     subject,
     html,

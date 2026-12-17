@@ -21,6 +21,7 @@ const author = defineCollection({
       claim: z.string().optional(),
       showOnAboutPage: z.boolean().optional(),
       aboutRole: z.string().optional(),
+      email: z.email().optional(),
     }),
 })
 

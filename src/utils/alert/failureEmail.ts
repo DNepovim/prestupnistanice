@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL } from '@/consts'
+import { OWNER_ALERT_EMAIL } from '@/consts'
 import { FAILURE_AREAS, type FailureArea } from '@/utils/alert/failureAreas'
 import {
   boxRow,
@@ -68,7 +68,7 @@ export const renderFailureEmail = ({ alert, at, siteUrl }: AlertEmailInput) => {
     '<tr><td style="padding: 0 0 28px 0; font-size: 0; line-height: 0">&nbsp;</td></tr>',
   ].join('\n')
   return {
-    to: CONTACT_EMAIL,
+    to: OWNER_ALERT_EMAIL,
     subject,
     html: renderArchEmail({
       title: subject,
