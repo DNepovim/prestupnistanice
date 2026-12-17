@@ -1,0 +1,174 @@
+---
+import PageTitle from '@/components/PageTitle.astro'
+import Section from '@/components/Section.astro'
+import { CONTACT_EMAIL, SHOP_EMAIL } from '@/consts'
+import InternalLayout from '@/layouts/InternalLayout.astro'
+
+const repositoryUrl = 'https://github.com/DNepovim/prestupnistanice-tina-astro'
+
+const groups = [
+  {
+    title: 'Hosting a kód',
+    services: [
+      {
+        name: 'Vercel',
+        purpose: 'Hosting webu a serverových funkcí, projekt prestupnistanice.',
+        href: 'https://vercel.com/dashboard',
+        linkLabel: 'Dashboard Vercelu',
+      },
+      {
+        name: 'GitHub',
+        purpose: 'Repozitář se zdrojovým kódem a obsahem webu.',
+        href: repositoryUrl,
+        linkLabel: 'Repozitář',
+      },
+    ],
+  },
+  {
+    title: 'Data a e-maily',
+    services: [
+      {
+        name: 'Notion',
+        purpose: 'Databáze Objednávky, Položky a Sklad.',
+        href: 'https://www.notion.so/login',
+        linkLabel: 'Přihlášení do Notionu',
+      },
+      {
+        name: 'Resend',
+        purpose: 'Odesílání transakčních e-mailů (potvrzení a stav objednávek).',
+        href: 'https://resend.com/login',
+        linkLabel: 'Přihlášení do Resendu',
+      },
+      {
+        name: 'Sender.net',
+        purpose: 'Newsletter a seznamy odběratelů.',
+        href: 'https://app.sender.net/',
+        linkLabel: 'Přihlášení do Senderu',
+      },
+    ],
+  },
+  {
+    title: 'Provoz',
+    services: [
+      {
+        name: 'Sentry',
+        purpose: 'Hlášení neočekávaných chyb serveru, projekt knihyps, datová oblast EU.',
+        href: 'https://de.sentry.io/',
+        linkLabel: 'Přihlášení do Sentry (EU)',
+        doc: {
+          label: 'docs/sentry.md',
+          href: `${repositoryUrl}/blob/HEAD/docs/sentry.md`,
+        },
+      },
+      {
+        name: 'UptimeRobot',
+        purpose: 'Hlídání dostupnosti webu a upozornění na výpadek.',
+        href: 'https://dashboard.uptimerobot.com/',
+        linkLabel: 'Dashboard UptimeRobotu',
+        doc: {
+          label: 'docs/monitoring-dostupnosti.md',
+          href: `${repositoryUrl}/blob/HEAD/docs/monitoring-dostupnosti.md`,
+        },
+      },
+      {
+        name: 'Umami',
+        purpose: 'Anonymní statistika návštěvnosti.',
+        href: 'https://cloud.umami.is/login',
+        linkLabel: 'Přihlášení do Umami',
+      },
+    ],
+  },
+]
+
+const emails = [
+  {
+    address: CONTACT_EMAIL,
+    purpose: 'Obecné dotazy.',
+    usage: 'Patička webu.',
+  },
+  {
+    address: SHOP_EMAIL,
+    purpose: 'E-shop: reklamace, odstoupení od smlouvy, právní texty.',
+    usage:
+      'Odesílatel a Reply-To e-mailů z e-shopu, obchodní podmínky, odstoupení od smlouvy, ochrana osobních údajů.',
+  },
+]
+
+const roles = [
+  {
+    role: 'Správci odběrných míst',
+    note: 'Dostávají e-maily o objednávkách na místo, nastaveno v prostředí.',
+  },
+  {
+    role: 'Příjemce upozornění na selhání',
+    note: 'Dostává e-maily o selhání objednávky, e-mailu, newsletteru nebo skladu, nastaveno v prostředí.',
+  },
+]
+
+const link = 'text-brand-first-600 underline'
+---
+
+<InternalLayout
+  siteTitle="Externí služby"
+  siteDescription="Interní přehled externích služeb a e-mailových adres nakladatelství"
+>
+  <Section>
+    <PageTitle>Externí služby</PageTitle>
+    <p class="text-brand-first-700 mb-8 text-center">
+      Odkazy vedou na přihlášení nebo dashboard služby. Hesla a přístupy se zde nevedou.
+    </p>
+    {
+      groups.map(({ title, services }) => (
+        <div class="mb-12">
+          <h2 class="font-head mb-3 text-2xl text-black">{title}</h2>
+          <ul class="grid gap-4 min-md:grid-cols-2">
+            {services.map(({ name, purpose, href, linkLabel, doc }) => (
+              <li class="border-brand-first-100 border p-5">
+                <h3 class="font-head text-xl text-black">{name}</h3>
+                <p class="text-brand-first-700 mt-2 text-sm">{purpose}</p>
+                <p class="mt-3 text-sm">
+                  <a href={href} class={link} target="_blank" rel="noopener">
+                    {linkLabel}
+                  </a>
+                </p>
+                {doc && (
+                  <p class="mt-1 text-sm">
+                    Dokument:{' '}
+                    <a href={doc.href} class={link} target="_blank" rel="noopener">
+                      {doc.label}
+                    </a>
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+    <div class="mb-12">
+      <h2 class="font-head mb-3 text-2xl text-black">E-mailové adresy bez osoby</h2>
+      <ul class="grid gap-4 min-md:grid-cols-2">
+        {
+          emails.map(({ address, purpose, usage }) => (
+            <li class="border-brand-first-100 border p-5">
+              <h3 class="font-head text-xl break-all text-black">{address}</h3>
+              <p class="text-brand-first-700 mt-2 text-sm">{purpose}</p>
+              <p class="text-brand-first-700 mt-2 text-sm">Použití: {usage}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <h3 class="font-head mt-8 mb-3 text-xl text-black">Role bez uvedené adresy</h3>
+      <ul class="grid gap-4 min-md:grid-cols-2">
+        {
+          roles.map(({ role, note }) => (
+            <li class="border-brand-first-100 border p-5">
+              <h4 class="font-head text-lg text-black">{role}</h4>
+              <p class="text-brand-first-700 mt-2 text-sm">{note}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Section>
+</InternalLayout>

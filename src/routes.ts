@@ -78,6 +78,7 @@ export const routes = {
     books: () => '/interni/knihy',
     authors: () => '/interni/autori',
     imageSpecs: () => '/interni/rozmery',
+    services: () => '/interni/sluzby',
   },
   api: {
     kosmasStatus: (slug: string) => `/api/kosmas/${slug}`,
