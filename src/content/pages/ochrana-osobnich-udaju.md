@@ -1,6 +1,7 @@
 ---
 title: Zásady ochrany osobních údajů
 slug: ochrana-osobnich-udaju
+description: 'Zásady ochrany osobních údajů nakladatelství Přestupní stanice: jaké údaje zpracováváme při objednávce a odběru novinek, proč a jak dlouho.'
 validFrom: 2026-12-16
 ---
 

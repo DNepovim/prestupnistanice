@@ -1,6 +1,7 @@
 ---
 title: Všeobecné obchodní podmínky
 slug: obchodni-podminky
+description: 'Všeobecné obchodní podmínky internetového obchodu Přestupní stanice: objednání, ceny, doprava a platba, odstoupení od smlouvy a reklamace.'
 validFrom: 2026-12-07
 ---
 

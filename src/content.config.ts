@@ -206,6 +206,7 @@ const page = defineCollection({
   schema: z.object({
     title: z.string(),
     slug: z.string(),
+    description: z.string().optional(),
     content: z.string().optional(),
     validFrom: z.coerce.date().optional(),
   }),

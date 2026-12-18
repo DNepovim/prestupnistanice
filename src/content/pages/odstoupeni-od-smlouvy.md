@@ -1,6 +1,7 @@
 ---
 title: Vzorový formulář pro odstoupení od smlouvy
 slug: odstoupeni-od-smlouvy
+description: 'Vzorový formulář pro odstoupení od kupní smlouvy uzavřené v internetovém obchodě nakladatelství Přestupní stanice, určený spotřebitelům.'
 validFrom: 2026-12-07
 ---
 
