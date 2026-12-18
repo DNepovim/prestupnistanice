@@ -2,6 +2,50 @@
   "redirects": [
     {
       "source": "/knihy/ben-a-velryba",
+      "has": [
+        {
+          "type": "host",
+          "value": "knihyprestupnistanice.cz"
+        }
+      ],
+      "destination": "https://knihyps.cz/knihy/ben-a-velryby",
+      "statusCode": 301
+    },
+    {
+      "source": "/knihy/ben-a-velryba",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.knihyprestupnistanice.cz"
+        }
+      ],
+      "destination": "https://knihyps.cz/knihy/ben-a-velryby",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "knihyprestupnistanice.cz"
+        }
+      ],
+      "destination": "https://knihyps.cz/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.knihyprestupnistanice.cz"
+        }
+      ],
+      "destination": "https://knihyps.cz/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/knihy/ben-a-velryba",
       "destination": "/knihy/ben-a-velryby",
       "permanent": true
     }
