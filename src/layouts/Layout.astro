@@ -20,10 +20,12 @@ import { findOgCard } from '@/utils/og/getOgCards'
 import type { JsonLdNode } from '@/utils/schema/types'
 import { requireSite } from '@/utils/schema/url'
 import { getWebPage } from '@/utils/schema/webPage'
+import { getMetaDescription } from '@/utils/seo/metaDescription'
+import { getPageTitle } from '@/utils/seo/pageTitle'
 
 type Props = {
   siteTitle?: string
-  siteDescription: string
+  siteDescription: string | readonly (string | undefined)[]
   noindex?: boolean
   analytics?: boolean
   firstColor?: string
@@ -65,6 +67,12 @@ const text = siteText[lang]
 
 const ogCard = noindex ? undefined : await findOgCard(Astro.url.pathname)
 
+const title = getPageTitle(siteTitle, lang)
+const description = getMetaDescription(
+  typeof siteDescription === 'string' ? [siteDescription] : siteDescription,
+  lang,
+)
+
 const cartIndex = isBare ? {} : await getCartIndex()
 
 const colorBrandFirst = firstColor ?? promotedBook?.data.color ?? '#434991'
@@ -83,7 +91,7 @@ const schemaGraph =
             site: requireSite(Astro.site),
             path: Astro.url.pathname,
             name: siteTitle ?? PUBLISHER.name,
-            description: siteDescription,
+            description,
             lang,
           }),
           ...jsonLd,
@@ -101,8 +109,8 @@ const config = {
 <html lang={lang} data-tint-scope>
   <head>
     <BaseHead
-      title={`${siteTitle ? siteTitle + ' | ' : ''}Přestupní stanice`}
-      description={siteDescription}
+      title={title}
+      description={description}
       noindex={noindex}
       alternates={alternates}
       ogImage={ogCard}

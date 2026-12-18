@@ -32,7 +32,11 @@ const browseBooksLabel = tp('Prohlédněte si naše knihy')
 const proofBook = books.find((book) => book.data.slug === 'balkovsky-pegas')?.data
 ---
 
-<Layout siteDescription="Zde nic není...">
+<Layout
+  siteTitle="Stránka nenalezena"
+  siteDescription="Stránka, kterou hledáte, neexistuje nebo byla přesunuta. Vraťte se na úvodní stránku nakladatelství Přestupní stanice nebo mezi naše knihy."
+  noindex
+>
   {
     isBookOrAuthor ? (
       <>

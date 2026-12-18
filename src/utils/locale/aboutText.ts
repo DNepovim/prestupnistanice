@@ -79,7 +79,8 @@ const deBody = [
 export const aboutText: Record<Lang, AboutText> = {
   cs: {
     title: 'O nakladatelství',
-    description: '',
+    description:
+      'Přestupní stanice je rodinné nakladatelství nekomerčních titulů: filozofie, romány, poezie a knihy pro děti, s důrazem na překlady z němčiny.',
     body: undefined,
     conjunction: 'a',
     timelineLabel: 'Z historie',
@@ -115,7 +116,7 @@ export const aboutText: Record<Lang, AboutText> = {
   en: {
     title: 'About the publisher',
     description:
-      'Přestupní stanice is a Czech publisher of non-commercial literature: philosophy, novels, poetry and children’s books, with a focus on translations of German-language authors.',
+      'Přestupní stanice is a Czech publisher of non-commercial books: philosophy, novels, poetry and children’s books, with a focus on German translations.',
     body: enBody,
     conjunction: 'and',
     timelineLabel: 'History',
@@ -171,7 +172,7 @@ export const aboutText: Record<Lang, AboutText> = {
   de: {
     title: 'Über den Verlag',
     description:
-      'Přestupní stanice ist ein tschechischer Verlag für nichtkommerzielle Literatur: Philosophie, Romane, Lyrik und Kinderbücher, mit Schwerpunkt auf Übersetzungen deutschsprachiger Autoren.',
+      'Přestupní stanice ist ein tschechischer Verlag nichtkommerzieller Bücher: Philosophie, Romane, Lyrik und Kinderbücher, mit Schwerpunkt auf Übersetzungen.',
     body: deBody,
     conjunction: 'und',
     timelineLabel: 'Geschichte',

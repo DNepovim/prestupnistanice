@@ -19,31 +19,33 @@ const { ENV_NAME } = loadEnv(process.env.ENV_NAME ?? '', process.cwd(), '')
 const hasSentryAuthToken = Boolean(process.env.SENTRY_AUTH_TOKEN)
 
 const EXCLUDED_FROM_SITEMAP = [
-  '/interni/',
+  '/interni',
   '/dekujeme',
-  '/objednavka/',
+  '/objednavka',
   '/kosik',
   '/newsletter/potvrzeno',
+  '/404',
 ]
 
-const isPublicPage = (page: string) =>
-  !EXCLUDED_FROM_SITEMAP.some((path) => page.includes(path))
+const isPublicPage = (page: string) => {
+  const { pathname } = new URL(page)
+  return !EXCLUDED_FROM_SITEMAP.some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`),
+  )
+}
 
 export default defineConfig({
   env: envConfig,
   compressHTML: true,
+  trailingSlash: 'never',
   site: SITE_URL ?? (VERCEL_URL ? `https://${VERCEL_URL}` : 'http://localhost:4321/'),
 
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => isPublicPage(page),
+      filter: isPublicPage,
+      lastmod: ENV_NAME === 'production' ? new Date() : undefined,
     }),
-    ENV_NAME === 'production' &&
-      sitemap({
-        lastmod: new Date(),
-        filter: (page) => isPublicPage(page),
-      }),
     icon(),
     svelte(),
     sentry({

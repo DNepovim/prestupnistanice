@@ -2,7 +2,7 @@
 import { getImage, Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
 import { getCollection, getEntry } from 'astro:content'
-import { isDefined, isNonEmptyString } from 'narrowland'
+import { isDefined, isNonEmptyArray, isNonEmptyString } from 'narrowland'
 
 import AuthorRoleSentence from '@/components/AuthorRoleSentence.svelte'
 import BooksContactSheet from '@/components/BooksContactSheet.astro'
@@ -25,6 +25,7 @@ import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
 import { getSchemaImageUrl } from '@/utils/schema/imageUrl'
 import { getPerson } from '@/utils/schema/person'
 import { requireSite } from '@/utils/schema/url'
+import { getFirstParagraph } from '@/utils/seo/metaDescription'
 import { getTitleFit } from '@/utils/titleFit'
 import { tp } from '@/utils/tp'
 
@@ -126,6 +127,18 @@ const popupItems = await Promise.all(
 
 const fullName = `${author.firstname} ${author.surname}`
 
+const seoBookTitles = books
+  .toSorted((a, b) => b.data.order - a.data.order)
+  .map(({ data }) => data.title)
+
+const seoBookList = isNonEmptyArray(seoBookTitles) ? `: ${seoBookTitles.join(', ')}` : ''
+
+const seoDescription = [
+  author.claim,
+  getFirstParagraph(entry.body ?? ''),
+  `${fullName} v nakladatelství Přestupní stanice${seoBookList}. Profil a knihy.`,
+]
+
 const site = requireSite(Astro.site)
 
 const jsonLd = [
@@ -202,7 +215,7 @@ const sideSlug = [
   tintedBackground
   tintAlpha={SOFT_TINT_ALPHA}
   siteTitle={fullName}
-  siteDescription={author.claim ?? ''}
+  siteDescription={seoDescription}
   firstColor={firstColor}
   secondColor={secondColor}
   {jsonLd}
@@ -226,7 +239,7 @@ const sideSlug = [
               {author.image ? (
                 <Image
                   src={author.image}
-                  alt={fullName}
+                  alt={`Portrét: ${fullName}`}
                   width={560}
                   loading="eager"
                   class="h-auto w-full shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.18)]"

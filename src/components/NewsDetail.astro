@@ -83,7 +83,11 @@ const jsonLd = [
 ]
 ---
 
-<Layout siteTitle={n.title} siteDescription={description} {jsonLd}>
+<Layout
+  siteTitle={n.title}
+  siteDescription={[description, `${n.title}: novinka nakladatelství Přestupní stanice.`]}
+  {jsonLd}
+>
   <Theme keepHue firstColor={firstColor} secondColor={secondColor}>
     <div class="overflow-x-clip pt-4">
       <PrintSheet edge="only" regs={['t']} slug="Přestupní stanice · Novinky">

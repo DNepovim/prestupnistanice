@@ -27,6 +27,7 @@ import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
 import { getEvent } from '@/utils/schema/event'
 import { getSchemaImageUrl } from '@/utils/schema/imageUrl'
 import { requireSite } from '@/utils/schema/url'
+import { getFirstParagraph } from '@/utils/seo/metaDescription'
 import { splitEventPlace } from '@/utils/splitEventPlace'
 import { tp } from '@/utils/tp'
 
@@ -88,7 +89,15 @@ const jsonLd = [
 const placeMapUrl = `${MAP_SEARCH_URL}${encodeURIComponent(e.place)}`
 ---
 
-<Layout siteTitle={e.title} siteDescription={e.description ?? e.place} {jsonLd}>
+<Layout
+  siteTitle={e.title}
+  siteDescription={[
+    e.description,
+    getFirstParagraph(body ?? ''),
+    `${e.title}: ${e.place}. Událost nakladatelství Přestupní stanice.`,
+  ]}
+  {jsonLd}
+>
   <Theme keepHue firstColor={firstColor} secondColor={secondColor}>
     <div class="overflow-x-clip pt-4">
       <PrintSheet
@@ -133,13 +142,14 @@ const placeMapUrl = `${MAP_SEARCH_URL}${encodeURIComponent(e.place)}`
                           rel="noopener"
                           aria-label={`${e.place} na Mapy.com ${NEW_WINDOW_NOTE}`}
                           class="focus-visible:outline-brand-first-500 underline underline-offset-[0.15em] focus-visible:outline-3 focus-visible:outline-offset-2"
-                        >{tp(placeName)}{
+                          >{tp(placeName)}{
                             placeAddress && (
                               <small class="font-alt mt-[0.2rem] block text-[0.95rem] leading-snug font-semibold">
                                 {tp(placeAddress)}
                               </small>
                             )
-                          }</a>
+                          }</a
+                        >
                       </dd>
                     </dl>
                     {

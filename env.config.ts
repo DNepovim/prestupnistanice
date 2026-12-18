@@ -18,6 +18,21 @@ export const envConfig = {
       access: 'public',
       default: 'staging',
     }),
+    GOOGLE_SITE_VERIFICATION: envField.string({
+      context: 'server',
+      access: 'public',
+      optional: true,
+    }),
+    BING_SITE_VERIFICATION: envField.string({
+      context: 'server',
+      access: 'public',
+      optional: true,
+    }),
+    SEZNAM_SITE_VERIFICATION: envField.string({
+      context: 'server',
+      access: 'public',
+      optional: true,
+    }),
     NOTION_TOKEN: envField.string({
       context: 'server',
       access: 'secret',

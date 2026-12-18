@@ -22,6 +22,11 @@ import '@fontsource/montserrat-alternates/latin-ext-600.css'
 import '@fontsource/montserrat-alternates/latin-ext-600-italic.css'
 
 import { OG_DIRECTORY, OG_HEIGHT, OG_WIDTH } from '@/utils/og/constants'
+import {
+  BING_SITE_VERIFICATION,
+  GOOGLE_SITE_VERIFICATION,
+  SEZNAM_SITE_VERIFICATION,
+} from 'astro:env/server'
 import montserratLight from '@fontsource/montserrat/files/montserrat-latin-300-normal.woff2?url'
 import montserratSemiBold from '@fontsource/montserrat/files/montserrat-latin-600-normal.woff2?url'
 
@@ -33,13 +38,15 @@ type Props = {
   alternates?: { lang: string; href: string }[]
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site)
+const canonicalURL = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site)
 
 const { title, description, noindex = false, alternates = [], ogImage } = Astro.props
 
 const ogImageUrl = ogImage
   ? new URL(`${OG_DIRECTORY}/${ogImage.key}.jpg`, Astro.site)
   : undefined
+
+const defaultAlternate = alternates.find(({ lang }) => lang === 'cs')
 ---
 
 <!-- Global Metadata -->
@@ -59,9 +66,30 @@ const ogImageUrl = ogImage
 <link rel="canonical" href={canonicalURL} />
 
 {
+  GOOGLE_SITE_VERIFICATION && (
+    <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />
+  )
+}
+{BING_SITE_VERIFICATION && <meta name="msvalidate.01" content={BING_SITE_VERIFICATION} />}
+{
+  SEZNAM_SITE_VERIFICATION && (
+    <meta name="seznam-wmt" content={SEZNAM_SITE_VERIFICATION} />
+  )
+}
+
+{
   alternates.map(({ lang, href }) => (
     <link rel="alternate" hreflang={lang} href={new URL(href, Astro.site)} />
   ))
+}
+{
+  defaultAlternate && (
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(defaultAlternate.href, Astro.site)}
+    />
+  )
 }
 
 <!-- Primary Meta Tags -->
@@ -71,7 +99,7 @@ const ogImageUrl = ogImage
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content={Astro.url} />
+<meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 {
@@ -88,7 +116,7 @@ const ogImageUrl = ogImage
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
+<meta property="twitter:url" content={canonicalURL} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 {

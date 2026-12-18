@@ -17,6 +17,7 @@ import { getSheetEdge } from '@/utils/getSheetEdge'
 import { getOrganization } from '@/utils/schema/organization'
 import { requireSite } from '@/utils/schema/url'
 import { getWebSite } from '@/utils/schema/website'
+import { SITE_DESCRIPTION } from '@/utils/seo/metaDescription'
 
 const site = requireSite(Astro.site)
 
@@ -62,7 +63,7 @@ const philosophyBooks = remainingBooks
 
 <Layout
   jsonLd={[getOrganization(site), getWebSite(site)]}
-  siteDescription="Přestupní stanice je roddinné knižní nakladatelství, které se ve své ediční činnosti soustředí na kvalitní nekomerční tituly."
+  siteDescription={SITE_DESCRIPTION}
 >
   <h1 class="sr-only">Přestupní stanice — rodinné knižní nakladatelství</h1>
 

@@ -33,7 +33,7 @@ const jsonLd = [
 ]
 ---
 
-<Layout siteTitle={page.title} siteDescription={tp(page.title)} {jsonLd}>
+<Layout siteTitle={page.title} siteDescription={[page.description, page.title]} {jsonLd}>
   <div class="overflow-x-clip">
     <PrintSheet edge="only" regs={['r']}>
       <div

@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro'
+import { ENV_NAME } from 'astro:env/server'
 
 import PRODUCTION_ROBOTS_TXT from '@/configs/robots/production.robots.txt?raw'
 import STAGING_ROBOTS_TXT from '@/configs/robots/staging.robots.txt?raw'
@@ -17,7 +18,7 @@ const ensureAstroSite = (site: URL | undefined) => {
   return site
 }
 
-const isProd = import.meta.env.PROD
+const isProd = ENV_NAME === 'production'
 
 export const GET: APIRoute = ({ site }) => {
   const body = isProd

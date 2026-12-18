@@ -32,7 +32,7 @@ const jsonLd = [
 
 <Layout
   siteTitle={`Naše knihy ${categoryName}`}
-  siteDescription={`Naše knihy ${categoryName}`}
+  siteDescription={`Naše knihy ${categoryName} od nakladatelství Přestupní stanice – ${books.map(({ data }) => data.title).join(', ')}`}
   {jsonLd}
 >
   <BooksList books={books} slug={slug} />
