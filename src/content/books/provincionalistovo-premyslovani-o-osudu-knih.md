@@ -10,7 +10,7 @@ height: 200
 font: Baskerville
 isbn: 978-80-909036-7-8
 kosmasUrl: https://www.kosmas.cz/knihy/576801/provincionalistovo-premyslovani-o-osudu-knih/
-price: 190
+price: 195
 authors:
   - author: src/content/authors/petr-blaha.md
     slug: petr-blaha

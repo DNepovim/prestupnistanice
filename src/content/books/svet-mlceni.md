@@ -12,7 +12,7 @@ paper: ''
 isbn: 978-80-909036-5-4
 kosmasUrl: https://www.kosmas.cz/knihy/563481/svet-mlceni/
 databazeknihUrl: https://www.databazeknih.cz/knihy/svet-mlceni-590828
-price: 177
+price: 215
 authors:
   - author: src/content/authors/max-picard.md
     slug: max-picard

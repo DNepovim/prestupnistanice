@@ -9,7 +9,7 @@ height: 200
 isbn: 978-80-907627-5-6
 kosmasUrl: https://www.kosmas.cz/knihy/292736/provincionalistovo-bloudeni-akademickymi-chodbami/
 databazeknihUrl: https://www.databazeknih.cz/knihy/provincionalistovo-bloudeni-akademickymi-chodbami-476058
-price: 152
+price: 185
 authors:
   - author: src/content/authors/petr-blaha.md
     slug: petr-blaha

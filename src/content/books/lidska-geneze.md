@@ -9,7 +9,7 @@ height: 200
 isbn: 978-80-909036-1-6
 kosmasUrl: https://www.kosmas.cz/knihy/535463/lidska-geneze/
 databazeknihUrl: https://www.databazeknih.cz/knihy/lidska-geneze-529907
-price: 139
+price: 170
 authors:
   - author: src/content/authors/vilem-flusser.md
     slug: vilem-flusser

@@ -9,7 +9,7 @@ height: 150
 isbn: 978-80-907627-6-3
 kosmasUrl: https://www.kosmas.cz/knihy/515372/pesimismus/
 databazeknihUrl: https://www.databazeknih.cz/knihy/pesimismus-a-dalsi-uvahy-504929
-price: 120
+price: 150
 authors:
   - author: src/content/authors/oswald-spengler.md
     slug: oswald-spengler

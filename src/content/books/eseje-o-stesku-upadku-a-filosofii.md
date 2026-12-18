@@ -9,7 +9,7 @@ height: 200
 isbn: 978-80-907627-8-7
 kosmasUrl: https://www.kosmas.cz/knihy/521417/eseje-o-stesku-upadku-a-filosofii/
 databazeknihUrl: https://www.databazeknih.cz/knihy/eseje-o-stesku-upadku-a-filosofii-529909
-price: 158
+price: 195
 authors:
   - author: src/content/authors/petr-blaha.md
     slug: petr-blaha

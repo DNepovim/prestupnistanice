@@ -9,7 +9,7 @@ height: 200
 isbn: 978-80-907627-2-5
 kosmasUrl: https://www.kosmas.cz/knihy/503162/hluk-proti-hlucnosti-naseho-zivota/
 databazeknihUrl: https://www.databazeknih.cz/knihy/hluk-proti-hlucnosti-naseho-zivota-488925
-price: 158
+price: 195
 authors:
   - author: src/content/authors/theodor-lessing.md
     slug: theodor-lessing

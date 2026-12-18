@@ -9,7 +9,7 @@ width: 154
 height: 222
 isbn: 978-80-909036-4-7
 kosmasUrl: https://www.kosmas.cz/knihy/563179/balkovsky-pegas/
-price: 180
+price: 220
 authors:
   - author: src/content/authors/jaromir-sebek.md
     slug: jaromir-sebek

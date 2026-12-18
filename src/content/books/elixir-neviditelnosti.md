@@ -12,7 +12,7 @@ font: Lapture a Museo Sans
 isbn: 978-80-907627-9-4
 kosmasUrl: https://www.kosmas.cz/knihy/529248/elixir-neviditelnosti/
 databazeknihUrl: https://www.databazeknih.cz/knihy/elixir-neviditelnosti-524959
-price: 139
+price: 170
 authors:
   - author: src/content/authors/marie-blahova.md
     slug: marie-blahova
