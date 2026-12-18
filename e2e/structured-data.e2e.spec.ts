@@ -12,7 +12,10 @@ const readGraph = async (page: Page, url: string) => {
   await page.goto(url)
   const blocks = page.locator('script[type="application/ld+json"]')
   await expect(blocks).toHaveCount(1)
-  return graphSchema.parse(JSON.parse((await blocks.textContent()) ?? ''))['@graph']
+  const raw = (await blocks.textContent()) ?? ''
+  expect(raw).not.toContain('<')
+  expect(raw).not.toMatch(/[\u2028\u2029]/)
+  return graphSchema.parse(JSON.parse(raw))['@graph']
 }
 
 const findNode = (graph: Record<string, unknown>[], type: string) => {
