@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 
-const DIST = join(import.meta.dirname, '..', 'dist', 'client')
+export const DIST = join(import.meta.dirname, '..', 'dist', 'client')
 
 const collectIndexFiles = (directory: string): string[] =>
   readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -20,7 +20,7 @@ const toUrl = (file: string) => {
 const NOT_FOUND_URL = '/404'
 export const THANKS_URL = '/dekujeme'
 
-const getBuiltUrls = () => {
+export const getBuiltUrls = () => {
   if (!existsSync(DIST)) {
     throw new Error('Chybí dist/client. Nejdřív spusťte pnpm build.')
   }
