@@ -26,9 +26,10 @@ const COVER_CLASSES = {
 type Props = {
   book: CollectionEntry<'book'>
   claim?: string
+  priority?: boolean
 }
 
-const { book, claim } = Astro.props
+const { book, claim, priority = false } = Astro.props
 const { data } = book
 
 const categoryLabel = CATEGORIES[data.category].name
@@ -70,6 +71,7 @@ const proofStyle = getProofStyle(data)
         cover={data.cover}
         slideDetail={slideDetail}
         coverClass={coverClasses}
+        priority={priority}
       />
     </div>
 

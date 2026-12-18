@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets'
+import { getImage, Image } from 'astro:assets'
 import { getEntry, type CollectionEntry } from 'astro:content'
 import { isDefined } from 'narrowland'
 
@@ -48,6 +48,27 @@ const bookAuthors = await Promise.all(
     )
     return authors.filter(isDefined)
   }),
+)
+
+const photoImages = await Promise.all(
+  books.map(async ({ data }) =>
+    data.coverTop
+      ? {
+          mobile: await getImage({
+            src: data.cover,
+            width: 300,
+            height: 300,
+            fit: 'cover',
+          }),
+          wide: await getImage({
+            src: data.coverTop,
+            widths: [640, 1024, 1338, 1675],
+            width: 1338,
+            height: 535,
+          }),
+        }
+      : undefined,
+  ),
 )
 
 const SLUG_LINK =
@@ -113,7 +134,9 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                             src={author.image}
                             alt={author.name}
                           >
-                            <a class={SLUG_LINK} href={author.href}>{author.name}</a>
+                            <a class={SLUG_LINK} href={author.href}>
+                              {author.name}
+                            </a>
                           </FloatingImage>
                         </>
                       ))}
@@ -124,7 +147,8 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                       class="relative block"
                       data-carousel-cover
                       href={routes.books.detail(book.data.slug)}
-                    ><h2 class="sr-only">{book.data.title}</h2>
+                    >
+                      <h2 class="sr-only">{book.data.title}</h2>
                       {cleanClaim && (
                         <div class="font-alt absolute right-0 bottom-0 z-10 m-4 hidden max-w-1/2 text-right text-xl text-white italic sm:block">
                           <span class="bg-black/50 box-decoration-clone px-2 py-0.5 leading-relaxed">
@@ -132,31 +156,40 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                           </span>
                         </div>
                       )}
-                      <Image
-                        alt=""
-                        src={book.data.cover}
-                        width={300}
-                        height={300}
-                        class="aspect-square w-full border border-gray-200 shadow-2xl sm:hidden"
-                        fit="cover"
-                      />
-                      <Image
-                        alt=""
-                        src={book.data.coverTop}
-                        widths={[1675, 1338]}
-                        width={1338}
-                        height={535}
-                        class="hidden aspect-5/2 w-full border border-gray-200 object-cover shadow-2xl sm:block"
-                      />
-                      <CropMarks class="hidden sm:block" /></a>
+                      {photoImages[index] && (
+                        <picture>
+                          <source
+                            media="(min-width: 640px)"
+                            srcset={photoImages[index].wide.srcSet.attribute}
+                            sizes="(min-width: 80rem) 70rem, calc(100vw - 5rem)"
+                          />
+                          <img
+                            src={photoImages[index].mobile.src}
+                            alt=""
+                            width={300}
+                            height={300}
+                            loading={index === 0 ? 'eager' : 'lazy'}
+                            fetchpriority={index === 0 ? 'high' : 'auto'}
+                            decoding={index === 0 ? 'auto' : 'async'}
+                            class="aspect-square w-full border border-gray-200 object-cover shadow-2xl sm:aspect-5/2"
+                          />
+                        </picture>
+                      )}
+                      <CropMarks class="hidden sm:block" />
+                    </a>
                   ) : slideVariant === 'released' ? (
                     <JustReleasedSlide
                       book={book}
+                      priority={index === 0}
                       authors={bookAuthors[index]?.map((author) => author.name)}
                       claim={cleanClaim ?? undefined}
                     />
                   ) : (
-                    <ProofSlide book={book} claim={cleanClaim ?? undefined} />
+                    <ProofSlide
+                      book={book}
+                      claim={cleanClaim ?? undefined}
+                      priority={index === 0}
+                    />
                   )}
                   <div class="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-6 max-sm:px-0 sm:mt-[2.1rem] sm:justify-between">
                     <div class="max-sm:hidden">
@@ -334,7 +367,9 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                           <a
                             class="pointer-events-auto transition-colors hover:text-black max-xl:py-1"
                             href={author.href}
-                          >{author.name}</a>
+                          >
+                            {author.name}
+                          </a>
                         </FloatingImage>
                       </>
                     ))}

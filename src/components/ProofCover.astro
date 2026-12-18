@@ -9,6 +9,7 @@ type Props = {
   slideDetail?: CollectionEntry<'book'>['data']['slideDetail']
   coverClass: string
   imageClass?: string
+  priority?: boolean
 }
 
 const {
@@ -16,6 +17,7 @@ const {
   slideDetail,
   coverClass,
   imageClass = 'shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.18)]',
+  priority = false,
 } = Astro.props
 ---
 
@@ -45,6 +47,8 @@ const {
     width={420}
     widths={[420, 840]}
     sizes="(min-width: 640px) 24rem, 70vw"
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
     class:list={['size-full', imageClass]}
   />
   {
@@ -68,6 +72,7 @@ const {
         width={450}
         widths={[450, 900]}
         sizes="(min-width: 640px) 24rem, 60vw"
+        loading={priority ? 'eager' : 'lazy'}
         class="block aspect-5/3 w-full object-cover"
       />
     </div>

@@ -29,9 +29,10 @@ type Props = {
   authors?: string[]
   claim?: string
   class?: string
+  priority?: boolean
 }
 
-const { book, authors = [], claim, class: className } = Astro.props
+const { book, authors = [], claim, class: className, priority = false } = Astro.props
 const { data } = book
 
 const slideDetail = data.slideDetail
@@ -67,6 +68,7 @@ const titleFit = getTitleFit(tp(data.title), {
         slideDetail={slideDetail}
         coverClass={coverClasses}
         imageClass={COVER_SHADOW}
+        priority={priority}
       />
     </div>
 

@@ -44,6 +44,7 @@ import { getSchemaImageUrl } from '@/utils/schema/imageUrl'
 import { getAuthorName } from '@/utils/schema/person'
 import { getReview } from '@/utils/schema/review'
 import { requireSite } from '@/utils/schema/url'
+import { getFirstParagraph } from '@/utils/seo/metaDescription'
 import { splitEventPlace } from '@/utils/splitEventPlace'
 import { getStock } from '@/utils/stock/getStock'
 import { getTitleFit } from '@/utils/titleFit'
@@ -116,6 +117,32 @@ const mainAuthorSlug = book.authors.find((a) => a.isMain && a.role.includes('aut
   ?.slug.id
 
 const mainAuthor = mainAuthorSlug ? await getEntry('author', mainAuthorSlug) : undefined
+
+const seoAuthors = (
+  await Promise.all(
+    book.authors
+      .filter((a) => a.isMain && a.role.includes('author'))
+      .map(async (a) => getEntry('author', a.slug.id)),
+  )
+)
+  .filter(isDefined)
+  .map(({ data }) => getAuthorName(data))
+
+const seoAuthorNames = joinWords(seoAuthors)
+
+const seoTitle = isNonEmptyArray(seoAuthors)
+  ? `${book.title} – ${seoAuthorNames}`
+  : book.title
+
+const seoBookLabel = isNonEmptyArray(seoAuthors)
+  ? `${book.title} (${seoAuthorNames})`
+  : book.title
+
+const seoDescription = [
+  book.claim,
+  getFirstParagraph(entry.body ?? ''),
+  `${seoBookLabel}: kniha ${CATEGORIES[book.category].name} z nakladatelství Přestupní stanice.`,
+]
 
 const authorsBooks = mainAuthorSlug
   ? await getCollection(
@@ -317,8 +344,8 @@ const sideSlug = [
   tintedHeader
   tintedBackground
   tintAlpha={SOFT_TINT_ALPHA}
-  siteTitle={book.title}
-  siteDescription={book.claim ?? ''}
+  siteTitle={seoTitle}
+  siteDescription={seoDescription}
   firstColor={book.color}
   secondColor={book.bgColor}
   {jsonLd}
@@ -329,12 +356,13 @@ const sideSlug = [
         <PrintSheet edge={getEdge('hero')} regs={['t']} slug={fileSlug} cutAtBottom>
           <div class="relative aspect-[5/2] w-full">
             <Image
-              alt=""
+              alt={`Obálka knihy ${book.title}`}
               src={book.coverTop}
               width={2400}
               widths={[1024, 1600, 2400]}
               sizes="(min-width: 72rem) 62rem, 100vw"
               loading="eager"
+              fetchpriority="high"
               class="absolute -inset-[3mm] size-[calc(100%+6mm)] max-w-none object-cover"
             />
           </div>
@@ -421,7 +449,9 @@ const sideSlug = [
                       <a
                         class="transition-colors hover:text-black max-xl:py-1"
                         href={routes.authors.detail(a.slug)}
-                      >{getFullName(a)}</a>
+                      >
+                        {getFullName(a)}
+                      </a>
                     </FloatingImage>
                   </>
                 ))}
@@ -455,10 +485,11 @@ const sideSlug = [
             <div class="min-h-0 min-w-0 overflow-y-clip">
               <div class="pb-7">
                 <Image
-                  alt={book.title}
+                  alt={book.coverTop ? '' : `Obálka knihy ${book.title}`}
                   src={asideCover}
                   width={560}
                   loading="eager"
+                  fetchpriority={book.coverTop ? 'auto' : 'high'}
                   style={`aspect-ratio:${String(asideCover.width)}/${String(asideCover.height)}`}
                   class="h-auto w-full shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.18)]"
                 />
@@ -491,8 +522,10 @@ const sideSlug = [
                 href="#podpora"
                 data-funding-link
                 class="font-alt bg-brand-first-700 hover:bg-brand-first-800 focus-visible:outline-brand-first-500 mt-3 inline-flex min-h-11 items-center justify-center gap-[0.4em] px-5 py-3 text-sm leading-none font-semibold tracking-[0.03em] whitespace-nowrap text-white transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-3"
-              ><Icon name="ph:heart" class="size-4" aria-hidden="true" />
-                Podpořit</a>
+              >
+                <Icon name="ph:heart" class="size-4" aria-hidden="true" />
+                Podpořit
+              </a>
             )
           }
           {
