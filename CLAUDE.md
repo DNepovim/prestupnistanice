@@ -25,11 +25,11 @@ Package manager is **pnpm**.
 | `pnpm a11y` | axe (WCAG 2.2 AA) over every built page at 1280 and 390 px plus interactive states (`pnpm build` first); findings outside `e2e/a11y-baseline.json` fail |
 | `pnpm a11y:baseline` | Regenerate `e2e/a11y-baseline.json` from the current state (the baseline should only shrink) |
 
-Tests are Playwright only (`e2e/`, `playwright.config.ts`): e2e scenarios (`*.e2e.spec.ts`) and axe accessibility scans (`*.a11y.spec.ts`) run against `dist/client` served by `e2e/serve.ts` (Node 22.18+), with `/api/*` and `/dekujeme` stubbed via `page.route`. Run `pnpm build && pnpm a11y` and `pnpm build && pnpm test:e2e`. CI runs them in `.github/workflows/e2e.yml`. There are no unit tests.
+Tests are Playwright only (`e2e/`, `playwright.config.ts`): e2e scenarios (`*.e2e.spec.ts`) and axe accessibility scans (`*.a11y.spec.ts`) run against `dist/client` served by `e2e/serve.ts` (Node 26.15.1+), with `/api/*` and `/dekujeme` stubbed via `page.route`. Run `pnpm build && pnpm a11y` and `pnpm build && pnpm test:e2e`. CI runs them in `.github/workflows/e2e.yml`. There are no unit tests.
 
 **After every task run the `check` skill (lint, Prettier, types, Knip) and fix all errors.** `pnpm check` is green on a clean tree — any failure is yours.
 
-GitHub Actions (`.github/workflows/ci.yml`, `audit.yml`) runs the same four checks plus `astro sync`, `pnpm build` and `pnpm audit --prod --audit-level=high` on every pull request and push to `main`; Node comes from `.nvmrc`, pnpm from `packageManager`.
+GitHub Actions (`.github/workflows/ci.yml`, `audit.yml`) runs the same four checks plus `astro sync`, `pnpm build` and `pnpm audit --prod --audit-level=high` on every pull request and push to `main`; Node (26.15.1+) comes from `.nvmrc`, pnpm from `packageManager`.
 
 ## Skills
 
