@@ -21,6 +21,10 @@ import { getAuthorsSecondName } from '@/utils/getAuthorSecondName'
 import { getImageColors } from '@/utils/getImageColors'
 import { getSlugFromPath } from '@/utils/getSlugFromPath'
 import { pluralize } from '@/utils/pluralize'
+import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
+import { getSchemaImageUrl } from '@/utils/schema/imageUrl'
+import { getPerson } from '@/utils/schema/person'
+import { requireSite } from '@/utils/schema/url'
 import { getTitleFit } from '@/utils/titleFit'
 import { tp } from '@/utils/tp'
 
@@ -121,6 +125,16 @@ const popupItems = await Promise.all(
 )
 
 const fullName = `${author.firstname} ${author.surname}`
+
+const site = requireSite(Astro.site)
+
+const jsonLd = [
+  getBreadcrumbs(site, [
+    { name: 'Autoři', path: routes.authors.list() },
+    { name: fullName, path: routes.authors.detail(author.slug) },
+  ]),
+  getPerson({ site, author, imageUrl: await getSchemaImageUrl(site, author.image) }),
+]
 const titleFit = getTitleFit(tp(fullName))
 
 const newestBook = books.toSorted((a, b) => b.data.order - a.data.order)[0]
@@ -191,6 +205,7 @@ const sideSlug = [
   siteDescription={author.claim ?? ''}
   firstColor={firstColor}
   secondColor={secondColor}
+  {jsonLd}
 >
   <div class="pt-4">
     <PrintSheet

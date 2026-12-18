@@ -21,6 +21,8 @@ import { getBookTitle } from '@/utils/locale/bookTitles'
 import { ABOUT_ALTERNATES, typo, type Lang } from '@/utils/locale/lang'
 import { siteText } from '@/utils/locale/siteText'
 import { pluralize } from '@/utils/pluralize'
+import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
+import { requireSite } from '@/utils/schema/url'
 import { getTitleFit } from '@/utils/titleFit'
 
 type Props = {
@@ -91,6 +93,18 @@ if (!entry) {
 
 const body = text.body ?? entry.body
 const pageTitle = text.title
+
+const ABOUT_PATHS = {
+  cs: routes.about(),
+  en: routes.english(),
+  de: routes.german(),
+} as const satisfies Record<Lang, string>
+
+const jsonLd = [
+  getBreadcrumbs(requireSite(Astro.site), [
+    { name: pageTitle, path: ABOUT_PATHS[lang] },
+  ]),
+]
 
 const books = await getCollection('book')
 const authors = await getCollection('author')
@@ -225,6 +239,7 @@ const sideSlug = [
   siteDescription={text.description}
   {lang}
   alternates={ABOUT_ALTERNATES}
+  {jsonLd}
 >
   <PrintSheet
     edge={getEdge('text')}

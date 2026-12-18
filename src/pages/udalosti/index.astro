@@ -1,8 +1,21 @@
 ---
 import EventsList from '@/components/EventsList.astro'
 import Layout from '@/layouts/Layout.astro'
+import { routes } from '@/routes'
+import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
+import { requireSite } from '@/utils/schema/url'
+
+const jsonLd = [
+  getBreadcrumbs(requireSite(Astro.site), [
+    { name: 'Události', path: routes.events.list() },
+  ]),
+]
 ---
 
-<Layout siteTitle="Události" siteDescription="Události nakladatelství Přestupní stanice">
+<Layout
+  siteTitle="Události"
+  siteDescription="Události nakladatelství Přestupní stanice"
+  {jsonLd}
+>
   <EventsList />
 </Layout>

@@ -4,8 +4,11 @@ import PageTitle from '@/components/PageTitle.astro'
 import PrintSheet from '@/components/PrintSheet.astro'
 import Section from '@/components/Section.astro'
 import Layout from '@/layouts/Layout.astro'
+import { routes } from '@/routes'
 import { getAuthorIndex } from '@/utils/getAuthorIndex'
 import { pluralize } from '@/utils/pluralize'
+import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
+import { requireSite } from '@/utils/schema/url'
 
 const groups = await getAuthorIndex()
 
@@ -13,9 +16,15 @@ const entries = groups.flatMap((group) => group.entries)
 const booksCount = new Set(
   entries.flatMap((entry) => entry.books.map((book) => book.slug)),
 ).size
+
+const jsonLd = [
+  getBreadcrumbs(requireSite(Astro.site), [
+    { name: 'Autoři', path: routes.authors.list() },
+  ]),
+]
 ---
 
-<Layout siteTitle="Autoři" siteDescription="Naši autoři">
+<Layout siteTitle="Autoři" siteDescription="Naši autoři" {jsonLd}>
   <Section isWide>
     <PageTitle>Autoři</PageTitle>
   </Section>

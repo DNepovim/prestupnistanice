@@ -1,8 +1,21 @@
 ---
 import NewsList from '@/components/NewsList.astro'
 import Layout from '@/layouts/Layout.astro'
+import { routes } from '@/routes'
+import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
+import { requireSite } from '@/utils/schema/url'
+
+const jsonLd = [
+  getBreadcrumbs(requireSite(Astro.site), [
+    { name: 'Novinky', path: routes.news.list() },
+  ]),
+]
 ---
 
-<Layout siteTitle="Novinky" siteDescription="Novinky nakladatelství Přestupní stanice">
+<Layout
+  siteTitle="Novinky"
+  siteDescription="Novinky nakladatelství Přestupní stanice"
+  {jsonLd}
+>
   <NewsList page={1} />
 </Layout>

@@ -9,12 +9,16 @@ import BotProtection from '@/components/BotProtection.astro'
 import FloatingCartIcon from '@/components/FloatingCartIcon.svelte'
 import Footer from '@/components/Footer.astro'
 import Header from '@/components/Header.astro'
-import { DEFAULT_PAGE_TINT_ALPHA } from '@/consts'
+import JsonLd from '@/components/JsonLd.astro'
+import { DEFAULT_PAGE_TINT_ALPHA, PUBLISHER } from '@/consts'
 import { getCartIndex } from '@/utils/cart/getCartIndex'
 import { getColorScale } from '@/utils/geColorScale'
 import { getCarouselBooks } from '@/utils/getCarouselBooks'
 import type { Lang } from '@/utils/locale/lang'
 import { siteText } from '@/utils/locale/siteText'
+import type { JsonLdNode } from '@/utils/schema/types'
+import { requireSite } from '@/utils/schema/url'
+import { getWebPage } from '@/utils/schema/webPage'
 
 type Props = {
   siteTitle?: string
@@ -30,6 +34,7 @@ type Props = {
   isBare?: boolean
   lang?: Lang
   alternates?: { lang: Lang; href: string }[]
+  jsonLd?: JsonLdNode[]
 }
 
 const books = (await getCollection('book')).toSorted(
@@ -52,6 +57,7 @@ const {
   isBare = false,
   lang = 'cs',
   alternates,
+  jsonLd,
 } = Astro.props
 
 const text = siteText[lang]
@@ -63,6 +69,23 @@ const colorBrandSecond = secondColor ?? promotedBook?.data.bgColor ?? '#e7d14c'
 
 const colorBrandFirstScale = getColorScale(colorBrandFirst, 'color-first', keepHue)
 const colorBrandSecondScale = getColorScale(colorBrandSecond, 'color-second', keepHue)
+
+const schemaGraph =
+  jsonLd === undefined || noindex
+    ? undefined
+    : {
+        '@context': 'https://schema.org',
+        '@graph': [
+          getWebPage({
+            site: requireSite(Astro.site),
+            path: Astro.url.pathname,
+            name: siteTitle ?? PUBLISHER.name,
+            description: siteDescription,
+            lang,
+          }),
+          ...jsonLd,
+        ],
+      }
 
 const isDev = import.meta.env.DEV
 
@@ -80,6 +103,7 @@ const config = {
       noindex={noindex}
       alternates={alternates}
     />
+    {schemaGraph && <JsonLd data={schemaGraph} />}
     <style is:global define:vars={{ ...colorBrandFirstScale, ...colorBrandSecondScale }}>
       @import 'tailwindcss';
 

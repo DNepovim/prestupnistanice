@@ -1,0 +1,13 @@
+---
+import type { JsonLdNode } from '@/utils/schema/types'
+
+type Props = {
+  data: JsonLdNode
+}
+
+const { data } = Astro.props
+
+const json = JSON.stringify(data).replaceAll('<', '\u003c')
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

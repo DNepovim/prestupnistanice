@@ -14,6 +14,11 @@ import { isPastEvent } from '@/utils/eventDate'
 import { getCarouselBooks } from '@/utils/getCarouselBooks'
 import { getHomeBarItems } from '@/utils/getHomeBarItems'
 import { getSheetEdge } from '@/utils/getSheetEdge'
+import { getOrganization } from '@/utils/schema/organization'
+import { requireSite } from '@/utils/schema/url'
+import { getWebSite } from '@/utils/schema/website'
+
+const site = requireSite(Astro.site)
 
 const books = (await getCollection('book')).toSorted(
   (a, b) => b.data.order - a.data.order,
@@ -56,6 +61,7 @@ const philosophyBooks = remainingBooks
 ---
 
 <Layout
+  jsonLd={[getOrganization(site), getWebSite(site)]}
   siteDescription="Přestupní stanice je roddinné knižní nakladatelství, které se ve své ediční činnosti soustředí na kvalitní nekomerční tituly."
 >
   <h1 class="sr-only">Přestupní stanice — rodinné knižní nakladatelství</h1>

@@ -22,6 +22,7 @@ const author = defineCollection({
       showOnAboutPage: z.boolean().optional(),
       aboutRole: z.string().optional(),
       email: z.email().optional(),
+      sameAs: z.array(z.url()).optional(),
     }),
 })
 

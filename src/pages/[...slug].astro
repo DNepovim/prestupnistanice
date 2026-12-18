@@ -5,6 +5,8 @@ import Markdown from '@/components/Markdown.astro'
 import PageTitle from '@/components/PageTitle.astro'
 import Section from '@/components/Section.astro'
 import Layout from '@/layouts/Layout.astro'
+import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
+import { requireSite } from '@/utils/schema/url'
 
 export async function getStaticPaths() {
   const posts = await getCollection('page')
@@ -27,9 +29,17 @@ if (!entry) {
 }
 
 const { data: page } = entry
+
+const jsonLd = [
+  getBreadcrumbs(requireSite(Astro.site), [{ name: page.title, path: `/${slug}` }]),
+]
 ---
 
-<Layout siteTitle={page.title} siteDescription={page.content?.substring(0, 900) ?? ''}>
+<Layout
+  siteTitle={page.title}
+  siteDescription={page.content?.substring(0, 900) ?? ''}
+  {jsonLd}
+>
   <Section>
     <PageTitle>{page.title}</PageTitle>
     <div class="mx-auto max-w-2xl leading-8">

@@ -12,6 +12,11 @@ import Theme from '@/components/Theme.astro'
 import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND, TIME_ZONE } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
 import { routes } from '@/routes'
+import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
+import { getSchemaImageUrl } from '@/utils/schema/imageUrl'
+import { getNewsArticle } from '@/utils/schema/newsArticle'
+import { getAuthorName } from '@/utils/schema/person'
+import { requireSite } from '@/utils/schema/url'
 import { tp } from '@/utils/tp'
 
 type Props = {
@@ -58,9 +63,27 @@ const description = body
   .replace(/[*_#>[\]]/g, '')
   .split(/\n\s*\n/)[0]
   ?.trim()
+
+const site = requireSite(Astro.site)
+
+const jsonLd = [
+  getBreadcrumbs(site, [
+    { name: 'Novinky', path: routes.news.list() },
+    { name: n.title, path: routes.news.detail(n.slug) },
+  ]),
+  getNewsArticle({
+    site,
+    news: n,
+    imageUrl: await getSchemaImageUrl(site, n.image),
+    authors: authorEntries.map(({ data }) => ({
+      slug: data.slug,
+      name: getAuthorName(data),
+    })),
+  }),
+]
 ---
 
-<Layout siteTitle={n.title} siteDescription={description}>
+<Layout siteTitle={n.title} siteDescription={description} {jsonLd}>
   <Theme keepHue firstColor={firstColor} secondColor={secondColor}>
     <div class="overflow-x-clip pt-4">
       <PrintSheet edge="only" regs={['t']} slug="Přestupní stanice · Novinky">

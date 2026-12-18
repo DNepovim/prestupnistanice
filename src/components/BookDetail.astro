@@ -38,7 +38,14 @@ import { getFundingCover } from '@/utils/getFundingCover'
 import { getSheetEdge } from '@/utils/getSheetEdge'
 import { joinWords } from '@/utils/joinWords'
 import { ROLE_ORDER, rolesMap } from '@/utils/rolesMap'
+import { getBook } from '@/utils/schema/book'
+import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
+import { getSchemaImageUrl } from '@/utils/schema/imageUrl'
+import { getAuthorName } from '@/utils/schema/person'
+import { getReview } from '@/utils/schema/review'
+import { requireSite } from '@/utils/schema/url'
 import { splitEventPlace } from '@/utils/splitEventPlace'
+import { getStock } from '@/utils/stock/getStock'
 import { getTitleFit } from '@/utils/titleFit'
 import { tp } from '@/utils/tp'
 
@@ -263,6 +270,36 @@ const nextBook = bookIndex >= 0 ? orderedBooks[bookIndex + 1] : undefined
 const prevSlug = await getNeighbourSlug(prevBook)
 const nextSlug = await getNeighbourSlug(nextBook)
 
+const site = requireSite(Astro.site)
+
+const schemaContributors = (
+  await Promise.all(
+    contributors.map(async ({ slug: authorId, roles }) => {
+      const person = await getEntry('author', authorId)
+      return person
+        ? { slug: person.data.slug, name: getAuthorName(person.data), roles }
+        : undefined
+    }),
+  )
+).filter(isDefined)
+
+const stock = book.isUpcoming === true ? {} : await getStock()
+
+const jsonLd = [
+  getBreadcrumbs(site, [
+    { name: 'Naše knihy', path: routes.books.list() },
+    { name: book.title, path: routes.books.detail(book.slug) },
+  ]),
+  getBook({
+    site,
+    book,
+    contributors: schemaContributors,
+    reviews: reviews.map(getReview).filter(isDefined),
+    imageUrl: await getSchemaImageUrl(site, book.cover),
+    availability: stock[book.slug]?.dostupnost,
+  }),
+]
+
 const sideSlug = [
   String(book.date),
   book.pagesCount ? `${String(book.pagesCount)} stran` : '',
@@ -284,6 +321,7 @@ const sideSlug = [
   siteDescription={book.claim ?? ''}
   firstColor={book.color}
   secondColor={book.bgColor}
+  {jsonLd}
 >
   <div class="overflow-x-clip pt-4 [view-transition-name:book-sheets]">
     {

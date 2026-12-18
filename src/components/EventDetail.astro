@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets'
 import { getCollection, getEntry } from 'astro:content'
-import { isNonEmptyArray } from 'narrowland'
+import { isDefined, isNonEmptyArray } from 'narrowland'
 
 import ArrowLink from '@/components/ArrowLink.astro'
 import BookAuthor from '@/components/BookAuthor.astro'
@@ -23,6 +23,10 @@ import { EVENT_LABEL_CLASS } from '@/utils/eventClasses'
 import { isPastEvent } from '@/utils/eventDate'
 import { getEventColors } from '@/utils/getEventColors'
 import { getEventGuests } from '@/utils/getEventGuests'
+import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
+import { getEvent } from '@/utils/schema/event'
+import { getSchemaImageUrl } from '@/utils/schema/imageUrl'
+import { requireSite } from '@/utils/schema/url'
 import { splitEventPlace } from '@/utils/splitEventPlace'
 import { tp } from '@/utils/tp'
 
@@ -63,10 +67,28 @@ const { firstColor, secondColor } = getEventColors(book)
 
 const { name: placeName, address: placeAddress } = splitEventPlace(e.place)
 
+const site = requireSite(Astro.site)
+
+const jsonLd = [
+  getBreadcrumbs(site, [
+    { name: 'Události', path: routes.events.list() },
+    { name: e.title, path: routes.events.detail(e.slug) },
+  ]),
+  getEvent({
+    site,
+    event: e,
+    body,
+    imageUrls: (
+      await Promise.all(photos.map(async (photo) => getSchemaImageUrl(site, photo)))
+    ).filter(isDefined),
+    performers: guests,
+  }),
+]
+
 const placeMapUrl = `${MAP_SEARCH_URL}${encodeURIComponent(e.place)}`
 ---
 
-<Layout siteTitle={e.title} siteDescription={e.description ?? e.place}>
+<Layout siteTitle={e.title} siteDescription={e.description ?? e.place} {jsonLd}>
   <Theme keepHue firstColor={firstColor} secondColor={secondColor}>
     <div class="overflow-x-clip pt-4">
       <PrintSheet

@@ -3,12 +3,20 @@ import { getCollection } from 'astro:content'
 
 import BooksList from '@/components/BooksList.astro'
 import Layout from '@/layouts/Layout.astro'
+import { routes } from '@/routes'
+import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
+import { requireSite } from '@/utils/schema/url'
 
 const books = (await getCollection('book')).toSorted(
   (a, b) => b.data.order - a.data.order,
 )
+const jsonLd = [
+  getBreadcrumbs(requireSite(Astro.site), [
+    { name: 'Naše knihy', path: routes.books.list() },
+  ]),
+]
 ---
 
-<Layout siteTitle="Naše knihy" siteDescription="Naše knihy">
+<Layout siteTitle="Naše knihy" siteDescription="Naše knihy" {jsonLd}>
   <BooksList books={books} />
 </Layout>

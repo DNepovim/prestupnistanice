@@ -16,3 +16,13 @@ export const BILLING = {
   street: 'Slovany 2754/5',
   city: '276 01 Mělník',
 } as const
+export const PUBLISHER = {
+  name: 'Přestupní stanice',
+  ico: BILLING.ico,
+  streetAddress: 'Slovany 2754/5',
+  addressLocality: 'Mělník',
+  postalCode: '276 01',
+  addressCountry: 'CZ',
+  logoPath: '/logo-prestupni-stanice.svg',
+  sameAs: [FACEBOOK_PAGE_URL],
+} as const

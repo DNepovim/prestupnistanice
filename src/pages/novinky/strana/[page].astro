@@ -1,7 +1,10 @@
 ---
 import NewsList from '@/components/NewsList.astro'
 import Layout from '@/layouts/Layout.astro'
+import { routes } from '@/routes'
 import { getNewsPageCount } from '@/utils/newsPaging'
+import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
+import { requireSite } from '@/utils/schema/url'
 
 export async function getStaticPaths() {
   const pageCount = await getNewsPageCount()
@@ -12,11 +15,19 @@ export async function getStaticPaths() {
 }
 
 const page = Number(Astro.params.page)
+
+const jsonLd = [
+  getBreadcrumbs(requireSite(Astro.site), [
+    { name: 'Novinky', path: routes.news.list() },
+    { name: `Strana ${String(page)}`, path: routes.news.list(page) },
+  ]),
+]
 ---
 
 <Layout
   siteTitle={`Novinky, strana ${String(page)}`}
   siteDescription="Novinky nakladatelství Přestupní stanice"
+  {jsonLd}
 >
   <NewsList page={page} />
 </Layout>

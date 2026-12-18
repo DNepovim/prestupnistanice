@@ -4,6 +4,8 @@ import { getEntry } from 'astro:content'
 import Markdown from '@/components/Markdown.astro'
 import PrintSheet from '@/components/PrintSheet.astro'
 import Layout from '@/layouts/Layout.astro'
+import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
+import { requireSite } from '@/utils/schema/url'
 import { tp } from '@/utils/tp'
 
 type Props = {
@@ -25,9 +27,13 @@ const validFrom = page.validFrom?.toLocaleDateString('cs-CZ', {
   month: 'long',
   year: 'numeric',
 })
+
+const jsonLd = [
+  getBreadcrumbs(requireSite(Astro.site), [{ name: page.title, path: `/${page.slug}` }]),
+]
 ---
 
-<Layout siteTitle={page.title} siteDescription={tp(page.title)}>
+<Layout siteTitle={page.title} siteDescription={tp(page.title)} {jsonLd}>
   <div class="overflow-x-clip">
     <PrintSheet edge="only" regs={['r']}>
       <div

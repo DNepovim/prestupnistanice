@@ -2,7 +2,9 @@
 import { getCollection } from 'astro:content'
 
 import Layout from '@/layouts/Layout.astro'
-import { CATEGORIES, categoriesSlugToKey, type CategorySlug } from '@/routes'
+import { CATEGORIES, categoriesSlugToKey, routes, type CategorySlug } from '@/routes'
+import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
+import { requireSite } from '@/utils/schema/url'
 
 import BooksList from './BooksList.astro'
 
@@ -19,11 +21,19 @@ const books = (
 ).toSorted((a, b) => b.data.order - a.data.order)
 
 const categoryName = CATEGORIES[categoryKey].name
+
+const jsonLd = [
+  getBreadcrumbs(requireSite(Astro.site), [
+    { name: 'Naše knihy', path: routes.books.list() },
+    { name: categoryName, path: routes.books.category(categoryKey) },
+  ]),
+]
 ---
 
 <Layout
   siteTitle={`Naše knihy ${categoryName}`}
   siteDescription={`Naše knihy ${categoryName}`}
+  {jsonLd}
 >
   <BooksList books={books} slug={slug} />
 </Layout>
