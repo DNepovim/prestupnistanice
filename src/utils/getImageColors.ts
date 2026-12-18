@@ -1,4 +1,3 @@
-import { join } from 'node:path'
 import type { ImageMetadata } from 'astro'
 import { colord, extend, type Colord, type HslColor } from 'colord'
 import a11yPlugin from 'colord/plugins/a11y'
@@ -6,6 +5,7 @@ import mixPlugin from 'colord/plugins/mix'
 import sharp from 'sharp'
 
 import { SOFT_TINT_ALPHA } from '@/consts'
+import { getImageFilePath } from '@/utils/getImageFilePath'
 
 extend([mixPlugin, a11yPlugin])
 
@@ -53,19 +53,6 @@ const hueDistance = (a: number, b: number) => {
   return Math.min(diff, 360 - diff)
 }
 
-const portraits = import.meta.glob<ImageMetadata>('/src/content/images/**/*', {
-  eager: true,
-  import: 'default',
-})
-
-const toFilePath = ({ src }: ImageMetadata) => {
-  const [sourcePath] =
-    Object.entries(portraits).find(([, image]) => image.src === src) ?? []
-  return sourcePath
-    ? join(process.cwd(), sourcePath)
-    : decodeURIComponent(src.split('?')[0] ?? src)
-}
-
 const toReadableOnOwnTint = (color: Colord, step = 0): Colord =>
   color.contrast(colord('#ffffff').mix(color, STACKED_TINT_ALPHA)) >= MIN_TEXT_CONTRAST ||
   step >= MAX_DARKEN_STEPS
@@ -103,7 +90,7 @@ const toBins = (samples: Sample[]): Bin[] =>
     .toSorted((a, b) => b.weight - a.weight)
 
 const computeColors = async (image: ImageMetadata): Promise<ImageColors | undefined> => {
-  const path = toFilePath(image)
+  const path = getImageFilePath(image)
   const { data, info } = await sharp(path)
     .resize(SAMPLE_SIZE, SAMPLE_SIZE, { fit: 'inside' })
     .flatten({ background: '#ffffff' })

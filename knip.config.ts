@@ -18,5 +18,9 @@ export default {
     'src/stores/cart.ts': ['exports'],
     'src/components/EventCard.astro': ['files'],
   },
-  ignoreDependencies: ['@iconify-json/ph', 'eslint-plugin-jsx-a11y'],
+  ignoreDependencies: [
+    '@iconify-json/ph',
+    '@fontsource/alegreya',
+    'eslint-plugin-jsx-a11y',
+  ],
 } satisfies KnipConfig

@@ -2,6 +2,7 @@
 import locomotive from '@/assets/logo/train/clean/locomotive.svg?raw'
 import train from '@/assets/logo/train/clean/logo-train-assembled-clean.svg?raw'
 import wagon from '@/assets/logo/train/clean/wagon-4.svg?raw'
+import { getTrainSvgParts } from '@/utils/trainSvg'
 
 const parts = { locomotive, train, wagon }
 
@@ -12,21 +13,13 @@ type Props = {
 
 const { part, class: className } = Astro.props
 
-const source = parts[part]
-const viewBox = /viewBox="([^"]+)"/.exec(source)?.[1]
-const body = source
-  .replace(/^[\s\S]*?<svg[^>]*>/, '')
-  .replace(/<\/svg>\s*$/, '')
-  .replaceAll('#000', 'currentColor')
+const { viewBox, body, fade, fadeMaskId } = getTrainSvgParts(parts[part])
 const carCount = body.match(/<use\b/g)?.length ?? 0
 const cars = body.replace(/<use\b[^>]*\/>/g, (use, offset: number) => {
   const index = body.slice(0, offset).match(/<use\b/g)?.length ?? 0
   return `<g class="train-car" style="--car:${String(carCount - 1 - index)}">${use}</g>`
 })
-const viewBoxWidth = Number(viewBox?.split(' ')[2] ?? 0)
-const fadeRegion = `x="-40" y="-60" width="${String(viewBoxWidth + 80)}" height="140"`
-const fade = `<mask id="train-fade" maskUnits="userSpaceOnUse" ${fadeRegion}><linearGradient id="train-fade-gradient" gradientUnits="userSpaceOnUse" x1="0" x2="${String(viewBoxWidth)}" y1="0" y2="0"><stop offset="0" stop-color="black"/><stop offset="0.55" stop-color="white"/></linearGradient><rect ${fadeRegion} fill="url(#train-fade-gradient)"/></mask>`
-const content = part === 'train' ? `${fade}<g mask="url(#train-fade)">${cars}</g>` : cars
+const content = part === 'train' ? `${fade}<g mask="url(#${fadeMaskId})">${cars}</g>` : cars
 ---
 
 <svg

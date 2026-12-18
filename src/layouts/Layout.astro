@@ -16,6 +16,7 @@ import { getColorScale } from '@/utils/geColorScale'
 import { getCarouselBooks } from '@/utils/getCarouselBooks'
 import type { Lang } from '@/utils/locale/lang'
 import { siteText } from '@/utils/locale/siteText'
+import { findOgCard } from '@/utils/og/getOgCards'
 import type { JsonLdNode } from '@/utils/schema/types'
 import { requireSite } from '@/utils/schema/url'
 import { getWebPage } from '@/utils/schema/webPage'
@@ -62,6 +63,8 @@ const {
 
 const text = siteText[lang]
 
+const ogCard = noindex ? undefined : await findOgCard(Astro.url.pathname)
+
 const cartIndex = isBare ? {} : await getCartIndex()
 
 const colorBrandFirst = firstColor ?? promotedBook?.data.color ?? '#434991'
@@ -102,6 +105,7 @@ const config = {
       description={siteDescription}
       noindex={noindex}
       alternates={alternates}
+      ogImage={ogCard}
     />
     {schemaGraph && <JsonLd data={schemaGraph} />}
     <style is:global define:vars={{ ...colorBrandFirstScale, ...colorBrandSecondScale }}>
@@ -152,7 +156,8 @@ const config = {
     <a
       href="#obsah"
       class="focus:bg-brand-first-500 sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-100 focus:rounded focus:px-4 focus:py-2 focus:text-white"
-    >{text.skipLink}</a>
+      >{text.skipLink}</a
+    >
 
     <div
       class="relative z-10 flex flex-1 flex-col has-[[aria-expanded=true]]:z-20 has-[[role=dialog]]:z-20"
