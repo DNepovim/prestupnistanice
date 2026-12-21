@@ -3,17 +3,20 @@
 
   import Icon from '@/components/Icon.svelte'
   import SampleViewer from '@/components/sample/SampleViewer.svelte'
-  import type { SampleViewPage } from '@/utils/sampleSpread'
+  import { buildSlots, type SampleViewPage } from '@/utils/sampleSpread'
 
   type Props = {
+    cover: SampleViewPage
     pages: SampleViewPage[]
     title: string
     startsWithSpread?: boolean
   }
 
-  const { pages, title, startsWithSpread = false }: Props = $props()
+  const { cover, pages, title, startsWithSpread = false }: Props = $props()
 
-  let focusPage = $state(0)
+  const slots = $derived(buildSlots(cover, pages, startsWithSpread))
+
+  let focusSlot = $state(1)
   let open = $state(false)
   let dialog = $state<HTMLDialogElement>()
   let zoomButton = $state<HTMLButtonElement>()
@@ -46,10 +49,10 @@
 
 {#if pages.length > 0}
   <SampleViewer
-    {pages}
+    {slots}
+    pageCount={pages.length}
     {title}
-    {startsWithSpread}
-    bind:focusPage
+    bind:focusSlot
     bind:zoomButton
     onzoom={openModal}
   />
@@ -77,7 +80,7 @@
         >
           <Icon name="x" class="text-3xl" />
         </button>
-        <SampleViewer {pages} {title} {startsWithSpread} bind:focusPage modal />
+        <SampleViewer {slots} pageCount={pages.length} {title} bind:focusSlot modal />
       </div>
     {/if}
   </dialog>

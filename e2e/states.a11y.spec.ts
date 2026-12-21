@@ -44,7 +44,7 @@ test('stav: modal ukázky knihy', async ({ page }) => {
   const dialog = page.getByRole('dialog', { name: /Ukázka z knihy/ })
   await expect(dialog).toBeVisible()
   await dialog.getByRole('button', { name: /další/ }).click()
-  await expect(dialog.getByRole('status')).toContainText(/stran[ay] 2(–3)? z 6/)
+  await expect(dialog.getByRole('status')).toContainText(/stran[ay] 1 z 6/)
 
   await expectAccessible(page, 'stav:ukazka-modal')
 })

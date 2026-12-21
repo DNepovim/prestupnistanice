@@ -29,9 +29,10 @@ test('ukázka: modal se otevře tlačítkem i klikem a zavře Esc, křížkem i 
   await zoom.click()
   await expect(dialog).toBeVisible()
   await expect(dialog.getByRole('heading', { name: 'Lidská geneze' })).toBeVisible()
-  await expect(dialog.getByRole('status')).toContainText(
-    new RegExp(`z ${String(TOTAL_PAGES)}`),
-  )
+  await expect(dialog.getByRole('status')).toContainText('obálka knihy')
+  await expect(
+    dialog.locator(':not(.sr-only)', { hasText: /^stran[ay] \d/i }),
+  ).toHaveCount(0)
   expect(await page.evaluate(() => document.body.style.overflow)).toBe('hidden')
 
   await page.keyboard.press('Escape')
@@ -54,39 +55,94 @@ test('ukázka: modal se otevře tlačítkem i klikem a zavře Esc, křížkem i 
   await expect(dialog).toBeVisible()
 })
 
-test('ukázka: listování tlačítky, šipkami a Home/End a stav disabled', async ({
+test('ukázka: listování tlačítky, šipkami, klikem a Home/End, krajní tlačítka se skrývají', async ({
   page,
 }) => {
   await openSample(page)
   const dialog = page.getByRole('dialog', { name: /Ukázka z knihy/ })
   await page.getByRole('button', { name: 'Zvětšit', exact: true }).click()
   const status = dialog.getByRole('status')
-  const previous = dialog.getByRole('button', { name: /předchozí/ })
-  const next = dialog.getByRole('button', { name: /další/ })
+  const previous = dialog.locator('[data-step=prev]')
+  const next = dialog.locator('[data-step=next]')
 
-  await expect(previous).toHaveAttribute('aria-disabled', 'true')
-  await expect(next).toHaveAttribute('aria-disabled', 'false')
-  await expect(status).toContainText(`strana 1 z ${String(TOTAL_PAGES)}`)
+  await expect(status).toContainText('obálka knihy')
+  await expect(previous).toBeHidden()
+  await expect(next).toBeVisible()
 
   await next.click()
-  await expect(status).toContainText(`strany 2–3 z ${String(TOTAL_PAGES)}`)
-  await expect(previous).toHaveAttribute('aria-disabled', 'false')
+  await expect(status).toContainText(`strana 1 z ${String(TOTAL_PAGES)}`)
+  await expect(previous).toBeVisible()
 
   await page.keyboard.press('ArrowRight')
-  await expect(status).toContainText(`strany 4–5 z ${String(TOTAL_PAGES)}`)
-  await page.keyboard.press('ArrowLeft')
   await expect(status).toContainText(`strany 2–3 z ${String(TOTAL_PAGES)}`)
+  await page.keyboard.press('ArrowLeft')
+  await expect(status).toContainText(`strana 1 z ${String(TOTAL_PAGES)}`)
+
+  const pageBox = await dialog.getByRole('group').boundingBox()
+  expect(pageBox).not.toBeNull()
+  const { x = 0, y = 0, width = 0, height = 0 } = pageBox ?? {}
+  await page.mouse.click(x + width * 0.75, y + height / 2)
+  await expect(status).toContainText(`strany 2–3 z ${String(TOTAL_PAGES)}`)
+  await page.mouse.click(x + width * 0.25, y + height / 2)
+  await expect(status).toContainText(`strana 1 z ${String(TOTAL_PAGES)}`)
 
   await page.keyboard.press('End')
-  await expect(next).toHaveAttribute('aria-disabled', 'true')
-  await expect(next).toBeVisible()
-  await next.focus()
-  await expect(next).toBeFocused()
+  await expect(next).toBeHidden()
   await expect(status).toContainText(`strana 6 z ${String(TOTAL_PAGES)}`)
+  await expect(previous).toBeVisible()
 
   await page.keyboard.press('Home')
-  await expect(previous).toHaveAttribute('aria-disabled', 'true')
+  await expect(previous).toBeHidden()
+  await expect(status).toContainText('obálka knihy')
+})
+
+test('ukázka: tažení kopíruje gesto a list se dokončí nebo vrátí', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await openSample(page)
+  const dialog = page.getByRole('dialog', { name: /Ukázka z knihy/ })
+  await page.getByRole('button', { name: 'Zvětšit', exact: true }).click()
+  const status = dialog.getByRole('status')
+  const box = await dialog.getByRole('group').boundingBox()
+  const { x = 0, y = 0, width = 0, height = 0 } = box ?? {}
+  const rightEdge = x + width - 20
+  const middleY = y + height / 2
+
+  await page.mouse.move(rightEdge, middleY)
+  await page.mouse.down()
+  await page.mouse.move(x + width * 0.6, middleY, { steps: 6 })
+  await expect(dialog.locator('[data-sample-leaf]')).toBeVisible()
+  await page.mouse.move(rightEdge - 40, middleY, { steps: 4 })
+  await page.mouse.up()
+  await expect(dialog.locator('[data-sample-leaf]')).toHaveCount(0)
+  await expect(status).toContainText('obálka knihy')
+
+  await page.mouse.move(rightEdge, middleY)
+  await page.mouse.down()
+  await page.mouse.move(x + width * 0.55, middleY, { steps: 6 })
+  await page.mouse.move(x + width * 0.2, middleY, { steps: 6 })
+  await page.mouse.up()
   await expect(status).toContainText(`strana 1 z ${String(TOTAL_PAGES)}`)
+})
+
+test('ukázka: lupa je vypnutá a zapíná se tlačítkem jen v modalu', async ({ page }) => {
+  await openSample(page)
+  await expect(page.getByRole('button', { name: 'Lupa' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Zvětšit', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: /Ukázka z knihy/ })
+  const loupe = dialog.getByRole('button', { name: 'Lupa' })
+  await expect(loupe).toHaveAttribute('aria-pressed', 'false')
+
+  const box = await dialog.getByRole('group').boundingBox()
+  const { x = 0, y = 0, width = 0, height = 0 } = box ?? {}
+  await page.mouse.move(x + width * 0.75, y + height / 2)
+  await page.mouse.move(x + width * 0.76, y + height / 2)
+  await expect(dialog.locator('.rounded-full.border-4')).toHaveCount(0)
+
+  await loupe.click()
+  await expect(loupe).toHaveAttribute('aria-pressed', 'true')
+  await page.mouse.move(x + width * 0.75, y + height / 2)
+  await page.mouse.move(x + width * 0.76, y + height / 2)
+  await expect(dialog.locator('.rounded-full.border-4')).toHaveCount(1)
 })
 
 test('ukázka: pod ukázkou na stránce není text s počtem stran a listuje se i tam', async ({
@@ -101,5 +157,5 @@ test('ukázka: pod ukázkou na stránce není text s počtem stran a listuje se 
   ).toHaveCount(0)
   await expect(group.first()).toBeVisible()
   await page.getByRole('button', { name: /další/ }).first().click()
-  await expect(inlineStatus).toContainText(`strany 2–3 z ${String(TOTAL_PAGES)}`)
+  await expect(inlineStatus).toContainText(`strana 1 z ${String(TOTAL_PAGES)}`)
 })

@@ -3,7 +3,10 @@ export type SampleViewPage = {
   largeSrc: string
   width: number
   height: number
+  number?: number
 }
+
+export type SampleSlot = SampleViewPage | undefined
 
 export type TurnDirection = 'next' | 'prev'
 
@@ -12,28 +15,36 @@ export const TURN_DELTA = { next: 1, prev: -1 } as const satisfies Record<
   number
 >
 
-export const getMaxSpread = (pageCount: number, shift: number) =>
-  Math.max(0, Math.floor((pageCount - shift) / 2))
+export const buildSlots = (
+  cover: SampleViewPage,
+  pages: SampleViewPage[],
+  startsWithSpread: boolean,
+): SampleSlot[] => {
+  const slots = [undefined, cover, ...(startsWithSpread ? [] : [undefined]), ...pages]
+  return slots.length % 2 === 0 ? slots : [...slots, undefined]
+}
 
-export const getSpreadOfPage = (pageIndex: number, shift: number, maxSpread: number) =>
-  Math.min(maxSpread, Math.max(0, Math.floor((pageIndex + 1 - shift) / 2)))
+export const getRealSlotIndexes = (slots: SampleSlot[]) =>
+  slots.flatMap((slot, index) => (slot ? [index] : []))
 
-export const getFirstPageOfSpread = (spread: number, shift: number) =>
-  Math.max(0, spread * 2 - 1 + shift)
+export const getSpreadOfSlot = (slotIndex: number) => Math.floor(slotIndex / 2)
 
-export const getSpreadPageIndexes = (spread: number, shift: number) => ({
-  left: spread * 2 - 1 + shift,
-  right: spread * 2 + shift,
-})
+export const getFirstRealSlotOfSpread = (slots: SampleSlot[], spread: number) =>
+  slots[spread * 2] ? spread * 2 : spread * 2 + 1
 
-export const describeVisiblePages = (indexes: number[], pageCount: number) => {
-  const numbers = indexes
-    .filter((index) => index >= 0 && index < pageCount)
-    .map((index) => index + 1)
+export const getSingleIndex = (reals: number[], slotIndex: number) => {
+  const found = reals.findIndex((index) => index >= slotIndex)
+  return found === -1 ? Math.max(0, reals.length - 1) : found
+}
+
+export const describeVisiblePages = (visible: SampleSlot[], pageCount: number) => {
+  const numbers = visible.flatMap((slot) =>
+    slot?.number === undefined ? [] : [slot.number],
+  )
   const first = numbers[0]
   const last = numbers[numbers.length - 1]
   if (first === undefined || last === undefined) {
-    return ''
+    return 'obálka knihy'
   }
   return first === last
     ? `strana ${String(first)} z ${String(pageCount)}`
@@ -48,3 +59,21 @@ export const isSingleLayoutPreferred = (width: number, height: number, ratio: nu
   const singleHeight = Math.min(height, width / ratio)
   return spreadHeight < singleHeight * 0.7
 }
+
+export const getEdgeFraction = (
+  direction: TurnDirection,
+  startX: number,
+  x: number,
+  travel: number,
+) => {
+  const raw =
+    direction === 'next'
+      ? 1 - (2 * (startX - x)) / travel
+      : -1 + (2 * (x - startX)) / travel
+  return Math.min(1, Math.max(-1, raw))
+}
+
+export const getAngleOfFraction = (fraction: number) =>
+  -(Math.acos(fraction) * 180) / Math.PI
+
+export const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2)

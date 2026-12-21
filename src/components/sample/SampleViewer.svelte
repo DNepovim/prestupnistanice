@@ -2,35 +2,54 @@
   import { onMount, tick } from 'svelte'
 
   import Icon from '@/components/Icon.svelte'
+  import SampleLeafStrip from '@/components/sample/SampleLeafStrip.svelte'
   import SamplePageImage from '@/components/sample/SamplePageImage.svelte'
+  import SampleSheets from '@/components/sample/SampleSheets.svelte'
   import SampleStep from '@/components/sample/SampleStep.svelte'
   import {
     describeVisiblePages,
-    getFirstPageOfSpread,
-    getMaxSpread,
-    getSpreadOfPage,
-    getSpreadPageIndexes,
+    easeInOut,
+    getAngleOfFraction,
+    getEdgeFraction,
+    getFirstRealSlotOfSpread,
+    getRealSlotIndexes,
+    getSingleIndex,
+    getSpreadOfSlot,
     isSingleLayoutPreferred,
     TURN_DELTA,
+    type SampleSlot,
     type SampleViewPage,
     type TurnDirection,
   } from '@/utils/sampleSpread'
 
   type Props = {
-    pages: SampleViewPage[]
+    slots: SampleSlot[]
+    pageCount: number
     title: string
-    startsWithSpread: boolean
-    focusPage: number
+    focusSlot: number
     modal?: boolean
     zoomButton?: HTMLButtonElement
     onzoom?: () => void
   }
 
+  type Drag = {
+    pointerId: number
+    startX: number
+    startY: number
+    lastX: number
+    lastTime: number
+    velocity: number
+    direction?: TurnDirection
+    spineX: number
+    travel: number
+    fraction: number
+  }
+
   let {
-    pages,
+    slots,
+    pageCount,
     title,
-    startsWithSpread,
-    focusPage = $bindable(),
+    focusSlot = $bindable(),
     modal = false,
     zoomButton = $bindable(),
     onzoom,
@@ -38,21 +57,32 @@
 
   const TURN_MS = 700
   const SWIPE_THRESHOLD_PX = 40
-  const PRELOAD_STEPS = 1
+  const DRAG_START_PX = 8
+  const FLING_VELOCITY = 0.35
+  const MIN_FLING_FRACTION = 0.08
+  const LEAF_STRIPS = 10
+  const BEND_DEGREES = 2.2
+  const MAX_SHADE = 0.35
+  const SHEETS = 6
   const LENS_ZOOM = 2
   const LENS_SIZE_PX = 144
   const LENS_BORDER_PX = 4
   const MIN_SPREAD_WIDTH_PX = 640
+  const INLINE_SIZE_RATIO = 0.75
+  const CHROME_HEIGHT = '12rem'
 
   let turning = $state<TurnDirection>()
-  let flipped = $state(false)
+  let angle = $state(0)
   let reducedMotion = $state(false)
+  let finePointer = $state(false)
+  let lensOn = $state(false)
   let root = $state<HTMLDivElement>()
+  let group = $state<HTMLDivElement>()
   let stageWidth = $state(0)
   let stageHeight = $state(0)
   let mounted = $state(false)
-  let dragStartX: number | undefined
-  let turnTimer: ReturnType<typeof setTimeout> | undefined
+  let drag: Drag | undefined
+  let animationFrame = 0
   let preloaded: Record<string, HTMLImageElement> = {}
   let lens = $state<{
     x: number
@@ -62,50 +92,67 @@
     position: string
   }>()
 
-  const shift = $derived(startsWithSpread ? 1 : 0)
-  const ratio = $derived(pages[0] ? pages[0].width / pages[0].height : 2 / 3)
-  const maxSpread = $derived(getMaxSpread(pages.length, shift))
+  const reals = $derived(getRealSlotIndexes(slots))
+  const firstReal = $derived(slots.find((slot) => slot))
+  const ratio = $derived(firstReal ? firstReal.width / firstReal.height : 2 / 3)
   const single = $derived(
     modal &&
       (stageWidth < MIN_SPREAD_WIDTH_PX ||
         isSingleLayoutPreferred(stageWidth, stageHeight, ratio)),
   )
-  const lastPosition = $derived(single ? pages.length - 1 : maxSpread)
+  const lastPosition = $derived(single ? reals.length - 1 : slots.length / 2 - 1)
   const position = $derived(
-    single
-      ? Math.min(focusPage, pages.length - 1)
-      : getSpreadOfPage(focusPage, shift, maxSpread),
+    single ? getSingleIndex(reals, focusSlot) : getSpreadOfSlot(focusSlot),
   )
   const target = $derived(turning ? position + TURN_DELTA[turning] : position)
-  const indexesOf = (spread: number) => getSpreadPageIndexes(spread, shift)
-  const leftOf = (spread: number) => pages[indexesOf(spread).left]
-  const rightOf = (spread: number) => pages[indexesOf(spread).right]
+  const leftOf = (spread: number) => slots[spread * 2]
+  const rightOf = (spread: number) => slots[spread * 2 + 1]
   const baseLeft = $derived(
     single ? undefined : leftOf(turning === 'prev' ? target : position),
   )
   const baseRight = $derived(
-    single ? pages[position] : rightOf(turning === 'next' ? target : position),
+    single
+      ? slots[reals[position] ?? 0]
+      : rightOf(turning === 'next' ? target : position),
   )
   const leafFront = $derived(rightOf(turning === 'next' ? position : target))
   const leafBack = $derived(leftOf(turning === 'next' ? target : position))
-  const angle = $derived(flipped === (turning === 'next') ? -180 : 0)
   const atStart = $derived(position <= 0)
   const atEnd = $derived(position >= lastPosition)
   const progress = $derived(lastPosition > 0 ? position / lastPosition : 0)
+  const leftSheets = $derived(Math.round(progress * SHEETS))
+  const rightSheets = $derived(Math.round((1 - progress) * SHEETS))
+  const turnRadians = $derived((Math.abs(angle) * Math.PI) / 180)
+  const bend = $derived(
+    turning ? (turning === 'next' ? -1 : 1) * BEND_DEGREES * Math.sin(turnRadians) : 0,
+  )
+  const shade = $derived(MAX_SHADE * Math.sin(turnRadians))
   const label = $derived(
     describeVisiblePages(
-      single ? [position] : [indexesOf(position).left, indexesOf(position).right],
-      pages.length,
+      single ? [baseRight] : [leftOf(position), rightOf(position)],
+      pageCount,
     ),
   )
+  const sizeStyle = $derived(
+    modal
+      ? undefined
+      : `min(100%, calc((100dvh - ${CHROME_HEIGHT}) * ${String(INLINE_SIZE_RATIO)} * ${String(ratio * 2)}))`,
+  )
 
-  const imageSrc = (page: SampleViewPage) => (modal ? page.largeSrc : page.src)
+  const pageAlt = (page: SampleSlot) => {
+    if (!page) {
+      return ''
+    }
+    return page.number === undefined
+      ? `Obálka knihy ${title}`
+      : `Strana ${String(page.number)}`
+  }
 
   const preload = (page: SampleViewPage | undefined) => {
     if (!page) {
       return
     }
-    const src = imageSrc(page)
+    const src = modal ? page.largeSrc : page.src
     if (src in preloaded) {
       return
     }
@@ -119,20 +166,58 @@
     if (!mounted) {
       return
     }
-    Array.from({ length: PRELOAD_STEPS * 2 + 1 }, (_, i) => position + i - PRELOAD_STEPS)
-      .filter((step) => step >= 0 && step <= lastPosition)
-      .forEach((step) => {
-        if (single) {
-          preload(pages[step])
-          return
-        }
-        preload(leftOf(step))
-        preload(rightOf(step))
+    if (single) {
+      ;[-1, 0, 1].forEach((offset) => {
+        preload(slots[reals[position + offset] ?? -1])
       })
+      return
+    }
+    ;[-1, 0, 1].forEach((offset) => {
+      preload(leftOf(position + offset))
+      preload(rightOf(position + offset))
+    })
   })
 
   const goTo = (step: number) => {
-    focusPage = single ? step : getFirstPageOfSpread(step, shift)
+    focusSlot = single
+      ? (reals[step] ?? focusSlot)
+      : getFirstRealSlotOfSpread(slots, step)
+  }
+
+  const restoreFocus = async () => {
+    const active = document.activeElement
+    await tick()
+    if (!(active instanceof HTMLElement) || !active.dataset.step) {
+      return
+    }
+    if (window.getComputedStyle(active).visibility === 'hidden') {
+      root?.querySelector<HTMLElement>('[data-step]:not(.invisible)')?.focus()
+    }
+  }
+
+  const animateTo = (to: number, duration: number) =>
+    new Promise<void>((resolve) => {
+      const from = angle
+      const startTime = window.performance.now()
+      const step = (now: number) => {
+        const t = duration <= 0 ? 1 : Math.min(1, (now - startTime) / duration)
+        angle = from + (to - from) * easeInOut(t)
+        if (t < 1) {
+          animationFrame = window.requestAnimationFrame(step)
+          return
+        }
+        resolve()
+      }
+      animationFrame = window.requestAnimationFrame(step)
+    })
+
+  const finishTurn = (direction: TurnDirection, completed: boolean) => {
+    if (completed) {
+      goTo(position + TURN_DELTA[direction])
+    }
+    turning = undefined
+    angle = 0
+    void restoreFocus()
   }
 
   const turn = async (direction: TurnDirection) => {
@@ -143,25 +228,20 @@
     lens = undefined
     if (single || reducedMotion) {
       goTo(next)
+      void restoreFocus()
       return
     }
     turning = direction
+    angle = direction === 'next' ? 0 : -180
     await tick()
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        flipped = true
-      })
-    })
-    turnTimer = setTimeout(() => {
-      goTo(next)
-      turning = undefined
-      flipped = false
-    }, TURN_MS)
+    await animateTo(direction === 'next' ? -180 : 0, TURN_MS)
+    finishTurn(direction, true)
   }
 
   const jump = (step: number) => {
     if (!turning) {
       goTo(step)
+      void restoreFocus()
     }
   }
 
@@ -187,31 +267,85 @@
     }
   }
 
+  const canDrag = $derived(!single && !reducedMotion)
+
+  const beginDrag = (current: Drag, direction: TurnDirection, rect: DOMRect) => {
+    const spineX = rect.left + rect.width / 2
+    const far = direction === 'next' ? rect.left : rect.right
+    drag = {
+      ...current,
+      direction,
+      spineX,
+      travel: Math.max(1, Math.abs(current.startX - far)),
+      fraction: direction === 'next' ? 1 : -1,
+    }
+    turning = direction
+    angle = direction === 'next' ? 0 : -180
+    lens = undefined
+  }
+
   const onPointerDown = (event: PointerEvent) => {
-    dragStartX = event.clientX
-  }
-
-  const onPointerUp = (event: PointerEvent) => {
-    if (dragStartX === undefined) {
+    if (event.pointerType === 'mouse' && event.button !== 0) {
       return
     }
-    const delta = event.clientX - dragStartX
-    dragStartX = undefined
-    if (Math.abs(delta) >= SWIPE_THRESHOLD_PX) {
-      void turn(delta < 0 ? 'next' : 'prev')
-      return
+    drag = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      lastX: event.clientX,
+      lastTime: event.timeStamp,
+      velocity: 0,
+      spineX: 0,
+      travel: 1,
+      fraction: 1,
     }
-    onzoom?.()
+    group?.setPointerCapture(event.pointerId)
   }
 
-  const onPointerMove = (event: PointerEvent) => {
-    const hasMouse =
-      event.pointerType === 'mouse' &&
-      window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  const trackDrag = (current: Drag, event: PointerEvent) => {
+    const direction = current.direction
+    if (!direction) {
+      const dx = event.clientX - current.startX
+      const dy = event.clientY - current.startY
+      const wanted: TurnDirection = dx < 0 ? 'next' : 'prev'
+      const next = position + TURN_DELTA[wanted]
+      if (
+        canDrag &&
+        !turning &&
+        group &&
+        Math.abs(dx) > DRAG_START_PX &&
+        Math.abs(dx) > Math.abs(dy) &&
+        next >= 0 &&
+        next <= lastPosition
+      ) {
+        beginDrag(current, wanted, group.getBoundingClientRect())
+      }
+      return
+    }
+    window.cancelAnimationFrame(animationFrame)
+    const fraction = getEdgeFraction(
+      direction,
+      current.startX,
+      event.clientX,
+      current.travel,
+    )
+    const elapsed = Math.max(1, event.timeStamp - current.lastTime)
+    const moved = (event.clientX - current.lastX) * (direction === 'next' ? -1 : 1)
+    drag = {
+      ...current,
+      fraction,
+      lastX: event.clientX,
+      lastTime: event.timeStamp,
+      velocity: current.velocity * 0.5 + (moved / elapsed) * 0.5,
+    }
+    angle = getAngleOfFraction(fraction)
+  }
+
+  const updateLens = (event: PointerEvent) => {
     const host =
-      event.target instanceof Element ? event.target.closest('[data-lens-page]') : null
-    const page = pages[Number(host?.getAttribute('data-lens-page'))]
-    if (!hasMouse || turning || !host || !page) {
+      event.target instanceof Element ? event.target.closest('[data-lens-slot]') : null
+    const page = slots[Number(host?.getAttribute('data-lens-slot'))]
+    if (!lensOn || event.pointerType !== 'mouse' || turning || !host || !page) {
       lens = undefined
       return
     }
@@ -226,17 +360,90 @@
     }
   }
 
+  const onPointerMove = (event: PointerEvent) => {
+    if (drag?.pointerId === event.pointerId) {
+      trackDrag(drag, event)
+    }
+    if (!drag?.direction) {
+      updateLens(event)
+    }
+  }
+
+  const releaseDrag = async (current: Drag, direction: TurnDirection) => {
+    const turned =
+      direction === 'next' ? (1 - current.fraction) / 2 : (current.fraction + 1) / 2
+    const completes =
+      turned > 0.5 || (current.velocity > FLING_VELOCITY && turned > MIN_FLING_FRACTION)
+    const goal = completes
+      ? direction === 'next'
+        ? -180
+        : 0
+      : direction === 'next'
+        ? 0
+        : -180
+    const remaining = Math.abs(goal - angle) / 180
+    await animateTo(goal, Math.max(120, TURN_MS * remaining))
+    finishTurn(direction, completes)
+  }
+
+  const tap = (event: PointerEvent) => {
+    if (!modal) {
+      onzoom?.()
+      return
+    }
+    const rect = group?.getBoundingClientRect()
+    if (!rect) {
+      return
+    }
+    void turn(event.clientX > rect.left + rect.width / 2 ? 'next' : 'prev')
+  }
+
+  const onPointerUp = (event: PointerEvent) => {
+    const current = drag
+    drag = undefined
+    if (current?.pointerId !== event.pointerId) {
+      return
+    }
+    if (current.direction) {
+      void releaseDrag(current, current.direction)
+      return
+    }
+    const dx = event.clientX - current.startX
+    if (Math.abs(dx) >= SWIPE_THRESHOLD_PX) {
+      void turn(dx < 0 ? 'next' : 'prev')
+      return
+    }
+    if (Math.abs(dx) < DRAG_START_PX) {
+      tap(event)
+    }
+  }
+
+  const onPointerCancel = () => {
+    const current = drag
+    drag = undefined
+    if (current?.direction) {
+      void releaseDrag(
+        { ...current, fraction: current.direction === 'next' ? 1 : -1 },
+        current.direction,
+      )
+    }
+  }
+
   onMount(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const pointer = window.matchMedia('(hover: hover) and (pointer: fine)')
     const sync = () => {
       reducedMotion = motion.matches
+      finePointer = pointer.matches
     }
     sync()
     mounted = true
     motion.addEventListener('change', sync)
+    pointer.addEventListener('change', sync)
     return () => {
       motion.removeEventListener('change', sync)
-      clearTimeout(turnTimer)
+      pointer.removeEventListener('change', sync)
+      window.cancelAnimationFrame(animationFrame)
     }
   })
 </script>
@@ -245,14 +452,19 @@
 
 <div
   bind:this={root}
-  class={['w-full', modal && 'flex h-full min-h-0 flex-col']}
+  class={[
+    'w-full [--sheet-step:3px] max-sm:[--sheet-step:2px]',
+    modal && 'flex h-full min-h-0 flex-col',
+  ]}
   style:--ar={single ? ratio : ratio * 2}
 >
   {#if modal}
-    <div data-keep class="mx-auto w-fit px-14 pb-4 text-center">
-      <h2 class="font-head text-xl leading-tight min-md:text-2xl">{title}</h2>
-      <p class="font-alt mt-1 text-xs tracking-wider uppercase">{label}</p>
-    </div>
+    <h2
+      data-keep
+      class="font-head mx-auto w-fit px-14 pb-4 text-center text-xl leading-tight min-md:text-2xl"
+    >
+      {title}
+    </h2>
   {/if}
   <div
     class={[
@@ -264,84 +476,61 @@
     bind:clientHeight={stageHeight}
   >
     <div
+      bind:this={group}
       data-keep
       role="group"
-      aria-label={`Ukázka z knihy ${title}. Listujte tlačítky, šipkami nebo tažením.`}
+      aria-label={`Ukázka z knihy ${title}. Listujte tlačítky, šipkami, klikem nebo tažením.`}
       class={[
-        'relative min-w-0 touch-pan-y select-none [perspective:2400px]',
+        'relative mx-auto min-w-0 touch-pan-y select-none [perspective:4000px]',
         modal ? 'w-[min(calc(100cqw-3.5rem),calc(100cqh*var(--ar)))]' : 'w-full',
         !modal && onzoom && 'cursor-zoom-in',
+        modal && lensOn && 'cursor-crosshair',
       ]}
       style:aspect-ratio={single ? ratio : ratio * 2}
+      style:width={sizeStyle}
       onpointerdown={onPointerDown}
       onpointerup={onPointerUp}
       onpointermove={onPointerMove}
       onpointerleave={() => (lens = undefined)}
-      onpointercancel={() => (dragStartX = undefined)}
+      onpointercancel={onPointerCancel}
     >
-      <span
-        aria-hidden="true"
-        class="pointer-events-none absolute top-0 right-[calc(100%-2px)] -bottom-1.5 bg-[repeating-linear-gradient(90deg,white_0_2px,var(--color-brand-first-300)_2px_3px)] shadow-[inset_0_-2px_0_rgba(0,0,0,0.1)] motion-safe:transition-[width] motion-safe:duration-500"
-        style:width={`calc(${String(progress)} * 1.1rem)`}
-      ></span>
-      <span
-        aria-hidden="true"
-        class="pointer-events-none absolute top-0 left-[calc(100%-2px)] -bottom-1.5 bg-[repeating-linear-gradient(90deg,white_0_2px,var(--color-brand-first-300)_2px_3px)] shadow-[inset_0_-2px_0_rgba(0,0,0,0.1)] motion-safe:transition-[width] motion-safe:duration-500"
-        style:width={`calc(${String(1 - progress)} * 1.1rem)`}
-      ></span>
+      <SampleSheets side="left" count={leftSheets} max={SHEETS} {single} />
+      <SampleSheets side="right" count={rightSheets} max={SHEETS} {single} />
       {#if single}
         <div
-          data-lens-page={baseRight ? pages.indexOf(baseRight) : undefined}
+          data-lens-slot={reals[position]}
           class="bg-brand-first-50 absolute inset-0 shadow-[0_0.2rem_1rem_rgba(0,0,0,0.12)]"
         >
-          <SamplePageImage
-            page={baseRight}
-            large={modal}
-            alt={`Strana ${String(pages.indexOf(baseRight) + 1)}`}
-          />
+          <SamplePageImage page={baseRight} large={modal} alt={pageAlt(baseRight)} />
         </div>
       {:else}
         <div
-          data-lens-page={baseLeft ? pages.indexOf(baseLeft) : undefined}
-          class={[
-            'absolute top-0 left-0 h-full w-1/2',
-            baseLeft &&
-              'bg-brand-first-50 shadow-[inset_-1.2rem_0_1.2rem_-1rem_rgba(0,0,0,0.2),-0.2rem_0.2rem_1rem_rgba(0,0,0,0.12)]',
-          ]}
+          data-lens-slot={baseLeft ? position * 2 : undefined}
+          class="bg-paper absolute top-0 left-0 h-full w-1/2 bg-(image:--paper-image) shadow-[inset_-1.2rem_0_1.2rem_-1rem_rgba(0,0,0,0.2),-0.2rem_0.2rem_1rem_rgba(0,0,0,0.12)]"
         >
-          <SamplePageImage
-            page={baseLeft}
-            large={modal}
-            alt={`Strana ${String(pages.indexOf(baseLeft) + 1)}`}
-          />
+          <SamplePageImage page={baseLeft} large={modal} alt={pageAlt(baseLeft)} />
         </div>
         <div
-          data-lens-page={baseRight ? pages.indexOf(baseRight) : undefined}
-          class={[
-            'absolute top-0 left-1/2 h-full w-1/2',
-            baseRight &&
-              'bg-brand-first-50 shadow-[inset_1.2rem_0_1.2rem_-1rem_rgba(0,0,0,0.2),0.2rem_0.2rem_1rem_rgba(0,0,0,0.12)]',
-          ]}
+          data-lens-slot={baseRight ? position * 2 + 1 : undefined}
+          class="bg-paper absolute top-0 left-1/2 h-full w-1/2 bg-(image:--paper-image) shadow-[inset_1.2rem_0_1.2rem_-1rem_rgba(0,0,0,0.2),0.2rem_0.2rem_1rem_rgba(0,0,0,0.12)]"
         >
-          <SamplePageImage
-            page={baseRight}
-            large={modal}
-            alt={`Strana ${String(pages.indexOf(baseRight) + 1)}`}
-          />
+          <SamplePageImage page={baseRight} large={modal} alt={pageAlt(baseRight)} />
         </div>
         {#if turning}
           <div
-            class="absolute top-0 left-1/2 h-full w-1/2 origin-left transition-transform duration-700 ease-in-out [transform-style:preserve-3d]"
-            style:transform={`rotateY(${String(angle)}deg)`}
+            data-sample-leaf
+            class="pointer-events-none absolute top-0 left-1/2 h-full w-1/2 [transform-style:preserve-3d]"
           >
-            <div class="absolute inset-0 [backface-visibility:hidden]">
-              <SamplePageImage page={leafFront} large={modal} alt="" />
-            </div>
-            <div
-              class="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]"
-            >
-              <SamplePageImage page={leafBack} large={modal} alt="" />
-            </div>
+            <SampleLeafStrip
+              index={0}
+              count={LEAF_STRIPS}
+              rotate={angle}
+              {bend}
+              {shade}
+              front={leafFront}
+              back={leafBack}
+              large={modal}
+            />
           </div>
         {/if}
         <div
@@ -356,11 +545,11 @@
     class={[
       'items-center',
       modal
-        ? 'flex justify-center gap-16 pt-3 pb-1'
-        : 'mt-4 grid grid-cols-[1fr_auto_1fr] gap-4 [&>:first-child]:justify-self-start [&>:last-child]:justify-self-end',
+        ? 'flex justify-center gap-10 pt-4 pb-1 min-sm:gap-16'
+        : 'mt-5 grid grid-cols-[1fr_auto_1fr] gap-4 [&>:first-child]:justify-self-start [&>:last-child]:justify-self-end',
     ]}
   >
-    <SampleStep direction="prev" disabled={atStart} onstep={() => turn('prev')} />
+    <SampleStep direction="prev" hidden={atStart} onstep={() => turn('prev')} />
     {#if !modal && onzoom}
       <button
         type="button"
@@ -372,7 +561,24 @@
         <span class="sr-only">Zvětšit</span>
       </button>
     {/if}
-    <SampleStep direction="next" disabled={atEnd} onstep={() => turn('next')} />
+    {#if modal && finePointer}
+      <button
+        type="button"
+        aria-pressed={lensOn}
+        class={[
+          'text-brand-first-500 flex size-11 cursor-pointer items-center justify-center border focus-visible:outline-2 focus-visible:outline-offset-2',
+          lensOn ? 'border-current' : 'border-transparent',
+        ]}
+        onclick={() => {
+          lensOn = !lensOn
+          lens = undefined
+        }}
+      >
+        <Icon name="magnifying-glass" class="text-2xl" />
+        <span class="sr-only">Lupa</span>
+      </button>
+    {/if}
+    <SampleStep direction="next" hidden={atEnd} onstep={() => turn('next')} />
   </div>
   <p class="sr-only" role="status">{label}</p>
 </div>

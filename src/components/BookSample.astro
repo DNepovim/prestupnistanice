@@ -1,16 +1,24 @@
 ---
+import type { ImageMetadata } from 'astro'
+import { getImage } from 'astro:assets'
+
 import BookFlip from '@/components/BookFlip.svelte'
 import { routes } from '@/routes'
-import { SAMPLE_PAGE_WIDTH, type SamplePage } from '@/utils/samplePages'
+import {
+  SAMPLE_PAGE_LARGE_WIDTH,
+  SAMPLE_PAGE_WIDTH,
+  type SamplePage,
+} from '@/utils/samplePages'
 
 type Props = {
   slug: string
   pages: SamplePage[]
+  cover: ImageMetadata
   title: string
   startsWithSpread?: boolean
 }
 
-const { slug, pages, title, startsWithSpread = false } = Astro.props
+const { slug, pages, cover, title, startsWithSpread = false } = Astro.props
 
 const samplePages = pages.map((page, index) => {
   const width = Math.min(SAMPLE_PAGE_WIDTH, page.width)
@@ -19,12 +27,29 @@ const samplePages = pages.map((page, index) => {
     largeSrc: routes.samples.largePage(slug, index),
     width,
     height: Math.round((width * page.height) / page.width),
+    number: index + 1,
   }
 })
+
+const getCoverImage = async (maxWidth: number) =>
+  getImage({ src: cover, width: Math.min(maxWidth, cover.width), format: 'webp' })
+
+const [coverSmall, coverLarge] = await Promise.all([
+  getCoverImage(SAMPLE_PAGE_WIDTH),
+  getCoverImage(SAMPLE_PAGE_LARGE_WIDTH),
+])
+
+const coverPage = {
+  src: coverSmall.src,
+  largeSrc: coverLarge.src,
+  width: Number(coverSmall.attributes.width),
+  height: Number(coverSmall.attributes.height),
+}
 ---
 
 <BookFlip
   client:visible
+  cover={coverPage}
   pages={samplePages}
   title={title}
   startsWithSpread={startsWithSpread}
