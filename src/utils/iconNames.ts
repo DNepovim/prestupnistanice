@@ -3,6 +3,7 @@ export const ICON_NAMES = [
   'heart',
   'list',
   'magnifying-glass',
+  'magnifying-glass-plus',
   'map-pin',
   'map-pin-fill',
   'minus',

@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content'
 import sharp from 'sharp'
 
 export const SAMPLE_PAGE_WIDTH = 1100
+export const SAMPLE_PAGE_LARGE_WIDTH = 2200
 
 export type SamplePage = {
   file: string
@@ -34,4 +35,33 @@ export const getSamplePages = async ({
       readSamplePage(data.slug, resolve(process.cwd(), dirname(filePath), path)),
     ),
   )
+}
+
+export const getSamplePagePaths = async (
+  books: CollectionEntry<'book'>[],
+): Promise<
+  { params: { slug: string; page: string }; props: { samplePage: SamplePage } }[]
+> =>
+  (
+    await Promise.all(
+      books.map(async (book) =>
+        (await getSamplePages(book)).map((samplePage, index) => ({
+          params: { slug: book.data.slug, page: String(index + 1) },
+          props: { samplePage },
+        })),
+      ),
+    )
+  ).flat()
+
+export const renderSamplePage = async (
+  { file, width }: SamplePage,
+  maxWidth: number,
+): Promise<Response> => {
+  const body = await sharp(file)
+    .resize({ width: Math.min(maxWidth, width) })
+    .webp()
+    .toBuffer()
+  return new Response(new Uint8Array(body), {
+    headers: { 'Content-Type': 'image/webp' },
+  })
 }

@@ -35,6 +35,20 @@ test('stav: modal PDF recenze', async ({ page }) => {
   await expectAccessible(page, 'stav:recenze-pdf')
 })
 
+test('stav: modal ukázky knihy', async ({ page }) => {
+  await page.goto('/knihy/lidska-geneze')
+  await waitForEagerIslands(page)
+  const zoom = page.getByRole('button', { name: 'Zvětšit', exact: true })
+  await zoom.scrollIntoViewIfNeeded()
+  await zoom.click()
+  const dialog = page.getByRole('dialog', { name: /Ukázka z knihy/ })
+  await expect(dialog).toBeVisible()
+  await dialog.getByRole('button', { name: /další/ }).click()
+  await expect(dialog.getByRole('status')).toContainText(/stran[ay] 2(–3)? z 6/)
+
+  await expectAccessible(page, 'stav:ukazka-modal')
+})
+
 test('stav: mobilní menu', async ({ page }) => {
   test.skip(!isMobile(page), 'Menu je jen v mobilní šířce')
   await page.goto('/')

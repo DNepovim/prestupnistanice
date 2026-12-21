@@ -70,6 +70,8 @@ export const routes = {
   samples: {
     page: (slug: string, index: number) =>
       `/${SLUGS.samples}/${slug}/${String(index + 1)}.webp`,
+    largePage: (slug: string, index: number) =>
+      `/${SLUGS.samples}/${slug}/velke/${String(index + 1)}.webp`,
   },
   cart: () => `/${SLUGS.cart}`,
   thanks: () => `/${SLUGS.thanks}`,

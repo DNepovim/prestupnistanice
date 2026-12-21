@@ -16,6 +16,7 @@ const samplePages = pages.map((page, index) => {
   const width = Math.min(SAMPLE_PAGE_WIDTH, page.width)
   return {
     src: routes.samples.page(slug, index),
+    largeSrc: routes.samples.largePage(slug, index),
     width,
     height: Math.round((width * page.height) / page.width),
   }
