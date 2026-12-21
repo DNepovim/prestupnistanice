@@ -191,7 +191,7 @@ Patterns:
   (`brand-second-500`) sticking out 0.25 rem right and 0.2 rem down
   (`--print-offset-x` / `--print-offset-y`; the utility adds the matching margin). Hover and
   `:focus-visible` slide the back plate into register (350 ms,
-  `cubic-bezier(.2,.7,.2,1)`); while hovered or focused the front gradient also drifts slowly (200 % wide, 5 s `ease-in-out` alternate, paused again on leave); there is no colour change on hover. `print-outline` has no gradient. Override
+  `cubic-bezier(.2,.7,.2,1)`); while hovered or focused the front gradient also drifts slowly (200 % wide, 5 s `ease-in-out` alternate, paused again on leave); there is no colour change on hover. An icon that is a direct `[data-icon]` child of the button shakes once (450 ms) on hover and `:focus-visible` (hover-capable devices, no reduced motion, not when disabled). `print-outline` has no gradient. Override
   colours with `--print-front`, `--print-back`, `--print-ink`, `--print-outline`;
   `print-outline` makes both plates 1px outlines (order step buttons use
   `--step-ink` / `--step`). Disabled is `aria-disabled="true"` (or `:disabled`):

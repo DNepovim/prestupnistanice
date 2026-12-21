@@ -169,6 +169,15 @@
     outline-offset: 0.2rem;
   }
 
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:is(:hover, :focus-visible):not([aria-disabled='true'], :disabled) > [data-icon] {
+      animation-name: print-icon-shake;
+      animation-duration: 450ms;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: 1;
+    }
+  }
+
   &:is([aria-disabled='true'], :disabled) {
     cursor: not-allowed;
     color: transparent;
@@ -237,6 +246,25 @@
         border: 2px dashed GrayText;
       }
     }
+  }
+}
+
+@keyframes print-icon-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+
+  20% {
+    transform: translateX(-0.08em) rotate(-12deg);
+  }
+
+  45% {
+    transform: translateX(0.08em) rotate(10deg);
+  }
+
+  70% {
+    transform: translateX(-0.04em) rotate(-5deg);
   }
 }
 

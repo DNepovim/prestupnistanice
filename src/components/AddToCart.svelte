@@ -68,7 +68,7 @@
       addToCart(slug)
     }}
   >
-    <span class="relative inline-flex size-4 shrink-0" aria-hidden="true">
+    <span data-icon class="relative inline-flex size-4 shrink-0" aria-hidden="true">
       <Icon name="shopping-cart" class="text-base" />
       <span
         class="absolute top-[29%] left-[32%] flex h-[22%] w-[44%] items-end justify-center gap-[12.5%]"
