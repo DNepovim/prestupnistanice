@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { tick } from 'svelte'
+  import { onMount, tick } from 'svelte'
 
   import Icon from '@/components/Icon.svelte'
   import SampleViewer from '@/components/sample/SampleViewer.svelte'
@@ -20,13 +20,33 @@
   let open = $state(false)
   let dialog = $state<HTMLDialogElement>()
   let zoomButton = $state<HTMLButtonElement>()
-  let previousOverflow = ''
+  let previousOverflow: string | undefined
 
-  const openModal = async () => {
-    open = true
-    await tick()
+  const lockScroll = () => {
+    if (previousOverflow !== undefined) {
+      return
+    }
     previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+  }
+
+  const unlockScroll = () => {
+    if (previousOverflow === undefined) {
+      return
+    }
+    document.body.style.overflow = previousOverflow
+    previousOverflow = undefined
+  }
+
+  onMount(() => unlockScroll)
+
+  const openModal = async () => {
+    if (open) {
+      return
+    }
+    open = true
+    await tick()
+    lockScroll()
     dialog?.showModal()
   }
 
@@ -36,7 +56,7 @@
 
   const onClose = () => {
     open = false
-    document.body.style.overflow = previousOverflow
+    unlockScroll()
     zoomButton?.focus()
   }
 

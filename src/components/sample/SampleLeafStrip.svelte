@@ -19,9 +19,9 @@
 </script>
 
 <div
-  class="absolute top-0 h-full origin-left [transform-style:preserve-3d]"
-  style:left={index === 0 ? '0' : '100%'}
-  style:width={index === 0 ? `${String(100 / count)}%` : '100%'}
+  class="absolute top-0 h-full origin-left [transform-style:preserve-3d] [will-change:transform]"
+  style:left={index === 0 ? '0' : 'calc(100% - 1px)'}
+  style:width={index === 0 ? `calc(${String(100 / count)}% + 1px)` : 'calc(100% + 1px)'}
   style:transform={`rotateY(${String(rotate)}deg)`}
 >
   <div class="absolute inset-0 overflow-hidden [backface-visibility:hidden]">
@@ -37,7 +37,10 @@
           height={front.height}
           alt=""
           draggable="false"
-          class="size-full bg-white object-cover"
+          class={[
+            'size-full',
+            front.number === undefined ? 'object-contain' : 'bg-white object-cover',
+          ]}
         />
       {/if}
     </div>
@@ -58,7 +61,10 @@
           height={back.height}
           alt=""
           draggable="false"
-          class="size-full bg-white object-cover"
+          class={[
+            'size-full',
+            back.number === undefined ? 'object-contain' : 'bg-white object-cover',
+          ]}
         />
       {/if}
     </div>

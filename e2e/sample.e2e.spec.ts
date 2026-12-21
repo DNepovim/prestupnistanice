@@ -124,6 +124,37 @@ test('ukázka: tažení kopíruje gesto a list se dokončí nebo vrátí', async
   await expect(status).toContainText(`strana 1 z ${String(TOTAL_PAGES)}`)
 })
 
+test('ukázka: v jednostránkovém režimu list sleduje tah a dokončí nebo vrátí', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await openSample(page)
+  await page.getByRole('button', { name: 'Zvětšit', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: /Ukázka z knihy/ })
+  const status = dialog.getByRole('status')
+  const box = await dialog.getByRole('group').boundingBox()
+  const { x = 0, y = 0, width = 0, height = 0 } = box ?? {}
+  const startX = x + width - 20
+  const middleY = y + height / 2
+
+  await page.mouse.move(startX, middleY)
+  await page.mouse.down()
+  await page.mouse.move(x + width * 0.5, middleY, { steps: 6 })
+  await expect(dialog.locator('[data-sample-leaf]')).toBeVisible()
+  await page.mouse.move(startX - 30, middleY, { steps: 4 })
+  await page.mouse.up()
+  await expect(dialog.locator('[data-sample-leaf]')).toHaveCount(0)
+  await expect(status).toContainText('obálka knihy')
+
+  await page.mouse.move(startX, middleY)
+  await page.mouse.down()
+  await page.mouse.move(x + width * 0.5, middleY, { steps: 6 })
+  await page.mouse.move(x + 10, middleY, { steps: 6 })
+  await page.mouse.up()
+  await expect(status).toContainText(`strana 1 z ${String(TOTAL_PAGES)}`)
+})
+
 test('ukázka: lupa je vypnutá a zapíná se tlačítkem jen v modalu', async ({ page }) => {
   await openSample(page)
   await expect(page.getByRole('button', { name: 'Lupa' })).toHaveCount(0)

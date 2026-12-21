@@ -39,11 +39,13 @@ const [coverSmall, coverLarge] = await Promise.all([
   getCoverImage(SAMPLE_PAGE_LARGE_WIDTH),
 ])
 
+const coverWidth = Math.min(SAMPLE_PAGE_WIDTH, cover.width)
+
 const coverPage = {
   src: coverSmall.src,
   largeSrc: coverLarge.src,
-  width: Number(coverSmall.attributes.width),
-  height: Number(coverSmall.attributes.height),
+  width: coverWidth,
+  height: Math.round((coverWidth * cover.height) / cover.width),
 }
 ---
 

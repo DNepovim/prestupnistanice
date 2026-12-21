@@ -18,7 +18,10 @@
       height={page.height}
       {alt}
       draggable="false"
-      class="size-full bg-white object-cover"
+      class={[
+        'size-full',
+        page.number === undefined ? 'object-contain' : 'bg-white object-cover',
+      ]}
     />
   {/key}
 {/if}

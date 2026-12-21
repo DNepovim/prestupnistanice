@@ -57,7 +57,7 @@ export const isSingleLayoutPreferred = (width: number, height: number, ratio: nu
   }
   const spreadHeight = Math.min(height, width / (ratio * 2))
   const singleHeight = Math.min(height, width / ratio)
-  return spreadHeight < singleHeight * 0.7
+  return spreadHeight < singleHeight * 0.55
 }
 
 export const getEdgeFraction = (

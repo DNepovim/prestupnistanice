@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte'
+  import { SvelteSet } from 'svelte/reactivity'
 
   import Icon from '@/components/Icon.svelte'
   import SampleLeafStrip from '@/components/sample/SampleLeafStrip.svelte'
@@ -62,7 +63,7 @@
   const MIN_FLING_FRACTION = 0.08
   const LEAF_STRIPS = 10
   const BEND_DEGREES = 2.2
-  const MAX_SHADE = 0.35
+  const MAX_SHADE = 0.18
   const SHEETS = 6
   const LENS_ZOOM = 2
   const LENS_SIZE_PX = 144
@@ -83,7 +84,7 @@
   let mounted = $state(false)
   let drag: Drag | undefined
   let animationFrame = 0
-  let preloaded: Record<string, HTMLImageElement> = {}
+  const preloaded = new SvelteSet<string>()
   let lens = $state<{
     x: number
     y: number
@@ -110,13 +111,20 @@
   const baseLeft = $derived(
     single ? undefined : leftOf(turning === 'prev' ? target : position),
   )
+  const singlePage = (index: number) => slots[reals[index] ?? 0]
   const baseRight = $derived(
     single
-      ? slots[reals[position] ?? 0]
+      ? singlePage(turning === 'next' ? target : position)
       : rightOf(turning === 'next' ? target : position),
   )
-  const leafFront = $derived(rightOf(turning === 'next' ? position : target))
-  const leafBack = $derived(leftOf(turning === 'next' ? target : position))
+  const leafFront = $derived(
+    single
+      ? singlePage(turning === 'next' ? position : target)
+      : rightOf(turning === 'next' ? position : target),
+  )
+  const leafBack = $derived(
+    single ? undefined : leftOf(turning === 'next' ? target : position),
+  )
   const atStart = $derived(position <= 0)
   const atEnd = $derived(position >= lastPosition)
   const progress = $derived(lastPosition > 0 ? position / lastPosition : 0)
@@ -153,12 +161,12 @@
       return
     }
     const src = modal ? page.largeSrc : page.src
-    if (src in preloaded) {
+    if (preloaded.has(src)) {
       return
     }
     const image = document.createElement('img')
     image.src = src
-    preloaded = { ...preloaded, [src]: image }
+    preloaded.add(src)
     image.decode().catch(() => undefined)
   }
 
@@ -179,6 +187,7 @@
   })
 
   const goTo = (step: number) => {
+    lens = undefined
     focusSlot = single
       ? (reals[step] ?? focusSlot)
       : getFirstRealSlotOfSpread(slots, step)
@@ -226,7 +235,7 @@
       return
     }
     lens = undefined
-    if (single || reducedMotion) {
+    if (reducedMotion) {
       goTo(next)
       void restoreFocus()
       return
@@ -267,7 +276,7 @@
     }
   }
 
-  const canDrag = $derived(!single && !reducedMotion)
+  const canDrag = $derived(!reducedMotion)
 
   const beginDrag = (current: Drag, direction: TurnDirection, rect: DOMRect) => {
     const spineX = rect.left + rect.width / 2
@@ -499,7 +508,7 @@
       {#if single}
         <div
           data-lens-slot={reals[position]}
-          class="bg-brand-first-50 absolute inset-0 shadow-[0_0.2rem_1rem_rgba(0,0,0,0.12)]"
+          class="bg-paper absolute inset-0 bg-(image:--paper-image) shadow-[0_0.2rem_1rem_rgba(0,0,0,0.12)]"
         >
           <SamplePageImage page={baseRight} large={modal} alt={pageAlt(baseRight)} />
         </div>
@@ -516,27 +525,30 @@
         >
           <SamplePageImage page={baseRight} large={modal} alt={pageAlt(baseRight)} />
         </div>
-        {#if turning}
-          <div
-            data-sample-leaf
-            class="pointer-events-none absolute top-0 left-1/2 h-full w-1/2 [transform-style:preserve-3d]"
-          >
-            <SampleLeafStrip
-              index={0}
-              count={LEAF_STRIPS}
-              rotate={angle}
-              {bend}
-              {shade}
-              front={leafFront}
-              back={leafBack}
-              large={modal}
-            />
-          </div>
-        {/if}
         <div
           aria-hidden="true"
           class="pointer-events-none absolute inset-y-0 left-1/2 w-10 -translate-x-1/2 bg-gradient-to-r from-transparent via-black/10 to-transparent"
         ></div>
+      {/if}
+      {#if turning}
+        <div
+          data-sample-leaf
+          class={[
+            'pointer-events-none absolute top-0 h-full [transform-style:preserve-3d]',
+            single ? 'left-0 w-full' : 'left-1/2 w-1/2',
+          ]}
+        >
+          <SampleLeafStrip
+            index={0}
+            count={LEAF_STRIPS}
+            rotate={angle}
+            {bend}
+            {shade}
+            front={leafFront}
+            back={leafBack}
+            large={modal}
+          />
+        </div>
       {/if}
     </div>
   </div>
