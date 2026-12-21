@@ -44,6 +44,12 @@ category: novel
 color: '#3d6431'
 bgColor: '#bdd743'
 claim: "Během prázdnin, které tráví dospívající Klára se svými rodiči, dojde k\_jejímu seznámení s\_mužem, který se k\_jejímu velkému překvapení objeví na začátku nového školního roku za katedrou, a\_to dokonce v\_roli třídního učitele. "
+samplePages:
+  - ../images/books/elixir-neviditelnosti/preview/elixir-neviditelnosti_1.png
+  - ../images/books/elixir-neviditelnosti/preview/elixir-neviditelnosti_2.png
+  - ../images/books/elixir-neviditelnosti/preview/elixir-neviditelnosti_3.png
+  - ../images/books/elixir-neviditelnosti/preview/elixir-neviditelnosti_4.png
+  - ../images/books/elixir-neviditelnosti/preview/elixir-neviditelnosti_5.png
 ---
 
 Klára nastupuje do maturitního ročníku na technicky orientované střední škole, přestože disponuje spíše uměleckými sklony.

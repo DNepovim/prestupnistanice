@@ -60,6 +60,13 @@ bgColor: '#b87600'
 claim: >-
   Po dovršení sedmdesátého roku svého života nabyl Vilém Flusser dojmu, že
   dosáhl zralosti, jež ho opravňuje k tomu, aby sepsal to, co sám nazývá sumou.
+samplePages:
+  - ../images/books/lidska-geneze/preview/lidska-geneze_1.png
+  - ../images/books/lidska-geneze/preview/lidska-geneze_2.png
+  - ../images/books/lidska-geneze/preview/lidska-geneze_3.png
+  - ../images/books/lidska-geneze/preview/lidska-geneze_4.png
+  - ../images/books/lidska-geneze/preview/lidska-geneze_5.png
+  - ../images/books/lidska-geneze/preview/lidska-geneze_6.png
 ---
 
 Tehdy ještě netušil, že tato suma se podivnou souhrou okolností stane i jeho nedokončenou filosofickou závětí.
