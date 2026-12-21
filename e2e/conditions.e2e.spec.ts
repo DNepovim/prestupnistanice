@@ -30,12 +30,16 @@ test('podmínky: rozcestník obsahuje všechny dokumenty ve správném pořadí'
   expect(problems).toEqual([])
 })
 
-test('podmínky: patička má jediný odkaz na rozcestník', async ({ page }) => {
+test('podmínky: patička nese odkaz jako poslední položku bloku Obsah', async ({
+  page,
+}) => {
   await page.goto('/')
   await waitForEagerIslands(page)
 
-  const nav = page.getByRole('contentinfo').getByRole('navigation', { name: 'Podmínky' })
-  const links = nav.getByRole('link')
-  await expect(links).toHaveCount(1)
-  await expect(links.first()).toHaveAttribute('href', CONDITIONS_URL)
+  const footer = page.getByRole('contentinfo')
+  const links = footer.getByRole('navigation', { name: 'Obsah webu' }).getByRole('link')
+  await expect(links.last()).toHaveText('Podmínky')
+  await expect(links.last()).toHaveAttribute('href', CONDITIONS_URL)
+  await expect(footer.getByRole('heading', { name: 'Podmínky' })).toHaveCount(0)
+  await expect(footer.getByRole('navigation', { name: 'Podmínky' })).toHaveCount(0)
 })

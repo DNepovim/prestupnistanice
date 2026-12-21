@@ -41,8 +41,6 @@ type SiteText = {
   footer: {
     contentNavigation: string
     contentHeading: string
-    termsNavigation: string
-    termsHeading: string
     termsLink: string
     languagesHeading: string
     contactsHeading: string
@@ -121,8 +119,6 @@ export const siteText: Record<Lang, SiteText> = {
     footer: {
       contentNavigation: 'Obsah webu',
       contentHeading: 'Obsah',
-      termsNavigation: 'Podmínky',
-      termsHeading: 'Podmínky',
       termsLink: 'Podmínky',
       languagesHeading: 'O nás v jiných jazycích',
       contactsHeading: 'Kontakty',
@@ -199,8 +195,6 @@ export const siteText: Record<Lang, SiteText> = {
     footer: {
       contentNavigation: 'Site contents',
       contentHeading: 'Contents',
-      termsNavigation: 'Terms',
-      termsHeading: 'Terms',
       termsLink: 'Terms',
       languagesHeading: 'About us in other languages',
       contactsHeading: 'Contact',
@@ -282,8 +276,6 @@ export const siteText: Record<Lang, SiteText> = {
     footer: {
       contentNavigation: 'Inhalt der Website',
       contentHeading: 'Inhalt',
-      termsNavigation: 'Bedingungen',
-      termsHeading: 'Bedingungen',
       termsLink: 'Bedingungen',
       languagesHeading: 'Über uns in anderen Sprachen',
       contactsHeading: 'Kontakt',
