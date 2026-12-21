@@ -419,3 +419,44 @@
     animation: arrow-launch-left 0.34s cubic-bezier(0.5, 0, 1, 0.6) forwards;
   }
 }
+
+.reg-mark-hit {
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .reg-mark-hit {
+    pointer-events: all;
+  }
+
+  .reg-mark:hover {
+    animation-name: reg-mark-snap;
+    animation-duration: 0.85s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reg-mark:hover .reg-mark-stroke {
+    stroke-dasharray: 1;
+    animation-name: reg-mark-redraw;
+    animation-duration: 0.7s;
+    animation-timing-function: ease-out;
+  }
+
+  @keyframes reg-mark-snap {
+    from {
+      rotate: -200deg;
+    }
+    to {
+      rotate: 0deg;
+    }
+  }
+
+  @keyframes reg-mark-redraw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}

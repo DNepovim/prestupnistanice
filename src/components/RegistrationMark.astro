@@ -12,9 +12,11 @@ const { class: className } = Astro.props
   fill="none"
   stroke="currentColor"
   stroke-width="0.12"
-  class:list={['pointer-events-none absolute', className]}
+  class:list={['reg-mark pointer-events-none absolute', className]}
 >
-  <circle cx="2" cy="2" r="0.95"></circle>
-  <circle cx="2" cy="2" r="0.38"></circle>
-  <path d="M0 2H4M2 0V4"></path>
+  <circle class="reg-mark-hit" cx="2" cy="2" r="2" fill="transparent" stroke="none"
+  ></circle>
+  <circle class="reg-mark-stroke" cx="2" cy="2" r="0.95" pathLength="1"></circle>
+  <circle class="reg-mark-stroke" cx="2" cy="2" r="0.38" pathLength="1"></circle>
+  <path class="reg-mark-stroke" d="M0 2H4M2 0V4" pathLength="1"></path>
 </svg>
