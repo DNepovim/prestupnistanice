@@ -47,9 +47,9 @@ const headCell = 'px-3 py-2 text-left font-head text-xs uppercase tracking-wide'
     je příliš malých.
     <a href={routes.internal.imageSpecs()} class="underline underline-offset-2">Požadované rozměry</a>
   </p>
-  <div class="overflow-x-auto">
+  <div class="max-h-[85dvh] overflow-auto">
     <table class="w-full border-collapse text-sm">
-      <thead class="bg-brand-first-50 text-brand-first-800">
+      <thead class="bg-brand-first-50 text-brand-first-800 sticky top-0 z-10">
         <tr>
           <th class={headCell} rowspan="2">{rowLabel}</th>
           {
