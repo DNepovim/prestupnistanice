@@ -102,10 +102,6 @@
   --print-reg-target: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' fill='none' stroke='%23000' stroke-width='.2'%3E%3Ccircle cx='2' cy='2' r='.95'/%3E%3Ccircle cx='2' cy='2' r='.38'/%3E%3Cpath d='M0 2H4M2 0V4'/%3E%3C/svg%3E");
   --print-front-color: var(--print-front, var(--color-brand-first-700));
   --print-back-color: var(--print-back, var(--color-brand-second-500));
-  --print-stroke-color: var(
-    --print-stroke,
-    color-mix(in srgb, var(--print-back-color), white 55%)
-  );
   --print-front-end-color: var(
     --print-front-end,
     color-mix(in srgb, var(--print-back-color), black 55%)
@@ -130,8 +126,8 @@
   &::after {
     z-index: -1;
     --print-stroke-image: linear-gradient(
-      var(--print-stroke-color),
-      var(--print-stroke-color)
+      var(--print-back-color),
+      var(--print-back-color)
     );
     background-image:
       var(--print-stroke-image), var(--print-stroke-image), var(--print-stroke-image),
@@ -156,7 +152,8 @@
       200% 100%;
     border: var(--print-line, 0) solid var(--print-front-color);
     transition-property: --print-draw;
-    transition-duration: 0.2s;
+    transition-duration: 0.8s;
+    transition-timing-function: ease-in;
     animation-name: print-sheen;
     animation-duration: 5s;
     animation-timing-function: ease-in-out;
@@ -177,7 +174,6 @@
   @media (hover: hover) {
     &:is(:hover, :focus-visible):not([aria-disabled='true'], :disabled)::after {
       --print-draw: 100%;
-      transition-duration: 0.8s;
       transition-timing-function: ease-out;
     }
   }
@@ -336,7 +332,6 @@
 
 @utility print-outline {
   --print-front-image: linear-gradient(transparent, transparent);
-  --print-stroke: var(--print-back-color);
   --print-back-fill: transparent;
   --print-line: 1px;
   --print-ink: var(--print-front-color);
