@@ -35,7 +35,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
 
 <footer
   data-footer
-  class="font-alt bg-brand-first-700 relative order-last overflow-hidden text-white"
+  class="font-alt to-brand-first-700 relative order-last overflow-hidden bg-linear-to-t/srgb from-black text-white"
 >
   <div
     data-footer-content
@@ -266,7 +266,9 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
               href={routes.authors.detail('dominik-blaha')}>Dominik Bláha</HeaderLink
             >.
           </p>
-          <p class="mt-8 [--header-bg:var(--color-brand-first-700)] max-xl:mt-6">
+          <p
+            class="mt-8 [--header-bg:color-mix(in_srgb,var(--color-brand-first-700)_19%,black)] max-xl:mt-6 max-xl:[--header-bg:color-mix(in_srgb,var(--color-brand-first-700)_7%,black)]"
+          >
             <Brand placement="footer" label={text.brandLabel} {lang} />
           </p>
         </div>
