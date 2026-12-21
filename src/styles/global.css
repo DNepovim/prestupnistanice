@@ -102,6 +102,10 @@
   --print-reg-target: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' fill='none' stroke='%23000' stroke-width='.2'%3E%3Ccircle cx='2' cy='2' r='.95'/%3E%3Ccircle cx='2' cy='2' r='.38'/%3E%3Cpath d='M0 2H4M2 0V4'/%3E%3C/svg%3E");
   --print-front-color: var(--print-front, var(--color-brand-first-700));
   --print-back-color: var(--print-back, var(--color-brand-second-500));
+  --print-stroke-color: var(
+    --print-stroke,
+    color-mix(in srgb, var(--print-back-color), white 55%)
+  );
   --print-front-end-color: var(
     --print-front-end,
     color-mix(in srgb, var(--print-back-color), black 55%)
@@ -125,13 +129,34 @@
 
   &::after {
     z-index: -1;
-    background: var(
-      --print-front-fill,
-      linear-gradient(100deg, var(--print-front-color), var(--print-front-end-color))
+    --print-stroke-image: linear-gradient(
+      var(--print-stroke-color),
+      var(--print-stroke-color)
     );
-    background-size: 200% 100%;
-    background-position: 0 0;
+    background-image:
+      var(--print-stroke-image), var(--print-stroke-image), var(--print-stroke-image),
+      var(--print-stroke-image),
+      var(
+        --print-front-image,
+        linear-gradient(100deg, var(--print-front-color), var(--print-front-end-color))
+      );
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    background-position:
+      0 0,
+      100% 0,
+      100% 100%,
+      0 100%,
+      var(--print-sheen) 0;
+    background-size:
+      clamp(0%, calc(var(--print-draw) * 4), 100%) 2px,
+      2px clamp(0%, calc((var(--print-draw) - 25%) * 4), 100%),
+      clamp(0%, calc((var(--print-draw) - 50%) * 4), 100%) 2px,
+      2px clamp(0%, calc((var(--print-draw) - 75%) * 4), 100%),
+      200% 100%;
     border: var(--print-line, 0) solid var(--print-front-color);
+    transition-property: --print-draw;
+    transition-duration: 0.2s;
     animation-name: print-sheen;
     animation-duration: 5s;
     animation-timing-function: ease-in-out;
@@ -141,11 +166,20 @@
 
     @media (prefers-reduced-motion: reduce) {
       animation-name: none;
+      transition: none;
     }
   }
 
   &:is(:hover, :focus-visible):not([aria-disabled='true'], :disabled)::after {
     animation-play-state: running;
+  }
+
+  @media (hover: hover) {
+    &:is(:hover, :focus-visible):not([aria-disabled='true'], :disabled)::after {
+      --print-draw: 100%;
+      transition-duration: 0.8s;
+      transition-timing-function: ease-out;
+    }
   }
 
   &::before {
@@ -268,13 +302,25 @@
   }
 }
 
+@property --print-draw {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --print-sheen {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
 @keyframes print-sheen {
   from {
-    background-position: 0 0;
+    --print-sheen: 0%;
   }
 
   to {
-    background-position: 100% 0;
+    --print-sheen: 100%;
   }
 }
 
@@ -289,7 +335,8 @@
 }
 
 @utility print-outline {
-  --print-front-fill: transparent;
+  --print-front-image: linear-gradient(transparent, transparent);
+  --print-stroke: var(--print-back-color);
   --print-back-fill: transparent;
   --print-line: 1px;
   --print-ink: var(--print-front-color);

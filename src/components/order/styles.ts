@@ -28,4 +28,4 @@ export const ERROR_BOX =
   'font-alt border-error text-error border bg-[color-mix(in_srgb,var(--color-error),white_94%)] px-3 py-2 text-center text-[0.8rem] leading-snug'
 
 export const SMALL_BLUE_OUTLINE_BUTTON =
-  'font-alt print-button print-outline [--print-front:var(--color-ink-blue)] [--print-back:color-mix(in_srgb,var(--color-ink-blue),white_55%)] inline-block px-3 py-1.5 text-xs max-xl:min-h-11 font-semibold tracking-[0.03em]'
+  'font-alt print-button print-outline [--print-front:var(--color-ink-blue)] [--print-back:color-mix(in_srgb,var(--color-ink-blue),white_35%)] inline-block px-3 py-1.5 text-xs max-xl:min-h-11 font-semibold tracking-[0.03em]'
