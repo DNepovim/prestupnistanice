@@ -29,6 +29,17 @@ category: forKids
 color: '#775c4b'
 bgColor: '#81937c'
 claim: "Dílo nedávno zesnulého francouzského autora a\_ilustrátora dětských knížek Philippa Corentina je českému čtenáři dosud neznámé."
+samplePages:
+  - ../images/books/tati/preview/tati_1.jpg
+  - ../images/books/tati/preview/tati_2.jpg
+  - ../images/books/tati/preview/tati_3.jpg
+  - ../images/books/tati/preview/tati_4.jpg
+  - ../images/books/tati/preview/tati_5.jpg
+  - ../images/books/tati/preview/tati_6.jpg
+  - ../images/books/tati/preview/tati_7.jpg
+  - ../images/books/tati/preview/tati_8.jpg
+  - ../images/books/tati/preview/tati_9.jpg
+  - ../images/books/tati/preview/tati_10.jpg
 ---
 
 Půvabná knížka Tati! hodlá tuto mezeru zaplnit a nabídnout nezaměnitelný humor a nadsázku, které jsou Corentinovi vlastní a jejichž podmanivostí získal během svého života řadu ocenění a uznání.
