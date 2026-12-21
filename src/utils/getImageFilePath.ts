@@ -1,10 +1,13 @@
 import { join } from 'node:path'
 import type { ImageMetadata } from 'astro'
 
-const contentImages = import.meta.glob<ImageMetadata>('/src/content/images/**/*', {
-  eager: true,
-  import: 'default',
-})
+const contentImages = import.meta.glob<ImageMetadata>(
+  '/src/content/images/**/*.{png,jpg,jpeg,gif,GIF,webp,avif,svg}',
+  {
+    eager: true,
+    import: 'default',
+  },
+)
 
 export const getImageFilePath = ({ src }: ImageMetadata) => {
   const [sourcePath] =
