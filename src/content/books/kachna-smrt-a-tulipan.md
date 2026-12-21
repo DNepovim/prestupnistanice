@@ -55,17 +55,17 @@ claim: >-
   Je to příběh života, umírání a smrti. Pozoruhodná a do řady světových jazyků
   přeložená kniha Kachna, smrt a tulipán začíná setkáním kachny se smrtí.
 samplePages:
-  - ../images/books/kachna-smrt-a-tulipan/preview/kachna-smrt-a-tulipan_2.png
-  - ../images/books/kachna-smrt-a-tulipan/preview/kachna-smrt-a-tulipan_3.png
-  - ../images/books/kachna-smrt-a-tulipan/preview/kachna-smrt-a-tulipan_4.png
-  - ../images/books/kachna-smrt-a-tulipan/preview/kachna-smrt-a-tulipan_5.png
-  - ../images/books/kachna-smrt-a-tulipan/preview/kachna-smrt-a-tulipan_6.png
-  - ../images/books/kachna-smrt-a-tulipan/preview/kachna-smrt-a-tulipan_7.png
-  - ../images/books/kachna-smrt-a-tulipan/preview/kachna-smrt-a-tulipan_8.png
-  - ../images/books/kachna-smrt-a-tulipan/preview/kachna-smrt-a-tulipan_9.png
-  - ../images/books/kachna-smrt-a-tulipan/preview/kachna-smrt-a-tulipan_10.png
-  - ../images/books/kachna-smrt-a-tulipan/preview/kachna-smrt-a-tulipan_11.png
-  - ../images/books/kachna-smrt-a-tulipan/preview/kachna-smrt-a-tulipan_12.png
+  - ../samples/kachna-smrt-a-tulipan/kachna-smrt-a-tulipan_2.png
+  - ../samples/kachna-smrt-a-tulipan/kachna-smrt-a-tulipan_3.png
+  - ../samples/kachna-smrt-a-tulipan/kachna-smrt-a-tulipan_4.png
+  - ../samples/kachna-smrt-a-tulipan/kachna-smrt-a-tulipan_5.png
+  - ../samples/kachna-smrt-a-tulipan/kachna-smrt-a-tulipan_6.png
+  - ../samples/kachna-smrt-a-tulipan/kachna-smrt-a-tulipan_7.png
+  - ../samples/kachna-smrt-a-tulipan/kachna-smrt-a-tulipan_8.png
+  - ../samples/kachna-smrt-a-tulipan/kachna-smrt-a-tulipan_9.png
+  - ../samples/kachna-smrt-a-tulipan/kachna-smrt-a-tulipan_10.png
+  - ../samples/kachna-smrt-a-tulipan/kachna-smrt-a-tulipan_11.png
+  - ../samples/kachna-smrt-a-tulipan/kachna-smrt-a-tulipan_12.png
 sampleStartsWithSpread: true
 ---
 

@@ -33,13 +33,13 @@ claim: >-
   Kniha Provincionalistovo bloudění akademickými chodbami žánrově navazuje na
   východiska dřívější charakteristiky filosofa provincionalismu.
 samplePages:
-  - ../images/books/provincionalistovo-bloudeni-akademickymi-chodbami/preview/bloudeni_1.png
-  - ../images/books/provincionalistovo-bloudeni-akademickymi-chodbami/preview/bloudeni_2.png
-  - ../images/books/provincionalistovo-bloudeni-akademickymi-chodbami/preview/bloudeni_3.png
-  - ../images/books/provincionalistovo-bloudeni-akademickymi-chodbami/preview/bloudeni_4.png
-  - ../images/books/provincionalistovo-bloudeni-akademickymi-chodbami/preview/bloudeni_5.png
-  - ../images/books/provincionalistovo-bloudeni-akademickymi-chodbami/preview/bloudeni_6.png
-  - ../images/books/provincionalistovo-bloudeni-akademickymi-chodbami/preview/bloudeni_7.png
+  - ../samples/provincionalistovo-bloudeni-akademickymi-chodbami/bloudeni_1.png
+  - ../samples/provincionalistovo-bloudeni-akademickymi-chodbami/bloudeni_2.png
+  - ../samples/provincionalistovo-bloudeni-akademickymi-chodbami/bloudeni_3.png
+  - ../samples/provincionalistovo-bloudeni-akademickymi-chodbami/bloudeni_4.png
+  - ../samples/provincionalistovo-bloudeni-akademickymi-chodbami/bloudeni_5.png
+  - ../samples/provincionalistovo-bloudeni-akademickymi-chodbami/bloudeni_6.png
+  - ../samples/provincionalistovo-bloudeni-akademickymi-chodbami/bloudeni_7.png
 ---
 
 Tentokrát se jedná o aplikaci těchto východisek na autorovu dlouhodobou zkušenost s univerzitním prostředím. Své úvahy podrobuje pátrání po dějinných podmíněnostech toho, co bývá nazýváno ideou univerzity, a svá zjištění konfrontuje s tím, jak se mu jeví základní rysy současné situace.

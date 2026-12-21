@@ -4,6 +4,7 @@ import { isDefined } from 'narrowland'
 
 import { BOOK_IMAGE_SPECS, getCoverTopSpec, getSizeCheck } from '@/utils/imageSpecs'
 import { pluralize } from '@/utils/pluralize'
+import type { SamplePage } from '@/utils/samplePages'
 
 export type GapGroup = 'images' | 'metadata'
 
@@ -34,11 +35,14 @@ const singleDetail = (image: ImageMetadata | undefined, tooSmallCount: number) =
     ? `${String(image.width)}×${String(image.height)}`
     : undefined
 
-export const getBookGaps = (entry: BookEntry, galleryImages: ImageMetadata[]): Gap[] => {
+export const getBookGaps = (
+  entry: BookEntry,
+  galleryImages: ImageMetadata[],
+  samplePages: readonly SamplePage[],
+): Gap[] => {
   const { data, body } = entry
   const isReleased = data.isUpcoming !== true
   const hasSeparateThumb = data.coverImage ? data.cover.src !== data.coverImage.src : true
-  const samplePages = data.samplePages ?? []
   const coverCheck = getSizeCheck(
     BOOK_IMAGE_SPECS.coverImage,
     data.coverImage ? [data.coverImage] : [],

@@ -124,6 +124,24 @@
       ]
     },
     {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/ukazky/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noai, noimageai, noindex"
+        }
+      ]
+    },
+    {
       "source": "/api/(objednavka|prihlaseni-k-odberu|notion-webhook)",
       "headers": [
         {

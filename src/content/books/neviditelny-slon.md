@@ -63,16 +63,16 @@ color: '#434991'
 bgColor: '#e7d14c'
 claim: "Kniha vypráví o\_velmi vážných tématech tak, jak to umí jen Anna Anisimova: s\_neuvěřitelnou lehkostí a\_optimismem."
 samplePages:
-  - ../images/books/neviditelny-slon/preview/neviditelny-slon_7.png
-  - ../images/books/neviditelny-slon/preview/neviditelny-slon_8.png
-  - ../images/books/neviditelny-slon/preview/neviditelny-slon_9.png
-  - ../images/books/neviditelny-slon/preview/neviditelny-slon_10.png
-  - ../images/books/neviditelny-slon/preview/neviditelny-slon_11.png
-  - ../images/books/neviditelny-slon/preview/neviditelny-slon_12.png
-  - ../images/books/neviditelny-slon/preview/neviditelny-slon_13.png
-  - ../images/books/neviditelny-slon/preview/neviditelny-slon_14.png
-  - ../images/books/neviditelny-slon/preview/neviditelny-slon_15.png
-  - ../images/books/neviditelny-slon/preview/neviditelny-slon_16.png
+  - ../samples/neviditelny-slon/neviditelny-slon_7.png
+  - ../samples/neviditelny-slon/neviditelny-slon_8.png
+  - ../samples/neviditelny-slon/neviditelny-slon_9.png
+  - ../samples/neviditelny-slon/neviditelny-slon_10.png
+  - ../samples/neviditelny-slon/neviditelny-slon_11.png
+  - ../samples/neviditelny-slon/neviditelny-slon_12.png
+  - ../samples/neviditelny-slon/neviditelny-slon_13.png
+  - ../samples/neviditelny-slon/neviditelny-slon_14.png
+  - ../samples/neviditelny-slon/neviditelny-slon_15.png
+  - ../samples/neviditelny-slon/neviditelny-slon_16.png
 ---
 
 Je možné být šťastný, i když nám osud zapomněl dát do vínku jeden ze smyslů – třeba zrak nebo sluch? Je to pro rodinu trest, anebo naopak dar? Malá hrdinka této knížky se učí psát tajným písmem, spřátelí se s dědečkovou hůlkou, hraje si s neviditelným slonem, spolu s velrybou se noří do oceánu za kamarády a miluje jablka, protože tak krásně křupají. A i když snad na vlastní oči nevidí okolní svět, nic nebrání jejímu vnitřnímu světu překypovat fantazií a radostí.

@@ -23,23 +23,22 @@ category: forKids
 color: '#2f6360'
 bgColor: '#98bcae'
 releaseNote: vyjde v prosinci 2026
-claim: "Ben a jeho dědeček prostě milují společné pozorování velryb, když stojí na útesu u moře."
+claim: 'Ben a jeho dědeček prostě milují společné pozorování velryb, když stojí na útesu u moře.'
 samplePages:
-  - ../images/books/ben-a-velryby/preview/Ben_K2_04.png
-  - ../images/books/ben-a-velryby/preview/Ben_K2_05.png
-  - ../images/books/ben-a-velryby/preview/Ben_K2_06.png
-  - ../images/books/ben-a-velryby/preview/Ben_K2_07.png
-  - ../images/books/ben-a-velryby/preview/Ben_K2_08.png
-  - ../images/books/ben-a-velryby/preview/Ben_K2_09.png
-  - ../images/books/ben-a-velryby/preview/Ben_K2_10.png
-  - ../images/books/ben-a-velryby/preview/Ben_K2_11.png
-  - ../images/books/ben-a-velryby/preview/Ben_K2_12.png
-  - ../images/books/ben-a-velryby/preview/Ben_K2_13.png
-  - ../images/books/ben-a-velryby/preview/Ben_K2_14.png
-  - ../images/books/ben-a-velryby/preview/Ben_K2_15.png
+  - ../samples/ben-a-velryby/Ben_K2_04.png
+  - ../samples/ben-a-velryby/Ben_K2_05.png
+  - ../samples/ben-a-velryby/Ben_K2_06.png
+  - ../samples/ben-a-velryby/Ben_K2_07.png
+  - ../samples/ben-a-velryby/Ben_K2_08.png
+  - ../samples/ben-a-velryby/Ben_K2_09.png
+  - ../samples/ben-a-velryby/Ben_K2_10.png
+  - ../samples/ben-a-velryby/Ben_K2_11.png
+  - ../samples/ben-a-velryby/Ben_K2_12.png
+  - ../samples/ben-a-velryby/Ben_K2_13.png
+  - ../samples/ben-a-velryby/Ben_K2_14.png
+  - ../samples/ben-a-velryby/Ben_K2_15.png
 sampleStartsWithSpread: true
 ---
-
 
 Jednoho dne však dědeček zemře a Ben se musí naučit, jak se s touto ztrátou vyrovnat. Jeho otec mu vypráví příběh o velrybím mláděti a staré keporkakovi, aby mu dal najevo, že život je cesta, a to i pro nás – a že někdy je třeba nechat věci jít, abychom mohli jít dál.
 

@@ -2,6 +2,7 @@ const SLUGS = {
   books: 'knihy',
   auhtors: 'autori',
   events: 'udalosti',
+  samples: 'ukazky',
   news: 'novinky',
   cart: 'kosik',
   thanks: 'dekujeme',
@@ -47,6 +48,7 @@ export const routes = {
   books: {
     list: () => `/${SLUGS.books}`,
     detail: (slug: string) => `/${SLUGS.books}/${slug}`,
+    markdown: (slug: string) => `/${SLUGS.books}/${slug}.md`,
     category: (key: keyof typeof CATEGORIES) => `/${SLUGS.books}/${CATEGORIES[key].slug}`,
   },
   authors: {
@@ -61,6 +63,10 @@ export const routes = {
     list: (page = 1) =>
       page > 1 ? `/${SLUGS.news}/strana/${String(page)}` : `/${SLUGS.news}`,
     detail: (slug: string) => `/${SLUGS.news}/${slug}`,
+  },
+  samples: {
+    page: (slug: string, index: number) =>
+      `/${SLUGS.samples}/${slug}/${String(index + 1)}.webp`,
   },
   cart: () => `/${SLUGS.cart}`,
   thanks: () => `/${SLUGS.thanks}`,

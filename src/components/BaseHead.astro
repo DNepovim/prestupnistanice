@@ -21,7 +21,6 @@ import '@fontsource/montserrat-alternates/latin-ext-300-italic.css'
 import '@fontsource/montserrat-alternates/latin-ext-600.css'
 import '@fontsource/montserrat-alternates/latin-ext-600-italic.css'
 
-import { OG_DIRECTORY, OG_HEIGHT, OG_WIDTH } from '@/utils/og/constants'
 import {
   BING_SITE_VERIFICATION,
   GOOGLE_SITE_VERIFICATION,
@@ -30,17 +29,27 @@ import {
 import montserratLight from '@fontsource/montserrat/files/montserrat-latin-300-normal.woff2?url'
 import montserratSemiBold from '@fontsource/montserrat/files/montserrat-latin-600-normal.woff2?url'
 
+import { OG_DIRECTORY, OG_HEIGHT, OG_WIDTH } from '@/utils/og/constants'
+
 type Props = {
   title: string
   description: string
   ogImage?: { key: string; alt: string }
   noindex?: boolean
   alternates?: { lang: string; href: string }[]
+  markdownHref?: string
 }
 
 const canonicalURL = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site)
 
-const { title, description, noindex = false, alternates = [], ogImage } = Astro.props
+const {
+  title,
+  description,
+  noindex = false,
+  alternates = [],
+  ogImage,
+  markdownHref,
+} = Astro.props
 
 const ogImageUrl = ogImage
   ? new URL(`${OG_DIRECTORY}/${ogImage.key}.jpg`, Astro.site)
@@ -77,6 +86,11 @@ const defaultAlternate = alternates.find(({ lang }) => lang === 'cs')
   )
 }
 
+{
+  markdownHref && (
+    <link rel="alternate" type="text/markdown" href={new URL(markdownHref, Astro.site)} />
+  )
+}
 {
   alternates.map(({ lang, href }) => (
     <link rel="alternate" hreflang={lang} href={new URL(href, Astro.site)} />

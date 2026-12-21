@@ -149,7 +149,10 @@ test('seo: robots.txt odkazuje na sitemapu, nebo na stagingu zakazuje vše', () 
     return
   }
   expect(robots).toContain(`Sitemap: ${origin}/sitemap-index.xml`)
-  expect(robots).not.toMatch(/^Disallow: \/$/m)
+  const defaultGroup = robots
+    .split('\n\n')
+    .find((group) => group.includes('User-agent: *'))
+  expect(defaultGroup).not.toMatch(/^Disallow: \/$/m)
 })
 
 test('seo: verifikační meta tagy se vykreslí jen při zadaném kódu', () => {

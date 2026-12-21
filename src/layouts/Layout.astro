@@ -38,6 +38,7 @@ type Props = {
   lang?: Lang
   alternates?: { lang: Lang; href: string }[]
   jsonLd?: JsonLdNode[]
+  markdownHref?: string
 }
 
 const books = (await getCollection('book')).toSorted(
@@ -61,6 +62,7 @@ const {
   lang = 'cs',
   alternates,
   jsonLd,
+  markdownHref,
 } = Astro.props
 
 const text = siteText[lang]
@@ -113,6 +115,7 @@ const config = {
       description={description}
       noindex={noindex}
       alternates={alternates}
+      markdownHref={markdownHref}
       ogImage={ogCard}
     />
     {schemaGraph && <JsonLd data={schemaGraph} />}

@@ -92,13 +92,13 @@ copy files to a scratch location first and measure them
 | `thumb.jpg` | `cover` | 520 px wide, portrait photo of the book |
 | `wide.jpg` | `coverTop` | 2400 × 960 px (promoted: 3550 × 1420), ratio 5 : 2 |
 | `gallery/` | none (read from the folder) | each 2000 × 680 px, only released books |
-| `preview/` | `samplePages[]` | each 1100 px wide, equal size |
+| `src/content/samples/<slug>/` (outside `images/`) | `samplePages[]` (paths as strings, not imported as assets, so the originals stay out of `/_astro/`) | each 1100 px wide, equal size |
 
 - The schema needs **a cover or a book photo**; with neither, the build fails ("Kniha
   potřebuje obálku nebo fotku knihy"). Usually the retail cover from Kosmas/Databáze
   knih is `cover.*`; if only a photo exists, use it as `thumb.jpg` (`cover`).
 - Keep the original extension of `cover.*`; `thumb.jpg` and `wide.jpg` are JPEG.
-- Always create `gallery/.gitkeep` and `preview/.gitkeep` (empty) so the folders exist.
+- Always create `gallery/.gitkeep` (empty) so the folder exists.
 - Preview pages are named `<slug>_<n>.png` in reading order and listed in `samplePages`
   in that order; set `sampleStartsWithSpread: true` only if the user says so.
 - Below the minimum: still show it, flag it, and list it as a gap after writing. Never

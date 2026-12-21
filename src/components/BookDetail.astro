@@ -38,6 +38,7 @@ import { getFundingCover } from '@/utils/getFundingCover'
 import { getSheetEdge } from '@/utils/getSheetEdge'
 import { joinWords } from '@/utils/joinWords'
 import { ROLE_ORDER, rolesMap } from '@/utils/rolesMap'
+import { getSamplePages } from '@/utils/samplePages'
 import { getBook } from '@/utils/schema/book'
 import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
 import { getSchemaImageUrl } from '@/utils/schema/imageUrl'
@@ -222,7 +223,7 @@ const pastEvents = allPastEvents.slice(0, MAX_PAST_EVENTS)
 const nextEvent = upcomingEvents[0]
 const nextEventPlace = nextEvent ? splitEventPlace(nextEvent.data.place).name : undefined
 
-const samplePages = book.samplePages ?? []
+const samplePages = await getSamplePages(entry)
 
 const hasMeta = [
   book.date,
@@ -349,6 +350,7 @@ const sideSlug = [
   firstColor={book.color}
   secondColor={book.bgColor}
   {jsonLd}
+  markdownHref={routes.books.markdown(book.slug)}
 >
   <div class="overflow-x-clip pt-4 [view-transition-name:book-sheets]">
     {
@@ -630,6 +632,7 @@ const sideSlug = [
         <PrintSheet edge={getEdge('sample')} regs={['r']} bare>
           <div class="px-[0.9rem] py-[2.2rem] max-md:px-[0.5rem] min-md:px-[2.6rem] min-md:py-[2.5rem]">
             <BookSample
+              slug={book.slug}
               pages={samplePages}
               title={book.title}
               startsWithSpread={book.sampleStartsWithSpread}
