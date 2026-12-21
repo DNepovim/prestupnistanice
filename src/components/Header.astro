@@ -117,13 +117,17 @@ const navigations = [
     }
 
     .site-header {
-      animation: header-block-pointer linear both;
+      animation-name: header-block-pointer;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root);
       animation-range: 0 5rem;
     }
 
     .header-content {
-      animation: header-fade-out linear both;
+      animation-name: header-fade-out;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root);
       animation-range: 0 5rem;
     }

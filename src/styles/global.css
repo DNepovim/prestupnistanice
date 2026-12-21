@@ -97,7 +97,9 @@
 
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      animation: sheet-parallax linear both;
+      animation-name: sheet-parallax;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
     }
   }
@@ -106,7 +108,9 @@
 @utility animate-sticky-ease {
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
-      animation: sticky-ease cubic-bezier(0.55, 0, 1, 0.45) both;
+      animation-name: sticky-ease;
+      animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+      animation-fill-mode: both;
       animation-timeline: scroll(root);
       animation-range: 0 28rem;
     }
