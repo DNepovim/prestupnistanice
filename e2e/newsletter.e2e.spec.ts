@@ -46,6 +46,91 @@ test('newsletter: neplatný e-mail se neodešle', async ({ page }) => {
   await subscribe(page, 'neplatny')
 
   await expect(
-    page.getByRole('status').filter({ hasText: 'platný e-mail' }),
+    page.getByRole('status').filter({ hasText: 'Zadejte platný e-mail.' }),
   ).toBeVisible()
+  await expect(page.getByLabel('E-mail pro odběr novinek')).toHaveAttribute(
+    'aria-invalid',
+    'true',
+  )
+})
+
+test('newsletter: prázdné pole má vlastní zprávu', async ({ page }) => {
+  await openFooterForm(page)
+  await page.getByLabel('E-mail pro odběr novinek').press('Enter')
+
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Zadejte svůj e-mail.' }),
+  ).toBeVisible()
+})
+
+test('newsletter: chyba zmizí při psaní platného e-mailu bez odeslání', async ({
+  page,
+}) => {
+  await openFooterForm(page)
+  const input = page.getByLabel('E-mail pro odběr novinek')
+  await subscribe(page, 'neplatny')
+  await expect(input).toHaveAttribute('aria-invalid', 'true')
+
+  await input.fill('ctenar@example.test')
+
+  await expect(input).not.toHaveAttribute('aria-invalid', 'true')
+  await expect(page.locator('#newsletter-status')).toHaveText('')
+})
+
+test('newsletter: tlačítko jde kliknout myší po doscrollování na patičku', async ({
+  page,
+}) => {
+  await openFooterForm(page)
+  await page.getByLabel('E-mail pro odběr novinek').fill('neplatny')
+  await page.evaluate(() => {
+    window.scrollTo(0, document.body.scrollHeight)
+  })
+  const button = page.getByRole('button', { name: 'Odeslat' })
+  await expect(button).toBeInViewport()
+  const box = await button.boundingBox()
+  if (box === null) {
+    throw new Error('Tlačítko Odeslat nemá rozměry')
+  }
+  const x = box.x + box.width / 2
+  const y = box.y + box.height / 2
+  await expect
+    .poll(() =>
+      page.evaluate(
+        ([px, py]) =>
+          document.elementFromPoint(px ?? 0, py ?? 0)?.closest('button')?.type,
+        [x, y],
+      ),
+    )
+    .toBe('submit')
+  await page.mouse.click(x, y)
+
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Zadejte platný e-mail.' }),
+  ).toBeVisible()
+})
+
+test('newsletter: chyba prázdného pole zmizí při prvním znaku', async ({ page }) => {
+  await openFooterForm(page)
+  const input = page.getByLabel('E-mail pro odběr novinek')
+  await input.press('Enter')
+  await expect(page.locator('#newsletter-status')).toHaveText('Zadejte svůj e-mail.')
+
+  await input.pressSequentially('a')
+
+  await expect(page.locator('#newsletter-status')).toHaveText('')
+})
+
+test('newsletter: chyba neplatné adresy zůstává, dokud adresa není platná', async ({
+  page,
+}) => {
+  await openFooterForm(page)
+  const input = page.getByLabel('E-mail pro odběr novinek')
+  await subscribe(page, 'abc')
+  await expect(page.locator('#newsletter-status')).toHaveText('Zadejte platný e-mail.')
+
+  await input.pressSequentially('d')
+  await expect(page.locator('#newsletter-status')).toHaveText('Zadejte platný e-mail.')
+
+  await input.fill('abcd@example.test')
+  await expect(page.locator('#newsletter-status')).toHaveText('')
 })

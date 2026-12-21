@@ -34,6 +34,7 @@ type SiteText = {
     note: string
     privacyLink: string
     success: string
+    emptyEmail: string
     invalidEmail: string
     error: string
     unavailable: string
@@ -106,13 +107,14 @@ export const siteText: Record<Lang, SiteText> = {
     newsletter: {
       inputLabel: 'E-mail pro odběr novinek',
       lead: 'Posílejte mi novinky z nakladatelství na',
-      placeholder: 'váš e-mail',
+      placeholder: 'e-mail',
       submit: 'Odeslat',
       sending: 'Odesílám…',
-      note: 'Odesláním souhlasíte se zasíláním novinek z nakladatelství. Odhlásit se můžete kdykoli.',
+      note: 'Dozvíte se o každé nové knize. Odhlásit se můžete kdykoli.',
       privacyLink: 'Zásady ochrany osobních údajů',
       success: 'Zkontrolujte schránku a potvrďte odběr.',
-      invalidEmail: 'Zadejte prosím platný e-mail.',
+      emptyEmail: 'Zadejte svůj e-mail.',
+      invalidEmail: 'Zadejte platný e-mail.',
       error: 'Přihlášení se nepodařilo. Zkuste to prosím za chvíli.',
       unavailable: 'Přihlášení k odběru je teď nedostupné. Zkuste to prosím později.',
     },
@@ -182,13 +184,14 @@ export const siteText: Record<Lang, SiteText> = {
     newsletter: {
       inputLabel: 'Email address for the newsletter',
       lead: 'Send me news from the publisher at',
-      placeholder: 'your email',
+      placeholder: 'email',
       submit: 'Send',
       sending: 'Sending…',
-      note: 'By submitting, you agree to receive news from the publisher. You can unsubscribe at any time.',
+      note: 'You will hear about every new book. You can unsubscribe at any time.',
       privacyLink: 'Privacy policy (in Czech)',
       success: 'Check your inbox and confirm your subscription.',
-      invalidEmail: 'Please enter a valid email address.',
+      emptyEmail: 'Enter your email.',
+      invalidEmail: 'Enter a valid email.',
       error: 'Subscribing failed. Please try again in a moment.',
       unavailable: 'Subscribing is unavailable right now. Please try again later.',
     },
@@ -261,13 +264,14 @@ export const siteText: Record<Lang, SiteText> = {
     newsletter: {
       inputLabel: 'E-Mail-Adresse für den Newsletter',
       lead: 'Schicken Sie mir Neuigkeiten des Verlags an',
-      placeholder: 'Ihre E-Mail',
+      placeholder: 'E-Mail',
       submit: 'Absenden',
       sending: 'Wird gesendet…',
-      note: 'Mit dem Absenden stimmen Sie dem Empfang von Neuigkeiten des Verlags zu. Abmelden können Sie sich jederzeit.',
+      note: 'Sie erfahren von jedem neuen Buch. Sie können sich jederzeit abmelden.',
       privacyLink: 'Datenschutzerklärung (auf Tschechisch)',
       success: 'Prüfen Sie Ihr Postfach und bestätigen Sie die Anmeldung.',
-      invalidEmail: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+      emptyEmail: 'Geben Sie Ihre E-Mail-Adresse ein.',
+      invalidEmail: 'Geben Sie eine gültige E-Mail-Adresse ein.',
       error:
         'Die Anmeldung ist fehlgeschlagen. Bitte versuchen Sie es gleich noch einmal.',
       unavailable:
