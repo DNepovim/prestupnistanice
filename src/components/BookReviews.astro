@@ -95,7 +95,10 @@ const toParagraphs = (body: string | undefined) =>
                     target="_blank"
                     rel="noopener"
                     class="outline-none after:absolute after:inset-0"
-                  >{tp(data.title)}<span class="sr-only">{NEW_WINDOW_NOTE}</span></a>
+                  >
+                    {tp(data.title)}
+                    <span class="sr-only">{NEW_WINDOW_NOTE}</span>
+                  </a>
                 </h3>
               ) : (
                 <a
@@ -103,10 +106,12 @@ const toParagraphs = (body: string | undefined) =>
                   target="_blank"
                   rel="noopener"
                   class="absolute inset-0 outline-none"
-                ><span class="sr-only">
+                >
+                  <span class="sr-only">
                     {getLinkLabel(data)}
                     {NEW_WINDOW_NOTE}
-                  </span></a>
+                  </span>
+                </a>
               )}
               {data.description && (
                 <p class="mt-3 text-[1rem] leading-[1.5]">{tp(data.description)}</p>
@@ -153,7 +158,8 @@ const toParagraphs = (body: string | undefined) =>
                   data-pdf-open={dialogId}
                   aria-haspopup="dialog"
                 >
-                  Číst více<span class="sr-only">
+                  Číst více
+                  <span class="sr-only">
                     {`: ${data.title}`} {NEW_WINDOW_NOTE}
                   </span>
                 </ArrowLink>
@@ -196,8 +202,10 @@ const toParagraphs = (body: string | undefined) =>
                     href={pdfUrl}
                     target="_blank"
                     rel="noopener"
-                    class="font-alt bg-brand-first-700 focus-visible:outline-brand-first-500 flex min-h-12 w-full shrink-0 items-center justify-center px-6 text-center text-[0.9rem] font-semibold tracking-[0.08em] text-white uppercase focus-visible:outline-2 focus-visible:outline-offset-2"
-                  >Otevřít PDF<span class="sr-only">{NEW_WINDOW_NOTE}</span></a>
+                    class="font-alt print-button flex min-h-12 w-full shrink-0 items-center justify-center px-6 text-center text-[0.9rem] font-semibold tracking-[0.08em] uppercase"
+                  >
+                    Otevřít PDF<span class="sr-only">{NEW_WINDOW_NOTE}</span>
+                  </a>
                   <Image
                     src={data.preview}
                     alt={`Náhled článku ${data.title} z týdeníku`}
@@ -213,8 +221,13 @@ const toParagraphs = (body: string | undefined) =>
                     target="_blank"
                     rel="noopener"
                     class={`${PDF_LINK} group-data-[fallback]/dialog:hidden`}
-                  >Otevřít PDF v novém okně<span class="sr-only">{NEW_WINDOW_NOTE}</span></a>
-                  <a href={data.url} target="_blank" rel="noopener" class={PDF_LINK}>Zdroj: {data.siteName}<span class="sr-only">{NEW_WINDOW_NOTE}</span></a>
+                  >
+                    Otevřít PDF v novém okně<span class="sr-only">{NEW_WINDOW_NOTE}</span>
+                  </a>
+                  <a href={data.url} target="_blank" rel="noopener" class={PDF_LINK}>
+                    Zdroj: {data.siteName}
+                    <span class="sr-only">{NEW_WINDOW_NOTE}</span>
+                  </a>
                 </p>
               </dialog>
             </li>

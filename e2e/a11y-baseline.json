@@ -112,7 +112,7 @@
   "stav:objednavka-chyby@390": [
     {
       "rule": "target-size",
-      "target": "#step-1 > .mt-8.justify-center > .px-5.tracking-\\[0\\.03em\\].hover\\:bg-\\[color-mix\\(in_srgb\\,var\\(--step\\)\\,white_90\\%\\)\\]"
+      "target": "#step-1 > .mt-8.justify-center > .print-outline.print-button.\\[--print-front\\:var\\(--step-ink\\)\\]"
     }
   ],
   "stav:vyhledavani@1280": [

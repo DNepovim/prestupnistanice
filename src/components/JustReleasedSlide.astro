@@ -14,7 +14,7 @@ import { tp } from '@/utils/tp'
 
 const TITLE_MAX_REM = 2.3
 const BUY_BUTTON =
-  'bg-(--proof-sheet)! text-(--proof-on-sheet)! hover:bg-(--proof-sheet)! hover:brightness-110 focus-visible:outline-(--proof-on-panel)! disabled:bg-gray-600! disabled:text-white! shadow-[0.25rem_0.25rem_0_rgba(0,0,0,0.35)]'
+  'mr-0! [--print-front:var(--proof-sheet)] [--print-ink:var(--proof-on-sheet)] [--print-back:color-mix(in_srgb,var(--proof-on-panel)_60%,var(--proof-panel))] [--print-outline:var(--proof-on-panel)]'
 const COVER_SHADOW = 'shadow-[0_1rem_2.2rem_rgba(0,0,0,0.5)]'
 
 const COVER_CLASSES = {

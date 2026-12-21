@@ -82,7 +82,7 @@ never compete with it.
 | :-- | :-- |
 | Drop caps, links, accents (not headings) | `brand-first-500` |
 | Small labels, metadata (only where 4.5:1 holds on the surface) | `brand-first-700` |
-| Buttons | `bg-brand-first-700` → `hover:bg-brand-first-800`, `text-white` |
+| Buttons (`print-button`) | front plate `brand-first-700` with `text-white`, back plate `brand-second-500` (order: `--step-ink` front, `--step` back) |
 | Crop/registration/hairlines | `brand-first-300` at 60 % |
 | Dimension lines, connectors | `brand-first-500` |
 | Selection, secondary highlights | `brand-second-*` |
@@ -183,8 +183,21 @@ Patterns:
   hairline ending in a dot. Label above value, label in micro-caps.
 - **Crew list** (`BookCrew`): small portraits joined by a vertical hairline,
   role in `font-alt` above the name.
-- **Buttons**: solid `brand-first-700`, white `text-sm font-semibold`,
-  `tracking-[0.03em]`, `px-5 py-3`, square, only a colour transition on hover.
+- **Buttons** (`print-button` utility in `global.css`, one implementation for
+  `<button>` and `<a>`): `text-sm font-semibold`, `tracking-[0.03em]`,
+  `px-5 py-3`, square. Mis-registered print: a front plate (`brand-first-700`,
+  white text) and a back plate (`brand-second-500`) sticking out 0.4 rem right
+  and 0.32 rem down (the utility adds the matching margin). Hover and
+  `:focus-visible` slide the back plate into register (350 ms,
+  `cubic-bezier(.2,.7,.2,1)`); there is no colour change on hover. Override
+  colours with `--print-front`, `--print-back`, `--print-ink`, `--print-outline`;
+  `print-outline` makes both plates 1px outlines (order step buttons use
+  `--step-ink` / `--step`). Disabled is `aria-disabled="true"` (or `:disabled`):
+  both plates become dashed 2px frames and a registration target replaces the
+  label (the accessible name must live in `aria-label`). `prefers-reduced-motion`
+  removes the slide (state still changes instantly); `forced-colors` draws
+  solid `ButtonText` frames. Not for the newsletter button, close and icon
+  buttons, tabs, pagination or `ArrowLink`.
   Secondary actions are plain underlined links in `text-[0.7rem]`.
 - **Links** in prose: `font-alt`, `brand-first-500`, transparent bottom border
   that turns `brand-second-500` on hover.

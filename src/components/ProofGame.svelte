@@ -52,7 +52,7 @@
     'cursor-highlighter hover:shadow-[inset_0_-0.1em_0_color-mix(in_srgb,var(--color-gray-600)_40%,transparent)]'
 
   const BUTTON_CLASS =
-    'bg-brand-first-700 hover:bg-brand-first-800 px-[1.6rem] py-[0.8rem] text-sm font-semibold tracking-[0.03em] text-white transition-colors motion-reduce:transition-none'
+    'print-button px-[1.6rem] py-[0.8rem] text-sm font-semibold tracking-[0.03em]'
 
   let selected = $state<ReadonlySet<number>>(new Set())
   let isSubmitted = $state(false)

@@ -53,7 +53,7 @@
     <button
       type="button"
       bind:this={triggerEl}
-      class="font-alt bg-brand-first-700 hover:bg-brand-first-800 focus-visible:outline-brand-first-500 relative z-10 inline-flex min-h-11 cursor-pointer items-center justify-center gap-[0.4em] px-5 py-3 text-sm leading-none font-semibold tracking-[0.03em] whitespace-nowrap text-white transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 motion-reduce:transition-none"
+      class="font-alt print-button z-10 inline-flex min-h-11 items-center justify-center gap-[0.4em] px-5 py-3 text-sm leading-none font-semibold tracking-[0.03em] whitespace-nowrap"
       aria-haspopup="dialog"
       aria-label={tp(`Podpořit vydání: ${title}`)}
       onclick={() => {

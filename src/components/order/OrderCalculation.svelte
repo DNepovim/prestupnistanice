@@ -167,10 +167,12 @@
 
   <button
     type="button"
-    class={[PRIMARY_BUTTON, COLOR_TRANSITION, 'w-full disabled:opacity-60']}
-    disabled={isSubmitting}
+    class={[PRIMARY_BUTTON, 'w-full']}
+    aria-disabled={isSubmitting}
     aria-busy={isSubmitting}
-    onclick={onsubmit}
+    onclick={() => {
+      if (!isSubmitting) onsubmit()
+    }}
   >
     {tp(isSubmitting ? 'Odesílám…' : 'Objednat s povinností platby')}
   </button>
