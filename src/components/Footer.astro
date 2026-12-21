@@ -7,13 +7,7 @@ import CzechNote from '@/components/CzechNote.astro'
 import Flag from '@/components/Flag.astro'
 import HeaderLink from '@/components/HeaderLink.astro'
 import NewsletterForm from '@/components/NewsletterForm.svelte'
-import {
-  BANK_ACCOUNT,
-  BILLING,
-  CONTACT_EMAIL,
-  DISPUTE_RESOLUTION_URL,
-  FACEBOOK_PAGE_URL,
-} from '@/consts'
+import { BANK_ACCOUNT, BILLING, CONTACT_EMAIL, FACEBOOK_PAGE_URL } from '@/consts'
 import { routes } from '@/routes'
 import { typo, type Lang } from '@/utils/locale/lang'
 import { siteText } from '@/utils/locale/siteText'
@@ -154,55 +148,8 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
                   isUppercase={false}
                   class={LINK}
                   {...czechLink}
-                  href={routes.terms()}
+                  href={routes.conditions()}
                   >{text.footer.termsLink}<CzechNote note={text.czechNote} /></ArrowLink
-                >
-              </li>
-              <li>
-                <ArrowLink
-                  tone="current"
-                  isUppercase={false}
-                  class={LINK}
-                  {...czechLink}
-                  href={routes.withdrawal()}
-                  >{text.footer.withdrawalLink}<CzechNote
-                    note={text.czechNote}
-                  /></ArrowLink
-                >
-              </li>
-              <li>
-                <ArrowLink
-                  tone="current"
-                  isUppercase={false}
-                  class={LINK}
-                  {...czechLink}
-                  href={routes.complaints()}
-                  >{text.footer.complaintsLink}<CzechNote
-                    note={text.czechNote}
-                  /></ArrowLink
-                >
-              </li>
-              <li>
-                <ArrowLink
-                  tone="current"
-                  isUppercase={false}
-                  class={LINK}
-                  href={DISPUTE_RESOLUTION_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >{text.footer.disputesLink}<span class="sr-only"
-                    >{text.newWindowNote}</span
-                  ></ArrowLink
-                >
-              </li>
-              <li>
-                <ArrowLink
-                  tone="current"
-                  isUppercase={false}
-                  class={LINK}
-                  {...czechLink}
-                  href={routes.privacy()}
-                  >{text.footer.privacyLink}<CzechNote note={text.czechNote} /></ArrowLink
                 >
               </li>
             </menu>

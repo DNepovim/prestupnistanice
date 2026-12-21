@@ -1,0 +1,63 @@
+---
+import ArrowLink from '@/components/ArrowLink.astro'
+import PrintSheet from '@/components/PrintSheet.astro'
+import { DISPUTE_RESOLUTION_URL } from '@/consts'
+import Layout from '@/layouts/Layout.astro'
+import { routes } from '@/routes'
+import { siteText } from '@/utils/locale/siteText'
+import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
+import { requireSite } from '@/utils/schema/url'
+import { tp } from '@/utils/tp'
+
+const { conditions, newWindowNote } = siteText.cs
+
+const documents = [
+  { ...conditions.documents.terms, href: routes.terms() },
+  { ...conditions.documents.withdrawal, href: routes.withdrawal() },
+  { ...conditions.documents.complaints, href: routes.complaints() },
+  { ...conditions.documents.privacy, href: routes.privacy() },
+  { ...conditions.documents.disputes, href: DISPUTE_RESOLUTION_URL, isExternal: true },
+]
+
+const jsonLd = [
+  getBreadcrumbs(requireSite(Astro.site), [
+    { name: conditions.title, path: routes.conditions() },
+  ]),
+]
+---
+
+<Layout siteTitle={conditions.title} siteDescription={[conditions.description]} {jsonLd}>
+  <div class="overflow-x-clip">
+    <PrintSheet edge="only" regs={['r']}>
+      <div
+        class="px-[0.9rem] py-[2.2rem] max-md:px-[0.5rem] min-md:px-[2.6rem] min-md:py-[2.5rem]"
+      >
+        <h1
+          class="font-head text-[clamp(1.75rem,8vw,2.6rem)] leading-[1.1] font-extrabold tracking-[-0.02em] text-balance text-black"
+        >
+          {tp(conditions.title)}
+        </h1>
+        <ul class="mt-8 flex max-w-2xl flex-col gap-6">
+          {
+            documents.map(({ title, description, href, isExternal }) => (
+              <li>
+                <ArrowLink
+                  tone="current"
+                  isUppercase={false}
+                  class="text-[1.1rem] font-bold text-black"
+                  href={href}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                >
+                  {tp(title)}
+                  {isExternal && <span class="sr-only">{newWindowNote}</span>}
+                </ArrowLink>
+                <p class="mt-1 text-[1rem] text-black">{tp(description)}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </PrintSheet>
+  </div>
+</Layout>

@@ -14,6 +14,17 @@ type SiteText = {
   brandLabel: string
   newWindowNote: string
   czechNote?: string
+  conditions: {
+    title: string
+    description: string
+    documents: {
+      terms: { title: string; description: string }
+      withdrawal: { title: string; description: string }
+      complaints: { title: string; description: string }
+      privacy: { title: string; description: string }
+      disputes: { title: string; description: string }
+    }
+  }
   newsletter: {
     inputLabel: string
     lead: string
@@ -33,11 +44,7 @@ type SiteText = {
     termsNavigation: string
     termsHeading: string
     termsLink: string
-    withdrawalLink: string
-    complaintsLink: string
-    disputesLink: string
     languagesHeading: string
-    privacyLink: string
     contactsHeading: string
     billingHeading: string
     billingName: string
@@ -68,6 +75,36 @@ export const siteText: Record<Lang, SiteText> = {
     searchButton: 'Vyhledávání',
     brandLabel: 'Přestupní stanice, nakladatelství, úvodní stránka',
     newWindowNote: NEW_WINDOW_NOTE,
+    conditions: {
+      title: 'Podmínky',
+      description:
+        'Přehled právních dokumentů nakladatelství Přestupní stanice: obchodní podmínky, reklamace, odstoupení od smlouvy a ochrana osobních údajů.',
+      documents: {
+        terms: {
+          title: 'Všeobecné obchodní podmínky',
+          description: 'Pravidla nákupu v našem e-shopu, ceny, platba a dodání.',
+        },
+        withdrawal: {
+          title: 'Vzorový formulář pro odstoupení od smlouvy',
+          description:
+            'Formulář, kterým můžete do čtrnácti dnů od převzetí odstoupit od smlouvy.',
+        },
+        complaints: {
+          title: 'Reklamační řád',
+          description:
+            'Jak postupovat, když je zboží poškozené nebo neodpovídá objednávce.',
+        },
+        privacy: {
+          title: 'Zásady ochrany osobních údajů',
+          description: 'Jaké osobní údaje zpracováváme, proč a jaká máte práva.',
+        },
+        disputes: {
+          title: 'Řešení sporů (ČOI)',
+          description:
+            'Mimosoudní řešení spotřebitelských sporů u České obchodní inspekce.',
+        },
+      },
+    },
     newsletter: {
       inputLabel: 'E-mail pro odběr novinek',
       lead: 'Posílejte mi novinky z nakladatelství na',
@@ -86,12 +123,8 @@ export const siteText: Record<Lang, SiteText> = {
       contentHeading: 'Obsah',
       termsNavigation: 'Podmínky',
       termsHeading: 'Podmínky',
-      termsLink: 'Obchodní podmínky',
-      withdrawalLink: 'Odstoupení od smlouvy',
-      complaintsLink: 'Reklamace',
-      disputesLink: 'Řešení sporů (ČOI)',
+      termsLink: 'Podmínky',
       languagesHeading: 'O nás v jiných jazycích',
-      privacyLink: 'Zásady ochrany osobních údajů',
       contactsHeading: 'Kontakty',
       billingHeading: 'Fakturační údaje',
       billingName: 'Jméno',
@@ -121,6 +154,35 @@ export const siteText: Record<Lang, SiteText> = {
     brandLabel: 'Přestupní stanice, publisher, home page (CZ)',
     newWindowNote: '(opens in a new window)',
     czechNote: '(CZ)',
+    conditions: {
+      title: 'Terms',
+      description:
+        'Legal documents of the Přestupní stanice publisher: terms and conditions, complaints, withdrawal from the contract and privacy policy.',
+      documents: {
+        terms: {
+          title: 'Terms and conditions',
+          description: 'Rules for buying in our shop, prices, payment and delivery.',
+        },
+        withdrawal: {
+          title: 'Withdrawal form',
+          description:
+            'A form for withdrawing from the contract within fourteen days of receipt.',
+        },
+        complaints: {
+          title: 'Complaints procedure',
+          description: 'What to do when goods are damaged or differ from your order.',
+        },
+        privacy: {
+          title: 'Privacy policy',
+          description: 'Which personal data we process, why, and what rights you have.',
+        },
+        disputes: {
+          title: 'Dispute resolution (Czech Trade Inspection)',
+          description:
+            'Out-of-court resolution of consumer disputes at the Czech Trade Inspection.',
+        },
+      },
+    },
     newsletter: {
       inputLabel: 'Email address for the newsletter',
       lead: 'Send me news from the publisher at',
@@ -139,12 +201,8 @@ export const siteText: Record<Lang, SiteText> = {
       contentHeading: 'Contents',
       termsNavigation: 'Terms',
       termsHeading: 'Terms',
-      termsLink: 'Terms and conditions',
-      withdrawalLink: 'Withdrawal from the contract',
-      complaintsLink: 'Complaints',
-      disputesLink: 'Dispute resolution (Czech Trade Inspection)',
+      termsLink: 'Terms',
       languagesHeading: 'About us in other languages',
-      privacyLink: 'Privacy policy',
       contactsHeading: 'Contact',
       billingHeading: 'Billing details',
       billingName: 'Name',
@@ -174,6 +232,38 @@ export const siteText: Record<Lang, SiteText> = {
     brandLabel: 'Přestupní stanice, Verlag, Startseite (CZ)',
     newWindowNote: '(öffnet sich in einem neuen Fenster)',
     czechNote: '(CZ)',
+    conditions: {
+      title: 'Bedingungen',
+      description:
+        'Rechtliche Dokumente des Verlags Přestupní stanice: AGB, Reklamation, Widerruf des Vertrags und Datenschutzerklärung.',
+      documents: {
+        terms: {
+          title: 'Allgemeine Geschäftsbedingungen',
+          description:
+            'Regeln für den Einkauf in unserem Shop, Preise, Zahlung und Lieferung.',
+        },
+        withdrawal: {
+          title: 'Widerrufsformular',
+          description:
+            'Formular für den Widerruf des Vertrags innerhalb von vierzehn Tagen nach Erhalt.',
+        },
+        complaints: {
+          title: 'Reklamationsordnung',
+          description:
+            'Was zu tun ist, wenn die Ware beschädigt ist oder nicht der Bestellung entspricht.',
+        },
+        privacy: {
+          title: 'Datenschutzerklärung',
+          description:
+            'Welche personenbezogenen Daten wir verarbeiten, warum und welche Rechte Sie haben.',
+        },
+        disputes: {
+          title: 'Streitbeilegung (ČOI)',
+          description:
+            'Außergerichtliche Beilegung von Verbraucherstreitigkeiten bei der tschechischen Handelsinspektion.',
+        },
+      },
+    },
     newsletter: {
       inputLabel: 'E-Mail-Adresse für den Newsletter',
       lead: 'Schicken Sie mir Neuigkeiten des Verlags an',
@@ -194,12 +284,8 @@ export const siteText: Record<Lang, SiteText> = {
       contentHeading: 'Inhalt',
       termsNavigation: 'Bedingungen',
       termsHeading: 'Bedingungen',
-      termsLink: 'AGB',
-      withdrawalLink: 'Widerruf',
-      complaintsLink: 'Reklamation',
-      disputesLink: 'Streitbeilegung (ČOI)',
+      termsLink: 'Bedingungen',
       languagesHeading: 'Über uns in anderen Sprachen',
-      privacyLink: 'Datenschutzerklärung',
       contactsHeading: 'Kontakt',
       billingHeading: 'Rechnungsangaben',
       billingName: 'Name',
