@@ -7,7 +7,7 @@ export const FIELD_INPUT =
 export const FIELD_ERROR = 'font-alt text-error text-[0.8rem] leading-snug'
 
 export const PRIMARY_BUTTON =
-  'font-alt print-button [--print-front:var(--step-ink)] [--print-back:var(--step)] px-5 py-3 text-sm font-semibold tracking-[0.03em]'
+  'font-alt print-button min-h-11 [--print-front:var(--step-ink)] [--print-back:var(--step)] px-5 py-3 text-sm font-semibold tracking-[0.03em]'
 
 export const TEXT_BUTTON =
   'font-alt relative max-xl:tap-area text-(--step-ink) hover:text-black text-[0.75rem] underline underline-offset-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--step) motion-reduce:transition-none'
