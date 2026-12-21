@@ -38,7 +38,7 @@
   let contentHeight = $state(0)
   let isFooterRevealed = $state(false)
   let sprites = $state<Sprite[]>([])
-  let knownSlugs: string[] | undefined
+  let knownCounts: Map<string, number> | undefined
   let lastSpriteId = 0
   const reducedMotion = new MediaQuery('prefers-reduced-motion: reduce')
 
@@ -127,15 +127,15 @@
     if (!isMounted) {
       return
     }
-    const current = liveItems.map(({ slug }) => slug)
-    const previous = knownSlugs
-    knownSlugs = current
+    const current = new Map(liveItems.map(({ slug, count }) => [slug, count]))
+    const previous = knownCounts
+    knownCounts = current
     if (previous === undefined || reducedMotion.current || isCartPage) {
       return
     }
-    const fresh = current
-      .filter((slug) => !previous.includes(slug))
-      .map((slug) => books[slug]?.cover)
+    const fresh = [...current]
+      .filter(([slug, count]) => count > (previous.get(slug) ?? 0))
+      .map(([slug]) => books[slug]?.cover)
       .filter((cover) => cover !== undefined)
       .map((cover) => ({ id: ++lastSpriteId, cover }))
     untrack(() => {
