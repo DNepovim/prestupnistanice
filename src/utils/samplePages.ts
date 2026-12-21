@@ -10,14 +10,28 @@ export type SamplePage = {
   height: number
 }
 
+const readSamplePage = async (bookSlug: string, file: string): Promise<SamplePage> => {
+  const { width, height } = await sharp(file)
+    .metadata()
+    .catch((error: unknown) => {
+      throw new Error(
+        `Ukázka knihy ${bookSlug} se nedá načíst (${file}): ${error instanceof Error ? error.message : 'neznámá chyba'}`,
+        { cause: error },
+      )
+    })
+  return { file, width, height }
+}
+
 export const getSamplePages = async ({
   data,
   filePath,
-}: CollectionEntry<'book'>): Promise<SamplePage[]> =>
-  Promise.all(
-    (data.samplePages ?? []).map(async (path) => {
-      const file = resolve(process.cwd(), dirname(filePath ?? ''), path)
-      const { width, height } = await sharp(file).metadata()
-      return { file, width, height }
-    }),
+}: CollectionEntry<'book'>): Promise<SamplePage[]> => {
+  if (filePath === undefined) {
+    throw new Error(`Kniha ${data.slug} nemá cestu k souboru, ukázky nelze najít`)
+  }
+  return Promise.all(
+    (data.samplePages ?? []).map(async (path) =>
+      readSamplePage(data.slug, resolve(process.cwd(), dirname(filePath), path)),
+    ),
   )
+}
