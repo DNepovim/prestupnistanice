@@ -82,7 +82,7 @@ never compete with it.
 | :-- | :-- |
 | Drop caps, links, accents (not headings) | `brand-first-500` |
 | Small labels, metadata (only where 4.5:1 holds on the surface) | `brand-first-700` |
-| Buttons (`print-button`) | front plate `brand-first-700` with `text-white`, back plate `brand-second-500` (order: `--step-ink` front, `--step` back) |
+| Buttons (`print-button`) | front plate a gradient `brand-first-700` to darkened `brand-second-500` with `text-white`, back plate `brand-second-500` (order: `--step-ink` front, `--step` back) |
 | Crop/registration/hairlines | `brand-first-300` at 60 % |
 | Dimension lines, connectors | `brand-first-500` |
 | Selection, secondary highlights | `brand-second-*` |
@@ -185,17 +185,19 @@ Patterns:
   role in `font-alt` above the name.
 - **Buttons** (`print-button` utility in `global.css`, one implementation for
   `<button>` and `<a>`): `text-sm font-semibold`, `tracking-[0.03em]`,
-  `px-5 py-3`, square. Mis-registered print: a front plate (`brand-first-700`,
-  white text) and a back plate (`brand-second-500`) sticking out 0.4 rem right
-  and 0.32 rem down (the utility adds the matching margin). Hover and
+  `px-5 py-3`, square. Mis-registered print: a front plate (gradient from
+  `brand-first-700` to `brand-second-500` mixed 55 % with black, so white text
+  keeps 4.5:1 along it; `--print-front-end` overrides the end) and a back plate
+  (`brand-second-500`) sticking out 0.25 rem right and 0.2 rem down
+  (`--print-offset-x` / `--print-offset-y`; the utility adds the matching margin). Hover and
   `:focus-visible` slide the back plate into register (350 ms,
-  `cubic-bezier(.2,.7,.2,1)`); there is no colour change on hover. Override
+  `cubic-bezier(.2,.7,.2,1)`); while hovered or focused the front gradient also drifts slowly (200 % wide, 5 s `ease-in-out` alternate, paused again on leave); there is no colour change on hover. `print-outline` has no gradient. Override
   colours with `--print-front`, `--print-back`, `--print-ink`, `--print-outline`;
   `print-outline` makes both plates 1px outlines (order step buttons use
   `--step-ink` / `--step`). Disabled is `aria-disabled="true"` (or `:disabled`):
   both plates become dashed 2px frames and a registration target replaces the
   label (the accessible name must live in `aria-label`). `prefers-reduced-motion`
-  removes the slide (state still changes instantly); `forced-colors` draws
+  removes the slide and the gradient drift (static gradient, state still changes instantly); `forced-colors` draws
   solid `ButtonText` frames. Not for the newsletter button, close and icon
   buttons, tabs, pagination or `ArrowLink`.
   Secondary actions are plain underlined links in `text-[0.7rem]`.

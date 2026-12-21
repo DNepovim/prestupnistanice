@@ -102,10 +102,14 @@
   --print-reg-target: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' fill='none' stroke='%23000' stroke-width='.2'%3E%3Ccircle cx='2' cy='2' r='.95'/%3E%3Ccircle cx='2' cy='2' r='.38'/%3E%3Cpath d='M0 2H4M2 0V4'/%3E%3C/svg%3E");
   --print-front-color: var(--print-front, var(--color-brand-first-700));
   --print-back-color: var(--print-back, var(--color-brand-second-500));
+  --print-front-end-color: var(
+    --print-front-end,
+    color-mix(in srgb, var(--print-back-color), black 55%)
+  );
   position: relative;
   isolation: isolate;
-  margin-right: var(--print-offset-x, 0.4rem);
-  margin-bottom: var(--print-offset-y, 0.32rem);
+  margin-right: var(--print-offset-x, 0.25rem);
+  margin-bottom: var(--print-offset-y, 0.2rem);
   background-color: transparent;
   color: var(--print-ink, #fff);
   cursor: pointer;
@@ -121,15 +125,34 @@
 
   &::after {
     z-index: -1;
-    background: var(--print-front-fill, var(--print-front-color));
+    background: var(
+      --print-front-fill,
+      linear-gradient(100deg, var(--print-front-color), var(--print-front-end-color))
+    );
+    background-size: 200% 100%;
+    background-position: 0 0;
     border: var(--print-line, 0) solid var(--print-front-color);
+    animation-name: print-sheen;
+    animation-duration: 5s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-play-state: paused;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation-name: none;
+    }
+  }
+
+  &:is(:hover, :focus-visible):not([aria-disabled='true'], :disabled)::after {
+    animation-play-state: running;
   }
 
   &::before {
     z-index: -2;
     background: var(--print-back-fill, var(--print-back-color));
     border: var(--print-line, 0) solid var(--print-back-color);
-    transform: translate(var(--print-offset-x, 0.4rem), var(--print-offset-y, 0.32rem));
+    transform: translate(var(--print-offset-x, 0.25rem), var(--print-offset-y, 0.2rem));
     transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 
     @media (prefers-reduced-motion: reduce) {
@@ -214,6 +237,16 @@
         border: 2px dashed GrayText;
       }
     }
+  }
+}
+
+@keyframes print-sheen {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 100% 0;
   }
 }
 
