@@ -23,12 +23,13 @@ test('stav: modal vyhledávání', async ({ page }) => {
   await page.getByRole('combobox').fill('mlčení')
   await expect(page.getByRole('option').first()).toBeVisible()
 
-  await expectAccessible(page, 'stav:vyhledavani')
-
   if (!isMobile(page)) {
-    await page.getByRole('button', { name: 'Svět mlčení', includeHidden: true }).hover()
-    await expectAccessible(page, 'stav:vyhledavani-karta')
+    await page
+      .getByRole('dialog', { name: /Vyhledávání/ })
+      .getByRole('button', { name: 'Svět mlčení', includeHidden: true })
+      .hover()
   }
+  await expectAccessible(page, 'stav:vyhledavani')
 })
 
 test('stav: modal PDF recenze', async ({ page }) => {
