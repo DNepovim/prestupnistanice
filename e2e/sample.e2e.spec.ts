@@ -34,6 +34,7 @@ const openModal = async (page: Page) => {
 const getLastPage = (dialog: Locator) => dialog.locator('.stf__item:visible').last()
 
 const getBox = async (locator: Locator) => {
+  await expect(locator).toBeVisible()
   const box = await locator.boundingBox()
   expect(box).not.toBeNull()
   const { x = 0, y = 0, width = 0, height = 0 } = box ?? {}
@@ -111,7 +112,7 @@ test('ukázka: listování tlačítky, šipkami a Home/End, krajní tlačítka s
   await expect(status).toHaveText(`strana 1 z ${String(TOTAL_PAGES)}`)
 
   await page.keyboard.press('End')
-  await expect(status).toHaveText(COVER_STATUS)
+  await expect(status).toHaveText('zadní strana obálky')
   await expect(next).toBeHidden()
   await expect(previous).toBeVisible()
 
@@ -157,8 +158,7 @@ test('ukázka: tažením za roh se list otočí podle gesta nebo vrátí', async
   await page.mouse.move(cornerX, cornerY)
   await page.waitForTimeout(150)
   await page.mouse.down()
-  await page.mouse.move(x + width / 2, cornerY - 40, { steps: 8 })
-  await page.mouse.move(x + width * 0.2, cornerY - 60, { steps: 8 })
+  await page.mouse.move(x + width / 2 - 200, cornerY - 40, { steps: 8 })
   await page.mouse.up()
   await expect(status).toHaveText(`strany 2–3 z ${String(TOTAL_PAGES)}`, {
     timeout: 5000,
@@ -174,6 +174,8 @@ test('ukázka: na úzkém okně je jedna strana a lze tahem listovat', async ({ 
   await page.keyboard.press('Home')
   await expect(status).toHaveText(COVER_STATUS)
   await page.keyboard.press('ArrowRight')
+  await expect(status).toHaveText('prázdná strana', { timeout: 5000 })
+  await page.keyboard.press('ArrowRight')
   await expect(status).toHaveText(/stran[ay]/, { timeout: 5000 })
   const { x, y, width, height } = await getBox(getLastPage(dialog))
   const cornerX = x + width - 12
@@ -183,8 +185,7 @@ test('ukázka: na úzkém okně je jedna strana a lze tahem listovat', async ({ 
   await page.mouse.move(cornerX, cornerY)
   await page.waitForTimeout(150)
   await page.mouse.down()
-  await page.mouse.move(x + width / 2, cornerY - 40, { steps: 8 })
-  await page.mouse.move(x + width * 0.1, cornerY - 60, { steps: 8 })
+  await page.mouse.move(x - 20, cornerY - 40, { steps: 8 })
   await page.mouse.up()
   await expect(status).not.toHaveText(before ?? '', { timeout: 5000 })
 })

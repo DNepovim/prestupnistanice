@@ -24,7 +24,7 @@ export const describeVisiblePages = (visible: SampleSlot[], pageCount: number) =
   const first = numbers[0]
   const last = numbers[numbers.length - 1]
   if (first === undefined || last === undefined) {
-    return 'obálka knihy'
+    return visible.some((slot) => slot) ? 'obálka knihy' : 'prázdná strana'
   }
   return first === last
     ? `strana ${String(first)} z ${String(pageCount)}`

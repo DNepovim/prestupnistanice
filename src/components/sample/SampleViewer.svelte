@@ -100,7 +100,9 @@
     }
     return [slots[index], slots[index + 1]]
   })
-  const label = $derived(describeVisiblePages(visible, pageCount))
+  const label = $derived(
+    index >= lastIndex ? 'zadní strana obálky' : describeVisiblePages(visible, pageCount),
+  )
 
   const pageAlt = (page: SampleViewPage) =>
     page.number === undefined ? `Obálka knihy ${title}` : `Strana ${String(page.number)}`
