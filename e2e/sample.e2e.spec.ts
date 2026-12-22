@@ -121,6 +121,42 @@ test('ukázka: listování tlačítky, šipkami a Home/End, krajní tlačítka s
   await expect(next).toBeVisible()
 })
 
+const countSheets = (dialog: Locator) =>
+  dialog.evaluate((element) => {
+    const transforms = [
+      ...element.querySelectorAll<HTMLElement>('.stf__wrapper > div[aria-hidden] > span'),
+    ].map((sheet) => sheet.style.transform)
+    const offsets = transforms.flatMap((transform) => {
+      const match = /translate\((-?\d+)px/.exec(transform)
+      return match?.[1] ? [Number(match[1])] : []
+    })
+    return {
+      left: offsets.filter((offset) => offset < 0).length,
+      right: offsets.filter((offset) => offset > 0).length,
+    }
+  })
+
+test('ukázka: po stranách listu vyčuhují listy podle polohy v knize', async ({
+  page,
+}) => {
+  const dialog = await openModal(page)
+  const status = dialog.getByRole('status')
+
+  await page.keyboard.press('Home')
+  await expect(status).toHaveText(COVER_STATUS)
+  await expect.poll(() => countSheets(dialog)).toEqual({ left: 0, right: 6 })
+
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await expect(status).toHaveText(`strany 2–3 z ${String(TOTAL_PAGES)}`)
+  const middle = await countSheets(dialog)
+  expect(middle.left).toBeGreaterThan(0)
+  expect(middle.right).toBeGreaterThan(0)
+
+  await page.keyboard.press('End')
+  await expect.poll(() => countSheets(dialog)).toEqual({ left: 6, right: 0 })
+})
+
 test('ukázka: klik na stránku v modalu ji otočí', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   const dialog = await openModal(page)

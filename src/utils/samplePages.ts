@@ -37,7 +37,9 @@ export const getSamplePages = async ({
   )
 }
 
-export const getSamplePagePaths = async (
+const pathsCache: { current?: ReturnType<typeof readSamplePagePaths> } = {}
+
+const readSamplePagePaths = async (
   books: CollectionEntry<'book'>[],
 ): Promise<
   { params: { slug: string; page: string }; props: { samplePage: SamplePage } }[]
@@ -52,6 +54,11 @@ export const getSamplePagePaths = async (
       ),
     )
   ).flat()
+
+export const getSamplePagePaths = (books: CollectionEntry<'book'>[]) => {
+  pathsCache.current ??= readSamplePagePaths(books)
+  return pathsCache.current
+}
 
 export const renderSamplePage = async (
   { file, width }: SamplePage,

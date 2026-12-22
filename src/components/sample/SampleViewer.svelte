@@ -16,6 +16,9 @@
     type SampleViewPage,
   } from '@/utils/sampleSpread'
 
+  const matches = (query: string) =>
+    typeof window !== 'undefined' && window.matchMedia(query).matches
+
   type Props = {
     slots: SampleSlot[]
     pageCount: number
@@ -38,6 +41,9 @@
     onzoom,
   }: Props = $props()
 
+  const SHEETS = 6
+  const TOOL_BUTTON_CLASS =
+    'group/loupe font-alt text-brand-first-500 inline-flex h-11 cursor-pointer items-center gap-2 self-center text-xs leading-none font-semibold tracking-wider uppercase focus-visible:outline-2 focus-visible:outline-offset-2'
   const FLIPPING_MS = 800
   const MIN_PAGE_WIDTH_PX = 200
   const MAX_SHADOW_OPACITY = 0.5
@@ -49,6 +55,7 @@
   const INLINE_SIZE_RATIO = 0.75
   const CHROME_HEIGHT = '12rem'
 
+  let sheetLayout: ((current: number) => void) | undefined
   let root = $state<HTMLDivElement>()
   let host = $state<HTMLDivElement>()
   let stageWidth = $state(0)
@@ -58,8 +65,8 @@
   let targetIndex = $state<number>()
   let pageWidth = $state(0)
   let flipState = $state<PageFlipState>('read')
-  let reducedMotion = $state(false)
-  let finePointer = $state(false)
+  let reducedMotion = $state(matches('(prefers-reduced-motion: reduce)'))
+  let finePointer = $state(matches('(hover: hover) and (pointer: fine)'))
   let lensOn = $state(false)
   let revealed = $state(false)
   let lens = $state<{
@@ -107,13 +114,70 @@
   const pageAlt = (page: SampleViewPage) =>
     page.number === undefined ? `Obálka knihy ${title}` : `Strana ${String(page.number)}`
 
+  const createSheets = (wrapper: Element, root: HTMLElement) => {
+    const layer = document.createElement('div')
+    layer.setAttribute('aria-hidden', 'true')
+    layer.className = 'pointer-events-none absolute inset-0'
+    const makeSide = () =>
+      Array.from({ length: SHEETS }, () => {
+        const sheet = document.createElement('span')
+        sheet.className =
+          'absolute border border-brand-first-300/70 bg-paper shadow-[0_1px_2px_rgba(0,0,0,0.15)] motion-safe:transition-[transform,opacity] motion-safe:duration-500'
+        layer.prepend(sheet)
+        return sheet
+      })
+    const left = makeSide()
+    const right = makeSide()
+    wrapper.prepend(layer)
+    const place = (sheets: HTMLElement[], count: number, side: -1 | 1, box: DOMRect) => {
+      const step = root.clientWidth < 500 ? 2 : 3
+      sheets.forEach((sheet, position) => {
+        const depth = position + 1
+        sheet.style.width = `${String(box.width)}px`
+        sheet.style.height = `${String(box.height)}px`
+        sheet.style.top = `${String(box.top)}px`
+        sheet.style.left = `${String(box.left)}px`
+        sheet.style.opacity = depth <= count ? '1' : '0'
+        sheet.style.transform =
+          depth <= count
+            ? `translate(${String(side * depth * step)}px, ${String(depth * step * 0.4)}px)`
+            : 'none'
+      })
+    }
+    const layout = (current: number) => {
+      const visibleItems = [...root.querySelectorAll<HTMLElement>('.stf__item')].filter(
+        (item) => item.style.display !== 'none',
+      )
+      const first = visibleItems[0]
+      if (!first) {
+        return
+      }
+      const wrapperRect = wrapper.getBoundingClientRect()
+      const rects = visibleItems.map((item) => item.getBoundingClientRect())
+      const minLeft = Math.min(...rects.map((rect) => rect.left)) - wrapperRect.left
+      const maxRight = Math.max(...rects.map((rect) => rect.right)) - wrapperRect.left
+      const top = first.getBoundingClientRect().top - wrapperRect.top
+      const pageBox = first.getBoundingClientRect()
+      const progress = lastIndex > 0 ? current / lastIndex : 0
+      const leftCount = Math.round(progress * SHEETS)
+      place(left, leftCount, -1, new DOMRect(minLeft, top, pageBox.width, pageBox.height))
+      place(
+        right,
+        SHEETS - leftCount,
+        1,
+        new DOMRect(maxRight - pageBox.width, top, pageBox.width, pageBox.height),
+      )
+    }
+    return layout
+  }
+
   const createPageElement = (slot: SampleSlot, position: number) => {
     const element = document.createElement('div')
     element.className = 'bg-paper relative overflow-hidden bg-(image:--paper-image)'
     element.dataset.density = position === 0 || position === lastIndex ? 'hard' : 'soft'
     if (slot) {
       const image = document.createElement('img')
-      image.src = modal ? slot.largeSrc : slot.src
+      image.src = modal && finePointer ? slot.largeSrc : slot.src
       image.width = slot.width
       image.height = slot.height
       image.alt = pageAlt(slot)
@@ -143,15 +207,16 @@
     targetIndex = undefined
     orientation = instance.getOrientation()
     pageWidth = instance.getBoundsRect().pageWidth
+    sheetLayout?.(index)
   }
 
   const restoreFocus = async () => {
-    const active = document.activeElement
+    const focused = document.activeElement
     await tick()
-    if (!(active instanceof HTMLElement) || !active.dataset.step) {
+    if (!(focused instanceof HTMLElement) || !focused.dataset.step) {
       return
     }
-    if (window.getComputedStyle(active).visibility === 'hidden') {
+    if (window.getComputedStyle(focused).visibility === 'hidden') {
       root?.querySelector<HTMLElement>('[data-step]:not(.invisible)')?.focus()
     }
   }
@@ -305,6 +370,10 @@
         disableFlipByClick: !isModal,
       })
       created.loadFromHTML(pages)
+      const wrapper = element.querySelector('.stf__wrapper')
+      if (wrapper) {
+        sheetLayout = createSheets(wrapper, element)
+      }
       created.on('flip', (event) => {
         index = event.data
         pageIndex = event.data
@@ -323,6 +392,7 @@
       observer = new ResizeObserver(() => {
         created.update()
         pageWidth = created.getBoundsRect().pageWidth
+        sheetLayout?.(index)
       })
       observer.observe(element)
       instance = created
@@ -334,6 +404,7 @@
       observer?.disconnect()
       instance?.destroy()
       element.remove()
+      sheetLayout = undefined
       flip = undefined
     }
   })
@@ -411,7 +482,7 @@
     class={[
       'items-center',
       modal
-        ? 'flex justify-center gap-8 pt-4 pb-1 min-sm:gap-14'
+        ? 'flex justify-center gap-3 pt-4 pb-1 min-sm:gap-14'
         : 'mt-5 grid grid-cols-[1fr_auto_1fr] gap-4 [&>:first-child]:justify-self-start [&>:last-child]:justify-self-end',
     ]}
   >
@@ -426,7 +497,7 @@
       <button
         type="button"
         bind:this={zoomButton}
-        class="group/loupe font-alt text-brand-first-500 inline-flex h-11 cursor-pointer items-center gap-2 self-center text-xs leading-none font-semibold tracking-wider uppercase focus-visible:outline-2 focus-visible:outline-offset-2"
+        class={TOOL_BUTTON_CLASS}
         onclick={onzoom}
       >
         <SampleLoupeIcon plus />
@@ -437,7 +508,7 @@
       <button
         type="button"
         aria-pressed={lensOn}
-        class="group/loupe font-alt text-brand-first-500 inline-flex h-11 cursor-pointer items-center gap-2 self-center text-xs leading-none font-semibold tracking-wider uppercase focus-visible:outline-2 focus-visible:outline-offset-2"
+        class={TOOL_BUTTON_CLASS}
         onclick={() => {
           lensOn = !lensOn
           lens = undefined
