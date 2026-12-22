@@ -26,7 +26,27 @@ const applyDocument = (next: Document) => {
   })
 }
 
+const showPending = (url: string) => {
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>('[data-swap="nav"] a[data-filter]'),
+  ]
+  if (!links.some((link) => link.href === url)) {
+    return
+  }
+  links.forEach((link) => {
+    if (link.href === url) {
+      link.setAttribute('aria-current', 'page')
+    } else {
+      link.removeAttribute('aria-current')
+    }
+  })
+  document.querySelectorAll<HTMLElement>('[data-swap="list"]').forEach((list) => {
+    list.setAttribute('aria-busy', 'true')
+  })
+}
+
 const navigate = async (url: string, shouldPush: boolean) => {
+  showPending(url)
   const next = await loadDocument(url)
   const update = () => {
     applyDocument(next)
@@ -61,15 +81,23 @@ document.addEventListener('click', (event) => {
   }
 })
 
-document.addEventListener('pointerover', (event) => {
+const prefetchOnIntent = (event: Event) => {
   const link = getFilterLink(event.target)
   if (link) {
     loadDocument(link.href).catch(() => undefined)
   }
-})
+}
+
+document.addEventListener('pointerover', prefetchOnIntent)
+document.addEventListener('focusin', prefetchOnIntent)
+document.addEventListener('touchstart', prefetchOnIntent, { passive: true })
 
 window.addEventListener('popstate', () => {
   navigate(location.href, false).catch(() => {
     location.reload()
   })
+})
+
+document.addEventListener('astro:before-preparation', (event) => {
+  showPending(event.to.href)
 })

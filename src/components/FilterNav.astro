@@ -1,4 +1,7 @@
 ---
+import { routes } from '@/routes'
+import { BOOK_BAR_GRADIENT } from '@/utils/search/barStyle'
+
 type Props = {
   label: string
   items: {
@@ -6,6 +9,14 @@ type Props = {
     label: string
     count: number
     isActive: boolean
+    style: string
+    strips: {
+      slug: string
+      title: string
+      cover: string
+      from: string
+      to: string
+    }[]
   }[]
 }
 
@@ -19,46 +30,63 @@ const { label, items } = Astro.props
 >
   <ol class="border-t border-dashed border-gray-300">
     {
-      items.map(({ href, label: itemLabel, count, isActive }) => (
-        <li class="border-b border-dashed border-gray-300">
+      items.map(({ href, label: itemLabel, count, isActive, style, strips }) => (
+        <li
+          style={style}
+          class="relative flex items-baseline gap-2 border-b border-dashed border-gray-300 px-2 transition-colors duration-300 hover:bg-(--cat-50) motion-reduce:transition-none"
+        >
           <a
             data-filter
-            class:list={[
-              'font-head flex min-h-12 items-baseline gap-2 px-2 py-2 text-2xl leading-tight text-black transition-colors duration-300 hover:bg-black/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black motion-reduce:transition-none max-md:text-xl',
-              isActive ? 'font-extrabold' : 'font-bold',
-            ]}
+            class="group font-head flex min-h-12 shrink-0 items-baseline gap-2 py-2 text-2xl leading-tight font-bold text-black after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-black aria-[current=page]:font-extrabold max-md:text-xl"
             aria-current={isActive ? 'page' : undefined}
             href={href}
           >
             <span
               aria-hidden="true"
-              class:list={[
-                'font-display w-4 shrink-0 text-base font-normal text-black',
-                isActive ? 'opacity-100' : 'opacity-0',
-              ]}
+              class="font-display w-4 shrink-0 text-base font-normal text-black opacity-0 group-aria-[current=page]:opacity-100"
             >
               ¶
             </span>
-            <span
-              class={
-                isActive
-                  ? 'underline decoration-[3px] underline-offset-[0.2em]'
-                  : undefined
-              }
-            >
+            <span class="inline-block underline-offset-[0.2em] group-aria-[current=page]:underline group-aria-[current=page]:decoration-[3px] group-aria-[current=page]:first-letter:uppercase">
               {itemLabel}
             </span>
-            <span
-              aria-hidden="true"
-              class="min-w-4 flex-1 -translate-y-1 border-b-2 border-dotted border-gray-400"
-            />
-            <span
-              aria-hidden="true"
-              class="font-head min-w-9 text-right [font-feature-settings:'onum'] font-extrabold"
-            >
-              {String(count).padStart(2, '0')}
-            </span>
           </a>
+          <span
+            aria-hidden="true"
+            class="min-w-3 flex-1 -translate-y-1 self-center border-b-2 border-dotted border-gray-400"
+          />
+          <span class="relative z-10 flex shrink-0 items-center self-center">
+            {strips.map((strip) => (
+              <a
+                href={routes.books.detail(strip.slug)}
+                aria-label={strip.title}
+                style={`--from:${strip.from};--to:${strip.to}`}
+                class="group/bar relative flex h-10 w-6 items-center justify-center outline-none max-md:nth-last-[n+4]:hidden"
+              >
+                <span
+                  aria-hidden="true"
+                  class:list={[
+                    BOOK_BAR_GRADIENT,
+                    'block h-6 w-2 transition-[height] duration-300 group-hover/bar:h-9 group-focus-visible/bar:h-9 group-focus-visible/bar:outline-2 group-focus-visible/bar:outline-offset-2 group-focus-visible/bar:outline-black motion-reduce:transition-none',
+                  ]}
+                />
+                <img
+                  src={strip.cover}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  class="pointer-events-none absolute top-1/2 right-full z-30 mr-2 w-28 max-w-none -translate-y-1/2 rounded-md border border-gray-200 opacity-0 shadow-xl transition-opacity duration-200 group-hover/bar:opacity-100 group-focus-visible/bar:opacity-100 motion-reduce:transition-none"
+                />
+              </a>
+            ))}
+          </span>
+          <span
+            aria-hidden="true"
+            class="font-head min-w-[3.6rem] shrink-0 text-right [font-feature-settings:'onum'] text-2xl font-extrabold max-md:text-xl"
+          >
+            {String(count).padStart(2, '0')}
+            <span class="font-alt text-sm font-normal">ks</span>
+          </span>
         </li>
       ))
     }

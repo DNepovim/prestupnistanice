@@ -8,8 +8,8 @@ description: Design system and visual language of the knihyps site, derived from
 The visual language of **Přestupní stanice**, as established by the book detail
 page (`src/components/BookDetail.astro`). Use it when building or restyling UI so
 new work reads as part of the same system. For code-level conventions (Tailwind,
-Astro, no comments) see the `code-guide` skill; this one covers *what it should
-look like and why*.
+Astro, no comments) see the `code-guide` skill; this one covers _what it should
+look like and why_.
 
 ## Concept: the page is a print proof
 
@@ -20,20 +20,20 @@ shows the publisher's job (typesetting, paper, print) without explaining it.
 Every decorative element should be traceable to something real in book
 production. Do not add ornament that has no print analogue.
 
-| Print artefact | Where it appears | Component |
-| :-- | :-- | :-- |
-| Crop (trim) marks | Corners of a sheet | `PrintSheet` (`edge`) |
-| Cut line between sheets | Short hairline ticks at the sides between stacked sheets | `PrintSheet` (`EDGE_HAS_CUT`) |
-| Registration target | Mid-edge circle + cross | `PrintSheet` (`regs`) |
-| File slug / job name | Tiny caps above the sheet's top edge | `PrintSheet` (`slug`) |
-| Slug in the margin (vertical) | Book facts down the left edge | `PrintSheet` (`sideSlug`) |
-| Colour bar | Gradient strip from the book's two colours | `ColorBar` |
-| CMYK control strip | 11 swatches (CMYK, tints, grey) | `CmykBar` |
-| Bleed | Hero image oversized by 3 mm behind the trim | `BookDetail` hero |
-| Non-printing characters | `¶` after paragraphs/claim, `⇥` indent, `↵` after the title | `Markdown showMarks`, `NON_PRINTING_MARK` |
-| Dimension callouts | Trim size measured around a cover thumbnail | `BookMeta` |
-| Barcode | ISBN | `Barcode` |
-| Index / contents list | Numbered dotted-rule rows | `BooksIndex` |
+| Print artefact                | Where it appears                                            | Component                                 |
+| :---------------------------- | :---------------------------------------------------------- | :---------------------------------------- |
+| Crop (trim) marks             | Corners of a sheet                                          | `PrintSheet` (`edge`)                     |
+| Cut line between sheets       | Short hairline ticks at the sides between stacked sheets    | `PrintSheet` (`EDGE_HAS_CUT`)             |
+| Registration target           | Mid-edge circle + cross                                     | `PrintSheet` (`regs`)                     |
+| File slug / job name          | Tiny caps above the sheet's top edge                        | `PrintSheet` (`slug`)                     |
+| Slug in the margin (vertical) | Book facts down the left edge                               | `PrintSheet` (`sideSlug`)                 |
+| Colour bar                    | Gradient strip from the book's two colours                  | `ColorBar`                                |
+| CMYK control strip            | 11 swatches (CMYK, tints, grey)                             | `CmykBar`                                 |
+| Bleed                         | Hero image oversized by 3 mm behind the trim                | `BookDetail` hero                         |
+| Non-printing characters       | `¶` after paragraphs/claim, `⇥` indent, `↵` after the title | `Markdown showMarks`, `NON_PRINTING_MARK` |
+| Dimension callouts            | Trim size measured around a cover thumbnail                 | `BookMeta`                                |
+| Barcode                       | ISBN                                                        | `Barcode`                                 |
+| Index / contents list         | Numbered dotted-rule rows                                   | `BooksIndex`                              |
 
 Marks are always **quiet**: `text-brand-first-300/60` for lines, `opacity-50` for
 bars, `text-brand-first-700/45` for non-printing characters, all
@@ -74,23 +74,23 @@ never compete with it.
   re-themes automatically (`Theme.astro` re-scopes them for a subtree).
 - **Book detail keeps the hue** (`<Layout keepHue>`); the rest of the site
   defaults to the greyscale variant of the scale. A new page that should feel
-  monochrome must *not* pass `keepHue`.
+  monochrome must _not_ pass `keepHue`.
 - Scales are darkened until the base reaches **4.6:1 contrast** — so
   `brand-first-500` is always safe for text on paper. Don't lighten it.
 
-| Role | Token |
-| :-- | :-- |
-| Drop caps, links, accents (not headings) | `brand-first-500` |
-| Small labels, metadata (only where 4.5:1 holds on the surface) | `brand-first-700` |
-| Buttons (`print-button`) | front plate a gradient `brand-first-700` to darkened `brand-second-500` with `text-white`, back plate `brand-second-500` (order: `--step-ink` front, `--step` back) |
-| Crop/registration/hairlines | `brand-first-300` at 60 % |
-| Dimension lines, connectors | `brand-first-500` |
-| Selection, secondary highlights | `brand-second-*` |
-| Body text, bylines, metadata | `text-black` on the white/paper sheet |
-| All headings (`h1`–`h6`, including pages such as O nakladatelství) | `text-black` |
-| Prices, strongest figures | `text-black` |
-| Error state (messages, invalid field border) | `text-error`, `border-error` (`--color-error`, 6.5:1 on white; not book-themed) |
-| Hover tint on rows | `color-mix(in srgb, var(--c1) 9%, transparent)` from the book's colour |
+| Role                                                               | Token                                                                                                                                                               |
+| :----------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Drop caps, links, accents (not headings)                           | `brand-first-500`                                                                                                                                                   |
+| Small labels, metadata (only where 4.5:1 holds on the surface)     | `brand-first-700`                                                                                                                                                   |
+| Buttons (`print-button`)                                           | front plate a gradient `brand-first-700` to darkened `brand-second-500` with `text-white`, back plate `brand-second-500` (order: `--step-ink` front, `--step` back) |
+| Crop/registration/hairlines                                        | `brand-first-300` at 60 %                                                                                                                                           |
+| Dimension lines, connectors                                        | `brand-first-500`                                                                                                                                                   |
+| Selection, secondary highlights                                    | `brand-second-*`                                                                                                                                                    |
+| Body text, bylines, metadata                                       | `text-black` on the white/paper sheet                                                                                                                               |
+| All headings (`h1`–`h6`, including pages such as O nakladatelství) | `text-black`                                                                                                                                                        |
+| Prices, strongest figures                                          | `text-black`                                                                                                                                                        |
+| Error state (messages, invalid field border)                       | `text-error`, `border-error` (`--color-error`, 6.5:1 on white; not book-themed)                                                                                     |
+| Hover tint on rows                                                 | `color-mix(in srgb, var(--c1) 9%, transparent)` from the book's colour                                                                                              |
 
 Raw hex is allowed only where it is the literal subject: the CMYK swatches and
 the fallback colours in `src/consts.ts`.
@@ -99,11 +99,11 @@ the fallback colours in `src/consts.ts`.
 
 Three families, each with a fixed job (tokens in `global.css`):
 
-| Token | Family | Use |
-| :-- | :-- | :-- |
-| `font-head` | Alegreya Variable (serif) | Titles, headings, prices, index numbers — always `font-extrabold`, tight leading (`1.04`–`1.12`) |
-| `font-alt` | Montserrat Alternates | Labels, bylines, claims, `em`/`strong`, link text, UI chrome |
-| `font-display` | Montserrat | Body default on `<body>` |
+| Token          | Family                    | Use                                                                                              |
+| :------------- | :------------------------ | :----------------------------------------------------------------------------------------------- |
+| `font-head`    | Alegreya Variable (serif) | Titles, headings, prices, index numbers — always `font-extrabold`, tight leading (`1.04`–`1.12`) |
+| `font-alt`     | Montserrat Alternates     | Labels, bylines, claims, `em`/`strong`, link text, UI chrome                                     |
+| `font-display` | Montserrat                | Body default on `<body>`                                                                         |
 
 Patterns:
 
@@ -219,6 +219,10 @@ Restrained and purposeful: opacity and small transforms only
 links, a `duration-500` grid-rows/opacity reveal for the sticky cover. Always
 honour reduced motion (`motion-reduce:transition-none`). No parallax, no
 bouncing, no looping animation.
+
+Every interaction answers at once with a visible reaction (active state,
+pressed or hover change); when data has to load, show a loading state
+(dimmed region, `aria-busy`) instead of leaving the click without feedback.
 
 ## Responsive
 

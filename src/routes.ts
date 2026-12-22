@@ -52,7 +52,8 @@ export const routes = {
     list: () => `/${SLUGS.books}`,
     detail: (slug: string) => `/${SLUGS.books}/${slug}`,
     markdown: (slug: string) => `/${SLUGS.books}/${slug}.md`,
-    category: (key: keyof typeof CATEGORIES) => `/${SLUGS.books}/${CATEGORIES[key].slug}`,
+    category: (key: keyof typeof CATEGORIES) =>
+      [`/${SLUGS.books}`, CATEGORIES[key].slug].filter(Boolean).join('/'),
   },
   authors: {
     list: () => `/${SLUGS.auhtors}`,

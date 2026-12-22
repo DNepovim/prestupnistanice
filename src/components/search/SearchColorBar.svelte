@@ -3,6 +3,7 @@
 
   import SearchPreviewCard from '@/components/search/SearchPreviewCard.svelte'
   import { createBarLayout, getCardPlacement } from '@/utils/search/barLayout'
+  import { BOOK_BAR_GRADIENT } from '@/utils/search/barStyle'
   import { getCategoryTabLabel } from '@/utils/search/categories'
   import type { SearchCategoryKey, SearchEntity, SearchIndex } from '@/utils/search/types'
 
@@ -133,7 +134,10 @@
         style:--col={segment.column}
         style:--from={segment.book.colors.first}
         style:--to={segment.book.colors.second}
-        class="col-start-(--col) h-16 w-full min-w-0 cursor-pointer bg-[linear-gradient(90deg,var(--from)_66.67%,var(--to)_66.67%)] transition-[height,opacity] duration-400 ease-out data-[state=focus]:h-[5.2rem] data-[state=peek]:h-10 data-[state=miss]:h-[0.4rem] data-[state=miss]:opacity-70 motion-reduce:transition-none"
+        class={[
+          BOOK_BAR_GRADIENT,
+          'col-start-(--col) h-16 w-full min-w-0 cursor-pointer transition-[height,opacity] duration-400 ease-out data-[state=focus]:h-[5.2rem] data-[state=peek]:h-10 data-[state=miss]:h-[0.4rem] data-[state=miss]:opacity-70 motion-reduce:transition-none',
+        ]}
         onpointerenter={() => {
           showCard(segment.book.slug)
         }}
