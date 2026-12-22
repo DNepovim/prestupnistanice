@@ -29,16 +29,18 @@ const { label, items } = Astro.props
             <span
               aria-hidden="true"
               class:list={[
-                'font-display w-4 shrink-0 text-base font-normal text-black/50',
+                'font-display w-4 shrink-0 text-base font-normal text-black',
                 isActive ? 'opacity-100' : 'opacity-0',
               ]}
             >
               ¶
             </span>
             <span
-              class:list={[
-                isActive && 'underline decoration-[3px] underline-offset-[0.2em]',
-              ]}
+              class={
+                isActive
+                  ? 'underline decoration-[3px] underline-offset-[0.2em]'
+                  : undefined
+              }
             >
               {itemLabel}
             </span>

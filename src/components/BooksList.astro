@@ -16,6 +16,8 @@ type Props = {
 
 const { books, slug } = Astro.props
 
+const activeSlug = slug ?? ''
+
 const allBooks = await getCollection('book')
 ---
 
@@ -23,19 +25,19 @@ const allBooks = await getCollection('book')
   <PageTitle
     ><a href={routes.books.list()} data-filter>Naše knihy</a><span
       aria-hidden="true"
-      class="font-display ml-[0.2em] text-[0.4em] font-normal text-black/50">↵</span
+      class="font-display ml-[0.2em] text-[0.4em] font-normal text-black">↵</span
     ></PageTitle
   >
   <FilterNav
     label="Kategorie knih"
     items={Object.entries(CATEGORIES).map(([key, values]) => ({
       href: routes.books.category(key as keyof typeof CATEGORIES),
-      label: slug === values.slug ? uppercaseFirstLetter(values.name) : values.name,
+      label: activeSlug === values.slug ? uppercaseFirstLetter(values.name) : values.name,
       count:
         key === 'all'
           ? allBooks.length
           : allBooks.filter((b) => b.data.category === key).length,
-      isActive: slug === values.slug,
+      isActive: activeSlug === values.slug,
     }))}
   />
 </Section>
