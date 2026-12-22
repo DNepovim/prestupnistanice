@@ -5,7 +5,7 @@ import BookSheet from '@/components/BookSheet.astro'
 import FilterNav from '@/components/FilterNav.astro'
 import PageTitle from '@/components/PageTitle.astro'
 import Section from '@/components/Section.astro'
-import { CATEGORIES, categoriesSlugToKey, routes, type CategorySlug } from '@/routes'
+import { CATEGORIES, routes, type CategorySlug } from '@/routes'
 import { getSheetEdge } from '@/utils/getSheetEdge'
 import { uppercaseFirstLetter } from '@/utils/uppercaseFirstLetter'
 
@@ -16,27 +16,25 @@ type Props = {
 
 const { books, slug } = Astro.props
 
-const categoryKey = slug ? categoriesSlugToKey[slug] : 'all'
-
-const categoryName = CATEGORIES[categoryKey].name
-
 const allBooks = await getCollection('book')
 ---
 
 <Section>
-  <PageTitle><a href={routes.books.list()} data-filter>Naše knihy</a></PageTitle>
-  <p
-    data-swap="label"
-    class="font-alt text-brand-second-500 mb-4 h-[1.2em] text-[5vw] max-md:hidden min-md:mb-16 min-md:ml-110 min-md:text-4xl"
+  <PageTitle
+    ><a href={routes.books.list()} data-filter>Naše knihy</a><span
+      aria-hidden="true"
+      class="font-display ml-[0.2em] text-[0.4em] font-normal text-black/50">↵</span
+    ></PageTitle
   >
-    {slug && categoryName}
-  </p>
   <FilterNav
     label="Kategorie knih"
     items={Object.entries(CATEGORIES).map(([key, values]) => ({
       href: routes.books.category(key as keyof typeof CATEGORIES),
       label: slug === values.slug ? uppercaseFirstLetter(values.name) : values.name,
-      count: allBooks.filter((b) => b.data.category === key).length,
+      count:
+        key === 'all'
+          ? allBooks.length
+          : allBooks.filter((b) => b.data.category === key).length,
       isActive: slug === values.slug,
     }))}
   />

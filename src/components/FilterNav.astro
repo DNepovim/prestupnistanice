@@ -9,52 +9,52 @@ type Props = {
   }[]
 }
 
-const CORNERS = {
-  tl: '-top-(--mk-s) -left-(--mk-s)',
-  tr: '-top-(--mk-s) -right-(--mk-s) -scale-x-100',
-  bl: '-bottom-(--mk-s) -left-(--mk-s) -scale-y-100',
-  br: '-right-(--mk-s) -bottom-(--mk-s) -scale-100',
-} as const
-
 const { label, items } = Astro.props
 ---
 
-<nav
-  data-swap="nav"
-  aria-label={label}
-  class="text-brand-second mb-4 flex items-center justify-center gap-6 text-center text-xl max-md:flex-wrap max-md:gap-x-1 max-md:gap-y-0 min-md:mb-16 min-md:max-lg:flex-wrap min-md:max-lg:gap-x-3 min-md:max-lg:gap-y-2"
->
-  {
-    items.map(({ href, label: itemLabel, count, isActive }) => (
-      <a
-        data-filter
-        class:list={[
-          'font-alt group relative px-3 py-1 text-xl transition-colors duration-300 [--mk-g:0.3rem] [--mk-l:0.6rem] [--mk-s:calc(var(--mk-g)+var(--mk-l))] max-xl:inline-flex max-xl:min-h-11 max-xl:items-center max-xl:whitespace-nowrap max-xl:[--mk-g:0.15rem] max-xl:[--mk-l:0.35rem] max-md:px-2 max-md:text-base',
-          isActive ? 'font-semibold text-black' : 'text-black',
-        ]}
-        aria-current={isActive ? 'page' : undefined}
-        href={href}
-      >{isActive &&
-          Object.values(CORNERS).map((corner) => (
+<nav data-swap="nav" aria-label={label} class="mx-auto mb-8 w-full max-w-xl min-md:mb-16">
+  <ol class="border-t border-dashed border-gray-300">
+    {
+      items.map(({ href, label: itemLabel, count, isActive }) => (
+        <li class="border-b border-dashed border-gray-300">
+          <a
+            data-filter
+            class:list={[
+              'font-head flex min-h-12 items-baseline gap-2 px-2 py-2 text-2xl leading-tight text-black transition-colors duration-300 hover:bg-black/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black motion-reduce:transition-none max-md:text-xl',
+              isActive ? 'font-extrabold' : 'font-bold',
+            ]}
+            aria-current={isActive ? 'page' : undefined}
+            href={href}
+          >
             <span
               aria-hidden="true"
               class:list={[
-                'pointer-events-none absolute size-(--mk-s) text-gray-400',
-                'before:absolute before:bottom-0 before:left-0 before:w-(--mk-l) before:border-t',
-                'after:absolute after:top-0 after:right-0 after:h-(--mk-l) after:border-l',
-                corner,
+                'font-display w-4 shrink-0 text-base font-normal text-black/50',
+                isActive ? 'opacity-100' : 'opacity-0',
               ]}
+            >
+              ¶
+            </span>
+            <span
+              class:list={[
+                isActive && 'underline decoration-[3px] underline-offset-[0.2em]',
+              ]}
+            >
+              {itemLabel}
+            </span>
+            <span
+              aria-hidden="true"
+              class="min-w-4 flex-1 -translate-y-1 border-b-2 border-dotted border-gray-400"
             />
-          ))}
-        <span class="relative z-10">
-          {itemLabel}
-          <sup
-            aria-hidden="true"
-            class="font-alt ml-1 align-top text-[0.75rem] font-normal tracking-[0.1em] text-black [font-variant-numeric:lining-nums]"
-          >
-            {String(count).padStart(2, '0')}
-          </sup>
-        </span></a>
-    ))
-  }
+            <span
+              aria-hidden="true"
+              class="font-head min-w-9 text-right [font-feature-settings:'onum'] font-extrabold"
+            >
+              {String(count).padStart(2, '0')}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
 </nav>
