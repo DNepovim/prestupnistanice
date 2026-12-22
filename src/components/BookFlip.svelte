@@ -167,7 +167,10 @@
           class={[
             infoBeside
               ? 'absolute top-1/2 z-10 w-[min(22rem,40vw)] -translate-y-1/2 text-right'
-              : 'mx-auto min-h-16 w-fit max-w-full shrink-0 px-14 pb-3 text-center min-md:px-40',
+              : [
+                  'mx-auto min-h-16 w-fit max-w-full shrink-0 px-14 pb-3 text-center min-md:px-40',
+                  finePointer && 'max-md:pt-14',
+                ],
           ]}
           style:right={infoBeside
             ? `calc(50% + ${String(bookWidth / 2 + INFO_GAP_PX)}px)`

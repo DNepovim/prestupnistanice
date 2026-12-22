@@ -94,7 +94,13 @@
     `min(100%, calc((100dvh - ${CHROME_HEIGHT}) * ${String(INLINE_SIZE_RATIO)} * ${String(inlineRatio)}))`,
   )
   const atStart = $derived(index <= 0)
-  const maxPosition = $derived(orientation === 'portrait' ? lastIndex : lastIndex - 1)
+  const maxPosition = $derived(
+    orientation === 'portrait'
+      ? slots[lastIndex]
+        ? lastIndex
+        : lastIndex - 1
+      : lastIndex - 1,
+  )
   const atEnd = $derived(index >= maxPosition)
   const visible = $derived.by(() => {
     if (orientation === 'portrait' || index === 0) {
