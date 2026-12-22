@@ -15,7 +15,7 @@
   class="group/loupe font-alt text-brand-first-500 inline-flex h-12 cursor-pointer items-center gap-2 text-xs leading-none font-semibold tracking-wider uppercase focus-visible:outline-2 focus-visible:outline-offset-2"
   onclick={ontoggle}
 >
-  <SampleLoupeIcon />
+  <SampleLoupeIcon small />
   <span>Lupa</span>
   <span
     aria-hidden="true"

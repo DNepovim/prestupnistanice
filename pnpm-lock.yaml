@@ -96,7 +96,7 @@ importers:
         specifier: ^1.9.0
         version: 1.9.0
       page-flip:
-        specifier: ^2.0.7
+        specifier: 2.0.7
         version: 2.0.7
       satori:
         specifier: ^0.67.1

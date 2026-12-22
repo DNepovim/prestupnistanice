@@ -29,9 +29,15 @@
     startsWithSpread = false,
   }: Props = $props()
 
-  const MIN_INFO_SPACE_PX = 330
-  const INFO_GAP_PX = 32
+  const MIN_INFO_WIDTH_PX = 150
+  const MAX_INFO_WIDTH_PX = 352
+  const WIDE_INFO_WIDTH_PX = 260
+  const MEDIUM_INFO_WIDTH_PX = 200
+  const INFO_GAP_PX = 24
+  const FRAME_MARGIN_PX = 16
   const INFO_ENTER_MS = 520
+  const INFO_LEAVE_MS = 380
+  const MODAL_QUERY = '(pointer: coarse), (max-width: 767px)'
 
   const slots = $derived(buildSlots(cover, pages, startsWithSpread))
 
@@ -39,6 +45,10 @@
   let open = $state(false)
   let lensOn = $state(false)
   let openFrom = $state<DOMRect>()
+  let inlineHost = $state<HTMLElement>()
+  let closeAnimation = $state<(to: DOMRect) => Promise<void>>()
+  let closing = false
+  let modalAllowed = $state(true)
   let bookWidth = $state(0)
   let frameWidth = $state(0)
   let dialog = $state<HTMLDialogElement>()
@@ -47,8 +57,17 @@
   let finePointer = $state(false)
   let previousOverflow: string | undefined
 
-  const infoBeside = $derived(
-    bookWidth > 0 && (frameWidth - bookWidth) / 2 - INFO_GAP_PX >= MIN_INFO_SPACE_PX,
+  const infoSpace = $derived(
+    bookWidth > 0 ? (frameWidth - bookWidth) / 2 - INFO_GAP_PX - FRAME_MARGIN_PX : 0,
+  )
+  const infoBeside = $derived(infoSpace >= MIN_INFO_WIDTH_PX)
+  const infoWidth = $derived(Math.min(MAX_INFO_WIDTH_PX, infoSpace))
+  const infoTitleClass = $derived(
+    infoWidth >= WIDE_INFO_WIDTH_PX
+      ? 'text-5xl'
+      : infoWidth >= MEDIUM_INFO_WIDTH_PX
+        ? 'text-4xl'
+        : 'text-3xl',
   )
 
   const lockScroll = () => {
@@ -69,7 +88,16 @@
 
   onMount(() => {
     finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    return unlockScroll
+    const query = window.matchMedia(MODAL_QUERY)
+    const sync = () => {
+      modalAllowed = !query.matches
+    }
+    sync()
+    query.addEventListener('change', sync)
+    return () => {
+      query.removeEventListener('change', sync)
+      unlockScroll()
+    }
   })
 
   const playInfoEnter = () => {
@@ -85,11 +113,12 @@
     )
   }
 
-  const openModal = async (from?: DOMRect) => {
-    if (open) {
+  const openModal = async () => {
+    if (open || !modalAllowed) {
       return
     }
-    openFrom = from
+    closing = false
+    openFrom = inlineHost?.getBoundingClientRect()
     open = true
     await tick()
     lockScroll()
@@ -97,11 +126,43 @@
     playInfoEnter()
   }
 
-  const closeModal = () => {
-    dialog?.close()
+  const isClosing = () => closing
+
+  const closeModal = async () => {
+    if (closing || !dialog) {
+      return
+    }
+    closing = true
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const target = inlineHost?.getBoundingClientRect()
+    if (!reduced && target && closeAnimation) {
+      const leaving = [
+        dialog.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: INFO_LEAVE_MS + 80,
+          easing: 'ease-in',
+          fill: 'forwards',
+        }),
+        infoElement?.animate(
+          [
+            { opacity: 1, transform: 'none' },
+            { opacity: 0, transform: 'translateX(-3rem)' },
+          ],
+          { duration: INFO_LEAVE_MS, easing: 'ease-in', fill: 'forwards' },
+        ),
+      ]
+      await Promise.all([
+        closeAnimation(target),
+        ...leaving.flatMap((animation) => (animation ? [animation.finished] : [])),
+      ]).catch(() => undefined)
+      if (!isClosing()) {
+        return
+      }
+    }
+    dialog.close()
   }
 
   const onClose = () => {
+    closing = false
     open = false
     lensOn = false
     openFrom = undefined
@@ -111,7 +172,7 @@
 
   const onBackdropClick = (event: MouseEvent) => {
     if (event.target instanceof Element && !event.target.closest('[data-keep]')) {
-      closeModal()
+      void closeModal()
     }
   }
 </script>
@@ -124,13 +185,18 @@
     active={!open}
     bind:pageIndex
     bind:zoomButton
-    onzoom={openModal}
+    bind:hostElement={inlineHost}
+    onzoom={modalAllowed ? openModal : undefined}
   />
   <dialog
     bind:this={dialog}
     aria-label={`Ukázka z knihy ${title}`}
     class="animate-search-overlay bg-paper/97 m-0 size-full max-h-none max-w-none p-0 text-inherit backdrop:bg-transparent"
     onclose={onClose}
+    oncancel={(event) => {
+      event.preventDefault()
+      void closeModal()
+    }}
   >
     {#if open}
       <div
@@ -156,7 +222,9 @@
             type="button"
             class="text-brand-first-500 flex size-12 cursor-pointer items-center justify-center transition-transform hover:rotate-90 focus-visible:outline-2 motion-reduce:transition-none motion-reduce:hover:rotate-0"
             aria-label="Zavřít"
-            onclick={closeModal}
+            onclick={() => {
+              void closeModal()
+            }}
           >
             <Icon name="x" class="text-3xl" />
           </button>
@@ -166,12 +234,13 @@
           data-keep
           class={[
             infoBeside
-              ? 'absolute top-1/2 z-10 w-[min(22rem,40vw)] -translate-y-1/2 text-right'
+              ? 'absolute top-1/2 z-10 -translate-y-1/2 text-right'
               : [
                   'mx-auto min-h-16 w-fit max-w-full shrink-0 px-14 pb-3 text-center min-md:px-40',
                   finePointer && 'max-md:pt-14',
                 ],
           ]}
+          style:width={infoBeside ? `${String(infoWidth)}px` : undefined}
           style:right={infoBeside
             ? `calc(50% + ${String(bookWidth / 2 + INFO_GAP_PX)}px)`
             : undefined}
@@ -179,7 +248,7 @@
           <h2
             class={[
               'font-head leading-tight text-balance',
-              infoBeside ? 'text-5xl' : 'text-xl min-md:text-2xl',
+              infoBeside ? infoTitleClass : 'text-xl min-md:text-2xl',
             ]}
           >
             {title}
@@ -237,6 +306,7 @@
             {title}
             bind:pageIndex
             bind:bookWidth
+            bind:closeAnimation
             modal
             {lensOn}
             {openFrom}

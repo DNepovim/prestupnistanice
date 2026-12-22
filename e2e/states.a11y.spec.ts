@@ -36,6 +36,7 @@ test('stav: modal PDF recenze', async ({ page }) => {
 })
 
 test('stav: modal ukázky knihy', async ({ page }) => {
+  test.skip(isMobile(page), 'Na mobilu se modal ukázky nenabízí')
   await page.goto('/knihy/lidska-geneze')
   await waitForEagerIslands(page)
   const zoom = page.getByRole('button', { name: 'Zvětšit', exact: true })

@@ -39,7 +39,7 @@ const getVisibleItems = (root: HTMLElement) =>
     (item) => item.style.display !== 'none',
   )
 
-export const getBookRect = (root: HTMLElement) => {
+const getBookRect = (root: HTMLElement) => {
   const rects = getVisibleItems(root).map((item) => item.getBoundingClientRect())
   if (rects.length === 0) {
     return undefined

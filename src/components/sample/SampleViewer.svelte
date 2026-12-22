@@ -10,7 +10,7 @@
 
   import SampleControls from '@/components/sample/SampleControls.svelte'
   import { createCornerCurl } from '@/utils/sampleCorner'
-  import { createSampleSheets, getBookRect } from '@/utils/sampleSheets'
+  import { createSampleSheets } from '@/utils/sampleSheets'
   import {
     describeVisiblePages,
     type SampleSlot,
@@ -28,10 +28,12 @@
     modal?: boolean
     active?: boolean
     zoomButton?: HTMLButtonElement
-    onzoom?: (from?: DOMRect) => void
+    onzoom?: () => void
     lensOn?: boolean
     openFrom?: DOMRect
     bookWidth?: number
+    hostElement?: HTMLElement
+    closeAnimation?: (to: DOMRect) => Promise<void>
   }
 
   let {
@@ -46,8 +48,12 @@
     lensOn = false,
     openFrom,
     bookWidth = $bindable(),
+    hostElement = $bindable(),
+    closeAnimation = $bindable(),
   }: Props = $props()
 
+  const CLOSE_MS = 420
+  const CLOSE_EASING = 'cubic-bezier(0.5, 0, 0.75, 0.2)'
   const OPEN_MS = 520
   const OPEN_EASING = 'cubic-bezier(0.2, 0.8, 0.2, 1)'
   const FLIPPING_MS = 800
@@ -169,6 +175,7 @@
     if (!flip || (direction === 'next' ? atEnd : atStart)) {
       return
     }
+    cornerCurl?.cancel()
     lens = undefined
     if (reducedMotion) {
       if (direction === 'next') {
@@ -191,6 +198,7 @@
     if (!flip) {
       return
     }
+    cornerCurl?.cancel()
     lens = undefined
     flip.turnToPage(target)
     syncFromFlip(flip)
@@ -224,7 +232,7 @@
   }
 
   const requestZoom = () => {
-    onzoom?.(host ? getBookRect(host) : undefined)
+    onzoom?.()
   }
 
   const onClick = (event: MouseEvent) => {
@@ -269,7 +277,21 @@
     }
   }
 
-  const playOpening = (instance: PageFlip, element: HTMLElement) => {
+  const getBookKeyframes = (other: DOMRect) => {
+    const target = host
+    if (!target || bookWidth <= 0) {
+      return undefined
+    }
+    const hostRect = target.getBoundingClientRect()
+    const centreX = hostRect.left + hostRect.width / 2
+    const centreY = hostRect.top + hostRect.height / 2
+    return {
+      transformOrigin: `${String(hostRect.width / 2)}px ${String(hostRect.height / 2)}px`,
+      transform: `translate(${String(other.left + other.width / 2 - centreX)}px, ${String(other.top + other.height / 2 - centreY)}px) scale(${String(other.width / bookWidth)})`,
+    }
+  }
+
+  const playOpening = (instance: PageFlip) => {
     const from = openFrom
     const target = host
     if (!target) {
@@ -278,32 +300,41 @@
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
         target.style.visibility = ''
-        const to = getBookRect(element)
-        if (
-          !modal ||
-          !from ||
-          !to ||
-          to.width <= 0 ||
-          reducedMotion ||
-          instance.getState() !== 'read'
-        ) {
+        const start = from ? getBookKeyframes(from) : undefined
+        if (!modal || !start || reducedMotion || instance.getState() !== 'read') {
           return
         }
-        const hostRect = target.getBoundingClientRect()
-        const origin = `${String(to.left + to.width / 2 - hostRect.left)}px ${String(to.top + to.height / 2 - hostRect.top)}px`
         target.animate(
-          [
-            {
-              transformOrigin: origin,
-              transform: `translate(${String(from.left + from.width / 2 - (to.left + to.width / 2))}px, ${String(from.top + from.height / 2 - (to.top + to.height / 2))}px) scale(${String(from.width / to.width)})`,
-            },
-            { transformOrigin: origin, transform: 'none' },
-          ],
-          { duration: OPEN_MS, easing: OPEN_EASING },
+          [start, { transformOrigin: start.transformOrigin, transform: 'none' }],
+          {
+            duration: OPEN_MS,
+            easing: OPEN_EASING,
+          },
         )
       })
     })
   }
+
+  const playClosing = async (to: DOMRect) => {
+    const end = getBookKeyframes(to)
+    if (!host || !end || reducedMotion) {
+      return
+    }
+    cornerCurl?.cancel()
+    await host.animate(
+      [{ transformOrigin: end.transformOrigin, transform: 'none' }, end],
+      {
+        duration: CLOSE_MS,
+        easing: CLOSE_EASING,
+        fill: 'forwards',
+      },
+    ).finished
+  }
+
+  $effect(() => {
+    hostElement = host
+    closeAnimation = modal ? playClosing : undefined
+  })
 
   $effect(() => {
     const container = host
@@ -324,64 +355,69 @@
     let disposed = false
     let instance: PageFlip | undefined
     let observer: ResizeObserver | undefined
-    void import('page-flip/dist/js/page-flip.module.js').then(({ PageFlip: Book }) => {
-      if (disposed) {
-        return
-      }
-      const created = new Book(element, {
-        width: Math.round(ratio * 1000),
-        height: 1000,
-        size: 'stretch',
-        minWidth: MIN_PAGE_WIDTH_PX,
-        maxWidth: 4000,
-        minHeight: 100,
-        maxHeight: 4000,
-        startPage,
-        showCover: true,
-        usePortrait: true,
-        autoSize: false,
-        drawShadow: !reduced,
-        flippingTime: reduced ? 1 : FLIPPING_MS,
-        maxShadowOpacity: MAX_SHADOW_OPACITY,
-        mobileScrollSupport: true,
-        showPageCorners: false,
-        useMouseEvents: !reduced,
-        disableFlipByClick: !isModal,
-      })
-      created.loadFromHTML(pages)
-      created.getPageCollection().getPages()[0]?.setDensity('soft')
-      const wrapper = element.querySelector('.stf__wrapper')
-      if (wrapper) {
-        sheetLayout = createSampleSheets(wrapper, element)
-      }
-      if (!reduced) {
-        cornerCurl = createCornerCurl(created, element)
-      }
-      created.on('flip', () => {
-        syncFromFlip(created)
-        void restoreFocus()
-      })
-      created.on('changeOrientation', (event) => {
-        orientation = event.data
-      })
-      created.on('changeState', (event) => {
-        flipState = event.data
-        if (event.data !== 'read') {
-          lens = undefined
+    void import('page-flip/dist/js/page-flip.module.js')
+      .then(({ PageFlip: Book }) => {
+        if (disposed) {
+          return
         }
-      })
-      observer = new ResizeObserver(() => {
-        created.update()
+        const created = new Book(element, {
+          width: Math.round(ratio * 1000),
+          height: 1000,
+          size: 'stretch',
+          minWidth: MIN_PAGE_WIDTH_PX,
+          maxWidth: 4000,
+          minHeight: 100,
+          maxHeight: 4000,
+          startPage,
+          showCover: true,
+          usePortrait: true,
+          autoSize: false,
+          drawShadow: !reduced,
+          flippingTime: reduced ? 1 : FLIPPING_MS,
+          maxShadowOpacity: MAX_SHADOW_OPACITY,
+          mobileScrollSupport: true,
+          showPageCorners: false,
+          useMouseEvents: !reduced,
+          disableFlipByClick: !isModal,
+        })
+        created.loadFromHTML(pages)
+        created.getPageCollection().getPages()[0]?.setDensity('soft')
+        const wrapper = element.querySelector('.stf__wrapper')
+        if (wrapper) {
+          sheetLayout = createSampleSheets(wrapper, element)
+        }
+        if (!reduced) {
+          cornerCurl = createCornerCurl(created, element)
+        }
+        created.on('flip', () => {
+          syncFromFlip(created)
+          void restoreFocus()
+        })
+        created.on('changeOrientation', (event) => {
+          orientation = event.data
+        })
+        created.on('changeState', (event) => {
+          flipState = event.data
+          if (event.data !== 'read') {
+            lens = undefined
+          }
+        })
+        observer = new ResizeObserver(() => {
+          created.update()
+          syncFromFlip(created)
+        })
+        observer.observe(element)
+        instance = created
+        flip = created
         syncFromFlip(created)
+        playOpening(created)
       })
-      observer.observe(element)
-      instance = created
-      flip = created
-      syncFromFlip(created)
-      playOpening(created, element)
-    })
+      .catch(() => {
+        container.style.visibility = ''
+      })
     return () => {
       disposed = true
+      cornerCurl?.cancel()
       observer?.disconnect()
       instance?.destroy()
       element.remove()
@@ -443,8 +479,12 @@
       aria-label={`Ukázka z knihy ${title}. Listujte tlačítky, šipkami, klikem nebo tažením.`}
       class={[
         modal ? 'absolute inset-0' : 'relative mx-auto select-none',
-        !modal && onzoom && 'cursor-zoom-in',
+        'cursor-grab active:cursor-grabbing data-turning:cursor-grabbing',
+        modal && lensOn && 'cursor-crosshair!',
       ]}
+      data-turning={flipState === 'user_fold' || flipState === 'flipping'
+        ? ''
+        : undefined}
       style:aspect-ratio={modal ? undefined : inlineRatio}
       style:width={modal ? undefined : inlineWidth}
       onpointerdown={onPointerDown}

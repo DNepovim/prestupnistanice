@@ -211,29 +211,65 @@ test('ukázka: tažením za roh se list otočí podle gesta nebo vrátí', async
   })
 })
 
-test('ukázka: na úzkém okně je jedna strana a lze tahem listovat', async ({ page }) => {
+test('ukázka: na úzkém okně se modal nenabízí, ale ukázka se dá listovat tahem', async ({
+  page,
+}) => {
   await page.setViewportSize(MOBILE_VIEWPORT)
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  const dialog = await openModal(page)
-  const status = dialog.getByRole('status')
+  await page.goto(BOOK_URL)
+  await waitForEagerIslands(page)
+  const inlineStatus = page.locator('p[role=status].sr-only')
+  await page.locator('.stf__parent').first().scrollIntoViewIfNeeded()
+  await expect(page.locator('.stf__parent')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Zvětšit', exact: true })).toHaveCount(0)
 
-  await page.keyboard.press('Home')
-  await expect(status).toHaveText(COVER_STATUS)
-  await page.keyboard.press('ArrowRight')
-  await expect(status).toHaveText('prázdná strana', { timeout: 5000 })
-  await page.keyboard.press('ArrowRight')
-  await expect(status).toHaveText(/stran[ay]/, { timeout: 5000 })
-  const { x, y, width, height } = await getBox(getLastPage(dialog))
-  const cornerX = x + width - 12
-  const cornerY = y + height - 12
-  const before = await status.textContent()
+  const book = await getBox(getLastPage(page.locator('body')))
+  await page.mouse.click(book.x + book.width / 2, book.y + book.height / 2)
+  await expect(page.getByRole('dialog')).toHaveCount(0)
 
+  await page.getByRole('button', { name: /další/ }).first().click()
+  await expect(inlineStatus).not.toHaveText(COVER_STATUS, { timeout: 5000 })
+  const before = await inlineStatus.textContent()
+  const page2 = await getBox(getLastPage(page.locator('body')))
+  const cornerX = page2.x + page2.width - 12
+  const cornerY = page2.y + page2.height - 12
   await page.mouse.move(cornerX, cornerY)
   await page.waitForTimeout(150)
   await page.mouse.down()
-  await page.mouse.move(x - 20, cornerY - 40, { steps: 8 })
+  await page.mouse.move(page2.x - 20, cornerY - 40, { steps: 8 })
   await page.mouse.up()
-  await expect(status).not.toHaveText(before ?? '', { timeout: 5000 })
+  await expect(inlineStatus).not.toHaveText(before ?? '', { timeout: 5000 })
+})
+
+test('ukázka: zavření modalu přehraje animaci a vrátí fokus, kurzor je grab', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const zoom = await openSample(page)
+  await zoom.click()
+  const dialog = page.getByRole('dialog', { name: /Ukázka z knihy/ })
+  await expect(dialog.locator('.stf__parent')).toBeVisible()
+  const cursor = await dialog
+    .getByRole('group')
+    .evaluate((element) => window.getComputedStyle(element).cursor)
+  expect(cursor).toBe('grab')
+
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeVisible()
+  await expect(dialog).toBeHidden({ timeout: 3000 })
+  await expect(zoom).toBeFocused()
+})
+
+test('ukázka: údaje o knize jsou vlevo vedle knihy a nepřekrývají ji', async ({
+  page,
+}) => {
+  const dialog = await openModal(page)
+  const header = dialog.locator('header')
+  await expect(header).toBeVisible()
+  const info = await getBox(header)
+  const book = await getBox(getLastPage(dialog))
+  expect(info.x + info.width).toBeLessThanOrEqual(book.x)
 })
 
 test('ukázka: lupa je vypnutá a zapíná se tlačítkem jen v modalu', async ({ page }) => {

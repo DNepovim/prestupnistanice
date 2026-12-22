@@ -1,15 +1,16 @@
 <script lang="ts">
   type Props = {
     plus?: boolean
+    small?: boolean
   }
 
-  const { plus = false }: Props = $props()
+  const { plus = false, small = false }: Props = $props()
 </script>
 
 <svg
   viewBox="0 0 24 24"
-  width="1.6rem"
-  height="1.6rem"
+  width={small ? '1.1rem' : '1.6rem'}
+  height={small ? '1.1rem' : '1.6rem'}
   fill="none"
   stroke="currentColor"
   stroke-width="1.6"
