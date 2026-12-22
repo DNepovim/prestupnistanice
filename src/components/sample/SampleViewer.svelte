@@ -507,7 +507,7 @@
       go('next')
     }}
     bind:zoomButton
-    onzoom={modal ? undefined : requestZoom}
+    onzoom={modal || !onzoom ? undefined : requestZoom}
   />
   <p class="sr-only" role="status">{label}</p>
 </div>

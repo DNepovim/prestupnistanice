@@ -204,7 +204,7 @@ test('ukázka: tažením za roh se list otočí podle gesta nebo vrátí', async
   await page.mouse.move(cornerX, cornerY)
   await page.waitForTimeout(150)
   await page.mouse.down()
-  await page.mouse.move(x + width / 2 - 200, cornerY - 40, { steps: 8 })
+  await page.mouse.move(x - width / 2, cornerY - 40, { steps: 8 })
   await page.mouse.up()
   await expect(status).toHaveText(`strany 2–3 z ${String(TOTAL_PAGES)}`, {
     timeout: 5000,
@@ -219,7 +219,7 @@ test('ukázka: na úzkém okně se modal nenabízí, ale ukázka se dá listovat
   await page.goto(BOOK_URL)
   await waitForEagerIslands(page)
   const inlineStatus = page.locator('p[role=status].sr-only')
-  await page.locator('.stf__parent').first().scrollIntoViewIfNeeded()
+  await page.getByRole('group', { name: /Ukázka z knihy/ }).scrollIntoViewIfNeeded()
   await expect(page.locator('.stf__parent')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Zvětšit', exact: true })).toHaveCount(0)
 
@@ -254,7 +254,6 @@ test('ukázka: zavření modalu přehraje animaci a vrátí fokus, kurzor je gra
     .evaluate((element) => window.getComputedStyle(element).cursor)
   expect(cursor).toBe('grab')
 
-  await page.keyboard.press('Escape')
   await page.keyboard.press('Escape')
   await expect(dialog).toBeVisible()
   await expect(dialog).toBeHidden({ timeout: 3000 })
