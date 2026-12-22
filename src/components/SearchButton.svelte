@@ -7,6 +7,12 @@
   export let data: SearchIndex
   export let label: string
 
+  const resultLines = [
+    'top-[calc(50%-6px)] [@media(hover:hover)]:motion-safe:group-hover:delay-0 [@media(hover:hover)]:motion-safe:group-focus-visible:delay-0',
+    'top-1/2 [@media(hover:hover)]:motion-safe:group-hover:delay-100 [@media(hover:hover)]:motion-safe:group-focus-visible:delay-100',
+    'top-[calc(50%+6px)] [@media(hover:hover)]:motion-safe:group-hover:delay-200 [@media(hover:hover)]:motion-safe:group-focus-visible:delay-200',
+  ]
+
   let isOpen = false
   let triggerEl: HTMLButtonElement | undefined
 
@@ -31,8 +37,18 @@
 >
   <Icon
     name="magnifying-glass"
-    class="-mb-1 inline-block motion-safe:transition-transform motion-safe:duration-250 motion-safe:ease-out motion-safe:group-hover:-rotate-10 motion-safe:group-hover:scale-112 motion-safe:group-focus-visible:-rotate-10 motion-safe:group-focus-visible:scale-112"
+    class="-mb-1 inline-block [@media(hover:hover)]:motion-safe:transition-transform [@media(hover:hover)]:motion-safe:duration-500 [@media(hover:hover)]:motion-safe:ease-out [@media(hover:hover)]:motion-safe:group-hover:-rotate-10 [@media(hover:hover)]:motion-safe:group-hover:scale-112 [@media(hover:hover)]:motion-safe:group-focus-visible:-rotate-10 [@media(hover:hover)]:motion-safe:group-focus-visible:scale-112"
   />
+  {#each resultLines as position (position)}
+    <span
+      aria-hidden="true"
+      class={[
+        'pointer-events-none absolute left-[calc(100%+0.25rem)] h-px w-4 origin-left scale-x-0 bg-current opacity-30 max-lg:hidden',
+        '[@media(hover:hover)]:motion-safe:transition-transform [@media(hover:hover)]:motion-safe:duration-300 [@media(hover:hover)]:motion-safe:ease-out [@media(hover:hover)]:motion-safe:group-hover:scale-x-100 [@media(hover:hover)]:motion-safe:group-focus-visible:scale-x-100',
+        position,
+      ]}
+    ></span>
+  {/each}
 </button>
 
 {#if isOpen}
