@@ -67,6 +67,14 @@ claim: >-
   „A přece v dávných dobách, jež se dnes již propadly v bezhlesé zapomenutí,
   byla tato ves čímsi neobyčejná. Místním venkovanům byl udělen dar – či snad
   prokletí? – nahlížet v hlubiny a brodit se temnotami země.
+samplePages:
+  - ../samples/balkovsky-pegas/balkovsky-pegas_3.png
+  - ../samples/balkovsky-pegas/balkovsky-pegas_4.png
+  - ../samples/balkovsky-pegas/balkovsky-pegas_5.png
+  - ../samples/balkovsky-pegas/balkovsky-pegas_6.png
+  - ../samples/balkovsky-pegas/balkovsky-pegas_7.png
+  - ../samples/balkovsky-pegas/balkovsky-pegas_8.png
+  - ../samples/balkovsky-pegas/balkovsky-pegas_9.png
 ---
 
 A právě tady se kdysi udál zázrak, jenž propojil nebe a zemi. O těchto bělostných křídlech, o smrti i pokušení, o daru i zatracení vypráví náš příběh…“
