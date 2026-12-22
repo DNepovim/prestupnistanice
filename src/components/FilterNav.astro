@@ -12,7 +12,11 @@ type Props = {
 const { label, items } = Astro.props
 ---
 
-<nav data-swap="nav" aria-label={label} class="mx-auto mb-8 w-full max-w-xl min-md:mb-16">
+<nav
+  data-swap="nav"
+  aria-label={label}
+  class="mx-auto mb-8 w-full max-w-xl min-lg:mx-0 min-lg:mb-8"
+>
   <ol class="border-t border-dashed border-gray-300">
     {
       items.map(({ href, label: itemLabel, count, isActive }) => (
