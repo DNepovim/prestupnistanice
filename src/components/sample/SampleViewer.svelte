@@ -332,13 +332,20 @@
   }
 
   $effect(() => {
+    if (active && flip && untrack(() => pageIndex) !== untrack(() => index)) {
+      flip.turnToPage(untrack(() => pageIndex))
+      syncFromFlip(flip)
+    }
+  })
+
+  $effect(() => {
     hostElement = host
     closeAnimation = modal ? playClosing : undefined
   })
 
   $effect(() => {
     const container = host
-    if (!container || !active) {
+    if (!container) {
       return
     }
     const element = document.createElement('div')
@@ -485,6 +492,8 @@
       data-turning={flipState === 'user_fold' || flipState === 'flipping'
         ? ''
         : undefined}
+      inert={!active}
+      style:visibility={active ? undefined : 'hidden'}
       style:aspect-ratio={modal ? undefined : inlineRatio}
       style:width={modal ? undefined : inlineWidth}
       onpointerdown={onPointerDown}
@@ -515,7 +524,7 @@
 {#if lens}
   <div
     aria-hidden="true"
-    class="pointer-events-none fixed z-10 size-36 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white bg-white bg-no-repeat shadow-[0_0_0_1.5px_black,0_0.5rem_1.4rem_rgba(0,0,0,0.35)]"
+    class="pointer-events-none fixed z-10 size-36 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white bg-white bg-no-repeat shadow-[0_0_0_1.5px_var(--color-brand-first-950),0_0.5rem_1.4rem_color-mix(in_srgb,var(--color-brand-first-950)_35%,transparent)]"
     style:left={`${String(lens.x)}px`}
     style:top={`${String(lens.y)}px`}
     style:background-image={`url("${lens.src}")`}

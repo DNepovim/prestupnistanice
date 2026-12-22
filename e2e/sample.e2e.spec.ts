@@ -260,6 +260,35 @@ test('ukázka: zavření modalu přehraje animaci a vrátí fokus, kurzor je gra
   await expect(zoom).toBeFocused()
 })
 
+test('ukázka: modal jde po zavření znovu otevřít, je viditelný a kliknutelný', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const zoom = await openSample(page)
+  const dialog = page.getByRole('dialog', { name: /Ukázka z knihy/ })
+
+  await zoom.click()
+  await expect(dialog.locator('.stf__parent')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden({ timeout: 3000 })
+  await expect(zoom).toBeFocused()
+
+  await zoom.click()
+  await expect(dialog.locator('.stf__parent')).toBeVisible()
+  await expect
+    .poll(() => dialog.evaluate((element) => window.getComputedStyle(element).opacity))
+    .toBe('1')
+  await expect(dialog.getByRole('group')).toHaveCSS('opacity', '1')
+  const next = dialog.locator('[data-step=next]')
+  await next.click()
+  await expect(dialog.getByRole('status')).toHaveText(/stran[ay]/, { timeout: 5000 })
+
+  await dialog.getByRole('button', { name: 'Zavřít' }).click()
+  await expect(dialog).toBeHidden({ timeout: 3000 })
+  await expect(zoom).toBeFocused()
+  await expect(page.locator('.stf__parent').first()).toBeVisible()
+})
+
 test('ukázka: údaje o knize jsou vlevo vedle knihy a nepřekrývají ji', async ({
   page,
 }) => {

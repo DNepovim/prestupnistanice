@@ -34,6 +34,7 @@
   const WIDE_INFO_WIDTH_PX = 260
   const MEDIUM_INFO_WIDTH_PX = 200
   const INFO_GAP_PX = 24
+  const INFO_HYSTERESIS_PX = 70
   const FRAME_MARGIN_PX = 16
   const INFO_ENTER_MS = 520
   const INFO_LEAVE_MS = 380
@@ -60,7 +61,14 @@
   const infoSpace = $derived(
     bookWidth > 0 ? (frameWidth - bookWidth) / 2 - INFO_GAP_PX - FRAME_MARGIN_PX : 0,
   )
-  const infoBeside = $derived(infoSpace >= MIN_INFO_WIDTH_PX)
+  let infoBeside = $state(false)
+  $effect(() => {
+    if (infoSpace >= MIN_INFO_WIDTH_PX) {
+      infoBeside = true
+    } else if (infoSpace < MIN_INFO_WIDTH_PX - INFO_HYSTERESIS_PX) {
+      infoBeside = false
+    }
+  })
   const infoWidth = $derived(Math.min(MAX_INFO_WIDTH_PX, infoSpace))
   const infoTitleClass = $derived(
     infoWidth >= WIDE_INFO_WIDTH_PX
@@ -113,6 +121,18 @@
     )
   }
 
+  const cancelAnimations = () => {
+    dialog?.getAnimations({ subtree: true }).forEach((animation) => {
+      animation.cancel()
+    })
+  }
+
+  $effect(() => {
+    if (!modalAllowed && open) {
+      dialog?.close()
+    }
+  })
+
   const openModal = async () => {
     if (open || !modalAllowed) {
       return
@@ -121,6 +141,7 @@
     openFrom = inlineHost?.getBoundingClientRect()
     open = true
     await tick()
+    cancelAnimations()
     lockScroll()
     dialog?.showModal()
     playInfoEnter()
@@ -162,6 +183,7 @@
   }
 
   const onClose = () => {
+    cancelAnimations()
     closing = false
     open = false
     lensOn = false

@@ -15,9 +15,7 @@ declare module 'page-flip/dist/js/page-flip.module.js' {
     maxShadowOpacity?: number
     showCover?: boolean
     mobileScrollSupport?: boolean
-    clickEventForward?: boolean
     useMouseEvents?: boolean
-    swipeDistance?: number
     showPageCorners?: boolean
     disableFlipByClick?: boolean
   }
@@ -70,7 +68,6 @@ declare module 'page-flip/dist/js/page-flip.module.js' {
     getRender(): PageFlipRender
     getState(): PageFlipState
     getPageCollection(): { getPages: () => PageFlipPage[] }
-    getSettings(): PageFlipSettings & { showPageCorners: boolean }
     update(): void
     destroy(): void
   }
