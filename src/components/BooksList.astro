@@ -35,7 +35,7 @@ const activeName = activeKey ? CATEGORIES[activeKey].name : undefined
 
 <Section isWide>
   <div
-    class="grid items-start gap-x-10 [--title-size:4.5rem] min-lg:grid-cols-[auto_minmax(0,26rem)] min-lg:justify-between min-xl:[--title-size:6rem]"
+    class="grid items-start gap-x-10 [--title-size:4.5rem] [--title-x-mid:calc(1.5rem+var(--title-size)*0.6)] min-lg:grid-cols-[auto_minmax(0,26rem)] min-lg:justify-between min-xl:[--title-size:6rem]"
   >
     <div>
       <PageTitle variant="list">
@@ -50,16 +50,8 @@ const activeName = activeKey ? CATEGORIES[activeKey].name : undefined
         style={activeNav?.style}
         class="font-alt mb-4 min-h-[1.25em] text-left text-3xl text-(--cat-500) min-lg:mb-0 min-lg:text-4xl"
       >
-        {
-          activeName && (
-            <>
-              <span class="sr-only">{activeName}</span>
-              <span aria-hidden="true" data-label-text>
-                {activeName}
-              </span>
-            </>
-          )
-        }
+        {activeName && <span class="sr-only">{activeName}</span>}
+        <span aria-hidden="true" data-label-text>{activeName ?? ''}</span>
       </p>
     </div>
     <FilterNav

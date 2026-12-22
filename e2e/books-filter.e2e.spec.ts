@@ -77,3 +77,38 @@ test('knihy: během načítání je výpis ztlumený a po přepnutí se stav ukl
     'true',
   )
 })
+
+test('knihy: název kategorie se po písmenech vypisuje a maže', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/knihy')
+  await page.evaluate(() => {
+    const seen: string[] = []
+    Object.assign(window, { seenLabels: seen })
+    new MutationObserver(() => {
+      const text = document.querySelector('[data-label-text]')?.textContent.trim()
+      if (text !== undefined && seen.at(-1) !== text) {
+        seen.push(text)
+      }
+    }).observe(document.documentElement, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+    })
+  })
+  const readSeen = () =>
+    page.evaluate(() => {
+      const value: unknown = Reflect.get(window, 'seenLabels')
+      return Array.isArray(value) ? (value as string[]) : []
+    })
+
+  await page
+    .locator(NAV)
+    .getByRole('link', { name: /pro filosofy/ })
+    .click()
+  await expect(page.locator('[data-label-text]')).toHaveText('pro filosofy')
+  await expect.poll(readSeen).toEqual(expect.arrayContaining(['p', 'pro', 'pro f']))
+
+  await page.locator(NAV).getByRole('link', { name: 'všechny knihy' }).click()
+  await expect(page.locator('[data-label-text]')).toHaveText('')
+  await expect.poll(readSeen).toEqual(expect.arrayContaining(['pro filosof', 'pro']))
+})

@@ -28,7 +28,7 @@ const hasActive = items.some(({ isActive }) => isActive)
 <nav
   data-swap="nav"
   aria-label={label}
-  class="mx-auto mb-8 w-full max-w-xl min-lg:mx-0 min-lg:mt-[calc(1.5rem+var(--title-size)*0.6)]"
+  class="mx-auto mb-8 w-full max-w-xl min-lg:mx-0 min-lg:mt-(--title-x-mid)"
 >
   <ol class="border-t border-dashed border-gray-300">
     {
@@ -54,7 +54,7 @@ const hasActive = items.some(({ isActive }) => isActive)
               aria-hidden="true"
               class="h-[0.6em] min-w-3 flex-1 bg-[linear-gradient(to_right,var(--color-gray-400)_2px,transparent_2px)] bg-size-[5px_2px] bg-position-[0_calc(100%-0.21em)] bg-repeat-x"
             >
-              <span class="pointer-events-none absolute right-0 left-6 z-[5] mt-[calc(0.6em-0.21em-1px)] h-0.5 bg-black transition-[clip-path] duration-300 ease-out [clip-path:inset(0_0_0_100%)] group-hover/row:[clip-path:inset(0)] group-has-focus-visible/row:[clip-path:inset(0)] motion-reduce:transition-none" />
+              <span class="pointer-events-none absolute top-[calc(0.5rem+0.72em)] right-0 left-6 z-[5] h-0.5 bg-black transition-[clip-path] duration-300 ease-out [clip-path:inset(0_0_0_100%)] group-hover/row:[clip-path:inset(0)] group-has-focus-visible/row:[clip-path:inset(0)] motion-reduce:transition-none" />
             </span>
           </a>
           <span class="relative z-10 flex shrink-0 items-center">
