@@ -101,3 +101,13 @@ window.addEventListener('popstate', () => {
 document.addEventListener('astro:before-preparation', (event) => {
   showPending(event.to.href)
 })
+
+const clearPending = () => {
+  document.querySelectorAll<HTMLElement>('[data-swap="list"]').forEach((list) => {
+    list.removeAttribute('aria-busy')
+  })
+}
+
+document.addEventListener('astro:after-swap', clearPending)
+document.addEventListener('astro:page-load', clearPending)
+window.addEventListener('pageshow', clearPending)

@@ -35,19 +35,19 @@ exactly once.
 6. **Delete what you orphan.** A component left without callers fails `knip`;
    remove it.
 
-| Need                                                                                                                            | Use                                                                 |
-| :------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------ |
-| Call-to-action link with the arrow that stretches over the text on hover ("Více o knize", "všechny knihy")                      | `ArrowLink` (`tone="first" \| "second" \| "current"`)               |
-| Author name with the floating portrait on hover                                                                                 | `FloatingImage` (Svelte, `client:visible`) wrapping the author link |
-| Crop marks around an image                                                                                                      | `CropMarks`                                                         |
-| Colour bar / CMYK strip                                                                                                         | `ColorBar`, `CmykBar`                                               |
-| Per-book palette for a subtree                                                                                                  | `Theme`                                                             |
-| Print sheet with marks and cut lines                                                                                            | `PrintSheet`                                                        |
-| Circular author portrait                                                                                                        | `Portrait`                                                          |
-| Credits list with roles                                                                                                         | `BookCrew`, `AuthorSmall`                                           |
-| Index row of books (number, title, authors, price)                                                                              | `BooksIndex`                                                        |
-| A book as a list item (book list, homepage, upcoming): own print sheet with cover, title, authors, claim, buy block, colour bar | `BookSheet` (`edge` from `getSheetEdge(index, total)`)              |
-| Markdown / typography                                                                                                           | `Markdown`, `tp()`                                                  |
+| Need | Use |
+| :-- | :-- |
+| Call-to-action link with the arrow that stretches over the text on hover ("Více o knize", "všechny knihy") | `ArrowLink` (`tone="first" \| "second" \| "current"`) |
+| Author name with the floating portrait on hover | `FloatingImage` (Svelte, `client:visible`) wrapping the author link |
+| Crop marks around an image | `CropMarks` |
+| Colour bar / CMYK strip | `ColorBar`, `CmykBar` |
+| Per-book palette for a subtree | `Theme` |
+| Print sheet with marks and cut lines | `PrintSheet` |
+| Circular author portrait | `Portrait` |
+| Credits list with roles | `BookCrew`, `AuthorSmall` |
+| Index row of books (number, title, authors, price) | `BooksIndex` |
+| A book as a list item (book list, homepage, upcoming): own print sheet with cover, title, authors, claim, buy block, colour bar | `BookSheet` (`edge` from `getSheetEdge(index, total)`) |
+| Markdown / typography | `Markdown`, `tp()` |
 
 When you add a component that other pages could reasonably want, add it to this
 table.
@@ -162,21 +162,21 @@ expands one hex into a 50–950 scale; `Layout.astro` maps it onto
 utilities — `bg-brand-first-500`, `bg-brand-second-50`, etc. Text stays black
 (see "Accessibility"); brand colours as text only at 4.5:1 or better.
 
-To render a subtree in a _different_ book's palette, wrap it in
+To render a subtree in a *different* book's palette, wrap it in
 `components/Theme.astro` with that book's `color` / `bgColor`. Do not inline
 custom properties yourself.
 
 ```astro
 <!-- ❌ raw hex -->
 <div class="bg-[#434991]">
-  <!-- ✅ brand token -->
-  <div class="bg-brand-first-500 text-white">
-    <!-- ✅ per-book palette for a subtree -->
-    <Theme firstColor={book.color ?? undefined} secondColor={book.bgColor ?? undefined}>
-      <BookSheet book={book} edge="only" />
-    </Theme>
-  </div>
-</div>
+
+<!-- ✅ brand token -->
+<div class="bg-brand-first-500 text-white">
+
+<!-- ✅ per-book palette for a subtree -->
+<Theme firstColor={book.color ?? undefined} secondColor={book.bgColor ?? undefined}>
+  <BookSheet book={book} edge="only" />
+</Theme>
 ```
 
 ---
@@ -218,8 +218,7 @@ Use a module-level constant map instead:
 
 ```ts
 // ❌ Breaks silently when a new category is added
-const label =
-  category === 'forKids' ? 'pro děti' : category === 'poetry' ? 'pro poéty' : ''
+const label = category === 'forKids' ? 'pro děti' : category === 'poetry' ? 'pro poéty' : ''
 
 // ✅ Exhaustiveness enforced by the type
 const CATEGORY_LABELS = {
@@ -260,14 +259,14 @@ individual guards:
 import { isDefined, isNonEmptyArray, isNotNull, isOneOf } from 'narrowland'
 ```
 
-| Pattern to replace         | narrowland equivalent     |
-| -------------------------- | ------------------------- |
-| `a === 'x' \|\| a === 'y'` | `isOneOf(a, ['x', 'y'])`  |
-| `a !== 'x' && a !== 'y'`   | `!isOneOf(a, ['x', 'y'])` |
-| `arr.length > 0`           | `isNonEmptyArray(arr)`    |
-| `arr.length === 0`         | `isEmptyArray(arr)`       |
-| `value !== null`           | `isNotNull(value)`        |
-| `value !== undefined`      | `isDefined(value)`        |
+| Pattern to replace               | narrowland equivalent     |
+| -------------------------------- | ------------------------- |
+| `a === 'x' \|\| a === 'y'`       | `isOneOf(a, ['x', 'y'])`  |
+| `a !== 'x' && a !== 'y'`         | `!isOneOf(a, ['x', 'y'])` |
+| `arr.length > 0`                 | `isNonEmptyArray(arr)`    |
+| `arr.length === 0`               | `isEmptyArray(arr)`       |
+| `value !== null`                 | `isNotNull(value)`        |
+| `value !== undefined`            | `isDefined(value)`        |
 
 `isOneOf` also narrows the type, which is how `knihy/[...slug].astro`
 distinguishes a category slug from a book slug — follow that pattern.
@@ -294,8 +293,7 @@ check or adds semantic clarity.
   marks, borders). Book colours go on backgrounds and accents only where
   contrast holds, with black or white text chosen by contrast
 - Every interaction must trigger an immediate visual response; when data is being
-  awaited, show it (loading state such as `aria-busy` with a dimmed region), and
-  prefetch on hover/focus/touch to shorten the wait
+  awaited, indicate it (loading state, e.g. `aria-busy` with a dimmed region)
 
 ---
 

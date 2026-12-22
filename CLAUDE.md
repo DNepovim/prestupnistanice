@@ -10,20 +10,20 @@ Static marketing/catalogue site for the Czech book publisher **Přestupní stani
 
 Package manager is **pnpm**.
 
-| Command                              | Action                                                                                                                                                         |
-| :----------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                           | `astro dev` — Astro on `localhost:4321`.                                                                                                                       |
-| `pnpm build`                         | `astro build`                                                                                                                                                  |
-| `pnpm preview`                       | Does not work with the Vercel adapter (output is `dist/client`); use `pnpm test:e2e` / `pnpm a11y`, which serve `dist/client` with `e2e/serve.ts` on port 4540 |
-| `pnpm typecheck`                     | `tsc` (no emit config — whole repo, `astro/tsconfigs/strict`)                                                                                                  |
-| `pnpm lint:fix` / `lint:check`       | ESLint over `src/**`                                                                                                                                           |
-| `pnpm format:write` / `format:check` | Prettier                                                                                                                                                       |
-| `pnpm knip`                          | Dead-code / unused-dependency check                                                                                                                            |
-| `pnpm check`                         | All four checks in sequence (fails fast); e2e is not part of it                                                                                                |
-| `pnpm e2e:install`                   | Install the Chromium headless shell for Playwright (once)                                                                                                      |
-| `pnpm test:e2e`                      | Playwright e2e scenarios over the build with mocked API (`pnpm build` first)                                                                                   |
-| `pnpm a11y`                          | axe (WCAG 2.2 AA) over every built page at 1280 and 390 px plus interactive states (`pnpm build` first); findings outside `e2e/a11y-baseline.json` fail        |
-| `pnpm a11y:baseline`                 | Regenerate `e2e/a11y-baseline.json` from the current state (the baseline should only shrink)                                                                   |
+| Command | Action |
+| :-- | :-- |
+| `pnpm dev` | `astro dev` — Astro on `localhost:4321`. |
+| `pnpm build` | `astro build` |
+| `pnpm preview` | Does not work with the Vercel adapter (output is `dist/client`); use `pnpm test:e2e` / `pnpm a11y`, which serve `dist/client` with `e2e/serve.ts` on port 4540 |
+| `pnpm typecheck` | `tsc` (no emit config — whole repo, `astro/tsconfigs/strict`) |
+| `pnpm lint:fix` / `lint:check` | ESLint over `src/**` |
+| `pnpm format:write` / `format:check` | Prettier |
+| `pnpm knip` | Dead-code / unused-dependency check |
+| `pnpm check` | All four checks in sequence (fails fast); e2e is not part of it |
+| `pnpm e2e:install` | Install the Chromium headless shell for Playwright (once) |
+| `pnpm test:e2e` | Playwright e2e scenarios over the build with mocked API (`pnpm build` first) |
+| `pnpm a11y` | axe (WCAG 2.2 AA) over every built page at 1280 and 390 px plus interactive states (`pnpm build` first); findings outside `e2e/a11y-baseline.json` fail |
+| `pnpm a11y:baseline` | Regenerate `e2e/a11y-baseline.json` from the current state (the baseline should only shrink) |
 
 Tests are Playwright only (`e2e/`, `playwright.config.ts`): e2e scenarios (`*.e2e.spec.ts`) and axe accessibility scans (`*.a11y.spec.ts`) run against `dist/client` served by `e2e/serve.ts` (Node 26.15.1+), with `/api/*` and `/dekujeme` stubbed via `page.route`. Run `pnpm build && pnpm a11y` and `pnpm build && pnpm test:e2e`. CI runs them in `.github/workflows/e2e.yml`. There are no unit tests.
 
@@ -132,17 +132,17 @@ Každý požadavek od uživatele, i drobný a napsaný mimochodem, zapiš hned j
 
 `queued → shaping → spec → ready → building → review → accept → shipping → done`
 
-| Z          | Smí do                 | Skill / podmínka                                                                                                                         |
-| :--------- | :--------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
-| `queued`   | `shaping`              | `ticket-shape`, uživatel ticket spustil nebo je volná kapacita                                                                           |
-| `shaping`  | `spec`, `queued`       | zadání zapsané v `## Kontext`                                                                                                            |
-| `spec`     | `ready`, `shaping`     | `ready` jen po odpovědi „schvaluji“ na zadání; jinak zpět s komentářem                                                                   |
-| `ready`    | `building`, `shaping`  | `ticket-build` (nastaví `round: 0`)                                                                                                      |
-| `building` | `review`, `shaping`    | `review` jen po úspěšném buildu a kontrolách; zvýší `round`                                                                              |
-| `review`   | `accept`, `building`   | `accept` jen když jsou v `## Review` pro aktuální `round` oba bloky (produkt i kód) `pass`; jinak `building`                             |
-| `accept`   | `shipping`, `building` | `shipping` jen s vyplněným `## Náhled` a po odpovědi „schvaluji“ na hotovou implementaci; jinak `building` + blok `· uživatel · changes` |
-| `shipping` | `done`, `building`     | `ticket-ship`; konflikt nebo selhání kontrol vrací do `building`                                                                         |
-| `done`     | nic                    |                                                                                                                                          |
+| Z | Smí do | Skill / podmínka |
+| :-- | :-- | :-- |
+| `queued` | `shaping` | `ticket-shape`, uživatel ticket spustil nebo je volná kapacita |
+| `shaping` | `spec`, `queued` | zadání zapsané v `## Kontext` |
+| `spec` | `ready`, `shaping` | `ready` jen po odpovědi „schvaluji“ na zadání; jinak zpět s komentářem |
+| `ready` | `building`, `shaping` | `ticket-build` (nastaví `round: 0`) |
+| `building` | `review`, `shaping` | `review` jen po úspěšném buildu a kontrolách; zvýší `round` |
+| `review` | `accept`, `building` | `accept` jen když jsou v `## Review` pro aktuální `round` oba bloky (produkt i kód) `pass`; jinak `building` |
+| `accept` | `shipping`, `building` | `shipping` jen s vyplněným `## Náhled` a po odpovědi „schvaluji“ na hotovou implementaci; jinak `building` + blok `· uživatel · changes` |
+| `shipping` | `done`, `building` | `ticket-ship`; konflikt nebo selhání kontrol vrací do `building` |
+| `done` | nic | |
 
 `size: small` smí `queued → spec` (přeskakuje `shaping`) a k `accept` stačí blok `· kód · pass` pro aktuální `round`; zkrácený postup viz „Drobné úpravy“.
 
