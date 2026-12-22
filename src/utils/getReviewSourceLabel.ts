@@ -1,5 +1,7 @@
 import type { CollectionEntry } from 'astro:content'
 
+import { getHost } from '@/utils/getHost'
+
 type ReviewData = CollectionEntry<'review'>['data']
 
 const FALLBACK_LABELS = {
@@ -8,8 +10,6 @@ const FALLBACK_LABELS = {
   press: 'Tisk',
   web: 'Web',
 } as const satisfies Record<NonNullable<ReviewData['source']>, string>
-
-export const getHost = (url: string) => new URL(url).host.replace(/^www\./, '')
 
 export const getReviewSourceLabel = (data: ReviewData) => {
   if (!data.source) {
