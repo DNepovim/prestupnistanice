@@ -5,7 +5,7 @@ description: 'Vzorový formulář pro odstoupení od kupní smlouvy uzavřené v
 validFrom: 2026-12-07
 ---
 
-Odstoupit od kupní smlouvy můžete do 14 dnů od převzetí zboží, a to bez udání důvodu. Formulář níže je vzorový a jeho použití není povinné. Vyplňte ho a odešlete e-mailem na **ranzir@knihyps.cz** nebo poštou na adresu uvedenou níže. Podmínky odstoupení najdete v [obchodních podmínkách](/obchodni-podminky#odstoupeni).
+Odstoupit od kupní smlouvy můžete do 14 dnů od převzetí zboží, a to bez udání důvodu. Formulář níže je vzorový a jeho použití není povinné. Vyplňte ho a odešlete e-mailem na **ranzir@knihyps.cz** nebo poštou na adresu uvedenou níže. Podmínky odstoupení najdete v [obchodních podmínkách](/podminky/obchodni-podminky#odstoupeni).
 
 ## Oznámení o odstoupení od smlouvy {#formular}
 

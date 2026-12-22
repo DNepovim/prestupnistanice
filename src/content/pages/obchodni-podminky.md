@@ -52,7 +52,7 @@ validFrom: 2026-12-07
 ## 6. Odstoupení od smlouvy {#odstoupeni}
 
 1. Kupující, který je spotřebitelem, má podle § 1829 odst. 1 občanského zákoníku **právo odstoupit od smlouvy bez udání důvodu ve lhůtě 14 dnů ode dne převzetí zboží**. Je-li předmětem smlouvy několik druhů zboží nebo dodání několika částí, běží lhůta ode dne převzetí poslední dodávky.
-2. K odstoupení lze použít [vzorový formulář](/odstoupeni-od-smlouvy), který není povinný. Odstoupení stačí odeslat e-mailem na ranzir@knihyps.cz nebo poštou na adresu prodávajícího před uplynutím lhůty.
+2. K odstoupení lze použít [vzorový formulář](/podminky/odstoupeni-od-smlouvy), který není povinný. Odstoupení stačí odeslat e-mailem na ranzir@knihyps.cz nebo poštou na adresu prodávajícího před uplynutím lhůty.
 3. Zboží kupující odešle nebo předá prodávajícímu bez zbytečného odkladu, nejpozději do 14 dnů od odstoupení, na adresu: Dominik Bláha, Žižkova 257, 252 30 Řevnice. **Přímé náklady spojené s vrácením zboží nese kupující.** Zboží by mělo být nepoškozené, nepoužité a pokud možno v původním obalu; za snížení hodnoty zboží v důsledku nakládání, které přesahuje běžné seznámení se s jeho vlastnostmi, odpovídá kupující.
 4. Prodávající vrátí kupujícímu **všechny přijaté peněžní prostředky včetně nákladů na dopravu** (ve výši nejlevnějšího nabízeného způsobu dopravy; zvolil-li kupující dražší způsob, vrátí se rozdíl jen do ceny nejlevnějšího) **do 14 dnů** od odstoupení, a to stejným způsobem, jakým je přijal, nebo jiným způsobem, se kterým kupující souhlasí. Prodávající není povinen vrátit peníze dříve, než mu kupující zboží vrátí nebo prokáže, že je odeslal. U plateb převodem uvede kupující číslo účtu pro vrácení.
 5. Právo na odstoupení se podle § 1837 občanského zákoníku nevztahuje mimo jiné na dodávku zboží upraveného podle přání kupujícího nebo pro jeho osobu, na dodávku zboží v uzavřeném obalu, které bylo po dodání rozbaleno a z hygienických důvodů ho nelze vrátit, a na zboží, které bylo nenávratně smíseno s jiným zbožím. Knihy z běžné nabídky se těchto výjimek zpravidla netýkají.
@@ -77,7 +77,7 @@ validFrom: 2026-12-07
 
 ## 9. Ochrana osobních údajů {#osobni-udaje}
 
-Zpracování osobních údajů popisují [Zásady ochrany osobních údajů](/ochrana-osobnich-udaju).
+Zpracování osobních údajů popisují [Zásady ochrany osobních údajů](/podminky/ochrana-osobnich-udaju).
 
 ## 10. Uložení smlouvy {#ulozeni-smlouvy}
 
