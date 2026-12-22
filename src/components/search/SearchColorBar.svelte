@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { onDestroy } from 'svelte'
+
   import SearchPreviewCard from '@/components/search/SearchPreviewCard.svelte'
   import { createBarLayout, getCardPlacement } from '@/utils/search/barLayout'
   import { getCategoryTabLabel } from '@/utils/search/categories'
@@ -23,6 +25,28 @@
     return matched.has(slug) ? 'match' : 'miss'
   }
 
+  const HIDE_DELAY_MS = 300
+
+  let cardVisible = false
+  let hideTimer: ReturnType<typeof setTimeout> | undefined
+
+  const showCard = (slug: string) => {
+    clearTimeout(hideTimer)
+    cardVisible = true
+    onhover(slug)
+  }
+
+  const scheduleHide = () => {
+    clearTimeout(hideTimer)
+    hideTimer = setTimeout(() => {
+      cardVisible = false
+    }, HIDE_DELAY_MS)
+  }
+
+  onDestroy(() => {
+    clearTimeout(hideTimer)
+  })
+
   $: layout = createBarLayout(index.books)
   $: focusedColumns = layout.segments
     .filter((segment) => focusedSlugs.has(segment.book.slug))
@@ -31,9 +55,16 @@
   $: anchorColumn = card?.side === 'left' ? card.start : (card?.end ?? 1) - 1
 </script>
 
-<div class="mt-3" style:--columns={layout.columns} aria-hidden="true">
-  <div class="grid h-44 grid-cols-(--columns) grid-rows-[1fr_auto] gap-x-0.5">
-    {#if selected && (selected.kind === 'book' || selected.kind === 'category') && card}
+<div
+  class="relative mt-3"
+  style:--columns={layout.columns}
+  aria-hidden="true"
+  onpointerleave={scheduleHide}
+>
+  {#if cardVisible && selected && (selected.kind === 'book' || selected.kind === 'category') && card}
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-full z-10 mb-1 grid grid-cols-(--columns) grid-rows-[auto_auto] gap-x-0.5"
+    >
       {#each focusedColumns as column (column)}
         <span
           style:--col={column}
@@ -56,12 +87,12 @@
         data-side={card.side}
         style:--card-start={card.start}
         style:--card-end={card.end}
-        class="row-start-1 flex items-end gap-4 self-end data-[side=left]:col-start-(--card-start) data-[side=left]:-col-end-1 data-[side=right]:col-start-1 data-[side=right]:col-end-(--card-end) data-[side=right]:flex-row-reverse data-[side=right]:justify-self-end data-[side=right]:text-right"
+        class="bg-paper row-start-1 flex items-end gap-4 self-end p-3 shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.12)] data-[side=left]:justify-self-start data-[side=left]:col-start-(--card-start) data-[side=left]:-col-end-1 data-[side=right]:col-start-1 data-[side=right]:col-end-(--card-end) data-[side=right]:flex-row-reverse data-[side=right]:justify-self-end data-[side=right]:text-right"
       >
         <SearchPreviewCard entity={selected} {index} />
       </div>
-    {/if}
-  </div>
+    </div>
+  {/if}
   <div class="grid h-[5.2rem] grid-cols-(--columns) items-center gap-x-0.5">
     {#each layout.segments as segment (segment.book.slug)}
       <button
@@ -74,7 +105,10 @@
         style:--to={segment.book.colors.second}
         class="col-start-(--col) h-16 w-full min-w-0 cursor-pointer bg-[linear-gradient(90deg,var(--from)_66.67%,var(--to)_66.67%)] transition-[height,opacity] duration-400 ease-out data-[state=focus]:h-[5.2rem] data-[state=miss]:h-[0.4rem] data-[state=miss]:opacity-70 motion-reduce:transition-none"
         onpointerenter={() => {
-          onhover(segment.book.slug)
+          showCard(segment.book.slug)
+        }}
+        onfocus={() => {
+          showCard(segment.book.slug)
         }}
         onclick={() => {
           onactivate(segment.book.slug)

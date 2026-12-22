@@ -1,3 +1,5 @@
+import type { Page } from '@playwright/test'
+
 import { expect, test } from './fixtures'
 import { waitForEagerIslands } from './islands'
 
@@ -28,4 +30,39 @@ test('vyhledávání: Escape dialog zavře', async ({ page }) => {
   await expect(dialog).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
+})
+
+const openSearch = async (page: Page) => {
+  await page.goto('/')
+  await waitForEagerIslands(page)
+  await page.getByRole('button', { name: 'Vyhledávání' }).click()
+  const dialog = page.getByRole('dialog', { name: /Vyhledávání/ })
+  await expect(dialog).toBeVisible()
+  return dialog
+}
+
+test('vyhledávání: karta knihy je nad pruhem jen při hoveru', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 728 })
+  const dialog = await openSearch(page)
+  const segment = dialog.getByRole('button', { name: 'Svět mlčení', includeHidden: true })
+  const card = dialog.locator('p', { hasText: 'Svět mlčení' }).filter({
+    has: page.locator('xpath=self::p[contains(@class,"font-extrabold")]'),
+  })
+
+  await expect(card).toHaveCount(0)
+
+  await segment.hover()
+  await expect(card).toBeVisible()
+
+  await page.mouse.move(640, 40)
+  await expect(card).toHaveCount(0)
+})
+
+test('vyhledávání: seznam má při 1280×728 dost místa pro výsledky', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 728 })
+  const dialog = await openSearch(page)
+
+  const list = dialog.getByRole('listbox')
+  const height = await list.evaluate((el) => el.parentElement?.clientHeight ?? 0)
+  expect(height).toBeGreaterThan(280)
 })

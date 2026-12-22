@@ -299,7 +299,10 @@
         onactivate={activate}
       />
     </div>
-    <div class="animate-search-item max-md:hidden" style="--search-step: 4">
+    <div
+      class="animate-search-item max-md:hidden pointer-coarse:hidden"
+      style="--search-step: 4"
+    >
       <SearchColorBar
         index={data}
         selected={selectedEntity}
