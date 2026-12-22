@@ -2,6 +2,7 @@
   import { onMount, tick } from 'svelte'
 
   import Icon from '@/components/Icon.svelte'
+  import SampleLoupeToggle from '@/components/sample/SampleLoupeToggle.svelte'
   import SampleViewer from '@/components/sample/SampleViewer.svelte'
   import { buildSlots, type SampleViewPage } from '@/utils/sampleSpread'
 
@@ -28,13 +29,27 @@
     startsWithSpread = false,
   }: Props = $props()
 
+  const MIN_INFO_SPACE_PX = 330
+  const INFO_GAP_PX = 32
+  const INFO_ENTER_MS = 520
+
   const slots = $derived(buildSlots(cover, pages, startsWithSpread))
 
   let pageIndex = $state(0)
   let open = $state(false)
+  let lensOn = $state(false)
+  let openFrom = $state<DOMRect>()
+  let bookWidth = $state(0)
+  let frameWidth = $state(0)
   let dialog = $state<HTMLDialogElement>()
+  let infoElement = $state<HTMLElement>()
   let zoomButton = $state<HTMLButtonElement>()
+  let finePointer = $state(false)
   let previousOverflow: string | undefined
+
+  const infoBeside = $derived(
+    bookWidth > 0 && (frameWidth - bookWidth) / 2 - INFO_GAP_PX >= MIN_INFO_SPACE_PX,
+  )
 
   const lockScroll = () => {
     if (previousOverflow !== undefined) {
@@ -52,16 +67,34 @@
     previousOverflow = undefined
   }
 
-  onMount(() => unlockScroll)
+  onMount(() => {
+    finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    return unlockScroll
+  })
 
-  const openModal = async () => {
+  const playInfoEnter = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+    infoElement?.animate(
+      [
+        { opacity: 0, transform: 'translateX(-3rem)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: INFO_ENTER_MS, delay: 160, easing: 'ease-out', fill: 'backwards' },
+    )
+  }
+
+  const openModal = async (from?: DOMRect) => {
     if (open) {
       return
     }
+    openFrom = from
     open = true
     await tick()
     lockScroll()
     dialog?.showModal()
+    playInfoEnter()
   }
 
   const closeModal = () => {
@@ -70,6 +103,8 @@
 
   const onClose = () => {
     open = false
+    lensOn = false
+    openFrom = undefined
     unlockScroll()
     zoomButton?.focus()
   }
@@ -104,28 +139,53 @@
       ></div>
       <div
         role="presentation"
-        class="relative flex size-full flex-col px-4 pt-4 pb-3 min-md:px-10 min-[1100px]:flex-row min-[1100px]:items-stretch min-[1100px]:gap-10"
+        class="relative flex size-full flex-col px-4 pt-4 pb-3 min-md:px-10"
+        bind:clientWidth={frameWidth}
         onclick={onBackdropClick}
       >
-        <button
-          type="button"
-          class="text-brand-first-500 absolute top-4 right-4 z-10 flex size-12 cursor-pointer items-center justify-center transition-transform hover:rotate-90 focus-visible:outline-2 motion-reduce:transition-none motion-reduce:hover:rotate-0"
-          aria-label="Zavřít"
-          onclick={closeModal}
-        >
-          <Icon name="x" class="text-3xl" />
-        </button>
+        <div class="absolute top-4 right-4 z-10 flex items-center gap-2">
+          {#if finePointer}
+            <SampleLoupeToggle
+              pressed={lensOn}
+              ontoggle={() => {
+                lensOn = !lensOn
+              }}
+            />
+          {/if}
+          <button
+            type="button"
+            class="text-brand-first-500 flex size-12 cursor-pointer items-center justify-center transition-transform hover:rotate-90 focus-visible:outline-2 motion-reduce:transition-none motion-reduce:hover:rotate-0"
+            aria-label="Zavřít"
+            onclick={closeModal}
+          >
+            <Icon name="x" class="text-3xl" />
+          </button>
+        </div>
         <header
+          bind:this={infoElement}
           data-keep
-          class="mx-auto w-fit px-14 pb-3 text-center min-[1100px]:mx-0 min-[1100px]:flex min-[1100px]:w-[22rem] min-[1100px]:shrink-0 min-[1100px]:flex-col min-[1100px]:justify-center min-[1100px]:px-0 min-[1100px]:pb-0 min-[1100px]:text-right"
+          class={[
+            infoBeside
+              ? 'absolute top-1/2 z-10 w-[min(22rem,40vw)] -translate-y-1/2 text-right'
+              : 'mx-auto min-h-16 w-fit max-w-full shrink-0 px-14 pb-3 text-center min-md:px-40',
+          ]}
+          style:right={infoBeside
+            ? `calc(50% + ${String(bookWidth / 2 + INFO_GAP_PX)}px)`
+            : undefined}
         >
           <h2
-            class="font-head text-xl leading-tight text-balance min-md:text-2xl min-[1100px]:text-5xl"
+            class={[
+              'font-head leading-tight text-balance',
+              infoBeside ? 'text-5xl' : 'text-xl min-md:text-2xl',
+            ]}
           >
             {title}
           </h2>
           <ul
-            class="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-2 min-[1100px]:mt-5 min-[1100px]:flex-col min-[1100px]:items-end"
+            class={[
+              'mt-2 flex flex-wrap gap-x-4 gap-y-2',
+              infoBeside ? 'mt-5 flex-col items-end' : 'justify-center',
+            ]}
           >
             {#each authors as author (author.name)}
               <li class="font-alt flex items-center gap-3 text-base italic">
@@ -135,12 +195,18 @@
                     alt=""
                     width="40"
                     height="40"
-                    class="size-10 shrink-0 rounded-full object-cover min-[1100px]:order-2"
+                    class={[
+                      'size-10 shrink-0 rounded-full object-cover',
+                      infoBeside && 'order-2',
+                    ]}
                   />
                 {:else}
                   <span
                     aria-hidden="true"
-                    class="from-brand-first-200 to-brand-second-200 size-10 shrink-0 rounded-full bg-gradient-to-tr min-[1100px]:order-2"
+                    class={[
+                      'from-brand-first-200 to-brand-second-200 size-10 shrink-0 rounded-full bg-gradient-to-tr',
+                      infoBeside && 'order-2',
+                    ]}
                   ></span>
                 {/if}
                 <span>{author.name}</span>
@@ -149,14 +215,29 @@
           </ul>
           {#if year}
             <p
-              class="font-alt text-brand-first-500 mt-1 text-sm tracking-wider min-[1100px]:mt-4"
+              class={[
+                'font-alt text-brand-first-500 text-sm tracking-wider',
+                infoBeside ? 'mt-4' : 'mt-1',
+              ]}
             >
               {year}
             </p>
           {/if}
         </header>
+        {#if infoBeside}
+          <div class="h-16 shrink-0"></div>
+        {/if}
         <div class="min-h-0 min-w-0 flex-1">
-          <SampleViewer {slots} pageCount={pages.length} {title} bind:pageIndex modal />
+          <SampleViewer
+            {slots}
+            pageCount={pages.length}
+            {title}
+            bind:pageIndex
+            bind:bookWidth
+            modal
+            {lensOn}
+            {openFrom}
+          />
         </div>
       </div>
     {/if}

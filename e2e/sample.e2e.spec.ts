@@ -112,12 +112,14 @@ test('ukázka: listování tlačítky, šipkami a Home/End, krajní tlačítka s
   await expect(status).toHaveText(`strana 1 z ${String(TOTAL_PAGES)}`)
 
   await page.keyboard.press('End')
-  await expect(status).toHaveText('zadní strana obálky')
+  await expect(status).toHaveText(`strana 6 z ${String(TOTAL_PAGES)}`)
   await expect(next).toBeHidden()
   await expect(previous).toBeVisible()
+  await page.keyboard.press('ArrowRight')
+  await expect(status).toHaveText(`strana 6 z ${String(TOTAL_PAGES)}`)
 
   await previous.click()
-  await expect(status).toHaveText(`strana 6 z ${String(TOTAL_PAGES)}`)
+  await expect(status).toHaveText(`strany 4–5 z ${String(TOTAL_PAGES)}`)
   await expect(next).toBeVisible()
 })
 
@@ -136,6 +138,12 @@ const countSheets = (dialog: Locator) =>
     }
   })
 
+const getBookShift = (dialog: Locator) =>
+  dialog.evaluate((element) => {
+    const wrapper = element.querySelector('.stf__wrapper')
+    return wrapper ? window.getComputedStyle(wrapper).transform : 'missing'
+  })
+
 test('ukázka: po stranách listu vyčuhují listy podle polohy v knize', async ({
   page,
 }) => {
@@ -145,6 +153,7 @@ test('ukázka: po stranách listu vyčuhují listy podle polohy v knize', async 
   await page.keyboard.press('Home')
   await expect(status).toHaveText(COVER_STATUS)
   await expect.poll(() => countSheets(dialog)).toEqual({ left: 0, right: 6 })
+  expect(await getBookShift(dialog)).toBe('none')
 
   await page.keyboard.press('ArrowRight')
   await page.keyboard.press('ArrowRight')
@@ -155,6 +164,7 @@ test('ukázka: po stranách listu vyčuhují listy podle polohy v knize', async 
 
   await page.keyboard.press('End')
   await expect.poll(() => countSheets(dialog)).toEqual({ left: 6, right: 0 })
+  expect(await getBookShift(dialog)).toBe('none')
 })
 
 test('ukázka: klik na stránku v modalu ji otočí', async ({ page }) => {

@@ -8,8 +8,9 @@
   } from 'page-flip/dist/js/page-flip.module.js'
   import { onMount, tick, untrack } from 'svelte'
 
-  import SampleLoupeIcon from '@/components/sample/SampleLoupeIcon.svelte'
-  import SampleStep from '@/components/sample/SampleStep.svelte'
+  import SampleControls from '@/components/sample/SampleControls.svelte'
+  import { createCornerCurl } from '@/utils/sampleCorner'
+  import { createSampleSheets, getBookRect } from '@/utils/sampleSheets'
   import {
     describeVisiblePages,
     type SampleSlot,
@@ -27,7 +28,10 @@
     modal?: boolean
     active?: boolean
     zoomButton?: HTMLButtonElement
-    onzoom?: () => void
+    onzoom?: (from?: DOMRect) => void
+    lensOn?: boolean
+    openFrom?: DOMRect
+    bookWidth?: number
   }
 
   let {
@@ -39,11 +43,13 @@
     active = true,
     zoomButton = $bindable(),
     onzoom,
+    lensOn = false,
+    openFrom,
+    bookWidth = $bindable(),
   }: Props = $props()
 
-  const SHEETS = 6
-  const TOOL_BUTTON_CLASS =
-    'group/loupe font-alt text-brand-first-500 inline-flex h-11 cursor-pointer items-center gap-2 self-center text-xs leading-none font-semibold tracking-wider uppercase focus-visible:outline-2 focus-visible:outline-offset-2'
+  const OPEN_MS = 520
+  const OPEN_EASING = 'cubic-bezier(0.2, 0.8, 0.2, 1)'
   const FLIPPING_MS = 800
   const MIN_PAGE_WIDTH_PX = 200
   const MAX_SHADOW_OPACITY = 0.5
@@ -55,19 +61,17 @@
   const INLINE_SIZE_RATIO = 0.75
   const CHROME_HEIGHT = '12rem'
 
-  let sheetLayout: ((current: number) => void) | undefined
+  let sheetLayout: ((position: number, maxPosition: number) => void) | undefined
+  let cornerCurl: ReturnType<typeof createCornerCurl> | undefined
   let root = $state<HTMLDivElement>()
   let host = $state<HTMLDivElement>()
   let stageWidth = $state(0)
   let flip = $state<PageFlip>()
   let index = $state(untrack(() => pageIndex))
   let orientation = $state<PageFlipOrientation>('landscape')
-  let targetIndex = $state<number>()
-  let pageWidth = $state(0)
   let flipState = $state<PageFlipState>('read')
   let reducedMotion = $state(matches('(prefers-reduced-motion: reduce)'))
   let finePointer = $state(matches('(hover: hover) and (pointer: fine)'))
-  let lensOn = $state(false)
   let revealed = $state(false)
   let lens = $state<{
     x: number
@@ -89,92 +93,27 @@
   const inlineWidth = $derived(
     `min(100%, calc((100dvh - ${CHROME_HEIGHT}) * ${String(INLINE_SIZE_RATIO)} * ${String(inlineRatio)}))`,
   )
-  const shownIndex = $derived(targetIndex ?? index)
-  const bookShift = $derived.by(() => {
-    if (orientation === 'portrait') {
-      return 0
-    }
-    if (shownIndex === 0) {
-      return -pageWidth / 2
-    }
-    return shownIndex >= lastIndex ? pageWidth / 2 : 0
-  })
   const atStart = $derived(index <= 0)
-  const atEnd = $derived(index >= lastIndex)
+  const maxPosition = $derived(orientation === 'portrait' ? lastIndex : lastIndex - 1)
+  const atEnd = $derived(index >= maxPosition)
   const visible = $derived.by(() => {
-    if (orientation === 'portrait' || index === 0 || index >= lastIndex) {
+    if (orientation === 'portrait' || index === 0) {
       return [slots[index]]
     }
     return [slots[index], slots[index + 1]]
   })
-  const label = $derived(
-    index >= lastIndex ? 'zadní strana obálky' : describeVisiblePages(visible, pageCount),
-  )
+  const label = $derived(describeVisiblePages(visible, pageCount))
 
   const pageAlt = (page: SampleViewPage) =>
     page.number === undefined ? `Obálka knihy ${title}` : `Strana ${String(page.number)}`
 
-  const createSheets = (wrapper: Element, root: HTMLElement) => {
-    const layer = document.createElement('div')
-    layer.setAttribute('aria-hidden', 'true')
-    layer.className = 'pointer-events-none absolute inset-0'
-    const makeSide = () =>
-      Array.from({ length: SHEETS }, () => {
-        const sheet = document.createElement('span')
-        sheet.className =
-          'absolute border border-brand-first-300/70 bg-paper shadow-[0_1px_2px_rgba(0,0,0,0.15)] motion-safe:transition-[transform,opacity] motion-safe:duration-500'
-        layer.prepend(sheet)
-        return sheet
-      })
-    const left = makeSide()
-    const right = makeSide()
-    wrapper.prepend(layer)
-    const place = (sheets: HTMLElement[], count: number, side: -1 | 1, box: DOMRect) => {
-      const step = root.clientWidth < 500 ? 2 : 3
-      sheets.forEach((sheet, position) => {
-        const depth = position + 1
-        sheet.style.width = `${String(box.width)}px`
-        sheet.style.height = `${String(box.height)}px`
-        sheet.style.top = `${String(box.top)}px`
-        sheet.style.left = `${String(box.left)}px`
-        sheet.style.opacity = depth <= count ? '1' : '0'
-        sheet.style.transform =
-          depth <= count
-            ? `translate(${String(side * depth * step)}px, ${String(depth * step * 0.4)}px)`
-            : 'none'
-      })
-    }
-    const layout = (current: number) => {
-      const visibleItems = [...root.querySelectorAll<HTMLElement>('.stf__item')].filter(
-        (item) => item.style.display !== 'none',
-      )
-      const first = visibleItems[0]
-      if (!first) {
-        return
-      }
-      const wrapperRect = wrapper.getBoundingClientRect()
-      const rects = visibleItems.map((item) => item.getBoundingClientRect())
-      const minLeft = Math.min(...rects.map((rect) => rect.left)) - wrapperRect.left
-      const maxRight = Math.max(...rects.map((rect) => rect.right)) - wrapperRect.left
-      const top = first.getBoundingClientRect().top - wrapperRect.top
-      const pageBox = first.getBoundingClientRect()
-      const progress = lastIndex > 0 ? current / lastIndex : 0
-      const leftCount = Math.round(progress * SHEETS)
-      place(left, leftCount, -1, new DOMRect(minLeft, top, pageBox.width, pageBox.height))
-      place(
-        right,
-        SHEETS - leftCount,
-        1,
-        new DOMRect(maxRight - pageBox.width, top, pageBox.width, pageBox.height),
-      )
-    }
-    return layout
-  }
-
   const createPageElement = (slot: SampleSlot, position: number) => {
     const element = document.createElement('div')
     element.className = 'bg-paper relative overflow-hidden bg-(image:--paper-image)'
-    element.dataset.density = position === 0 || position === lastIndex ? 'hard' : 'soft'
+    element.dataset.density = 'soft'
+    if (!slot) {
+      element.className = 'relative overflow-hidden bg-white'
+    }
     if (slot) {
       const image = document.createElement('img')
       image.src = modal && finePointer ? slot.largeSrc : slot.src
@@ -189,7 +128,7 @@
       element.dataset.lensSrc = slot.largeSrc
       element.append(image)
     }
-    if (position > 0 && position < lastIndex) {
+    if (position > 0) {
       const gutter = document.createElement('div')
       gutter.setAttribute('aria-hidden', 'true')
       gutter.className = [
@@ -204,10 +143,9 @@
   const syncFromFlip = (instance: PageFlip) => {
     index = instance.getCurrentPageIndex()
     pageIndex = index
-    targetIndex = undefined
     orientation = instance.getOrientation()
-    pageWidth = instance.getBoundsRect().pageWidth
-    sheetLayout?.(index)
+    bookWidth = instance.getBoundsRect().pageWidth * (orientation === 'portrait' ? 1 : 2)
+    sheetLayout?.(index, orientation === 'portrait' ? lastIndex : lastIndex - 1)
   }
 
   const restoreFocus = async () => {
@@ -219,16 +157,6 @@
     if (window.getComputedStyle(focused).visibility === 'hidden') {
       root?.querySelector<HTMLElement>('[data-step]:not(.invisible)')?.focus()
     }
-  }
-
-  const getNeighbourIndex = (direction: 'next' | 'prev') => {
-    if (orientation === 'portrait') {
-      return Math.min(lastIndex, Math.max(0, index + (direction === 'next' ? 1 : -1)))
-    }
-    if (direction === 'next') {
-      return index === 0 ? 1 : Math.min(lastIndex, index + 2)
-    }
-    return index >= lastIndex ? Math.max(0, lastIndex - 2) : Math.max(0, index - 2)
   }
 
   const go = (direction: 'next' | 'prev') => {
@@ -246,7 +174,6 @@
       void restoreFocus()
       return
     }
-    targetIndex = getNeighbourIndex(direction)
     if (direction === 'next') {
       flip.flipNext()
     } else {
@@ -282,12 +209,16 @@
     }
     if (event.key === 'End') {
       event.preventDefault()
-      jump(lastIndex)
+      jump(maxPosition)
     }
   }
 
   const onPointerDown = (event: PointerEvent) => {
     downAt = { x: event.clientX, y: event.clientY }
+  }
+
+  const requestZoom = () => {
+    onzoom?.(host ? getBookRect(host) : undefined)
   }
 
   const onClick = (event: MouseEvent) => {
@@ -298,11 +229,14 @@
       ? Math.hypot(event.clientX - downAt.x, event.clientY - downAt.y)
       : 0
     if (moved < CLICK_TOLERANCE_PX) {
-      onzoom()
+      requestZoom()
     }
   }
 
   const onPointerMove = (event: PointerEvent) => {
+    if (!lensOn) {
+      cornerCurl?.onMove(event)
+    }
     const page =
       event.target instanceof Element
         ? event.target.closest<HTMLElement>('[data-lens-src]')
@@ -329,6 +263,42 @@
     }
   }
 
+  const playOpening = (instance: PageFlip, element: HTMLElement) => {
+    const from = openFrom
+    const target = host
+    if (!target) {
+      return
+    }
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        target.style.visibility = ''
+        const to = getBookRect(element)
+        if (
+          !modal ||
+          !from ||
+          !to ||
+          to.width <= 0 ||
+          reducedMotion ||
+          instance.getState() !== 'read'
+        ) {
+          return
+        }
+        const hostRect = target.getBoundingClientRect()
+        const origin = `${String(to.left + to.width / 2 - hostRect.left)}px ${String(to.top + to.height / 2 - hostRect.top)}px`
+        target.animate(
+          [
+            {
+              transformOrigin: origin,
+              transform: `translate(${String(from.left + from.width / 2 - (to.left + to.width / 2))}px, ${String(from.top + from.height / 2 - (to.top + to.height / 2))}px) scale(${String(from.width / to.width)})`,
+            },
+            { transformOrigin: origin, transform: 'none' },
+          ],
+          { duration: OPEN_MS, easing: OPEN_EASING },
+        )
+      })
+    })
+  }
+
   $effect(() => {
     const container = host
     if (!container || !active) {
@@ -338,6 +308,9 @@
     element.style.width = '100%'
     element.style.height = '100%'
     container.append(element)
+    if (modal && openFrom && !reducedMotion) {
+      container.style.visibility = 'hidden'
+    }
     const isModal = modal
     const reduced = reducedMotion
     const startPage = untrack(() => pageIndex)
@@ -365,19 +338,21 @@
         flippingTime: reduced ? 1 : FLIPPING_MS,
         maxShadowOpacity: MAX_SHADOW_OPACITY,
         mobileScrollSupport: true,
-        showPageCorners: !reduced,
+        showPageCorners: false,
         useMouseEvents: !reduced,
         disableFlipByClick: !isModal,
       })
       created.loadFromHTML(pages)
+      created.getPageCollection().getPages()[0]?.setDensity('soft')
       const wrapper = element.querySelector('.stf__wrapper')
       if (wrapper) {
-        sheetLayout = createSheets(wrapper, element)
+        sheetLayout = createSampleSheets(wrapper, element)
       }
-      created.on('flip', (event) => {
-        index = event.data
-        pageIndex = event.data
-        targetIndex = undefined
+      if (!reduced) {
+        cornerCurl = createCornerCurl(created, element)
+      }
+      created.on('flip', () => {
+        syncFromFlip(created)
         void restoreFocus()
       })
       created.on('changeOrientation', (event) => {
@@ -391,13 +366,13 @@
       })
       observer = new ResizeObserver(() => {
         created.update()
-        pageWidth = created.getBoundsRect().pageWidth
-        sheetLayout?.(index)
+        syncFromFlip(created)
       })
       observer.observe(element)
       instance = created
       flip = created
       syncFromFlip(created)
+      playOpening(created, element)
     })
     return () => {
       disposed = true
@@ -405,13 +380,9 @@
       instance?.destroy()
       element.remove()
       sheetLayout = undefined
+      cornerCurl = undefined
+      container.style.visibility = ''
       flip = undefined
-    }
-  })
-
-  $effect(() => {
-    if (flip) {
-      flip.getSettings().showPageCorners = !reducedMotion && !lensOn
     }
   })
 
@@ -468,75 +439,30 @@
         modal ? 'absolute inset-0' : 'relative mx-auto select-none',
         !modal && onzoom && 'cursor-zoom-in',
       ]}
-      style:--book-shift={`${String(bookShift)}px`}
       style:aspect-ratio={modal ? undefined : inlineRatio}
       style:width={modal ? undefined : inlineWidth}
       onpointerdown={onPointerDown}
+      onpointerdowncapture={() => cornerCurl?.cancel()}
       onclick={onClick}
       onpointermove={onPointerMove}
-      onpointerleave={() => (lens = undefined)}
+      onpointerleave={() => {
+        lens = undefined
+        cornerCurl?.onLeave()
+      }}
     ></div>
   </div>
-  <div
-    data-keep
-    class={[
-      'items-center',
-      modal
-        ? 'flex justify-center gap-3 pt-4 pb-1 min-sm:gap-14'
-        : 'mt-5 grid grid-cols-[1fr_auto_1fr] gap-4 [&>:first-child]:justify-self-start [&>:last-child]:justify-self-end',
-    ]}
-  >
-    <SampleStep
-      direction="prev"
-      hidden={atStart}
-      onstep={() => {
-        go('prev')
-      }}
-    />
-    {#if !modal && onzoom}
-      <button
-        type="button"
-        bind:this={zoomButton}
-        class={TOOL_BUTTON_CLASS}
-        onclick={onzoom}
-      >
-        <SampleLoupeIcon plus />
-        <span>Zvětšit</span>
-      </button>
-    {/if}
-    {#if modal && finePointer}
-      <button
-        type="button"
-        aria-pressed={lensOn}
-        class={TOOL_BUTTON_CLASS}
-        onclick={() => {
-          lensOn = !lensOn
-          lens = undefined
-        }}
-      >
-        <SampleLoupeIcon />
-        <span>Lupa</span>
-        <span
-          aria-hidden="true"
-          class="relative block h-4 w-7 rounded-full border border-current"
-        >
-          <span
-            class={[
-              'absolute top-0.5 block size-2.5 rounded-full bg-current motion-safe:transition-[left]',
-              lensOn ? 'left-3.5' : 'left-0.5',
-            ]}
-          ></span>
-        </span>
-      </button>
-    {/if}
-    <SampleStep
-      direction="next"
-      hidden={atEnd}
-      onstep={() => {
-        go('next')
-      }}
-    />
-  </div>
+  <SampleControls
+    {atStart}
+    {atEnd}
+    onprev={() => {
+      go('prev')
+    }}
+    onnext={() => {
+      go('next')
+    }}
+    bind:zoomButton
+    onzoom={modal ? undefined : requestZoom}
+  />
   <p class="sr-only" role="status">{label}</p>
 </div>
 

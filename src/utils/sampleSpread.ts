@@ -14,7 +14,7 @@ export const buildSlots = (
   startsWithSpread: boolean,
 ): SampleSlot[] => {
   const inner = startsWithSpread ? pages : [undefined, ...pages]
-  return [cover, ...inner, ...(inner.length % 2 === 0 ? [] : [undefined]), undefined]
+  return [cover, ...inner, ...(inner.length % 2 === 0 ? [] : [undefined])]
 }
 
 export const describeVisiblePages = (visible: SampleSlot[], pageCount: number) => {

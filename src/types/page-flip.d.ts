@@ -26,6 +26,29 @@ declare module 'page-flip/dist/js/page-flip.module.js' {
 
   export type PageFlipState = 'user_fold' | 'fold_corner' | 'flipping' | 'read'
 
+  export type PageFlipPoint = { x: number; y: number }
+
+  export type PageFlipRender = {
+    startAnimation: (frames: (() => void)[], duration: number, onEnd: () => void) => void
+    convertToBook: (position: PageFlipPoint) => PageFlipPoint
+    setBottomPage: (page: null) => void
+    setFlippingPage: (page: null) => void
+    clearShadow: () => void
+    finishAnimation: () => void
+  }
+
+  export type PageFlipController = {
+    showCorner: (position: PageFlipPoint) => void
+    getCalculation: () => { getCorner: () => 'top' | 'bottom' } | null
+    do: (position: PageFlipPoint) => void
+    setState: (state: PageFlipState) => void
+    reset: () => void
+  }
+
+  export type PageFlipPage = {
+    setDensity: (density: 'soft' | 'hard') => void
+  }
+
   export class PageFlip {
     constructor(element: HTMLElement, settings: PageFlipSettings)
     loadFromHTML(items: HTMLElement[]): void
@@ -36,13 +59,17 @@ declare module 'page-flip/dist/js/page-flip.module.js' {
     ): PageFlip
     on(event: 'changeState', callback: (event: { data: PageFlipState }) => void): PageFlip
     flipNext(): void
+    flipPrev(): void
     turnToNextPage(): void
     turnToPrevPage(): void
-    flipPrev(): void
     turnToPage(page: number): void
     getCurrentPageIndex(): number
     getOrientation(): PageFlipOrientation
-    getBoundsRect(): { pageWidth: number }
+    getBoundsRect(): { width: number; height: number; pageWidth: number }
+    getFlipController(): PageFlipController
+    getRender(): PageFlipRender
+    getState(): PageFlipState
+    getPageCollection(): { getPages: () => PageFlipPage[] }
     getSettings(): PageFlipSettings & { showPageCorners: boolean }
     update(): void
     destroy(): void
