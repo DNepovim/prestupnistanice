@@ -4,6 +4,7 @@ import { BOOK_BAR_GRADIENT } from '@/utils/search/barStyle'
 
 type Props = {
   label: string
+  allLabel: string
   items: {
     href: string
     label: string
@@ -20,42 +21,43 @@ type Props = {
   }[]
 }
 
-const { label, items } = Astro.props
+const { label, allLabel, items } = Astro.props
+const hasActive = items.some(({ isActive }) => isActive)
 ---
 
 <nav
   data-swap="nav"
   aria-label={label}
-  class="mx-auto mb-8 w-full max-w-xl min-lg:mx-0 min-lg:mb-8"
+  class="mx-auto mb-8 w-full max-w-xl min-lg:mx-0 min-lg:mt-[calc(1.5rem+var(--title-size)*0.6)]"
 >
   <ol class="border-t border-dashed border-gray-300">
     {
       items.map(({ href, label: itemLabel, count, isActive, style, strips }) => (
         <li
           style={style}
-          class="relative flex items-baseline gap-2 border-b border-dashed border-gray-300 px-2 transition-colors duration-300 hover:bg-(--cat-50) motion-reduce:transition-none"
+          class="group/row flex items-center gap-2 border-b border-dashed border-gray-300 px-2 transition-colors duration-300 hover:bg-(--cat-50) has-aria-[current=page]:bg-(--cat-100) motion-reduce:transition-none"
         >
           <a
             data-filter
-            class="group font-head flex min-h-12 shrink-0 items-baseline gap-2 py-2 text-2xl leading-tight font-bold text-black after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-black aria-[current=page]:font-extrabold max-md:text-xl"
+            class="font-head relative flex min-h-12 min-w-0 flex-1 items-baseline gap-2 py-2 text-2xl leading-tight font-bold text-black after:absolute after:inset-y-0 after:right-0 after:-left-2 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-black aria-[current=page]:font-extrabold max-md:text-xl"
             aria-current={isActive ? 'page' : undefined}
             href={href}
           >
             <span
               aria-hidden="true"
-              class="font-display w-4 shrink-0 text-base font-normal text-black opacity-0 group-aria-[current=page]:opacity-100"
+              class="font-display w-4 shrink-0 text-base font-normal text-black opacity-0 transition-colors duration-300 group-hover/row:text-(--cat-500) group-hover/row:opacity-100 group-has-focus-visible/row:text-(--cat-500) group-has-focus-visible/row:opacity-100 group-has-aria-[current=page]/row:opacity-100 motion-reduce:transition-none"
             >
               ¶
             </span>
-            <span class="inline-block underline-offset-[0.2em] group-aria-[current=page]:underline group-aria-[current=page]:decoration-[3px] group-aria-[current=page]:first-letter:uppercase">
-              {itemLabel}
+            <span class="shrink-0">{itemLabel}</span>
+            <span
+              aria-hidden="true"
+              class="h-[0.6em] min-w-3 flex-1 bg-[linear-gradient(to_right,var(--color-gray-400)_2px,transparent_2px)] bg-size-[5px_2px] bg-position-[0_calc(100%-0.21em)] bg-repeat-x"
+            >
+              <span class="pointer-events-none absolute right-0 left-6 z-[5] mt-[calc(0.6em-0.21em-1px)] h-0.5 bg-black transition-[clip-path] duration-300 ease-out [clip-path:inset(0_0_0_100%)] group-hover/row:[clip-path:inset(0)] group-has-focus-visible/row:[clip-path:inset(0)] motion-reduce:transition-none" />
             </span>
           </a>
-          <span
-            aria-hidden="true"
-            class="min-w-3 flex-1 -translate-y-1 self-center border-b-2 border-dotted border-gray-400"
-          />
-          <span class="relative z-10 flex shrink-0 items-center self-center">
+          <span class="relative z-10 flex shrink-0 items-center">
             {strips.map((strip) => (
               <a
                 href={routes.books.detail(strip.slug)}
@@ -67,7 +69,7 @@ const { label, items } = Astro.props
                   aria-hidden="true"
                   class:list={[
                     BOOK_BAR_GRADIENT,
-                    'block h-6 w-2 transition-[height] duration-300 group-hover/bar:h-9 group-focus-visible/bar:h-9 group-focus-visible/bar:outline-2 group-focus-visible/bar:outline-offset-2 group-focus-visible/bar:outline-black motion-reduce:transition-none',
+                    'block h-6 w-[1.1rem] transition-[height] duration-300 group-hover/bar:h-9 group-focus-visible/bar:h-9 group-focus-visible/bar:outline-2 group-focus-visible/bar:outline-offset-2 group-focus-visible/bar:outline-black motion-reduce:transition-none',
                   ]}
                 />
                 <img
@@ -83,11 +85,22 @@ const { label, items } = Astro.props
             aria-hidden="true"
             class="font-head min-w-[3.6rem] shrink-0 text-right [font-feature-settings:'onum'] text-2xl font-extrabold max-md:text-xl"
           >
-            {String(count).padStart(2, '0')}
+            {count}
             <span class="font-alt text-sm font-normal">ks</span>
           </span>
         </li>
       ))
     }
   </ol>
+  {
+    hasActive && (
+      <a
+        data-filter
+        href={routes.books.list()}
+        class="font-display mt-1 ml-2 inline-block py-2 text-sm text-black underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+      >
+        {allLabel}
+      </a>
+    )
+  }
 </nav>

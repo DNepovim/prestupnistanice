@@ -27,19 +27,22 @@ const applyDocument = (next: Document) => {
 }
 
 const showPending = (url: string) => {
-  const links = [
-    ...document.querySelectorAll<HTMLAnchorElement>('[data-swap="nav"] a[data-filter]'),
-  ]
-  if (!links.some((link) => link.href === url)) {
+  if (
+    ![...document.querySelectorAll<HTMLAnchorElement>('a[data-filter]')].some(
+      (link) => link.href === url,
+    )
+  ) {
     return
   }
-  links.forEach((link) => {
-    if (link.href === url) {
-      link.setAttribute('aria-current', 'page')
-    } else {
-      link.removeAttribute('aria-current')
-    }
-  })
+  document
+    .querySelectorAll<HTMLAnchorElement>('[data-swap="nav"] li a[data-filter]')
+    .forEach((link) => {
+      if (link.href === url) {
+        link.setAttribute('aria-current', 'page')
+      } else {
+        link.removeAttribute('aria-current')
+      }
+    })
   document.querySelectorAll<HTMLElement>('[data-swap="list"]').forEach((list) => {
     list.setAttribute('aria-busy', 'true')
   })

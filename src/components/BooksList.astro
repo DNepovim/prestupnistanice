@@ -12,7 +12,7 @@ import {
   type CategoryKey,
   type CategorySlug,
 } from '@/routes'
-import { getCategoryNav } from '@/utils/getCategoryNav'
+import { getCategoryNav, type ListedCategoryKey } from '@/utils/getCategoryNav'
 import { getSheetEdge } from '@/utils/getSheetEdge'
 
 type Props = {
@@ -22,16 +22,20 @@ type Props = {
 
 const { books, slug } = Astro.props
 
-const activeSlug = slug ?? ''
+const categoryNav = await getCategoryNav()
+const categoryKeys = (Object.keys(CATEGORIES) as CategoryKey[]).filter(
+  (key): key is ListedCategoryKey => key !== 'all',
+)
 
 const categoryKey = slug ? categoriesSlugToKey[slug] : 'all'
-
-const categoryNav = await getCategoryNav()
+const activeKey = categoryKey === 'all' ? undefined : categoryKey
+const activeNav = activeKey ? categoryNav[activeKey] : undefined
+const activeName = activeKey ? CATEGORIES[activeKey].name : undefined
 ---
 
 <Section isWide>
   <div
-    class="grid items-start gap-x-10 min-lg:grid-cols-[auto_minmax(0,26rem)] min-lg:justify-between min-lg:pt-8"
+    class="grid items-start gap-x-10 [--title-size:4.5rem] min-lg:grid-cols-[auto_minmax(0,26rem)] min-lg:justify-between min-xl:[--title-size:6rem]"
   >
     <div>
       <PageTitle variant="list">
@@ -43,21 +47,31 @@ const categoryNav = await getCategoryNav()
       </PageTitle>
       <p
         data-swap="label"
-        style={categoryNav[categoryKey].style}
-        class="font-alt mb-4 text-xl text-(--cat-500) min-lg:mb-0 min-lg:text-2xl"
+        style={activeNav?.style}
+        class="font-alt mb-4 min-h-[1.25em] text-left text-3xl text-(--cat-500) min-lg:mb-0 min-lg:text-4xl"
       >
-        {slug && CATEGORIES[categoryKey].name}
+        {
+          activeName && (
+            <>
+              <span class="sr-only">{activeName}</span>
+              <span aria-hidden="true" data-label-text>
+                {activeName}
+              </span>
+            </>
+          )
+        }
       </p>
     </div>
     <FilterNav
       label="Kategorie knih"
-      items={Object.entries(CATEGORIES).map(([key, values]) => {
-        const entry = categoryNav[key as CategoryKey]
+      allLabel="všechny knihy"
+      items={categoryKeys.map((key) => {
+        const entry = categoryNav[key]
         return {
-          href: routes.books.category(key as CategoryKey),
-          label: values.name,
+          href: routes.books.category(key),
+          label: CATEGORIES[key].name,
           count: entry.count,
-          isActive: activeSlug === values.slug,
+          isActive: activeKey === key,
           style: entry.style,
           strips: entry.strips,
         }
@@ -113,4 +127,5 @@ const categoryNav = await getCategoryNav()
 
 <script>
   import '@/utils/filterNavigation'
+  import '@/utils/labelTypewriter'
 </script>
