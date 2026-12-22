@@ -143,7 +143,7 @@
         bind:clientWidth={frameWidth}
         onclick={onBackdropClick}
       >
-        <div class="absolute top-4 right-4 z-10 flex items-center gap-2">
+        <div data-keep class="absolute top-4 right-4 z-10 flex items-center gap-2">
           {#if finePointer}
             <SampleLoupeToggle
               pressed={lensOn}

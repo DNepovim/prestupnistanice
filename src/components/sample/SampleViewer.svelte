@@ -160,7 +160,7 @@
   }
 
   const go = (direction: 'next' | 'prev') => {
-    if (!flip) {
+    if (!flip || (direction === 'next' ? atEnd : atStart)) {
       return
     }
     lens = undefined
