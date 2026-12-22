@@ -95,6 +95,9 @@ importers:
       narrowland:
         specifier: ^1.9.0
         version: 1.9.0
+      page-flip:
+        specifier: ^2.0.7
+        version: 2.0.7
       satori:
         specifier: ^0.67.1
         version: 0.67.1
@@ -3257,6 +3260,9 @@ packages:
 
   package-manager-detector@1.10.0:
     resolution: {integrity: sha512-FlC7wr4YYRfVyk1E3u3qwi7Vh6qVvPowYkHQSDEoSKCN0o0F7w0TzNfJSBb/1rwEQbU3c96Exx/2vMYiCIx+wQ==}
+
+  page-flip@2.0.7:
+    resolution: {integrity: sha512-96lQFUUz7r/LZzEUZJ3yBIMEKU9+m8HMFDzTvTdD6P7Ag/wXINjp9n0W7b4wanwnDbQETo4uNUoL3zMqpFxwGA==}
 
   pako@0.2.9:
     resolution: {integrity: sha512-NUcwaKxUxWrZLpDG+z/xZaCgQITkA/Dv4V/T6bw7VON6l1Xz/VnrBqrYjZQ12TamKHzITTfOEIYUj48y2KXImA==}
@@ -7172,6 +7178,8 @@ snapshots:
   p-queue@10.0.0: {}
 
   package-manager-detector@1.10.0: {}
+
+  page-flip@2.0.7: {}
 
   pako@0.2.9: {}
 

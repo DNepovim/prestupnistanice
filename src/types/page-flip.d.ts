@@ -1,0 +1,50 @@
+declare module 'page-flip/dist/js/page-flip.module.js' {
+  export type PageFlipSettings = {
+    width: number
+    height: number
+    size?: 'fixed' | 'stretch'
+    minWidth?: number
+    maxWidth?: number
+    minHeight?: number
+    maxHeight?: number
+    startPage?: number
+    drawShadow?: boolean
+    flippingTime?: number
+    usePortrait?: boolean
+    autoSize?: boolean
+    maxShadowOpacity?: number
+    showCover?: boolean
+    mobileScrollSupport?: boolean
+    clickEventForward?: boolean
+    useMouseEvents?: boolean
+    swipeDistance?: number
+    showPageCorners?: boolean
+    disableFlipByClick?: boolean
+  }
+
+  export type PageFlipOrientation = 'portrait' | 'landscape'
+
+  export type PageFlipState = 'user_fold' | 'fold_corner' | 'flipping' | 'read'
+
+  export class PageFlip {
+    constructor(element: HTMLElement, settings: PageFlipSettings)
+    loadFromHTML(items: HTMLElement[]): void
+    on(event: 'flip', callback: (event: { data: number }) => void): PageFlip
+    on(
+      event: 'changeOrientation',
+      callback: (event: { data: PageFlipOrientation }) => void,
+    ): PageFlip
+    on(event: 'changeState', callback: (event: { data: PageFlipState }) => void): PageFlip
+    flipNext(): void
+    turnToNextPage(): void
+    turnToPrevPage(): void
+    flipPrev(): void
+    turnToPage(page: number): void
+    getCurrentPageIndex(): number
+    getOrientation(): PageFlipOrientation
+    getBoundsRect(): { pageWidth: number }
+    getSettings(): PageFlipSettings & { showPageCorners: boolean }
+    update(): void
+    destroy(): void
+  }
+}

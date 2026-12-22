@@ -1,8 +1,6 @@
 <script lang="ts">
-  import type { TurnDirection } from '@/utils/sampleSpread'
-
   type Props = {
-    direction: TurnDirection
+    direction: 'next' | 'prev'
     hidden: boolean
     onstep: () => void
   }
@@ -16,7 +14,7 @@
   type="button"
   data-step={direction}
   class={[
-    'font-alt text-brand-first-500 group/step relative inline-flex min-h-11 min-w-11 cursor-pointer items-center text-xs font-semibold tracking-wider whitespace-nowrap uppercase focus-visible:outline-2 focus-visible:outline-offset-4',
+    'font-alt text-brand-first-500 group/step relative inline-flex h-11 min-w-11 cursor-pointer items-center self-center text-xs leading-none font-semibold tracking-wider whitespace-nowrap uppercase focus-visible:outline-2 focus-visible:outline-offset-4',
     isPrev ? 'pl-9' : 'pr-9',
     hidden && 'invisible',
   ]}

@@ -9,16 +9,27 @@ import {
   SAMPLE_PAGE_WIDTH,
   type SamplePage,
 } from '@/utils/samplePages'
+import { tp } from '@/utils/tp'
 
 type Props = {
   slug: string
   pages: SamplePage[]
   cover: ImageMetadata
   title: string
+  authors?: { name: string; image?: ImageMetadata }[]
+  year?: number
   startsWithSpread?: boolean
 }
 
-const { slug, pages, cover, title, startsWithSpread = false } = Astro.props
+const {
+  slug,
+  pages,
+  cover,
+  title,
+  authors = [],
+  year,
+  startsWithSpread = false,
+} = Astro.props
 
 const samplePages = pages.map((page, index) => {
   const width = Math.min(SAMPLE_PAGE_WIDTH, page.width)
@@ -47,12 +58,31 @@ const coverPage = {
   width: coverWidth,
   height: Math.round((coverWidth * cover.height) / cover.width),
 }
+
+const byline = await Promise.all(
+  authors.map(async ({ name, image }) => ({
+    name: tp(name),
+    portrait: image
+      ? (
+          await getImage({
+            src: image,
+            width: 80,
+            height: 80,
+            fit: 'cover',
+            format: 'webp',
+          })
+        ).src
+      : undefined,
+  })),
+)
 ---
 
 <BookFlip
   client:visible
   cover={coverPage}
   pages={samplePages}
-  title={title}
+  title={tp(title)}
+  authors={byline}
+  year={year}
   startsWithSpread={startsWithSpread}
 />

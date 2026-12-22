@@ -635,6 +635,11 @@ const sideSlug = [
               slug={book.slug}
               pages={samplePages}
               cover={book.cover}
+              authors={mainAuthors.map(({ data }) => ({
+                name: getFullName(data),
+                image: data.image,
+              }))}
+              year={book.date}
               title={book.title}
               startsWithSpread={book.sampleStartsWithSpread}
             />

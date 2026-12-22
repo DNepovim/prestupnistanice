@@ -5,18 +5,32 @@
   import SampleViewer from '@/components/sample/SampleViewer.svelte'
   import { buildSlots, type SampleViewPage } from '@/utils/sampleSpread'
 
+  type Author = {
+    name: string
+    portrait?: string
+  }
+
   type Props = {
     cover: SampleViewPage
     pages: SampleViewPage[]
     title: string
+    authors?: Author[]
+    year?: number
     startsWithSpread?: boolean
   }
 
-  const { cover, pages, title, startsWithSpread = false }: Props = $props()
+  const {
+    cover,
+    pages,
+    title,
+    authors = [],
+    year,
+    startsWithSpread = false,
+  }: Props = $props()
 
   const slots = $derived(buildSlots(cover, pages, startsWithSpread))
 
-  let focusSlot = $state(1)
+  let pageIndex = $state(0)
   let open = $state(false)
   let dialog = $state<HTMLDialogElement>()
   let zoomButton = $state<HTMLButtonElement>()
@@ -72,7 +86,8 @@
     {slots}
     pageCount={pages.length}
     {title}
-    bind:focusSlot
+    active={!open}
+    bind:pageIndex
     bind:zoomButton
     onzoom={openModal}
   />
@@ -89,7 +104,7 @@
       ></div>
       <div
         role="presentation"
-        class="relative size-full px-4 pt-4 pb-3 min-md:px-10"
+        class="relative flex size-full flex-col px-4 pt-4 pb-3 min-md:px-10 min-[1100px]:flex-row min-[1100px]:items-stretch min-[1100px]:gap-10"
         onclick={onBackdropClick}
       >
         <button
@@ -100,7 +115,49 @@
         >
           <Icon name="x" class="text-3xl" />
         </button>
-        <SampleViewer {slots} pageCount={pages.length} {title} bind:focusSlot modal />
+        <header
+          data-keep
+          class="mx-auto w-fit px-14 pb-3 text-center min-[1100px]:mx-0 min-[1100px]:flex min-[1100px]:w-[22rem] min-[1100px]:shrink-0 min-[1100px]:flex-col min-[1100px]:justify-center min-[1100px]:px-0 min-[1100px]:pb-0 min-[1100px]:text-right"
+        >
+          <h2
+            class="font-head text-xl leading-tight text-balance min-md:text-2xl min-[1100px]:text-5xl"
+          >
+            {title}
+          </h2>
+          <ul
+            class="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-2 min-[1100px]:mt-5 min-[1100px]:flex-col min-[1100px]:items-end"
+          >
+            {#each authors as author (author.name)}
+              <li class="font-alt flex items-center gap-3 text-base italic">
+                {#if author.portrait}
+                  <img
+                    src={author.portrait}
+                    alt=""
+                    width="40"
+                    height="40"
+                    class="size-10 shrink-0 rounded-full object-cover min-[1100px]:order-2"
+                  />
+                {:else}
+                  <span
+                    aria-hidden="true"
+                    class="from-brand-first-200 to-brand-second-200 size-10 shrink-0 rounded-full bg-gradient-to-tr min-[1100px]:order-2"
+                  ></span>
+                {/if}
+                <span>{author.name}</span>
+              </li>
+            {/each}
+          </ul>
+          {#if year}
+            <p
+              class="font-alt text-brand-first-500 mt-1 text-sm tracking-wider min-[1100px]:mt-4"
+            >
+              {year}
+            </p>
+          {/if}
+        </header>
+        <div class="min-h-0 min-w-0 flex-1">
+          <SampleViewer {slots} pageCount={pages.length} {title} bind:pageIndex modal />
+        </div>
       </div>
     {/if}
   </dialog>

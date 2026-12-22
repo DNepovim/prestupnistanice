@@ -1,0 +1,12 @@
+.stf__wrapper {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  transform: translateX(var(--book-shift, 0px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stf__wrapper {
+    transition: transform 0.8s ease-in-out;
+  }
+}
