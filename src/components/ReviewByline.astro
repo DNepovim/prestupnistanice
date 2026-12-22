@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content'
 
 import { routes } from '@/routes'
+import { getHost } from '@/utils/getReviewSourceLabel'
 import { getSlugFromPath } from '@/utils/getSlugFromPath'
 
 type Props = {
@@ -23,11 +24,9 @@ const formatDate = (date: Date) =>
 const formatStars = (rating: number) =>
   `${'★'.repeat(Math.floor(rating))}${rating % 1 === 0 ? '' : '½'}${'☆'.repeat(5 - Math.ceil(rating))}`
 
-const getHost = (url: string) => new URL(url).host.replace(/^www\./, '')
-
 const getHostLink = () => {
   if (data.type === 'pdf') {
-    return { url: data.url, label: data.siteName }
+    return data.source === 'press' ? undefined : { url: data.url, label: data.siteName }
   }
   return data.type === 'text' && data.url
     ? { url: data.url, label: getHost(data.url) }
@@ -38,12 +37,13 @@ const ITEM = "whitespace-nowrap not-last:after:ml-[0.4em] not-last:after:content
 
 const hostLink = getHostLink()
 const { reviewer, date } = data
+const issue = data.type === 'text' ? undefined : data.issue
 const rating = data.type === 'pdf' ? undefined : data.rating
 const authorUrl =
   data.type === 'text' && data.reviewerAuthor
     ? routes.authors.detail(getSlugFromPath(data.reviewerAuthor.id))
     : undefined
-const hasContent = reviewer !== undefined || date !== undefined || rating !== undefined
+const hasContent = reviewer !== undefined || issue !== undefined || date !== undefined || rating !== undefined
 ---
 
 {
@@ -64,6 +64,7 @@ const hasContent = reviewer !== undefined || date !== undefined || rating !== un
             reviewer
           )}</b>
       )}
+      {issue && <span class={ITEM}>{issue}</span>}
       {hostLink && (
         <span class={ITEM}><a
             href={hostLink.url}

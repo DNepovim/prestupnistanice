@@ -7,20 +7,12 @@ import ArrowLink from '@/components/ArrowLink.astro'
 import Justified from '@/components/Justified.astro'
 import ReviewByline from '@/components/ReviewByline.astro'
 import { NEW_WINDOW_NOTE } from '@/consts'
+import { getReviewSourceLabel } from '@/utils/getReviewSourceLabel'
 import { tp } from '@/utils/tp'
 
 type Props = {
   reviews: CollectionEntry<'review'>[]
 }
-
-type ReviewSource = NonNullable<CollectionEntry<'review'>['data']['source']>
-
-const SOURCE_LABELS = {
-  kosmas: 'Kosmas',
-  databazeknih: 'Databáze knih',
-  press: 'Tisk',
-  web: 'Web',
-} as const satisfies Record<ReviewSource, string>
 
 const SOURCE_PLACES = {
   kosmas: 'Kosmasu',
@@ -82,14 +74,9 @@ const toParagraphs = (body: string | undefined) =>
                 'has-[a:focus-visible]:outline-brand-first-500 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4',
               ].join(' ')}
             >
-              <span class={SOURCE_TAG}>{SOURCE_LABELS[data.source]}</span>
-              {data.siteName && (
-                <p class="font-alt text-brand-first-700 text-[0.75rem] leading-[1.4] font-semibold tracking-[0.06em] uppercase">
-                  {tp(data.siteName)}
-                </p>
-              )}
+              <span class={SOURCE_TAG}>{getReviewSourceLabel(data)}</span>
               {data.title ? (
-                <h3 class="font-head mt-2 text-[1.4rem] leading-[1.2] font-bold">
+                <h3 class="font-head text-[1.4rem] leading-[1.2] font-bold">
                   <a
                     href={data.url}
                     target="_blank"
@@ -139,7 +126,7 @@ const toParagraphs = (body: string | undefined) =>
           const pdfUrl = `${data.pdf}${data.pdfView ?? ''}`
           return (
             <li class={[CARD, 'pt-9'].join(' ')}>
-              <span class={SOURCE_TAG}>{SOURCE_LABELS[data.source]}</span>
+              <span class={SOURCE_TAG}>{getReviewSourceLabel(data)}</span>
               <blockquote class="font-alt text-[1.15rem] leading-[1.5] italic">
                 <p>{tp(data.quote)}</p>
               </blockquote>
@@ -228,10 +215,11 @@ const toParagraphs = (body: string | undefined) =>
           <p class="whitespace-pre-line">{p}</p>
         ))
         const dialogId = `review-${review.id}`
+        const sourceLabel = getReviewSourceLabel(data)
 
         return (
           <li class={[CARD, data.source ? 'pt-9' : 'pt-6'].join(' ')}>
-            {data.source && <span class={SOURCE_TAG}>{SOURCE_LABELS[data.source]}</span>}
+            {sourceLabel && <span class={SOURCE_TAG}>{sourceLabel}</span>}
             {isNonEmptyArray(paragraphs) && (
               <div data-review-text={isLong ? '' : undefined} class="group/review">
                 <div class="relative">
@@ -291,7 +279,7 @@ const toParagraphs = (body: string | undefined) =>
                       id={`${dialogId}-source`}
                       class="font-alt text-brand-first-700 text-[0.75rem] leading-snug font-semibold tracking-[0.08em] uppercase"
                     >
-                      {SOURCE_LABELS[data.source]}
+                      {sourceLabel}
                     </span>
                   ) : (
                     <span />
