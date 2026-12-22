@@ -1,19 +1,23 @@
 ---
 import { getCollection, getEntry } from 'astro:content'
+import { isOneOf } from 'narrowland'
 
 import Markdown from '@/components/Markdown.astro'
 import PageTitle from '@/components/PageTitle.astro'
 import Section from '@/components/Section.astro'
 import Layout from '@/layouts/Layout.astro'
+import { LEGAL_SLUGS } from '@/routes'
 import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
 import { requireSite } from '@/utils/schema/url'
 
 export async function getStaticPaths() {
   const posts = await getCollection('page')
 
-  return posts.map((p) => ({
-    params: { slug: p.id },
-  }))
+  return posts
+    .filter((p) => !isOneOf(p.id, LEGAL_SLUGS))
+    .map((p) => ({
+      params: { slug: p.id },
+    }))
 }
 
 const { slug } = Astro.params

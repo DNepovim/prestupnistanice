@@ -23,6 +23,72 @@
       "statusCode": 301
     },
     {
+      "source": "/obchodni-podminky",
+      "has": [
+        {
+          "type": "host",
+          "value": "knihyprestupnistanice.cz"
+        }
+      ],
+      "destination": "https://knihyps.cz/podminky/obchodni-podminky",
+      "statusCode": 301
+    },
+    {
+      "source": "/obchodni-podminky",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.knihyprestupnistanice.cz"
+        }
+      ],
+      "destination": "https://knihyps.cz/podminky/obchodni-podminky",
+      "statusCode": 301
+    },
+    {
+      "source": "/odstoupeni-od-smlouvy",
+      "has": [
+        {
+          "type": "host",
+          "value": "knihyprestupnistanice.cz"
+        }
+      ],
+      "destination": "https://knihyps.cz/podminky/odstoupeni-od-smlouvy",
+      "statusCode": 301
+    },
+    {
+      "source": "/odstoupeni-od-smlouvy",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.knihyprestupnistanice.cz"
+        }
+      ],
+      "destination": "https://knihyps.cz/podminky/odstoupeni-od-smlouvy",
+      "statusCode": 301
+    },
+    {
+      "source": "/ochrana-osobnich-udaju",
+      "has": [
+        {
+          "type": "host",
+          "value": "knihyprestupnistanice.cz"
+        }
+      ],
+      "destination": "https://knihyps.cz/podminky/ochrana-osobnich-udaju",
+      "statusCode": 301
+    },
+    {
+      "source": "/ochrana-osobnich-udaju",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.knihyprestupnistanice.cz"
+        }
+      ],
+      "destination": "https://knihyps.cz/podminky/ochrana-osobnich-udaju",
+      "statusCode": 301
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -47,6 +113,21 @@
     {
       "source": "/knihy/ben-a-velryba",
       "destination": "/knihy/ben-a-velryby",
+      "permanent": true
+    },
+    {
+      "source": "/obchodni-podminky",
+      "destination": "/podminky/obchodni-podminky",
+      "permanent": true
+    },
+    {
+      "source": "/odstoupeni-od-smlouvy",
+      "destination": "/podminky/odstoupeni-od-smlouvy",
+      "permanent": true
+    },
+    {
+      "source": "/ochrana-osobnich-udaju",
+      "destination": "/podminky/ochrana-osobnich-udaju",
       "permanent": true
     }
   ],

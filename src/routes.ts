@@ -44,6 +44,8 @@ export const categoryKeys = [
   'pro-poety',
 ] as const
 
+export const LEGAL_SLUGS = [SLUGS.terms, SLUGS.withdrawal, SLUGS.privacy] as const
+
 export const routes = {
   homepage: () => '/',
   books: {
@@ -73,10 +75,12 @@ export const routes = {
   thanks: () => `/${SLUGS.thanks}`,
   orderStatus: (token: string) => `/${SLUGS.orderStatus}/${token}`,
   conditions: () => `/${SLUGS.conditions}`,
-  terms: () => `/${SLUGS.terms}`,
-  withdrawal: () => `/${SLUGS.withdrawal}`,
-  complaints: () => `/${SLUGS.terms}#reklamacni-rad`,
-  privacy: () => `/${SLUGS.privacy}`,
+  terms: () => `/${SLUGS.conditions}/${SLUGS.terms}`,
+  withdrawal: () => `/${SLUGS.conditions}/${SLUGS.withdrawal}`,
+  complaints: () => `/${SLUGS.conditions}/${SLUGS.terms}#reklamacni-rad`,
+  privacy: () => `/${SLUGS.conditions}/${SLUGS.privacy}`,
+  page: (id: string) =>
+    LEGAL_SLUGS.some((slug) => slug === id) ? `/${SLUGS.conditions}/${id}` : `/${id}`,
   about: () => `/${SLUGS.about}`,
   english: () => `/${SLUGS.english}`,
   german: () => `/${SLUGS.german}`,

@@ -1,18 +1,23 @@
 ---
 import { getEntry } from 'astro:content'
 
+import ArrowLink from '@/components/ArrowLink.astro'
 import Markdown from '@/components/Markdown.astro'
 import PrintSheet from '@/components/PrintSheet.astro'
 import Layout from '@/layouts/Layout.astro'
+import { routes } from '@/routes'
+import { siteText } from '@/utils/locale/siteText'
 import { getBreadcrumbs } from '@/utils/schema/breadcrumbs'
 import { requireSite } from '@/utils/schema/url'
 import { tp } from '@/utils/tp'
 
 type Props = {
   slug: string
+  path: string
 }
 
-const { slug } = Astro.props
+const { slug, path } = Astro.props
+const { conditions } = siteText.cs
 
 const entry = await getEntry('page', slug)
 
@@ -29,7 +34,10 @@ const validFrom = page.validFrom?.toLocaleDateString('cs-CZ', {
 })
 
 const jsonLd = [
-  getBreadcrumbs(requireSite(Astro.site), [{ name: page.title, path: `/${page.slug}` }]),
+  getBreadcrumbs(requireSite(Astro.site), [
+    { name: conditions.title, path: routes.conditions() },
+    { name: page.title, path },
+  ]),
 ]
 ---
 
@@ -39,6 +47,17 @@ const jsonLd = [
       <div
         class="px-[0.9rem] py-[2.2rem] max-md:px-[0.5rem] min-md:px-[2.6rem] min-md:py-[2.5rem]"
       >
+        <nav aria-label={`Zpět na ${conditions.title.toLowerCase()}`} class="mb-6 ml-7">
+          <ArrowLink
+            tone="current"
+            hasArrowLeft
+            isUppercase={false}
+            class="text-black"
+            href={routes.conditions()}
+          >
+            {conditions.title}
+          </ArrowLink>
+        </nav>
         <h1
           class="font-head text-[clamp(1.75rem,8vw,2.6rem)] leading-[1.1] font-extrabold tracking-[-0.02em] text-balance text-black"
         >

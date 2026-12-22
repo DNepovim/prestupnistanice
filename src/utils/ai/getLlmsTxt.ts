@@ -71,7 +71,11 @@ const getEventLine = (site: URL, { data, body }: CollectionEntry<'event'>) => {
 }
 
 const getPageLine = (site: URL, { id, data }: CollectionEntry<'page'>) =>
-  toListItem(data.title, toAbsoluteUrl(site, `/${id}`), toOneLine(data.description))
+  toListItem(
+    data.title,
+    toAbsoluteUrl(site, routes.page(id)),
+    toOneLine(data.description),
+  )
 
 const section = (title: string, lines: string[]) => `## ${title}\n\n${lines.join('\n')}`
 
