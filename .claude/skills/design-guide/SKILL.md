@@ -199,7 +199,7 @@ Patterns:
   label (the accessible name must live in `aria-label`). `prefers-reduced-motion`
   removes the slide and the gradient drift (static gradient, state still changes instantly); `forced-colors` draws
   solid `ButtonText` frames. Not for the newsletter button, close and icon
-  buttons, tabs, pagination or `ArrowLink`.
+  buttons, tabs, pagination or `ArrowLink`. The floating cart (`FloatingCartIcon`) uses the same effects: the collapsed square and the expanded panel carry the front gradient and back plate, and its "Dokončit nákup" link is a `print-button`.
   Secondary actions are plain underlined links in `text-[0.7rem]`.
 - **Links** in prose: `font-alt`, `brand-first-500`, transparent bottom border
   that turns `brand-second-500` on hover.
