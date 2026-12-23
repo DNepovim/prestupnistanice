@@ -12,6 +12,8 @@ reviewing any code.
 
 ## Motion
 
+Animate every UI change: nothing jumps between states, always use a motion-token transition with a reduced-motion alternative.
+
 Use the easing and duration tokens (`ease-hover`, `ease-out`,
 `duration-small`, ...) and, in JS, the constants and easing functions from
 `src/utils/motion.ts`; never hand-write `cubic-bezier(...)` or a bare

@@ -476,7 +476,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .newsletter-submit[aria-busy='true'] .newsletter-trace circle {
-      animation: newsletter-orbit 0.9s linear infinite;
+      animation: newsletter-orbit 0.9s linear var(--duration-panel) infinite;
     }
   }
 

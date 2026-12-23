@@ -214,6 +214,11 @@ Patterns:
 
 ## Motion
 
+**Every UI change is animated.** No state may jump: elements entering or leaving,
+state changes, loading, opening and closing, content swaps all move through a smooth
+transition built from the motion tokens, with a reduced-motion alternative (a plain
+opacity change or none at all).
+
 Restrained and purposeful: opacity and small transforms only, no parallax,
 bouncing or looping animation. Always honour reduced motion
 (`motion-reduce:transition-none`). The one exception is a repeating animation that
@@ -245,6 +250,12 @@ clicks) and the label "Odesílám…". Its outline turns dashed and the dashes o
 button continuously (`print-button`: four dashed strips on the front plate; the round
 newsletter button: the `newsletter-trace` ring); with reduced motion the dashed outline
 is static, in `forced-colors` it is drawn in `ButtonText`.
+
+Entering and leaving the loading state is smooth, never a jump: `print-button` fades
+the plate fill, the label colour and the dashes through the registered `--print-busy`
+property over `--duration-small` with `--ease-out`; the newsletter ring morphs from
+solid to dashed with the `--duration-panel` dash transition and the orbit starts only
+after it has finished. The orbit itself stays `0.9s linear infinite`.
 
 Every interaction answers at once with a visible reaction; when data has to load,
 show a loading state (dimmed region, `aria-busy`) instead of a silent click.
