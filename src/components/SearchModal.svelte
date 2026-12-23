@@ -128,10 +128,8 @@
   }
 
   const activateBook = (slug: string) => {
-    const entity = findEntity((e) => e.kind === 'book' && e.book.slug === slug)
-    if (entity) {
-      activate(entity)
-    }
+    toggle(false)
+    void navigate(routes.books.detail(slug))
   }
 
   const selectAuthor = (slug: string) => {

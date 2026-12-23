@@ -18,28 +18,37 @@
     slug: string,
     focused: ReadonlySet<string>,
     matched: ReadonlySet<string>,
+    hovered: string | undefined,
   ) => {
     if (focused.has(slug)) {
       return 'focus'
     }
-    return matched.has(slug) ? 'match' : 'miss'
+    if (matched.has(slug)) {
+      return 'match'
+    }
+    return hovered === slug ? 'peek' : 'miss'
   }
 
   const HIDE_DELAY_MS = 300
 
   let cardVisible = false
+  let hoveredSlug: string | undefined
   let hideTimer: ReturnType<typeof setTimeout> | undefined
 
   const showCard = (slug: string) => {
     clearTimeout(hideTimer)
     cardVisible = true
-    onhover(slug)
+    hoveredSlug = slug
+    if (matchedBookSlugs.has(slug)) {
+      onhover(slug)
+    }
   }
 
   const scheduleHide = () => {
     clearTimeout(hideTimer)
     hideTimer = setTimeout(() => {
       cardVisible = false
+      hoveredSlug = undefined
     }, HIDE_DELAY_MS)
   }
 
@@ -48,8 +57,24 @@
   })
 
   $: layout = createBarLayout(index.books)
+  $: hoveredBook = cardVisible
+    ? layout.segments.find((segment) => segment.book.slug === hoveredSlug)?.book
+    : undefined
+  $: previewEntity =
+    hoveredBook && !matchedBookSlugs.has(hoveredBook.slug)
+      ? ({
+          id: hoveredBook.slug,
+          kind: 'book',
+          book: hoveredBook,
+          indented: false,
+        } as const)
+      : selected
+  $: previewSlugs =
+    previewEntity === selected
+      ? focusedSlugs
+      : new Set(hoveredBook ? [hoveredBook.slug] : [])
   $: focusedColumns = layout.segments
-    .filter((segment) => focusedSlugs.has(segment.book.slug))
+    .filter((segment) => previewSlugs.has(segment.book.slug))
     .map((segment) => segment.column)
   $: card = getCardPlacement(focusedColumns, layout.totalColumns)
   $: anchorColumn = card?.side === 'left' ? card.start : (card?.end ?? 1) - 1
@@ -61,7 +86,7 @@
   aria-hidden="true"
   onpointerleave={scheduleHide}
 >
-  {#if cardVisible && selected && (selected.kind === 'book' || selected.kind === 'category') && card}
+  {#if cardVisible && previewEntity && (previewEntity.kind === 'book' || previewEntity.kind === 'category') && card}
     <div
       class="pointer-events-none absolute inset-x-0 bottom-full z-10 mb-1 grid grid-cols-(--columns) grid-rows-[auto_auto] gap-x-0.5"
     >
@@ -89,7 +114,7 @@
         style:--card-end={card.end}
         class="bg-paper row-start-1 flex items-end gap-4 self-end p-3 shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.12)] data-[side=left]:justify-self-start data-[side=left]:col-start-(--card-start) data-[side=left]:-col-end-1 data-[side=right]:col-start-1 data-[side=right]:col-end-(--card-end) data-[side=right]:flex-row-reverse data-[side=right]:justify-self-end data-[side=right]:text-right"
       >
-        <SearchPreviewCard entity={selected} {index} />
+        <SearchPreviewCard entity={previewEntity} {index} />
       </div>
     </div>
   {/if}
@@ -99,11 +124,16 @@
         type="button"
         tabindex={-1}
         aria-label={segment.book.title}
-        data-state={getState(segment.book.slug, focusedSlugs, matchedBookSlugs)}
+        data-state={getState(
+          segment.book.slug,
+          focusedSlugs,
+          matchedBookSlugs,
+          hoveredSlug,
+        )}
         style:--col={segment.column}
         style:--from={segment.book.colors.first}
         style:--to={segment.book.colors.second}
-        class="col-start-(--col) h-16 w-full min-w-0 cursor-pointer bg-[linear-gradient(90deg,var(--from)_66.67%,var(--to)_66.67%)] transition-[height,opacity] duration-400 ease-out data-[state=focus]:h-[5.2rem] data-[state=miss]:h-[0.4rem] data-[state=miss]:opacity-70 motion-reduce:transition-none"
+        class="col-start-(--col) h-16 w-full min-w-0 cursor-pointer bg-[linear-gradient(90deg,var(--from)_66.67%,var(--to)_66.67%)] transition-[height,opacity] duration-400 ease-out data-[state=focus]:h-[5.2rem] data-[state=peek]:h-10 data-[state=miss]:h-[0.4rem] data-[state=miss]:opacity-70 motion-reduce:transition-none"
         onpointerenter={() => {
           showCard(segment.book.slug)
         }}

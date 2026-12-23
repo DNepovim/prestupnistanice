@@ -66,3 +66,27 @@ test('vyhledávání: seznam má při 1280×728 dost místa pro výsledky', asyn
   const height = await list.evaluate((el) => el.parentElement?.clientHeight ?? 0)
   expect(height).toBeGreaterThan(280)
 })
+
+test('vyhledávání: hover nad neodpovídajícím segmentem ukáže kartu a zvětší ho', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 728 })
+  const dialog = await openSearch(page)
+  await dialog.getByRole('combobox').fill('Ben a velryby')
+
+  const missedByState = dialog.locator('button[data-state="miss"]').first()
+  const title = (await missedByState.getAttribute('aria-label')) ?? ''
+  const missed = dialog.locator(`button[data-state][aria-label="${title}"]`)
+  const before = (await missed.boundingBox())?.height ?? 0
+
+  await missed.hover({ force: true })
+
+  await expect(missed).toHaveAttribute('data-state', 'peek')
+  await expect
+    .poll(async () => (await missed.boundingBox())?.height ?? 0)
+    .toBeGreaterThan(before)
+  await expect(dialog.locator('p.font-extrabold', { hasText: title })).toBeVisible()
+
+  await page.mouse.move(640, 40)
+  await expect(dialog.locator('p.font-extrabold')).toHaveCount(0)
+})
