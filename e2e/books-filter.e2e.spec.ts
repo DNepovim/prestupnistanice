@@ -1,6 +1,14 @@
+import type { Locator } from '@playwright/test'
+
 import { expect, test } from './fixtures'
 
 const NAV = 'nav[aria-label="Kategorie knih"]'
+
+const getScale = (locator: Locator) =>
+  locator.evaluate((element) => {
+    const { scale } = getComputedStyle(element)
+    return scale === 'none' ? 1 : Number.parseFloat(scale)
+  })
 
 test('knihy: bez vybrané kategorie není nic aktivní a počty nezačínají nulou', async ({
   page,
@@ -112,4 +120,20 @@ test('knihy: název kategorie se po písmenech vypisuje a maže', async ({ page 
   await page.locator(NAV).getByRole('link', { name: 'všechny knihy' }).click()
   await expect(page.locator('[data-label-text]')).toHaveText('')
   await expect.poll(readSeen).toEqual(expect.arrayContaining(['pro filosof', 'pro']))
+})
+
+test('knihy: hover řádku změní vodicí linku na plnou a prodlouží ji pod název', async ({
+  page,
+}) => {
+  await page.goto('/knihy')
+  const row = page.locator(`${NAV} li`).first()
+  const leader = row.locator('[data-strike-leader]')
+  const under = row.locator('[data-strike-under]')
+
+  await expect(leader).toHaveCSS('opacity', '0')
+  await expect.poll(() => getScale(under)).toBeLessThan(1)
+
+  await row.hover()
+  await expect(leader).toHaveCSS('opacity', '1')
+  await expect.poll(() => getScale(under)).toBe(1)
 })
