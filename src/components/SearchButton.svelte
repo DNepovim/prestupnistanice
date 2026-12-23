@@ -37,14 +37,14 @@
 >
   <Icon
     name="magnifying-glass"
-    class="-mb-1 inline-block [@media(hover:hover)]:motion-safe:transition-transform [@media(hover:hover)]:motion-safe:duration-500 [@media(hover:hover)]:motion-safe:ease-out [@media(hover:hover)]:motion-safe:group-hover:-rotate-10 [@media(hover:hover)]:motion-safe:group-hover:scale-112 [@media(hover:hover)]:motion-safe:group-focus-visible:-rotate-10 [@media(hover:hover)]:motion-safe:group-focus-visible:scale-112"
+    class="-mb-1 inline-block [@media(hover:hover)]:motion-safe:transition-transform [@media(hover:hover)]:motion-safe:duration-small [@media(hover:hover)]:motion-safe:ease-hover [@media(hover:hover)]:motion-safe:group-hover:-rotate-10 [@media(hover:hover)]:motion-safe:group-hover:scale-112 [@media(hover:hover)]:motion-safe:group-focus-visible:-rotate-10 [@media(hover:hover)]:motion-safe:group-focus-visible:scale-112"
   />
   {#each resultLines as position (position)}
     <span
       aria-hidden="true"
       class={[
         'pointer-events-none absolute left-[calc(100%+0.25rem)] h-px w-4 origin-left scale-x-0 bg-current opacity-30 max-lg:hidden',
-        '[@media(hover:hover)]:motion-safe:transition-transform [@media(hover:hover)]:motion-safe:duration-300 [@media(hover:hover)]:motion-safe:ease-out [@media(hover:hover)]:motion-safe:group-hover:scale-x-100 [@media(hover:hover)]:motion-safe:group-focus-visible:scale-x-100',
+        '[@media(hover:hover)]:motion-safe:transition-transform [@media(hover:hover)]:motion-safe:duration-small [@media(hover:hover)]:motion-safe:ease-hover [@media(hover:hover)]:motion-safe:group-hover:scale-x-100 [@media(hover:hover)]:motion-safe:group-focus-visible:scale-x-100',
         position,
       ]}
     ></span>

@@ -15,7 +15,7 @@ const { href, class: className, strike = false, ...props } = Astro.props
     strike && [
       "before:pointer-events-none before:absolute before:top-1/2 before:-right-4 before:-left-6 before:h-[1px] before:-translate-y-1/2 before:opacity-30 before:content-['']",
       'before:bg-[linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor)] before:[background-size:0%_100%,0%_100%] before:[background-position:left_center,right_center] before:bg-no-repeat',
-      'before:transition-[background-size] before:duration-300 before:ease-out motion-reduce:before:transition-none',
+      'before:duration-small before:ease-hover before:transition-[background-size] motion-reduce:before:transition-none',
       'hover:before:[background-size:calc(50%+var(--spacing))_100%,calc(50%-var(--spacing))_100%] focus-visible:before:[background-size:calc(50%+var(--spacing))_100%,calc(50%-var(--spacing))_100%]',
       'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current',
     ],
@@ -24,7 +24,7 @@ const { href, class: className, strike = false, ...props } = Astro.props
   {...props}
   ><slot />{
     !strike && (
-      <span class="absolute bottom-0 left-0 h-[1px] w-0 bg-current transition-all duration-600 group-hover:w-full" />
+      <span class="duration-panel absolute bottom-0 left-0 h-[1px] w-0 bg-current transition-all group-hover:w-full" />
     )
   }</a
 >

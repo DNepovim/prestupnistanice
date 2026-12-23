@@ -358,7 +358,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
   .wordmark-letter {
     display: inline-block;
     translate: 0 calc(var(--lift, 0) * -0.09em);
-    transition: translate 200ms ease-out;
+    transition: translate var(--duration-small) var(--ease-hover);
     animation: wordmark-wave 10s ease-in-out calc(var(--i) * 0.14s) infinite;
   }
 
@@ -373,11 +373,11 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
   .wordmark-letter[data-fallen] {
     translate: none;
     pointer-events: none;
-    animation: wordmark-fall 1100ms cubic-bezier(0.4, 0, 0.8, 1) forwards;
+    animation: wordmark-fall 1100ms var(--ease-in) forwards;
   }
 
   .wordmark-letter[data-returning] {
-    animation: wordmark-return 700ms ease-out var(--return-delay) both;
+    animation: wordmark-return 700ms var(--ease-out) var(--return-delay) both;
   }
 
   @keyframes wordmark-return {
@@ -400,11 +400,11 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
   @keyframes wordmark-fall {
     0% {
       transform: translateY(0) rotate(0);
-      animation-timing-function: ease-out;
+      animation-timing-function: var(--ease-out);
     }
     22% {
       transform: translateY(-0.35em) rotate(-4deg);
-      animation-timing-function: ease-in;
+      animation-timing-function: var(--ease-in);
     }
     100% {
       transform: translateY(3em) rotate(14deg);

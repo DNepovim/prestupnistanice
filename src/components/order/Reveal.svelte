@@ -3,6 +3,8 @@
   import { MediaQuery } from 'svelte/reactivity'
   import { slide } from 'svelte/transition'
 
+  import { DURATION_PANEL_MS, easeHover } from '@/utils/motion'
+
   type Props = {
     open: boolean
     children: Snippet
@@ -14,7 +16,12 @@
 </script>
 
 {#if open}
-  <div transition:slide={{ duration: reducedMotion.current ? 0 : 450 }}>
+  <div
+    transition:slide={{
+      duration: reducedMotion.current ? 0 : DURATION_PANEL_MS,
+      easing: easeHover,
+    }}
+  >
     {@render children()}
   </div>
 {/if}

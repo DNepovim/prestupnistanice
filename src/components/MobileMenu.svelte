@@ -3,6 +3,7 @@
   import { fade, fly, slide } from 'svelte/transition'
 
   import Icon from '@/components/Icon.svelte'
+  import { DURATION_SMALL_MS, easeHover } from '@/utils/motion'
 
   type NavItem = {
     link: string
@@ -59,7 +60,10 @@
       id="mobile-menu"
       aria-label={navigationLabel}
       class="absolute top-full right-0 z-50 mt-3 flex min-w-48 flex-col rounded-md border border-black bg-white py-2 shadow-lg"
-      transition:slide|global={{ duration: duration(260) }}
+      transition:slide|global={{
+        duration: duration(DURATION_SMALL_MS),
+        easing: easeHover,
+      }}
     >
       {#each navigations as item, index (item.link)}
         <a
@@ -71,7 +75,8 @@
           in:fly|global={{
             y: -8,
             delay: duration(80 + index * 60),
-            duration: duration(220),
+            duration: duration(DURATION_SMALL_MS),
+            easing: easeHover,
           }}
           out:fade|global={{ duration: duration(100) }}
         >

@@ -9,6 +9,7 @@
   import { onMount, tick, untrack } from 'svelte'
 
   import SampleControls from '@/components/sample/SampleControls.svelte'
+  import { DURATION_PANEL_MS, EASE_HOVER, EASE_IN } from '@/utils/motion'
   import { createCornerCurl } from '@/utils/sampleCorner'
   import { createSampleSheets } from '@/utils/sampleSheets'
   import {
@@ -52,10 +53,10 @@
     closeAnimation = $bindable(),
   }: Props = $props()
 
-  const CLOSE_MS = 420
-  const CLOSE_EASING = 'cubic-bezier(0.5, 0, 0.75, 0.2)'
-  const OPEN_MS = 520
-  const OPEN_EASING = 'cubic-bezier(0.2, 0.8, 0.2, 1)'
+  const CLOSE_MS = DURATION_PANEL_MS
+  const CLOSE_EASING = EASE_IN
+  const OPEN_MS = DURATION_PANEL_MS
+  const OPEN_EASING = EASE_HOVER
   const FLIPPING_MS = 800
   const MIN_PAGE_WIDTH_PX = 200
   const MAX_SHADOW_OPACITY = 0.5

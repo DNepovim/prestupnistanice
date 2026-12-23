@@ -35,7 +35,7 @@ const hasActive = items.some(({ isActive }) => isActive)
       items.map(({ href, label: itemLabel, count, isActive, style, strips }) => (
         <li
           style={style}
-          class="group/row flex items-center gap-2 border-b border-dashed border-gray-300 px-2 transition-colors duration-300 hover:bg-(--cat-50) has-aria-[current=page]:bg-(--cat-100) motion-reduce:transition-none"
+          class="group/row flex items-center gap-2 border-b border-dashed border-gray-300 px-2 transition-colors duration-small hover:bg-(--cat-50) has-aria-[current=page]:bg-(--cat-100) motion-reduce:transition-none"
         >
           <a
             data-filter
@@ -45,7 +45,7 @@ const hasActive = items.some(({ isActive }) => isActive)
           >
             <span
               aria-hidden="true"
-              class="font-display w-4 shrink-0 text-base font-normal text-black opacity-0 transition-colors duration-300 group-hover/row:text-(--cat-500) group-hover/row:opacity-100 group-has-focus-visible/row:text-(--cat-500) group-has-focus-visible/row:opacity-100 group-has-aria-[current=page]/row:opacity-100 motion-reduce:transition-none"
+              class="font-display w-4 shrink-0 text-base font-normal text-black opacity-0 transition-colors duration-small group-hover/row:text-(--cat-500) group-hover/row:opacity-100 group-has-focus-visible/row:text-(--cat-500) group-has-focus-visible/row:opacity-100 group-has-aria-[current=page]/row:opacity-100 motion-reduce:transition-none"
             >
               ¶
             </span>
@@ -62,7 +62,7 @@ const hasActive = items.some(({ isActive }) => isActive)
               >
                 <span
                   data-strike-under
-                  class="inline-block h-0.5 shrink-0 origin-right scale-x-0 overflow-hidden bg-black pr-2 text-transparent transition-transform delay-0 duration-300 ease-out group-hover/row:scale-x-100 group-hover/row:delay-150 group-has-focus-visible/row:scale-x-100 group-has-focus-visible/row:delay-150 motion-reduce:transition-none"
+                  class="inline-block h-0.5 shrink-0 origin-right scale-x-0 overflow-hidden bg-black pr-2 text-transparent transition-transform delay-0 duration-small ease-hover group-hover/row:scale-x-100 group-hover/row:delay-150 group-has-focus-visible/row:scale-x-100 group-has-focus-visible/row:delay-150 motion-reduce:transition-none"
                 >
                   <span class="inline-block whitespace-nowrap group-aria-[current=page]/link:first-letter:uppercase">
                     {itemLabel}
@@ -70,7 +70,7 @@ const hasActive = items.some(({ isActive }) => isActive)
                 </span>
                 <span
                   data-strike-leader
-                  class="h-0.5 flex-1 bg-black opacity-0 transition-opacity delay-300 duration-150 group-hover/row:opacity-100 group-hover/row:delay-0 group-has-focus-visible/row:opacity-100 group-has-focus-visible/row:delay-0 motion-reduce:transition-none"
+                  class="h-0.5 flex-1 bg-black opacity-0 transition-opacity delay-300 duration-hover group-hover/row:opacity-100 group-hover/row:delay-0 group-has-focus-visible/row:opacity-100 group-has-focus-visible/row:delay-0 motion-reduce:transition-none"
                 />
               </span>
             </span>
@@ -87,14 +87,14 @@ const hasActive = items.some(({ isActive }) => isActive)
                   aria-hidden="true"
                   class:list={[
                     BOOK_BAR_GRADIENT,
-                    'block h-6 w-[1.1rem] transition-[height] duration-300 group-hover/bar:h-9 group-focus-visible/bar:h-9 group-focus-visible/bar:outline-2 group-focus-visible/bar:outline-offset-2 group-focus-visible/bar:outline-black motion-reduce:transition-none',
+                    'block h-6 w-[1.1rem] transition-[height] duration-small group-hover/bar:h-9 group-focus-visible/bar:h-9 group-focus-visible/bar:outline-2 group-focus-visible/bar:outline-offset-2 group-focus-visible/bar:outline-black motion-reduce:transition-none',
                   ]}
                 />
                 <img
                   src={strip.cover}
                   alt=""
                   loading="lazy"
-                  class="pointer-events-none absolute top-1/2 right-full z-30 mr-2 w-28 max-w-none -translate-y-1/2 rounded-md border border-gray-200 opacity-0 shadow-xl transition-opacity duration-200 group-hover/bar:opacity-100 group-focus-visible/bar:opacity-100 motion-reduce:transition-none"
+                  class="pointer-events-none absolute top-1/2 right-full z-30 mr-2 w-28 max-w-none -translate-y-1/2 rounded-md border border-gray-200 opacity-0 shadow-xl transition-opacity duration-hover group-hover/bar:opacity-100 group-focus-visible/bar:opacity-100 motion-reduce:transition-none"
                 />
               </a>
             ))}

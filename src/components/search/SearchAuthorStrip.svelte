@@ -19,7 +19,7 @@
       title={author.name}
       aria-label={`Hledat knihy autora ${author.name}`}
       class={[
-        'group/person shrink-0 cursor-pointer transition-[opacity,translate] duration-300 motion-reduce:transition-none',
+        'group/person shrink-0 cursor-pointer transition-[opacity,translate] duration-small motion-reduce:transition-none',
         !matched && 'opacity-25',
         selected && '-translate-y-0.5',
       ]}

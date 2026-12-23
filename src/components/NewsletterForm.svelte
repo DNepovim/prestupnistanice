@@ -322,7 +322,7 @@
         class="absolute -right-7 bottom-1/2 block size-2 translate-y-1/2 rotate-45 border-t border-r border-current"
       ></span><span
         aria-hidden="true"
-        class="absolute -right-[29px] bottom-1/2 block h-px w-4 translate-y-1/2 bg-current transition-all duration-500 group-hover/arrow:w-[calc(100%+2rem)]"
+        class="absolute -right-[29px] bottom-1/2 block h-px w-4 translate-y-1/2 bg-current transition-all duration-panel group-hover/arrow:w-[calc(100%+2rem)]"
       ></span></a
     >
   </p>
@@ -389,8 +389,7 @@
       stroke-dasharray: 1;
       mix-blend-mode: multiply;
       opacity: 0.95;
-      animation: newsletter-register 1250ms cubic-bezier(0.2, 0.75, 0.2, 1)
-        var(--delay, 0ms) backwards;
+      animation: newsletter-register 1250ms var(--ease-hover) var(--delay, 0ms) backwards;
     }
     .newsletter-plate-cyan {
       --offset-x: -7px;
@@ -408,7 +407,7 @@
     }
     .newsletter-ring {
       mix-blend-mode: screen;
-      animation: newsletter-ring 1300ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+      animation: newsletter-ring 1300ms var(--ease-hover) forwards;
     }
     .newsletter-ring-cyan {
       --shift-x: -0.38em;
@@ -425,33 +424,33 @@
       animation-delay: 160ms;
     }
     .newsletter-message {
-      animation: newsletter-fade-from-top 250ms ease-out backwards;
+      animation: newsletter-fade-from-top var(--duration-small) var(--ease-out) backwards;
     }
     .newsletter-message-success {
       animation:
-        newsletter-fade-from-top 250ms ease-out backwards,
-        newsletter-focus 1500ms 700ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+        newsletter-fade-from-top var(--duration-small) var(--ease-out) backwards,
+        newsletter-focus 1500ms 700ms var(--ease-hover) backwards;
     }
     .newsletter-underline {
-      transition: transform 300ms ease-out;
+      transition: transform var(--duration-small) var(--ease-hover);
     }
     .newsletter-arrow {
-      transition: color 200ms ease-out 450ms;
+      transition: color var(--duration-small) var(--ease-hover) 450ms;
     }
     .newsletter-tail {
-      transition: width 220ms ease-in 450ms;
+      transition: width var(--duration-small) var(--ease-in) 450ms;
     }
     .newsletter-trace circle {
-      transition: stroke-dashoffset 450ms ease-in-out;
+      transition: stroke-dashoffset var(--duration-panel) var(--ease-in-out);
     }
     .newsletter-submit:focus-visible .newsletter-arrow {
       transition-delay: 0ms;
     }
     .newsletter-submit:focus-visible .newsletter-tail {
-      transition: width 220ms ease-out;
+      transition: width var(--duration-small) var(--ease-hover);
     }
     .newsletter-submit:focus-visible .newsletter-trace circle {
-      transition-delay: 220ms;
+      transition-delay: var(--duration-small);
     }
   }
 
@@ -460,10 +459,10 @@
       transition-delay: 0ms;
     }
     .newsletter-submit:not(:disabled):hover .newsletter-tail {
-      transition: width 220ms ease-out;
+      transition: width var(--duration-small) var(--ease-hover);
     }
     .newsletter-submit:not(:disabled):hover .newsletter-trace circle {
-      transition-delay: 220ms;
+      transition-delay: var(--duration-small);
     }
   }
 

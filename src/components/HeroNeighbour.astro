@@ -48,7 +48,8 @@ const { side, book, slug } = Astro.props
         'hero-neighbour group absolute top-0 hidden aspect-[5/2] w-full min-xl:block',
         SIDE_CLASSES[side],
       ]}
-    ><span class="sr-only">{book.data.title}</span>
+    >
+      <span class="sr-only">{book.data.title}</span>
       {SIDE_CORNERS[side].map((corner) => (
         <span
           aria-hidden="true"
@@ -77,7 +78,7 @@ const { side, book, slug } = Astro.props
       <Theme firstColor={book.data.color} secondColor={book.data.bgColor} keepHue>
         <div
           aria-hidden="true"
-          class="bg-brand-first-500 absolute inset-0 overflow-hidden opacity-50 transition-opacity duration-500 ease-out group-hover:opacity-100 motion-reduce:transition-none"
+          class="bg-brand-first-500 duration-small ease-hover absolute inset-0 overflow-hidden opacity-50 transition-opacity group-hover:opacity-100 motion-reduce:transition-none"
         >
           {book.data.coverTop && (
             <Image
@@ -91,7 +92,8 @@ const { side, book, slug } = Astro.props
             />
           )}
         </div>
-      </Theme></a>
+      </Theme>
+    </a>
   )
 }
 

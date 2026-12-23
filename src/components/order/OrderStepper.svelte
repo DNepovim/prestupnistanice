@@ -58,7 +58,7 @@
         <span
           aria-hidden="true"
           class={[
-            'pointer-events-none absolute transition-[width,height] duration-300 motion-reduce:transition-none',
+            'pointer-events-none absolute transition-[width,height] duration-small motion-reduce:transition-none',
             'max-md:inset-x-0 max-md:bottom-0',
             'min-md:top-0 min-md:bottom-0 min-md:left-0',
             step === active ? 'max-md:h-1.5 min-md:w-1.5' : 'max-md:h-0.5 min-md:w-0.5',

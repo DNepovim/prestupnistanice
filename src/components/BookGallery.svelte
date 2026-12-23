@@ -1,6 +1,14 @@
 <script lang="ts">
   import { tick } from 'svelte'
 
+  import {
+    DURATION_PANEL_MS,
+    DURATION_SMALL_MS,
+    EASE_HOVER,
+    EASE_IN,
+    EASE_OUT,
+  } from '@/utils/motion'
+
   type Item = {
     alt: string
     ratio: number
@@ -16,11 +24,10 @@
   const MAX_UNSCROLLED = 3
   const MAX_FRAME_WIDTH_REM = 24
   const SWIPE_THRESHOLD_PX = 40
-  const OPEN_DURATION_MS = 450
-  const CLOSE_DURATION_MS = 200
-  const STEP_DURATION_MS = 300
+  const OPEN_DURATION_MS = DURATION_PANEL_MS
+  const CLOSE_DURATION_MS = DURATION_SMALL_MS
+  const STEP_DURATION_MS = DURATION_SMALL_MS
   const STEP_OFFSET_PX = 48
-  const EASE_OUT = 'cubic-bezier(0.2, 0.8, 0.2, 1)'
 
   let dialog: HTMLDialogElement | undefined
   let lightboxImage: HTMLElement | undefined
@@ -68,7 +75,7 @@
     const dy = from.top + from.height / 2 - (to.top + to.height / 2)
     dialog.animate([{ opacity: 0 }, { opacity: 1 }], {
       duration: OPEN_DURATION_MS,
-      easing: 'ease-out',
+      easing: EASE_OUT,
     })
     lightboxImage.animate(
       [
@@ -77,7 +84,7 @@
         },
         { transform: 'none' },
       ],
-      { duration: OPEN_DURATION_MS, easing: EASE_OUT },
+      { duration: OPEN_DURATION_MS, easing: EASE_HOVER },
     )
   }
 
@@ -88,7 +95,7 @@
     if (!prefersReducedMotion()) {
       await dialog.animate([{ opacity: 1 }, { opacity: 0 }], {
         duration: CLOSE_DURATION_MS,
-        easing: 'ease-in',
+        easing: EASE_IN,
       }).finished
     }
     dialog.close()
@@ -106,7 +113,7 @@
         { opacity: 0, transform: `translateX(${String(delta * STEP_OFFSET_PX)}px)` },
         { opacity: 1, transform: 'none' },
       ],
-      { duration: STEP_DURATION_MS, easing: EASE_OUT },
+      { duration: STEP_DURATION_MS, easing: EASE_HOVER },
     )
   }
 
@@ -170,7 +177,7 @@
         type="button"
         aria-label={`Zvětšit: ${entry.alt}`}
         class={[
-          'border-brand-first-500 block cursor-zoom-in border bg-white p-1 pb-5 shadow-[0_0.2rem_0.7rem_rgba(0,0,0,0.4)] transition-transform duration-300 hover:scale-[1.03] hover:rotate-0 focus-visible:outline-2 focus-visible:outline-offset-4 min-md:p-1.5 min-md:pb-7',
+          'border-brand-first-500 block cursor-zoom-in border bg-white p-1 pb-5 shadow-[0_0.2rem_0.7rem_rgba(0,0,0,0.4)] transition-transform duration-small hover:scale-[1.03] hover:rotate-0 focus-visible:outline-2 focus-visible:outline-offset-4 min-md:p-1.5 min-md:pb-7',
           !fitsInRow && 'w-fit',
           TILTS[index % TILTS.length],
         ]}

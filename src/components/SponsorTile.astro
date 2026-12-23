@@ -61,7 +61,7 @@ const swatchCode = [pantone ? `Pantone ${pantone}` : undefined, color?.toUpperCa
   <span
     style={color && !plain ? `background-color:${color}` : undefined}
     class:list={[
-      'flex h-24 items-center justify-center px-4 transition-[background-color,filter] duration-500 motion-reduce:transition-none',
+      'duration-panel flex h-24 items-center justify-center px-4 transition-[background-color,filter] motion-reduce:transition-none',
       plain && 'bg-white',
       !plain && color && 'group-hover:brightness-90',
       !plain && !color && TONE_CLASSES[tone],

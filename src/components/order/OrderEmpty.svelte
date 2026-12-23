@@ -31,7 +31,7 @@
     <span
       aria-hidden="true"
       data-arrow="right"
-      class="bg-current absolute top-1/2 -right-[29px] block h-px w-4 -translate-y-1/2 transition-all duration-500 group-hover:w-[calc(100%+2rem)] group-focus-visible:w-[calc(100%+2rem)]"
+      class="bg-current absolute top-1/2 -right-[29px] block h-px w-4 -translate-y-1/2 transition-all duration-panel group-hover:w-[calc(100%+2rem)] group-focus-visible:w-[calc(100%+2rem)]"
     ></span>
   </a>
 </div>

@@ -34,7 +34,7 @@ const CELL_CLASS =
   'min-w-0 max-[40rem]:w-full min-[40rem]:flex-1 min-[40rem]:basis-48 [&>div]:min-w-0 [&>div]:w-full'
 
 const PANEL_CLASS =
-  'invisible col-start-1 row-start-1 min-w-0 opacity-0 transition-[opacity,visibility] duration-300 motion-reduce:transition-none data-open:visible data-open:opacity-100'
+  'invisible col-start-1 row-start-1 min-w-0 opacity-0 transition-[opacity,visibility] duration-small motion-reduce:transition-none data-open:visible data-open:opacity-100'
 
 const FOCUS_CLASS =
   'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black'
@@ -79,7 +79,7 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
                   aria-controls={`home-bar-panel-${String(index)}`}
                   data-home-bar-toggle
                   class:list={[
-                    'font-alt border-brand-first-300/60 group flex min-h-11 w-full cursor-pointer items-center gap-3 border-l border-dashed px-4 py-2 text-left text-[0.8rem] leading-snug font-semibold transition-colors duration-200 motion-reduce:transition-none max-[40rem]:border-t max-[40rem]:border-l-0',
+                    'font-alt border-brand-first-300/60 group duration-hover flex min-h-11 w-full cursor-pointer items-center gap-3 border-l border-dashed px-4 py-2 text-left text-[0.8rem] leading-snug font-semibold transition-colors motion-reduce:transition-none max-[40rem]:border-t max-[40rem]:border-l-0',
                     'aria-expanded:bg-brand-first-100 aria-expanded:shadow-[inset_0_-3px_0_0_black]',
                     colors ? 'hover:bg-brand-first-500/10' : 'hover:bg-black/5',
                     FOCUS_CLASS,
@@ -98,7 +98,7 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
                   <span class="min-w-0 flex-1 truncate">{tp(item.title)}</span>
                   <span
                     aria-hidden="true"
-                    class="mb-0.5 size-2 shrink-0 rotate-45 border-r-[1.5px] border-b-[1.5px] border-black transition-transform duration-300 group-aria-expanded:mt-1 group-aria-expanded:-rotate-135 motion-reduce:transition-none"
+                    class="duration-small mb-0.5 size-2 shrink-0 rotate-45 border-r-[1.5px] border-b-[1.5px] border-black transition-transform group-aria-expanded:mt-1 group-aria-expanded:-rotate-135 motion-reduce:transition-none"
                   />
                 </button>
               </Theme>
@@ -124,7 +124,7 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
   </div>
   <div
     data-home-bar-drawer
-    class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 data-open:grid-rows-[1fr] motion-reduce:transition-none"
+    class="duration-small grid grid-rows-[0fr] transition-[grid-template-rows] data-open:grid-rows-[1fr] motion-reduce:transition-none"
   >
     <div class="min-h-0 overflow-hidden">
       <div
@@ -172,7 +172,9 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
                             href={routes.news.detail(item.slug)}
                             aria-label={`Celá novinka ${item.title}`}
                             class="font-alt flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-black underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
-                          >Celá novinka</a>
+                          >
+                            Celá novinka
+                          </a>
                         </div>
                         {item.image && (
                           <div class="border-brand-first-300/60 home-bar-photo relative mx-auto w-full max-w-[15rem] border border-dashed p-2 min-md:mx-0">
@@ -200,7 +202,7 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
 <style>
   @media (prefers-reduced-motion: no-preference) {
     [data-open] .home-bar-photo {
-      animation: home-bar-photo 0.6s 0.1s ease-out both;
+      animation: home-bar-photo var(--duration-panel) 0.1s var(--ease-out) both;
     }
   }
 

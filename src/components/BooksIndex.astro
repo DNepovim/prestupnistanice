@@ -118,7 +118,9 @@ const items = await Promise.all(
             href={routes.books.detail(book.data.slug)}
             data-preview={preview}
             class="font-head text-[1.3rem] leading-[1.1] font-extrabold transition-colors group-hover/row:text-(--c1) after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-(--c1) max-sm:py-px"
-          >{tp(book.data.title)}</a>
+          >
+            {tp(book.data.title)}
+          </a>
           <span class="font-alt relative z-10 mt-1 block text-[0.95rem] leading-tight text-black italic">
             {authors.map((author, index) => (
               <>
@@ -127,7 +129,9 @@ const items = await Promise.all(
                   <a
                     class="transition-colors hover:text-black max-xl:py-1 max-sm:-my-3 max-sm:inline-block max-sm:py-3"
                     href={routes.authors.detail(author.slug)}
-                  >{author.name}</a>
+                  >
+                    {author.name}
+                  </a>
                 </FloatingImage>
               </>
             ))}
@@ -166,7 +170,8 @@ const items = await Promise.all(
               rel="noopener"
               data-arrow-link
               class="group font-head text-brand-first-700 max-xl:tap-area relative z-10 inline-block pr-9 text-[1.2rem] leading-none font-extrabold whitespace-nowrap"
-            >Kup na Kosmasu
+            >
+              Kup na Kosmasu
               <span
                 aria-hidden="true"
                 data-arrow="right"
@@ -175,8 +180,10 @@ const items = await Promise.all(
               <span
                 aria-hidden="true"
                 data-arrow="right"
-                class="absolute top-1/2 right-0 block h-[2px] w-5 -translate-y-1/2 bg-current transition-all duration-500 group-hover:w-full group-focus-visible:w-full"
-              /><span class="sr-only">(otevře se v novém okně)</span></a>
+                class="duration-panel absolute top-1/2 right-0 block h-[2px] w-5 -translate-y-1/2 bg-current transition-all group-hover:w-full group-focus-visible:w-full"
+              />
+              <span class="sr-only">(otevře se v novém okně)</span>
+            </a>
           )}
           {!book.data.isUpcoming && !isOnSale(book) && !book.data.kosmasUrl && (
             <span class="text-[0.75rem] leading-snug text-black">Není v prodeji</span>

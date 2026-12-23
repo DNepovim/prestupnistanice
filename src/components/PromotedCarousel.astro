@@ -122,7 +122,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                     class:list={['size-[1.4rem] text-gray-400 max-sm:hidden', position]}
                   />
                 ))}
-                <div class="relative opacity-30 transition-opacity duration-500 group-[.is-snapped]:opacity-100 motion-reduce:transition-none">
+                <div class="duration-panel relative opacity-30 transition-opacity group-[.is-snapped]:opacity-100 motion-reduce:transition-none">
                   <div class="font-alt absolute inset-x-6 -top-[2.6rem] hidden h-[2.6rem] items-center justify-between gap-6 text-[0.75rem] leading-none font-semibold tracking-[0.1em] whitespace-nowrap text-black uppercase sm:flex">
                     <span class="truncate">{book.data.title}</span>
                     <span class="flex min-w-0 gap-x-3 truncate">
@@ -203,7 +203,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                       {books.map((dot, dotIndex) => (
                         <button
                           type="button"
-                          class="group/dot cursor-pointer p-1 text-gray-400 transition-colors duration-300 hover:text-[color-mix(in_srgb,var(--book-color)_62%,black)] focus-visible:outline-2 focus-visible:outline-gray-500 max-xl:p-[0.85rem] [&.is-active]:text-gray-800"
+                          class="group/dot duration-small cursor-pointer p-1 text-gray-400 transition-colors hover:text-[color-mix(in_srgb,var(--book-color)_62%,black)] focus-visible:outline-2 focus-visible:outline-gray-500 max-xl:p-[0.85rem] [&.is-active]:text-gray-800"
                           style={`--book-color:${dot.data.color ?? FALLBACK_COLOR_FIRST}`}
                           data-carousel-step
                           data-carousel-sync
@@ -216,18 +216,18 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                             fill="none"
                             stroke="currentColor"
                             stroke-width="0.14"
-                            class="block size-[1.2rem] overflow-visible transition-transform duration-300 group-hover/dot:scale-125 motion-reduce:transition-none"
+                            class="duration-small block size-[1.2rem] overflow-visible transition-transform group-hover/dot:scale-125 motion-reduce:transition-none"
                           >
                             <circle cx="2" cy="2" r="0.95" />
                             <circle
                               cx="2"
                               cy="2"
                               r="0.38"
-                              class="opacity-0 transition-opacity duration-300 group-hover/dot:opacity-100 group-[.is-active]/dot:opacity-100"
+                              class="duration-small opacity-0 transition-opacity group-hover/dot:opacity-100 group-[.is-active]/dot:opacity-100"
                             />
                             <path
                               d="M0 2H4M2 0V4"
-                              class="opacity-0 transition-opacity duration-300 group-hover/dot:opacity-100 group-[.is-active]/dot:opacity-100"
+                              class="duration-small opacity-0 transition-opacity group-hover/dot:opacity-100 group-[.is-active]/dot:opacity-100"
                             />
                           </svg>
                         </button>
@@ -257,7 +257,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
         return (
           <div
             class:list={[
-              'pointer-events-none flex flex-col gap-4 opacity-0 transition-opacity duration-500 [grid-area:1/1] [&.is-active]:pointer-events-auto [&.is-active]:opacity-100 [&:not(.is-active)]:absolute [&:not(.is-active)]:inset-x-0 [&:not(.is-active)]:top-0',
+              'duration-panel pointer-events-none flex flex-col gap-4 opacity-0 transition-opacity [grid-area:1/1] [&.is-active]:pointer-events-auto [&.is-active]:opacity-100 [&:not(.is-active)]:absolute [&:not(.is-active)]:inset-x-0 [&:not(.is-active)]:top-0',
               index === 0 && 'is-active',
             ]}
             data-carousel-sync
@@ -301,7 +301,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
       >
         <span
           aria-hidden="true"
-          class="pointer-events-none absolute top-0 left-0 data-ready:transition-[translate,width,height] data-ready:duration-500 motion-reduce:transition-none"
+          class="data-ready:duration-panel pointer-events-none absolute top-0 left-0 data-ready:transition-[translate,width,height] motion-reduce:transition-none"
           data-book-marks
         >
           <CropMarks class="[--mk-g:0.25rem] [--mk-l:0.5rem]" />
@@ -310,7 +310,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
           books.map((book, index) => (
             <button
               type="button"
-              class="group/cell font-alt relative block aspect-square cursor-pointer opacity-30 transition-[opacity,translate,box-shadow] duration-500 before:absolute before:top-0 before:left-0 before:-translate-y-full before:pb-0.5 before:text-[0.75rem] before:leading-none before:font-semibold before:tracking-[0.1em] before:text-black before:content-[attr(data-number)] motion-reduce:transition-none [&.is-active]:opacity-100 [&.is-hovered]:-translate-y-0.5 [&.is-hovered]:opacity-100 [&.is-hovered]:shadow-[0_0.5rem_1.1rem_color-mix(in_srgb,var(--book-color)_45%,transparent)]"
+              class="group/cell font-alt duration-panel relative block aspect-square cursor-pointer opacity-30 transition-[opacity,translate,box-shadow] before:absolute before:top-0 before:left-0 before:-translate-y-full before:pb-0.5 before:text-[0.75rem] before:leading-none before:font-semibold before:tracking-[0.1em] before:text-black before:content-[attr(data-number)] motion-reduce:transition-none [&.is-active]:opacity-100 [&.is-hovered]:-translate-y-0.5 [&.is-hovered]:opacity-100 [&.is-hovered]:shadow-[0_0.5rem_1.1rem_color-mix(in_srgb,var(--book-color)_45%,transparent)]"
               data-book-item={index}
               data-carousel-step
               data-carousel-sync
@@ -333,12 +333,12 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
         <div class="relative border-t border-dashed border-gray-300" data-book-list>
           <span
             aria-hidden="true"
-            class="pointer-events-none absolute inset-x-0 top-0 h-0 bg-[color-mix(in_srgb,var(--highlight-color,transparent)_12%,transparent)] data-ready:transition-[translate,height,background-color] data-ready:duration-500 motion-reduce:transition-none"
+            class="data-ready:duration-panel pointer-events-none absolute inset-x-0 top-0 h-0 bg-[color-mix(in_srgb,var(--highlight-color,transparent)_12%,transparent)] data-ready:transition-[translate,height,background-color] motion-reduce:transition-none"
             data-book-highlight></span>
           {
             books.map((book, index) => (
               <div
-                class="group/row relative grid grid-cols-[2.4rem_minmax(0,1fr)_auto] items-baseline gap-x-4 border-b border-dashed border-gray-300 px-2 py-3 transition-colors duration-300 max-sm:grid-cols-[1.8rem_minmax(0,1fr)] [&.is-hovered]:bg-[color-mix(in_srgb,var(--book-color)_12%,transparent)]"
+                class="group/row duration-small relative grid grid-cols-[2.4rem_minmax(0,1fr)_auto] items-baseline gap-x-4 border-b border-dashed border-gray-300 px-2 py-3 transition-colors max-sm:grid-cols-[1.8rem_minmax(0,1fr)] [&.is-hovered]:bg-[color-mix(in_srgb,var(--book-color)_12%,transparent)]"
                 data-book-item={index}
                 style={getRowStyle(book)}
               >
@@ -348,7 +348,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                 <div class="min-w-0">
                   <button
                     type="button"
-                    class="font-head block cursor-pointer text-left text-xl leading-[1.15] font-extrabold text-black transition-colors duration-300 group-has-[[aria-current]]/row:text-[color-mix(in_srgb,var(--book-color)_62%,black)] group-[.is-hovered]/row:text-[color-mix(in_srgb,var(--book-color)_62%,black)] after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-gray-500"
+                    class="font-head duration-small block cursor-pointer text-left text-xl leading-[1.15] font-extrabold text-black transition-colors group-has-[[aria-current]]/row:text-[color-mix(in_srgb,var(--book-color)_62%,black)] group-[.is-hovered]/row:text-[color-mix(in_srgb,var(--book-color)_62%,black)] after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-gray-500"
                     data-carousel-step
                     data-carousel-sync
                     data-index={index}

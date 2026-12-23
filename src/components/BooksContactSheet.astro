@@ -82,7 +82,7 @@ const items = await Promise.all(
                     alt=""
                     width={520}
                     class:list={[
-                      'h-auto w-full transition-[transform,box-shadow] duration-300 motion-reduce:transition-none',
+                      'duration-small h-auto w-full transition-[transform,box-shadow] motion-reduce:transition-none',
                       offsetShadow
                         ? 'shadow-[0.4rem_0.4rem_0_var(--c2)] group-hover/cell:translate-x-[0.15rem] group-hover/cell:translate-y-[0.15rem] group-hover/cell:shadow-[0.25rem_0.25rem_0_var(--c2)] group-has-[:focus-visible]/cell:translate-x-[0.15rem] group-has-[:focus-visible]/cell:translate-y-[0.15rem] group-has-[:focus-visible]/cell:shadow-[0.25rem_0.25rem_0_var(--c2)]'
                         : 'shadow-[0_0.2rem_0.9rem_rgba(0,0,0,0.18)] group-hover/cell:-translate-y-0.5',
@@ -90,7 +90,7 @@ const items = await Promise.all(
                   />
                   <span
                     aria-hidden="true"
-                    class="pointer-events-none absolute -inset-2 border border-(--c1) opacity-0 transition-opacity duration-200 group-hover/cell:opacity-100 group-has-[:focus-visible]/cell:opacity-100"
+                    class="duration-hover pointer-events-none absolute -inset-2 border border-(--c1) opacity-0 transition-opacity group-hover/cell:opacity-100 group-has-[:focus-visible]/cell:opacity-100"
                   >
                     <span class="absolute top-0 left-[-100vw] h-px w-[200vw] bg-(--c1)/70" />
                     <span class="absolute bottom-0 left-[-100vw] h-px w-[200vw] bg-(--c1)/70" />
@@ -109,7 +109,9 @@ const items = await Promise.all(
                 <a
                   href={routes.books.detail(book.data.slug)}
                   class="after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-(--c1)"
-                >{tp(book.data.title)}</a>
+                >
+                  {tp(book.data.title)}
+                </a>
               </b>
               {isNonEmptyArray(coAuthorLinks) && (
                 <span class="font-alt pointer-events-none relative z-10 block text-[0.9rem] leading-[1.3] text-black italic">
@@ -128,7 +130,9 @@ const items = await Promise.all(
                         <a
                           class="pointer-events-auto transition-colors hover:text-black max-xl:py-1"
                           href={coAuthor.href}
-                        >{coAuthor.name}</a>
+                        >
+                          {coAuthor.name}
+                        </a>
                       </FloatingImage>
                     </>
                   ))}

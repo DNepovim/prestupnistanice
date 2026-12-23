@@ -136,7 +136,7 @@
         style:--to={segment.book.colors.second}
         class={[
           BOOK_BAR_GRADIENT,
-          'col-start-(--col) h-16 w-full min-w-0 cursor-pointer transition-[height,opacity] duration-400 ease-out data-[state=focus]:h-[5.2rem] data-[state=peek]:h-10 data-[state=miss]:h-[0.4rem] data-[state=miss]:opacity-70 motion-reduce:transition-none',
+          'col-start-(--col) h-16 w-full min-w-0 cursor-pointer transition-[height,opacity] duration-small ease-hover data-[state=focus]:h-[5.2rem] data-[state=peek]:h-10 data-[state=miss]:h-[0.4rem] data-[state=miss]:opacity-70 motion-reduce:transition-none',
         ]}
         onpointerenter={() => {
           showCard(segment.book.slug)

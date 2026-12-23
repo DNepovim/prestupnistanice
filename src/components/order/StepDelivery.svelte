@@ -313,7 +313,7 @@
         src={BALIKOVNA_WIDGET_URL}
         title={tp('Mapa výdejních míst Balíkovny')}
         class={[
-          'block size-full transition-opacity duration-300 motion-reduce:transition-none',
+          'block size-full transition-opacity duration-small motion-reduce:transition-none',
           isWidgetLoaded ? 'opacity-100' : 'opacity-0',
         ]}
         onload={() => {

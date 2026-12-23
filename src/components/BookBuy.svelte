@@ -98,7 +98,7 @@
       <span
         aria-hidden="true"
         data-arrow="right"
-        class="bg-current absolute top-1/2 right-0 block h-[2px] w-5 -translate-y-1/2 transition-all duration-500 group-hover:w-full group-focus-visible:w-full"
+        class="bg-current absolute top-1/2 right-0 block h-[2px] w-5 -translate-y-1/2 transition-all duration-panel group-hover:w-full group-focus-visible:w-full"
       ></span>
       <span class="sr-only">(otevře se v novém okně)</span>
     </a>

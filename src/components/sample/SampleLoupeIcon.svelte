@@ -22,16 +22,16 @@
     cx="10"
     cy="10"
     r="7"
-    class="origin-[10px_10px] motion-safe:transition-transform motion-safe:duration-300 group-hover/loupe:motion-safe:scale-110"
+    class="origin-[10px_10px] motion-safe:transition-transform motion-safe:duration-small group-hover/loupe:motion-safe:scale-110"
   />
   <path
     d="M15.2 15.2 21 21"
-    class="motion-safe:transition-transform motion-safe:duration-300 group-hover/loupe:motion-safe:translate-x-0.5 group-hover/loupe:motion-safe:translate-y-0.5"
+    class="motion-safe:transition-transform motion-safe:duration-small group-hover/loupe:motion-safe:translate-x-0.5 group-hover/loupe:motion-safe:translate-y-0.5"
   />
   {#if plus}
     <path
       d="M10 7v6M7 10h6"
-      class="origin-[10px_10px] motion-safe:transition-transform motion-safe:duration-300 group-hover/loupe:motion-safe:scale-110"
+      class="origin-[10px_10px] motion-safe:transition-transform motion-safe:duration-small group-hover/loupe:motion-safe:scale-110"
     />
   {/if}
 </svg>

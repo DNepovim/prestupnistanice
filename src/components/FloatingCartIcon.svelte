@@ -14,6 +14,7 @@
   } from '@/stores/cart'
   import type { CartIndex } from '@/utils/cart/types'
   import { formatPrice } from '@/utils/formatPrice'
+  import { DURATION_HOVER_MS, DURATION_SMALL_MS, easeHover } from '@/utils/motion'
   import { pluralize } from '@/utils/pluralize'
   import { tp } from '@/utils/tp'
 
@@ -29,7 +30,7 @@
   const PIECE_UNITS = ['kus', 'kusy', 'kusů'] as const
   const MAX_BADGE = 99
   const FOOTER_REVEAL_THRESHOLD = 0.05
-  const LEAVE_MS = 650
+  const LEAVE_MS = DURATION_SMALL_MS * 2
 
   let isMounted = $state(false)
   let isRendered = $state(false)
@@ -147,9 +148,10 @@
 {#if !isHidden}
   <aside
     class={[
-      'fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-10 origin-bottom-right transition-[opacity,scale] duration-200 motion-reduce:transition-none',
+      'fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-10 origin-bottom-right transition-[opacity,scale] duration-hover motion-reduce:transition-none',
       isFooterRevealed && 'pointer-events-none opacity-0',
-      isLeaving && 'pointer-events-none scale-90 opacity-0 delay-300 duration-300',
+      isLeaving &&
+        'pointer-events-none scale-90 opacity-0 delay-(--duration-small) duration-small',
     ]}
     aria-label="Košík"
     inert={isFooterRevealed || isLeaving}
@@ -175,14 +177,14 @@
     <div
       style:--panel-h="{contentHeight}px"
       class={[
-        'print-button group h-14 w-14 cursor-auto shadow-[0_0.3rem_1rem_rgba(0,0,0,0.35)] transition-[width,height,box-shadow] duration-300 ease-out [--w:min(22rem,calc(100vw-2rem))] motion-reduce:transition-none [&:focus-within::after]:[--print-draw:100%] [&:focus-within::after]:[animation-play-state:running] [&:focus-within::before]:transform-none',
+        'print-button group h-14 w-14 cursor-auto shadow-[0_0.3rem_1rem_rgba(0,0,0,0.35)] transition-[width,height,box-shadow] duration-small ease-hover [--w:min(22rem,calc(100vw-2rem))] motion-reduce:transition-none [&:focus-within::after]:[--print-draw:100%] [&:focus-within::after]:[animation-play-state:running] [&:focus-within::before]:transform-none',
         !isLeaving &&
-          'hover:h-[min(calc(var(--panel-h)+3.5rem+2px),26rem,calc(100svh-6rem))] hover:w-(--w) hover:shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.18)] hover:delay-150 hover:duration-[600ms] focus-within:h-[min(calc(var(--panel-h)+3.5rem+2px),26rem,calc(100svh-6rem))] focus-within:w-(--w) focus-within:shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.18)] focus-within:delay-0 focus-within:duration-[600ms]',
+          'hover:h-[min(calc(var(--panel-h)+3.5rem+2px),26rem,calc(100svh-6rem))] hover:w-(--w) hover:shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.18)] hover:delay-150 hover:duration-panel focus-within:h-[min(calc(var(--panel-h)+3.5rem+2px),26rem,calc(100svh-6rem))] focus-within:w-(--w) focus-within:shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.18)] focus-within:delay-0 focus-within:duration-panel',
       ]}
     >
       <div class="absolute inset-0 overflow-hidden">
         <span
-          class="pointer-events-none absolute right-1 bottom-0 z-10 flex h-14 w-10 items-center justify-center pb-[0.2rem] text-2xl leading-none text-white transition-opacity duration-200 group-hover:opacity-0 group-hover:delay-300 group-hover:duration-500 group-focus-within:opacity-0 group-focus-within:delay-300 group-focus-within:duration-500 motion-reduce:transition-none"
+          class="pointer-events-none absolute right-1 bottom-0 z-10 flex h-14 w-10 items-center justify-center pb-[0.2rem] text-2xl leading-none text-white transition-opacity duration-hover group-hover:opacity-0 group-hover:delay-300 group-hover:duration-panel group-focus-within:opacity-0 group-focus-within:delay-300 group-focus-within:duration-panel motion-reduce:transition-none"
           aria-hidden="true"
         >
           <Icon name="shopping-cart" />
@@ -192,7 +194,7 @@
         >
           <div
             class={[
-              'min-w-0 shrink whitespace-nowrap text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-hover:delay-300 group-hover:duration-500 group-focus-within:opacity-100 group-focus-within:delay-300 group-focus-within:duration-500 motion-reduce:transition-none',
+              'min-w-0 shrink whitespace-nowrap text-white opacity-0 transition-opacity duration-hover group-hover:opacity-100 group-hover:delay-300 group-hover:duration-panel group-focus-within:opacity-100 group-focus-within:delay-300 group-focus-within:duration-panel motion-reduce:transition-none',
               isLeaving && 'opacity-0!',
             ]}
           >
@@ -207,7 +209,7 @@
           </div>
           <a
             href={routes.cart()}
-            class="print-button font-alt mr-0 flex h-10 shrink-0 items-center pl-3 text-white opacity-0 transition-opacity duration-200 [--print-outline:#fff] group-hover:opacity-100 group-hover:delay-300 group-hover:duration-500 group-focus-within:opacity-100 group-focus-within:delay-300 group-focus-within:duration-500 focus-visible:-outline-offset-2! max-xs:pl-2 motion-reduce:transition-none"
+            class="print-button font-alt mr-0 flex h-10 shrink-0 items-center pl-3 text-white opacity-0 transition-opacity duration-hover [--print-outline:#fff] group-hover:opacity-100 group-hover:delay-300 group-hover:duration-panel group-focus-within:opacity-100 group-focus-within:delay-300 group-focus-within:duration-panel focus-visible:-outline-offset-2! max-xs:pl-2 motion-reduce:transition-none"
           >
             <span
               class={[
@@ -224,12 +226,12 @@
 
         <div
           class={[
-            'bg-paper border-brand-first-300/60 invisible absolute inset-x-0 top-0 bottom-14 border transition-[visibility,opacity] duration-300 group-hover:visible group-hover:delay-150 group-hover:duration-[600ms] group-focus-within:visible group-focus-within:delay-0 group-focus-within:duration-[600ms] motion-reduce:transition-none',
+            'bg-paper border-brand-first-300/60 invisible absolute inset-x-0 top-0 bottom-14 border transition-[visibility,opacity] duration-small group-hover:visible group-hover:delay-150 group-hover:duration-panel group-focus-within:visible group-focus-within:delay-0 group-focus-within:duration-panel motion-reduce:transition-none',
             isLeaving && 'opacity-0!',
           ]}
         >
           <div
-            class="absolute inset-y-0 right-0 w-[calc(var(--w)-2px)] overflow-x-hidden overflow-y-auto opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-hover:delay-300 group-hover:duration-500 group-focus-within:opacity-100 group-focus-within:delay-300 group-focus-within:duration-500 motion-reduce:transition-none"
+            class="absolute inset-y-0 right-0 w-[calc(var(--w)-2px)] overflow-x-hidden overflow-y-auto opacity-0 transition-opacity duration-hover group-hover:opacity-100 group-hover:delay-300 group-hover:duration-panel group-focus-within:opacity-100 group-focus-within:delay-300 group-focus-within:duration-panel motion-reduce:transition-none"
           >
             <div class="w-full px-4 pt-6 pb-3" bind:clientHeight={contentHeight}>
               <p
@@ -365,8 +367,8 @@
         <span
           class="col-start-1 row-start-1"
           aria-hidden="true"
-          in:fly={{ y: 6, duration: duration(160) }}
-          out:fly={{ y: -6, duration: duration(160) }}
+          in:fly={{ y: 6, duration: duration(DURATION_HOVER_MS), easing: easeHover }}
+          out:fly={{ y: -6, duration: duration(DURATION_HOVER_MS), easing: easeHover }}
         >
           {badge}
         </span>

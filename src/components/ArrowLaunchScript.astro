@@ -3,9 +3,11 @@
 ---
 
 <script>
+  import { DURATION_SMALL_MS } from '@/utils/motion'
+
   const LAUNCHED_ATTRIBUTE = 'data-launched'
   const RESET_DELAY_MS = 1500
-  const NAVIGATION_DELAY_MS = 300
+  const NAVIGATION_DELAY_MS = DURATION_SMALL_MS
 
   const getLink = (target: EventTarget | null) =>
     target instanceof Element ? target.closest<HTMLElement>('[data-arrow-link]') : null

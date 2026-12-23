@@ -1,5 +1,7 @@
+import { DURATION_SMALL_MS, EASE_HOVER } from '@/utils/motion'
+
 const CHARACTER_DELAY_MS = 40
-const SLIDE_DURATION_MS = 200
+const SLIDE_DURATION_MS = DURATION_SMALL_MS
 const MIN_SLIDE_PX = 0.5
 
 type Frame = {
@@ -48,7 +50,7 @@ const slideFrom = (element: HTMLElement, offset: number) => {
   element.style.transition = 'none'
   element.style.transform = `translateX(${String(offset)}px)`
   element.getBoundingClientRect()
-  element.style.transition = `transform ${String(SLIDE_DURATION_MS)}ms ease-out`
+  element.style.transition = `transform ${String(SLIDE_DURATION_MS)}ms ${EASE_HOVER}`
   element.style.transform = ''
 }
 

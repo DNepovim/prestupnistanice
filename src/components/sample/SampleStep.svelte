@@ -24,7 +24,7 @@
   <span
     aria-hidden="true"
     class={[
-      'absolute top-1/2 h-px w-6 bg-current transition-[width] duration-500 group-hover/step:w-full motion-reduce:transition-none',
+      'absolute top-1/2 h-px w-6 bg-current transition-[width] duration-panel group-hover/step:w-full motion-reduce:transition-none',
       isPrev ? 'left-0' : 'right-0',
     ]}
   ></span>

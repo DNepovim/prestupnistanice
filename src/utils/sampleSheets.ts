@@ -1,5 +1,5 @@
 const SHEET_CLASS =
-  'absolute border border-brand-first-300/70 bg-paper shadow-[0_1px_2px_rgba(0,0,0,0.15)] motion-safe:transition-[transform,opacity] motion-safe:duration-500'
+  'absolute border border-brand-first-300/70 bg-paper shadow-[0_1px_2px_rgba(0,0,0,0.15)] motion-safe:transition-[transform,opacity] motion-safe:duration-panel'
 const SHEET_COUNT = 6
 const NARROW_ROOT_PX = 500
 

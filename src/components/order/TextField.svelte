@@ -69,7 +69,7 @@
       id={`e-${name}`}
       class={[
         FIELD_ERROR,
-        'transition-[translate,opacity] duration-300 ease-out motion-reduce:transition-none',
+        'transition-[translate,opacity] duration-small ease-hover motion-reduce:transition-none',
         error === undefined ? '-translate-y-full opacity-0' : 'translate-y-0 opacity-100',
       ]}
       aria-hidden={error === undefined ? 'true' : undefined}

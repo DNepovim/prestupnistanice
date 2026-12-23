@@ -497,7 +497,7 @@
             onpointerleave={onPopupPointerLeave}
             style={`left:${String(placement.left)}px;top:${String(placement.top)}px;width:${String(placement.width)}px;max-height:${String(placement.maxHeight)}px`}
             class={[
-              '@container fixed z-40 flex flex-col border-2 border-black bg-white text-left text-[0.95rem] leading-[1.3] font-medium tracking-normal whitespace-normal text-black normal-case no-underline shadow-[0.5rem_0.5rem_0_var(--color-brand-second-200)] transition-[opacity,translate] duration-150 ease-out motion-reduce:transition-none',
+              '@container fixed z-40 flex flex-col border-2 border-black bg-white text-left text-[0.95rem] leading-[1.3] font-medium tracking-normal whitespace-normal text-black normal-case no-underline shadow-[0.5rem_0.5rem_0_var(--color-brand-second-200)] transition-[opacity,translate] duration-hover ease-hover motion-reduce:transition-none',
               isSwitching && 'transition-none',
               isShown
                 ? 'translate-0 opacity-100'
@@ -551,7 +551,7 @@
                       height={book.height}
                       loading={bookIndex < EAGER_COVERS ? 'eager' : 'lazy'}
                       decoding="async"
-                      class="h-auto max-h-[4.8rem] w-auto max-w-[calc(100%-1rem)] shadow-[0.3rem_0.3rem_0_var(--c1)] outline outline-1 outline-black transition-[box-shadow,translate] duration-200 group-focus-within/cell:translate-x-[0.1rem] group-focus-within/cell:translate-y-[0.1rem] group-focus-within/cell:shadow-[0.14rem_0.14rem_0_var(--c1)] group-hover/cell:translate-x-[0.1rem] group-hover/cell:translate-y-[0.1rem] group-hover/cell:shadow-[0.14rem_0.14rem_0_var(--c1)] motion-reduce:transition-none"
+                      class="h-auto max-h-[4.8rem] w-auto max-w-[calc(100%-1rem)] shadow-[0.3rem_0.3rem_0_var(--c1)] outline outline-1 outline-black transition-[box-shadow,translate] duration-hover group-focus-within/cell:translate-x-[0.1rem] group-focus-within/cell:translate-y-[0.1rem] group-focus-within/cell:shadow-[0.14rem_0.14rem_0_var(--c1)] group-hover/cell:translate-x-[0.1rem] group-hover/cell:translate-y-[0.1rem] group-hover/cell:shadow-[0.14rem_0.14rem_0_var(--c1)] motion-reduce:transition-none"
                     />
                   </span>
                   <a

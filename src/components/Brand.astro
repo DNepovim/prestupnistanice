@@ -23,7 +23,7 @@ const labelLetters = Array.from('nakladatelství')
   href="/"
   lang={lang === 'cs' ? undefined : 'cs'}
   hreflang={lang === 'cs' ? undefined : 'cs'}
-><span class="sr-only">{label}</span>
+  ><span class="sr-only">{label}</span>
   <span
     aria-hidden="true"
     class:list={[
@@ -58,7 +58,8 @@ const labelLetters = Array.from('nakladatelství')
       'brand-train pointer-events-none -mt-[.28em] block h-auto w-0 min-w-[calc(100%+10px)] translate-y-[2px]',
       !isHeader && 'brand-done',
     ]}
-  /></a>
+  /></a
+>
 
 <style is:global>
   .brand-link {
@@ -144,15 +145,15 @@ const labelLetters = Array.from('nakladatelství')
     }
 
     .brand-name:not(.brand-done) {
-      animation: brand-name-in 0.5s ease-out both;
+      animation: brand-name-in 0.5s var(--ease-out) both;
     }
 
     .brand-label:not(.brand-done) {
-      animation: brand-label-in 0.6s ease-out 0.35s both;
+      animation: brand-label-in 0.6s var(--ease-out) 0.35s both;
     }
 
     .brand-train:not(.brand-done) {
-      animation: brand-train-in 0.9s ease-out 0.35s both;
+      animation: brand-train-in 0.9s var(--ease-out) 0.35s both;
     }
   }
 </style>
@@ -160,8 +161,10 @@ const labelLetters = Array.from('nakladatelství')
 <script>
   import { navigate } from 'astro:transitions/client'
 
-  const DRIVE_OUT_MS = 450
-  const DRIVE_IN_MS = 750
+  import { DURATION_PAGE_MS, DURATION_PANEL_MS, EASE_IN, EASE_OUT } from '@/utils/motion'
+
+  const DRIVE_OUT_MS = DURATION_PANEL_MS
+  const DRIVE_IN_MS = DURATION_PAGE_MS
 
   const currentTrain = () => document.querySelector('[data-brand-link] .brand-train')
 
@@ -198,12 +201,12 @@ const labelLetters = Array.from('nakladatelství')
       const train = currentTrain()
       if (!train) return
       event.preventDefault()
-      void drive(train, 'translateX(0)', 'translateX(120%)', DRIVE_OUT_MS, 'ease-in')
+      void drive(train, 'translateX(0)', 'translateX(120%)', DRIVE_OUT_MS, EASE_IN)
         .then(() => navigate('/'))
         .then(() => {
           const arrived = currentTrain()
           return arrived
-            ? drive(arrived, 'translateX(-30%)', 'translateX(0)', DRIVE_IN_MS, 'ease-out')
+            ? drive(arrived, 'translateX(-30%)', 'translateX(0)', DRIVE_IN_MS, EASE_OUT)
             : undefined
         })
     },

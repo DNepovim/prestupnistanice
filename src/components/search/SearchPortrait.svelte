@@ -23,7 +23,7 @@
       height={author.portrait.height}
       alt=""
       class={[
-        'size-full object-cover object-[50%_25%] mix-blend-multiply transition-[filter] duration-500',
+        'size-full object-cover object-[50%_25%] mix-blend-multiply transition-[filter] duration-panel',
         revealed
           ? 'brightness-100 contrast-100 grayscale-0'
           : 'brightness-[1.2] contrast-[0.92] grayscale group-hover/person:brightness-100 group-hover/person:contrast-100 group-hover/person:grayscale-0',

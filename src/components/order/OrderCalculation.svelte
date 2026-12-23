@@ -32,7 +32,8 @@
 
   const BOOK_UNITS = ['kniha', 'knihy', 'knih'] as const
 
-  const COLOR_TRANSITION = 'transition-colors duration-500 motion-reduce:transition-none'
+  const COLOR_TRANSITION =
+    'transition-colors duration-panel motion-reduce:transition-none'
 
   const deliveryName = $derived(
     $order.delivery === null ? 'Zatím nevybráno' : DELIVERY_OPTIONS[$order.delivery].name,

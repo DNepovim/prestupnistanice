@@ -4,6 +4,7 @@
   import Icon from '@/components/Icon.svelte'
   import SampleLoupeToggle from '@/components/sample/SampleLoupeToggle.svelte'
   import SampleViewer from '@/components/sample/SampleViewer.svelte'
+  import { DURATION_PANEL_MS, DURATION_SMALL_MS, EASE_IN, EASE_OUT } from '@/utils/motion'
   import { buildSlots, type SampleViewPage } from '@/utils/sampleSpread'
 
   type Author = {
@@ -36,8 +37,8 @@
   const INFO_GAP_PX = 24
   const INFO_HYSTERESIS_PX = 70
   const FRAME_MARGIN_PX = 16
-  const INFO_ENTER_MS = 520
-  const INFO_LEAVE_MS = 380
+  const INFO_ENTER_MS = DURATION_PANEL_MS
+  const INFO_LEAVE_MS = DURATION_SMALL_MS
   const MODAL_QUERY = '(pointer: coarse), (max-width: 767px)'
 
   const slots = $derived(buildSlots(cover, pages, startsWithSpread))
@@ -117,7 +118,7 @@
         { opacity: 0, transform: 'translateX(-3rem)' },
         { opacity: 1, transform: 'none' },
       ],
-      { duration: INFO_ENTER_MS, delay: 160, easing: 'ease-out', fill: 'backwards' },
+      { duration: INFO_ENTER_MS, delay: 160, easing: EASE_OUT, fill: 'backwards' },
     )
   }
 
@@ -160,7 +161,7 @@
       const leaving = [
         dialog.animate([{ opacity: 1 }, { opacity: 0 }], {
           duration: INFO_LEAVE_MS + 80,
-          easing: 'ease-in',
+          easing: EASE_IN,
           fill: 'forwards',
         }),
         infoElement?.animate(
@@ -168,7 +169,7 @@
             { opacity: 1, transform: 'none' },
             { opacity: 0, transform: 'translateX(-3rem)' },
           ],
-          { duration: INFO_LEAVE_MS, easing: 'ease-in', fill: 'forwards' },
+          { duration: INFO_LEAVE_MS, easing: EASE_IN, fill: 'forwards' },
         ),
       ]
       await Promise.all([

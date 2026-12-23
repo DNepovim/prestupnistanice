@@ -21,7 +21,7 @@ const { image, size, revealOnHover = false, class: className, style } = Astro.pr
     image
       ? 'bg-brand-first-100'
       : 'from-brand-first-200 to-brand-first-50 bg-gradient-to-tr',
-    revealOnHover && 'transition-colors duration-500 group-hover/person:bg-white',
+    revealOnHover && 'duration-panel transition-colors group-hover/person:bg-white',
     className,
   ]}
 >
@@ -36,7 +36,7 @@ const { image, size, revealOnHover = false, class: className, style } = Astro.pr
         class:list={[
           'size-full object-cover object-[50%_25%] mix-blend-multiply brightness-[1.2] contrast-[0.92] grayscale',
           revealOnHover &&
-            'transition-[filter] duration-500 group-hover/person:brightness-100 group-hover/person:contrast-100 group-hover/person:grayscale-0',
+            'duration-panel transition-[filter] group-hover/person:brightness-100 group-hover/person:contrast-100 group-hover/person:grayscale-0',
         ]}
       />
     )

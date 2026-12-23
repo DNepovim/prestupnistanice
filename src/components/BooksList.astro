@@ -80,7 +80,7 @@ const activeName = activeKey ? CATEGORIES[activeKey].name : undefined
 
 <div
   data-swap="list"
-  class="transition-opacity duration-300 aria-busy:opacity-50 motion-reduce:transition-none"
+  class="transition-opacity duration-small aria-busy:opacity-50 motion-reduce:transition-none"
 >
   {
     books.map((book, index) => (
@@ -91,13 +91,13 @@ const activeName = activeKey ? CATEGORIES[activeKey].name : undefined
 
 <style is:global>
   ::view-transition-group(*) {
-    animation-duration: 0.6s;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-duration: var(--duration-panel);
+    animation-timing-function: var(--ease-in-out);
   }
 
   ::view-transition-old(*),
   ::view-transition-new(*) {
-    animation-duration: 0.6s;
+    animation-duration: var(--duration-panel);
   }
 
   ::view-transition-new(.book):only-child {

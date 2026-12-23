@@ -7,6 +7,7 @@
   import StockTag from '@/components/StockTag.svelte'
   import { addToCart, cart } from '@/stores/cart'
   import { getMaxCount, isSoldOut, loadStock, stock } from '@/stores/stock'
+  import { DURATION_HOVER_MS, easeHover } from '@/utils/motion'
   import { pluralize } from '@/utils/pluralize'
 
   type Props = {
@@ -76,7 +77,7 @@
         {#each books as book (book)}
           <span
             class="bg-brand-first-200 block h-full w-1/4 shrink-0"
-            in:fly={{ y: -6, duration: duration(150) }}
+            in:fly={{ y: -6, duration: duration(DURATION_HOVER_MS), easing: easeHover }}
           ></span>
         {/each}
       </span>
@@ -86,8 +87,9 @@
         {#key amount}
           <span
             class="col-start-1 row-start-1"
-            in:fly={{ y: 8, duration: duration(160) }}
-            out:fly={{ y: -8, duration: duration(160) }}>{amount}</span
+            in:fly={{ y: 8, duration: duration(DURATION_HOVER_MS), easing: easeHover }}
+            out:fly={{ y: -8, duration: duration(DURATION_HOVER_MS), easing: easeHover }}
+            >{amount}</span
           >
         {/key}
       </span>
@@ -95,8 +97,9 @@
         {#key unit}
           <span
             class="col-start-1 row-start-1"
-            in:fly={{ y: 8, duration: duration(180) }}
-            out:fly={{ y: -8, duration: duration(180) }}>{unit}</span
+            in:fly={{ y: 8, duration: duration(DURATION_HOVER_MS), easing: easeHover }}
+            out:fly={{ y: -8, duration: duration(DURATION_HOVER_MS), easing: easeHover }}
+            >{unit}</span
           >
         {/key}
       </span>

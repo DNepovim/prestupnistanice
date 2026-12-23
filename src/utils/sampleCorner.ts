@@ -1,15 +1,15 @@
 import type { PageFlip, PageFlipPoint } from 'page-flip/dist/js/page-flip.module.js'
 
+import { DURATION_SMALL_MS, easeHover } from '@/utils/motion'
+
 const HOVER_INTENT_MS = 120
-const CURL_MS = 340
-const RELEASE_MS = 300
+const CURL_MS = DURATION_SMALL_MS
+const RELEASE_MS = DURATION_SMALL_MS
 const CURL_FRAMES = 36
 const CORNER_PX = 50
 const ZONE_DIVISOR = 5
 
 type Phase = 'idle' | 'curling' | 'curled' | 'releasing'
-
-const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2)
 
 const lerp = (from: PageFlipPoint, to: PageFlipPoint, t: number): PageFlipPoint => ({
   x: from.x + (to.x - from.x) * t,
@@ -53,7 +53,7 @@ export const createCornerCurl = (instance: PageFlip, element: HTMLElement) => {
     onEnd: () => void,
   ) => {
     const frames = Array.from({ length: CURL_FRAMES + 1 }, (_, step) => () => {
-      controller.do(lerp(from, to, easeInOut(step / CURL_FRAMES)))
+      controller.do(lerp(from, to, easeHover(step / CURL_FRAMES)))
     })
     render.startAnimation(frames, duration, onEnd)
   }

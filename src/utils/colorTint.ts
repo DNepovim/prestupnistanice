@@ -1,4 +1,5 @@
 import { isDarkColor } from '@/utils/colorMath'
+import { DURATION_PAGE_MS, EASE_HOVER } from '@/utils/motion'
 
 const SCOPE_SELECTOR = '[data-tint-scope]'
 const STEP_SELECTOR = '[data-color-step]'
@@ -15,8 +16,8 @@ const FOREGROUND_ON_DARK = { color: '#ffffff', bookHuePercent: 12 }
 const MOBILE_QUERY = '(max-width: 639.98px)'
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 const RIPPLE_NAME = 'tile-ripple'
-const RIPPLE_DURATION_MS = 750
-const RIPPLE_EASING = 'cubic-bezier(0.33, 0, 0.2, 1)'
+const RIPPLE_DURATION_MS = DURATION_PAGE_MS
+const RIPPLE_EASING = EASE_HOVER
 const FEATHER_CORE = 0.3
 const FEATHER_STOPS = [
   [0.3, 1],
