@@ -4,6 +4,9 @@ import type { CollectionEntry } from 'astro:content'
 
 import RegistrationMark from '@/components/RegistrationMark.astro'
 
+const MOBILE_COVER_HEIGHT_VW = 52
+const MOBILE_COVER_MAX_VW = 56
+
 type Props = {
   cover: CollectionEntry<'book'>['data']['cover']
   slideDetail?: CollectionEntry<'book'>['data']['slideDetail']
@@ -19,6 +22,10 @@ const {
   imageClass = 'shadow-[0_0.3rem_1.4rem_rgba(0,0,0,0.18)]',
   priority = false,
 } = Astro.props
+
+const coverSizeVw = Math.ceil(
+  Math.min(MOBILE_COVER_HEIGHT_VW * (cover.width / cover.height), MOBILE_COVER_MAX_VW),
+)
 ---
 
 <div
@@ -46,10 +53,10 @@ const {
     src={cover}
     width={420}
     widths={[420, 840]}
-    sizes="(min-width: 640px) 24rem, 70vw"
+    sizes={`(min-width: 640px) 24rem, ${String(coverSizeVw)}vw`}
     loading={priority ? 'eager' : 'lazy'}
     fetchpriority={priority ? 'high' : 'auto'}
-    class:list={['size-full', imageClass]}
+    class:list={['size-full bg-(color:--proof-panel)', imageClass]}
   />
   {
     !slideDetail && (
@@ -71,9 +78,9 @@ const {
         src={slideDetail}
         width={450}
         widths={[450, 900]}
-        sizes="(min-width: 640px) 24rem, 60vw"
+        sizes="(min-width: 640px) 24rem, 50vw"
         loading={priority ? 'eager' : 'lazy'}
-        class="block aspect-5/3 w-full object-cover"
+        class="block aspect-5/3 w-full bg-(color:--proof-panel) object-cover"
       />
     </div>
   )

@@ -84,326 +84,9 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
   `--book-color:${book.data.color ?? FALLBACK_COLOR_FIRST}`
 ---
 
-<div
-  class="promoted-carousel"
-  data-carousel
-  data-color-scales={JSON.stringify(bookColorScales)}
->
-  <div
-    class="relative mt-8 scroll-mt-16 max-xl:mt-1"
-    role="group"
-    aria-roledescription="carousel"
-    aria-label="Vybrané knihy"
-  >
-    <div
-      class="overflow-hidden [&:not([data-initialized])]:invisible"
-      style={`--scope-tint-alpha:${String(SOFT_TINT_ALPHA)}%`}
-      data-carousel-viewport
-      data-tint-scope
-    >
-      <div class="flex touch-pan-y touch-pinch-zoom items-stretch">
-        {
-          books.map((book, index) => {
-            const cleanClaim = isDefined(book.data.claim)
-              ? tp(book.data.claim.replace(/[*>#]/g, ''))
-              : null
-            const slideVariant = getSlideVariant(book.data)
-            return (
-              <div
-                class="group relative min-w-0 flex-[0_0_var(--slide-size)] border-y border-gray-200 [background-color:color-mix(in_srgb,var(--tint-bg,white)_var(--scope-tint-alpha),white)] px-[calc(var(--slide-spacing)/2)] pt-[2.6rem] pb-5 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:border-l before:border-dashed before:border-gray-300 max-sm:py-4"
-                data-carousel-slide
-                data-index={index}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${String(index + 1)} z ${String(books.length)}: ${book.data.title}`}
-              >
-                {REGISTRATION_MARKS.map((position) => (
-                  <RegistrationMark
-                    class:list={['size-[1.4rem] text-gray-400 max-sm:hidden', position]}
-                  />
-                ))}
-                <div class="duration-panel relative opacity-30 transition-opacity group-[.is-snapped]:opacity-100 motion-reduce:transition-none">
-                  <div class="font-alt absolute inset-x-6 -top-[2.6rem] hidden h-[2.6rem] items-center justify-between gap-6 text-[0.75rem] leading-none font-semibold tracking-[0.1em] whitespace-nowrap text-black uppercase sm:flex">
-                    <span class="truncate">{book.data.title}</span>
-                    <span class="flex min-w-0 gap-x-3 truncate">
-                      {bookAuthors[index]?.map((author, authorIndex) => (
-                        <>
-                          {authorIndex > 0 && <span aria-hidden="true">·</span>}
-                          <FloatingImage
-                            client:visible
-                            src={author.image}
-                            alt={author.name}
-                          >
-                            <a class={SLUG_LINK} href={author.href}>
-                              {author.name}
-                            </a>
-                          </FloatingImage>
-                        </>
-                      ))}
-                    </span>
-                  </div>
-                  {slideVariant === 'photo' ? (
-                    <a
-                      class="relative block"
-                      data-carousel-cover
-                      href={routes.books.detail(book.data.slug)}
-                    >
-                      <h2 class="sr-only">{book.data.title}</h2>
-                      {cleanClaim && (
-                        <div class="font-alt absolute right-0 bottom-0 z-10 m-4 hidden max-w-1/2 text-right text-xl text-white italic sm:block">
-                          <span class="bg-black/50 box-decoration-clone px-2 py-0.5 leading-relaxed">
-                            {cleanClaim}
-                          </span>
-                        </div>
-                      )}
-                      {photoImages[index] && (
-                        <picture>
-                          <source
-                            media="(min-width: 640px)"
-                            srcset={photoImages[index].wide.srcSet.attribute}
-                            sizes="(min-width: 80rem) 70rem, calc(100vw - 5rem)"
-                          />
-                          <img
-                            src={photoImages[index].mobile.src}
-                            alt=""
-                            width={300}
-                            height={300}
-                            loading={index === 0 ? 'eager' : 'lazy'}
-                            fetchpriority={index === 0 ? 'high' : 'auto'}
-                            decoding={index === 0 ? 'auto' : 'async'}
-                            class="aspect-square w-full border border-gray-200 object-cover shadow-2xl sm:aspect-5/2"
-                          />
-                        </picture>
-                      )}
-                      <CropMarks class="hidden sm:block" />
-                    </a>
-                  ) : slideVariant === 'released' ? (
-                    <JustReleasedSlide
-                      book={book}
-                      priority={index === 0}
-                      authors={bookAuthors[index]?.map((author) => author.name)}
-                      claim={cleanClaim ?? undefined}
-                    />
-                  ) : (
-                    <ProofSlide
-                      book={book}
-                      claim={cleanClaim ?? undefined}
-                      priority={index === 0}
-                    />
-                  )}
-                  <div class="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-6 max-sm:px-0 sm:mt-[2.1rem] sm:justify-between">
-                    <div class="max-sm:hidden">
-                      <ColorBar
-                        variant="wave"
-                        from={book.data.color ?? FALLBACK_COLOR_FIRST}
-                        to={book.data.bgColor ?? FALLBACK_COLOR_SECOND}
-                      />
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-0.5">
-                      {books.map((dot, dotIndex) => (
-                        <button
-                          type="button"
-                          class="group/dot duration-small cursor-pointer p-1 text-gray-400 transition-colors hover:text-[color-mix(in_srgb,var(--book-color)_62%,black)] focus-visible:outline-2 focus-visible:outline-gray-500 max-xl:p-[0.85rem] [&.is-active]:text-gray-800"
-                          style={`--book-color:${dot.data.color ?? FALLBACK_COLOR_FIRST}`}
-                          data-carousel-step
-                          data-carousel-sync
-                          data-index={dotIndex}
-                          aria-label={dot.data.title}
-                        >
-                          <svg
-                            aria-hidden="true"
-                            viewBox="0 0 4 4"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="0.14"
-                            class="duration-small block size-[1.2rem] overflow-visible transition-transform group-hover/dot:scale-125 motion-reduce:transition-none"
-                          >
-                            <circle cx="2" cy="2" r="0.95" />
-                            <circle
-                              cx="2"
-                              cy="2"
-                              r="0.38"
-                              class="duration-small opacity-0 transition-opacity group-hover/dot:opacity-100 group-[.is-active]/dot:opacity-100"
-                            />
-                            <path
-                              d="M0 2H4M2 0V4"
-                              class="duration-small opacity-0 transition-opacity group-hover/dot:opacity-100 group-[.is-active]/dot:opacity-100"
-                            />
-                          </svg>
-                        </button>
-                      ))}
-                    </div>
-                    <div class="max-sm:hidden">
-                      <CmykBar variant="wave" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )
-          })
-        }
-      </div>
-    </div>
-  </div>
-  <div
-    class="relative mx-(--pad) mt-6 grid [--pad:calc((100%-var(--slide-size))/2+var(--slide-spacing)/2)] max-xl:mt-4 sm:hidden"
-  >
-    {
-      books.map((book, index) => {
-        const mainAuthors = book.data.authors.filter((a) => a.isMain)
-        const cleanClaim = isDefined(book.data.claim)
-          ? tp(book.data.claim.replace(/[*>#]/g, ''))
-          : null
-        return (
-          <div
-            class:list={[
-              'duration-panel pointer-events-none flex flex-col gap-4 opacity-0 transition-opacity [grid-area:1/1] [&.is-active]:pointer-events-auto [&.is-active]:opacity-100 [&:not(.is-active)]:absolute [&:not(.is-active)]:inset-x-0 [&:not(.is-active)]:top-0',
-              index === 0 && 'is-active',
-            ]}
-            data-carousel-sync
-            data-index={index}
-            inert={index !== 0}
-          >
-            {cleanClaim && (
-              <p class="font-alt text-base leading-relaxed text-black italic">
-                {cleanClaim}
-              </p>
-            )}
-            {mainAuthors.length > 0 && (
-              <div class="-ml-4 flex flex-wrap gap-2 max-sm:-ml-3">
-                {mainAuthors.map((a) => (
-                  <AuthorSmall slug={a.slug.id} roles={a.role} />
-                ))}
-              </div>
-            )}
-            {getSlideVariant(book.data) !== 'photo' && (
-              <ArrowLink
-                tone="current"
-                class="mr-7 self-start text-black"
-                href={routes.books.detail(book.data.slug)}
-              >
-                Více o knize
-              </ArrowLink>
-            )}
-          </div>
-        )
-      })
-    }
-  </div>
-  <section
-    class="mx-auto mt-16 w-[calc(var(--slide-size)-var(--slide-spacing))] max-xl:mt-8"
-    aria-label="Nejnovější knihy"
-  >
-    <div class="grid items-start gap-x-10 gap-y-6 lg:grid-cols-[auto_minmax(0,1fr)]">
-      <div
-        class="relative grid grid-cols-[repeat(3,minmax(0,4.6rem))] justify-center gap-4 p-4 min-sm:gap-6 min-sm:p-6 lg:justify-start"
-        data-book-thumbs
-      >
-        <span
-          aria-hidden="true"
-          class="data-ready:duration-panel pointer-events-none absolute top-0 left-0 data-ready:transition-[translate,width,height] motion-reduce:transition-none"
-          data-book-marks
-        >
-          <CropMarks class="[--mk-g:0.25rem] [--mk-l:0.5rem]" />
-        </span>
-        {
-          books.map((book, index) => (
-            <button
-              type="button"
-              class="group/cell font-alt duration-panel relative block aspect-square cursor-pointer opacity-30 transition-[opacity,translate,box-shadow] before:absolute before:top-0 before:left-0 before:-translate-y-full before:pb-0.5 before:text-[0.75rem] before:leading-none before:font-semibold before:tracking-[0.1em] before:text-black before:content-[attr(data-number)] motion-reduce:transition-none [&.is-active]:opacity-100 [&.is-hovered]:-translate-y-0.5 [&.is-hovered]:opacity-100 [&.is-hovered]:shadow-[0_0.5rem_1.1rem_color-mix(in_srgb,var(--book-color)_45%,transparent)]"
-              data-book-item={index}
-              data-carousel-step
-              data-carousel-sync
-              data-index={index}
-              style={getRowStyle(book)}
-              data-number={String(index + 1).padStart(2, '0')}
-            >
-              <Image
-                src={book.data.cover}
-                alt={book.data.title}
-                width={160}
-                height={160}
-                class="size-full object-cover"
-              />
-            </button>
-          ))
-        }
-      </div>
-      <div class="max-lg:hidden">
-        <div class="relative border-t border-dashed border-gray-300" data-book-list>
-          <span
-            aria-hidden="true"
-            class="data-ready:duration-panel pointer-events-none absolute inset-x-0 top-0 h-0 bg-[color-mix(in_srgb,var(--highlight-color,transparent)_12%,transparent)] data-ready:transition-[translate,height,background-color] motion-reduce:transition-none"
-            data-book-highlight></span>
-          {
-            books.map((book, index) => (
-              <div
-                class="group/row duration-small relative grid grid-cols-[2.4rem_minmax(0,1fr)_auto] items-baseline gap-x-4 border-b border-dashed border-gray-300 px-2 py-3 transition-colors max-sm:grid-cols-[1.8rem_minmax(0,1fr)] [&.is-hovered]:bg-[color-mix(in_srgb,var(--book-color)_12%,transparent)]"
-                data-book-item={index}
-                style={getRowStyle(book)}
-              >
-                <span class="font-head text-right text-base text-black oldstyle-nums">
-                  {index + 1}
-                </span>
-                <div class="min-w-0">
-                  <button
-                    type="button"
-                    class="font-head duration-small block cursor-pointer text-left text-xl leading-[1.15] font-extrabold text-black transition-colors group-has-[[aria-current]]/row:text-[color-mix(in_srgb,var(--book-color)_62%,black)] group-[.is-hovered]/row:text-[color-mix(in_srgb,var(--book-color)_62%,black)] after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-gray-500"
-                    data-carousel-step
-                    data-carousel-sync
-                    data-index={index}
-                  >
-                    {book.data.title}
-                  </button>
-                  <span class="font-alt pointer-events-none relative z-10 mt-1 block text-sm text-black italic">
-                    {bookAuthors[index]?.map((author, authorIndex) => (
-                      <>
-                        {authorIndex > 0 && ', '}
-                        <FloatingImage
-                          client:visible
-                          src={author.image}
-                          alt={author.name}
-                        >
-                          <a
-                            class="pointer-events-auto transition-colors hover:text-black max-xl:py-1"
-                            href={author.href}
-                          >
-                            {author.name}
-                          </a>
-                        </FloatingImage>
-                      </>
-                    ))}
-                  </span>
-                </div>
-                <ArrowLink
-                  tone="current"
-                  class="relative z-10 mr-7 text-black hover:text-[color-mix(in_srgb,var(--book-color)_62%,black)] max-sm:col-start-2 max-sm:mt-2"
-                  href={routes.books.detail(book.data.slug)}
-                >
-                  Více o knize
-                </ArrowLink>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<noscript>
-  <style is:inline>
-    [data-carousel-viewport] {
-      visibility: visible !important;
-    }
-  </style>
-</noscript>
-
 <script>
   import EmblaCarousel from 'embla-carousel'
   import ClassNames from 'embla-carousel-class-names'
-
-  import '@/utils/colorTint'
 
   import { setupCurl } from '@/utils/setupCurl'
 
@@ -533,11 +216,8 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
     const viewport = root.querySelector<HTMLElement>('[data-carousel-viewport]')
     if (!viewport || instances.has(viewport)) return
 
-    try {
-      initCarousel(root, viewport)
-    } finally {
-      viewport.setAttribute('data-initialized', '')
-    }
+    viewport.setAttribute('data-initialized', '')
+    initCarousel(root, viewport)
   }
 
   function teardownAll() {
@@ -553,9 +233,342 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
     document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(setupCarousel)
   }
 
+  const setupWhenParsed = () => {
+    setupAll()
+    void import('@/utils/colorTint')
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupWhenParsed, { once: true })
+  } else {
+    setupWhenParsed()
+  }
+
   document.addEventListener('astro:page-load', setupAll)
   document.addEventListener('astro:before-swap', teardownAll)
 </script>
+
+<div
+  class="promoted-carousel"
+  data-carousel
+  data-color-scales={JSON.stringify(bookColorScales)}
+>
+  <div
+    class="relative mt-8 scroll-mt-16 max-xl:mt-1"
+    role="group"
+    aria-roledescription="carousel"
+    aria-label="Vybrané knihy"
+  >
+    <div
+      class="overflow-hidden"
+      style={`--scope-tint-alpha:${String(SOFT_TINT_ALPHA)}%`}
+      data-carousel-viewport
+      data-tint-scope
+    >
+      <div
+        class="flex touch-pan-y touch-pinch-zoom items-stretch [[data-carousel-viewport]:not([data-initialized])_&]:translate-x-[calc((100%-var(--slide-size))/2)]"
+      >
+        {
+          books.map((book, index) => {
+            const cleanClaim = isDefined(book.data.claim)
+              ? tp(book.data.claim.replace(/[*>#]/g, ''))
+              : null
+            const slideVariant = getSlideVariant(book.data)
+            return (
+              <div
+                class:list={[
+                  'group relative min-w-0 flex-[0_0_var(--slide-size)] border-y border-gray-200 [background-color:color-mix(in_srgb,var(--tint-bg,white)_var(--scope-tint-alpha),white)] px-[calc(var(--slide-spacing)/2)] pt-[2.6rem] pb-5 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:border-l before:border-dashed before:border-gray-300 max-sm:py-4',
+                  index === 0 && 'is-snapped',
+                  index > 0 && '[[data-carousel-viewport]:not([data-initialized])_&]:invisible',
+                ]}
+                data-carousel-slide
+                data-index={index}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${String(index + 1)} z ${String(books.length)}: ${book.data.title}`}
+              >
+                {REGISTRATION_MARKS.map((position) => (
+                  <RegistrationMark
+                    class:list={['size-[1.4rem] text-gray-400 max-sm:hidden', position]}
+                  />
+                ))}
+                <div class="duration-panel relative opacity-30 transition-opacity group-[.is-snapped]:opacity-100 motion-reduce:transition-none">
+                  <div class="font-alt absolute inset-x-6 -top-[2.6rem] hidden h-[2.6rem] items-center justify-between gap-6 text-[0.75rem] leading-none font-semibold tracking-[0.1em] whitespace-nowrap text-black uppercase sm:flex">
+                    <span class="truncate">{book.data.title}</span>
+                    <span class="flex min-w-0 gap-x-3 truncate">
+                      {bookAuthors[index]?.map((author, authorIndex) => (
+                        <>
+                          {authorIndex > 0 && <span aria-hidden="true">·</span>}
+                          <FloatingImage
+                            client:visible
+                            src={author.image}
+                            alt={author.name}
+                          >
+                            <a class={SLUG_LINK} href={author.href}>
+                              {author.name}
+                            </a>
+                          </FloatingImage>
+                        </>
+                      ))}
+                    </span>
+                  </div>
+                  {slideVariant === 'photo' ? (
+                    <a
+                      class="relative block"
+                      data-carousel-cover
+                      href={routes.books.detail(book.data.slug)}
+                    >
+                      <h2 class="sr-only">{book.data.title}</h2>
+                      {cleanClaim && (
+                        <div class="font-alt absolute right-0 bottom-0 z-10 m-4 hidden max-w-1/2 text-right text-xl text-white italic sm:block">
+                          <span class="bg-black/50 box-decoration-clone px-2 py-0.5 leading-relaxed">
+                            {cleanClaim}
+                          </span>
+                        </div>
+                      )}
+                      {photoImages[index] && (
+                        <picture>
+                          <source
+                            media="(min-width: 640px)"
+                            srcset={photoImages[index].wide.srcSet.attribute}
+                            sizes="(min-width: 80rem) 70rem, calc(100vw - 5rem)"
+                          />
+                          <img
+                            src={photoImages[index].mobile.src}
+                            alt=""
+                            width={300}
+                            height={300}
+                            loading={index === 0 ? 'eager' : 'lazy'}
+                            fetchpriority={index === 0 ? 'high' : 'auto'}
+                            decoding={index === 0 ? 'auto' : 'async'}
+                            class="aspect-square w-full border border-gray-200 object-cover shadow-2xl sm:aspect-5/2"
+                          />
+                        </picture>
+                      )}
+                      <CropMarks class="hidden sm:block" />
+                    </a>
+                  ) : slideVariant === 'released' ? (
+                    <JustReleasedSlide
+                      book={book}
+                      priority={index === 0}
+                      authors={bookAuthors[index]?.map((author) => author.name)}
+                      claim={cleanClaim ?? undefined}
+                    />
+                  ) : (
+                    <ProofSlide
+                      book={book}
+                      claim={cleanClaim ?? undefined}
+                      priority={index === 0}
+                    />
+                  )}
+                  <div class="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-6 max-sm:px-0 sm:mt-[2.1rem] sm:justify-between">
+                    <div class="max-sm:hidden">
+                      <ColorBar
+                        variant="wave"
+                        from={book.data.color ?? FALLBACK_COLOR_FIRST}
+                        to={book.data.bgColor ?? FALLBACK_COLOR_SECOND}
+                      />
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-0.5">
+                      {books.map((dot, dotIndex) => (
+                        <button
+                          type="button"
+                          class:list={[
+                            'group/dot duration-small cursor-pointer p-1 text-gray-400 transition-colors hover:text-[color-mix(in_srgb,var(--book-color)_62%,black)] focus-visible:outline-2 focus-visible:outline-gray-500 max-xl:p-[0.85rem] [&.is-active]:text-gray-800',
+                            dotIndex === 0 && 'is-active',
+                          ]}
+                          style={`--book-color:${dot.data.color ?? FALLBACK_COLOR_FIRST}`}
+                          data-carousel-step
+                          data-carousel-sync
+                          data-index={dotIndex}
+                          aria-current={dotIndex === 0 ? 'true' : undefined}
+                          aria-label={dot.data.title}
+                        >
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 4 4"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="0.14"
+                            class="duration-small block size-[1.2rem] overflow-visible transition-transform group-hover/dot:scale-125 motion-reduce:transition-none"
+                          >
+                            <circle cx="2" cy="2" r="0.95" />
+                            <circle
+                              cx="2"
+                              cy="2"
+                              r="0.38"
+                              class="duration-small opacity-0 transition-opacity group-hover/dot:opacity-100 group-[.is-active]/dot:opacity-100"
+                            />
+                            <path
+                              d="M0 2H4M2 0V4"
+                              class="duration-small opacity-0 transition-opacity group-hover/dot:opacity-100 group-[.is-active]/dot:opacity-100"
+                            />
+                          </svg>
+                        </button>
+                      ))}
+                    </div>
+                    <div class="max-sm:hidden">
+                      <CmykBar variant="wave" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )
+          })
+        }
+      </div>
+    </div>
+  </div>
+  <div
+    class="relative mx-(--pad) mt-6 grid [--pad:calc((100%-var(--slide-size))/2+var(--slide-spacing)/2)] max-xl:mt-4 sm:hidden"
+  >
+    {
+      books.map((book, index) => {
+        const mainAuthors = book.data.authors.filter((a) => a.isMain)
+        const cleanClaim = isDefined(book.data.claim)
+          ? tp(book.data.claim.replace(/[*>#]/g, ''))
+          : null
+        return (
+          <div
+            class:list={[
+              'duration-panel pointer-events-none flex flex-col gap-4 opacity-0 transition-opacity [grid-area:1/1] [&.is-active]:pointer-events-auto [&.is-active]:opacity-100 [&:not(.is-active)]:absolute [&:not(.is-active)]:inset-x-0 [&:not(.is-active)]:top-0',
+              index === 0 && 'is-active',
+            ]}
+            data-carousel-sync
+            data-index={index}
+            inert={index !== 0}
+          >
+            {cleanClaim && (
+              <p class="font-alt text-base leading-relaxed text-black italic">
+                {cleanClaim}
+              </p>
+            )}
+            {mainAuthors.length > 0 && (
+              <div class="-ml-4 flex flex-wrap gap-2 max-sm:-ml-3">
+                {mainAuthors.map((a) => (
+                  <AuthorSmall slug={a.slug.id} roles={a.role} />
+                ))}
+              </div>
+            )}
+            {getSlideVariant(book.data) !== 'photo' && (
+              <ArrowLink
+                tone="current"
+                class="mr-7 self-start text-black"
+                href={routes.books.detail(book.data.slug)}
+              >
+                Více o knize
+              </ArrowLink>
+            )}
+          </div>
+        )
+      })
+    }
+  </div>
+  <section
+    class="mx-auto mt-16 w-[calc(var(--slide-size)-var(--slide-spacing))] max-xl:mt-8"
+    aria-label="Nejnovější knihy"
+  >
+    <div class="grid items-start gap-x-10 gap-y-6 lg:grid-cols-[auto_minmax(0,1fr)]">
+      <div
+        class="relative grid grid-cols-[repeat(3,minmax(0,4.6rem))] justify-center gap-4 p-4 min-sm:gap-6 min-sm:p-6 lg:justify-start"
+        data-book-thumbs
+      >
+        <span
+          aria-hidden="true"
+          class="data-ready:duration-panel pointer-events-none absolute top-0 left-0 data-ready:transition-[translate,width,height] motion-reduce:transition-none"
+          data-book-marks
+        >
+          <CropMarks class="[--mk-g:0.25rem] [--mk-l:0.5rem]" />
+        </span>
+        {
+          books.map((book, index) => (
+            <button
+              type="button"
+              class:list={[
+                'group/cell font-alt duration-panel relative block aspect-square cursor-pointer opacity-30 transition-[opacity,translate,box-shadow] before:absolute before:top-0 before:left-0 before:-translate-y-full before:pb-0.5 before:text-[0.75rem] before:leading-none before:font-semibold before:tracking-[0.1em] before:text-black before:content-[attr(data-number)] motion-reduce:transition-none [&.is-active]:opacity-100 [&.is-hovered]:-translate-y-0.5 [&.is-hovered]:opacity-100 [&.is-hovered]:shadow-[0_0.5rem_1.1rem_color-mix(in_srgb,var(--book-color)_45%,transparent)]',
+                index === 0 && 'is-active',
+              ]}
+              aria-current={index === 0 ? 'true' : undefined}
+              data-book-item={index}
+              data-carousel-step
+              data-carousel-sync
+              data-index={index}
+              style={getRowStyle(book)}
+              data-number={String(index + 1).padStart(2, '0')}
+            >
+              <Image
+                src={book.data.cover}
+                alt={book.data.title}
+                width={160}
+                height={160}
+                class="size-full object-cover"
+              />
+            </button>
+          ))
+        }
+      </div>
+      <div class="max-lg:hidden">
+        <div class="relative border-t border-dashed border-gray-300" data-book-list>
+          <span
+            aria-hidden="true"
+            class="data-ready:duration-panel pointer-events-none absolute inset-x-0 top-0 h-0 bg-[color-mix(in_srgb,var(--highlight-color,transparent)_12%,transparent)] data-ready:transition-[translate,height,background-color] motion-reduce:transition-none"
+            data-book-highlight></span>
+          {
+            books.map((book, index) => (
+              <div
+                class="group/row duration-small relative grid grid-cols-[2.4rem_minmax(0,1fr)_auto] items-baseline gap-x-4 border-b border-dashed border-gray-300 px-2 py-3 transition-colors max-sm:grid-cols-[1.8rem_minmax(0,1fr)] [&.is-hovered]:bg-[color-mix(in_srgb,var(--book-color)_12%,transparent)]"
+                data-book-item={index}
+                style={getRowStyle(book)}
+              >
+                <span class="font-head text-right text-base text-black oldstyle-nums">
+                  {index + 1}
+                </span>
+                <div class="min-w-0">
+                  <button
+                    type="button"
+                    aria-current={index === 0 ? 'true' : undefined}
+                    class="font-head duration-small block cursor-pointer text-left text-xl leading-[1.15] font-extrabold text-black transition-colors group-has-[[aria-current]]/row:text-[color-mix(in_srgb,var(--book-color)_62%,black)] group-[.is-hovered]/row:text-[color-mix(in_srgb,var(--book-color)_62%,black)] after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-gray-500"
+                    data-carousel-step
+                    data-carousel-sync
+                    data-index={index}
+                  >
+                    {book.data.title}
+                  </button>
+                  <span class="font-alt pointer-events-none relative z-10 mt-1 block text-sm text-black italic">
+                    {bookAuthors[index]?.map((author, authorIndex) => (
+                      <>
+                        {authorIndex > 0 && ', '}
+                        <FloatingImage
+                          client:visible
+                          src={author.image}
+                          alt={author.name}
+                        >
+                          <a
+                            class="pointer-events-auto transition-colors hover:text-black max-xl:py-1"
+                            href={author.href}
+                          >
+                            {author.name}
+                          </a>
+                        </FloatingImage>
+                      </>
+                    ))}
+                  </span>
+                </div>
+                <ArrowLink
+                  tone="current"
+                  class="relative z-10 mr-7 text-black hover:text-[color-mix(in_srgb,var(--book-color)_62%,black)] max-sm:col-start-2 max-sm:mt-2"
+                  href={routes.books.detail(book.data.slug)}
+                >
+                  Více o knize
+                </ArrowLink>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 
 <style>
   [data-carousel-slide][data-curled] {
