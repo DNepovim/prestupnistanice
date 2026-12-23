@@ -176,7 +176,14 @@
       if (!isSubmitting) onsubmit()
     }}
   >
-    {tp(isSubmitting ? 'Odesílám…' : 'Objednat s povinností platby')}
+    {#if isSubmitting}
+      {tp('Odesílám…')}
+    {:else}
+      <span class="block text-center text-lg leading-tight">{tp('Objednat')}</span>
+      <span class="block text-center text-xs leading-tight font-normal">
+        {tp('s povinností platby')}
+      </span>
+    {/if}
   </button>
   <p class="font-alt text-[0.8rem] leading-snug text-black">
     {tp(

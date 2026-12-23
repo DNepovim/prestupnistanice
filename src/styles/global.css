@@ -80,6 +80,18 @@
   initial-value: transparent;
 }
 
+@property --step {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --step-ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
 @property --print-busy {
   syntax: '<number>';
   inherits: true;
