@@ -31,8 +31,13 @@
     placeholder={category ? 'hledat v kategorii…' : 'najděte si svou knihu…'}
     class="font-alt text-brand-first-500 min-w-0 flex-1 bg-transparent pt-3 pb-1 text-3xl leading-[1.2] outline-none max-md:text-xl"
   />
-  <Icon
-    name="magnifying-glass"
-    class="text-brand-first-500 absolute right-2 text-3xl max-md:text-xl"
-  />
+  <span
+    role="presentation"
+    class="absolute right-2"
+    onmousedown={(event) => {
+      event.preventDefault()
+    }}
+  >
+    <Icon name="magnifying-glass" class="text-brand-first-500 text-3xl max-md:text-xl" />
+  </span>
 </div>

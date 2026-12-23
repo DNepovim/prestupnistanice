@@ -90,3 +90,19 @@ test('vyhledávání: hover nad neodpovídajícím segmentem ukáže kartu a zv�
   await page.mouse.move(640, 40)
   await expect(dialog.locator('p.font-extrabold')).toHaveCount(0)
 })
+
+test('vyhledávání: klik na lupu nechá focus ve vstupním poli', async ({ page }) => {
+  await page.goto('/')
+  await waitForEagerIslands(page)
+
+  await page.getByRole('button', { name: 'Vyhledávání' }).click()
+  const dialog = page.getByRole('dialog', { name: /Vyhledávání/ })
+  const input = dialog.getByRole('combobox')
+  await input.fill('Svět')
+
+  await input.locator('xpath=following-sibling::span').click()
+  await expect(input).toBeFocused()
+
+  await page.keyboard.type(' mlčení')
+  await expect(input).toHaveValue('Svět mlčení')
+})
