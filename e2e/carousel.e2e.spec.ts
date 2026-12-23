@@ -1,5 +1,7 @@
 import type { Page } from '@playwright/test'
 
+import { routes } from '@/routes'
+
 import { expect, test } from './fixtures'
 import { waitForEagerIslands } from './islands'
 
@@ -47,10 +49,10 @@ test('karusel: návrat po navigaci vytvoří jednu funkční instanci', async ({
   await waitForEagerIslands(page)
   await expect(page.locator(VIEWPORT)).toHaveAttribute('data-initialized', '')
 
-  await page.evaluate(() => {
-    document.querySelector<HTMLAnchorElement>('a[href="/knihy"]')?.click()
-  })
-  await expect(page).toHaveURL(/\/knihy$/)
+  await page.evaluate((href) => {
+    document.querySelector<HTMLAnchorElement>(`a[href="${href}"]`)?.click()
+  }, routes.books.list())
+  await expect(page).toHaveURL(new RegExp(`${routes.books.list()}$`))
   await page.goBack()
   await expect(page).toHaveURL(/\/$/)
   await expect(page.locator(VIEWPORT)).toHaveAttribute('data-initialized', '')

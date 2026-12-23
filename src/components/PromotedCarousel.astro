@@ -235,7 +235,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
 
   const setupWhenParsed = () => {
     setupAll()
-    void import('@/utils/colorTint')
+    void import('@/utils/colorTint').catch(() => undefined)
   }
 
   if (document.readyState === 'loading') {
