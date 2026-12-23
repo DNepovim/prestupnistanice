@@ -1,7 +1,26 @@
 const CHARACTER_DELAY_MS = 40
+const SLIDE_DURATION_MS = 200
+const MIN_SLIDE_PX = 0.5
 
-const getTextElement = () =>
-  document.querySelector<HTMLElement>('[data-swap="label"] [data-label-text]')
+type Frame = {
+  text: string
+  sizer: string
+}
+
+type LabelElements = {
+  text: HTMLElement
+  sizer: HTMLElement
+}
+
+const getElements = (): LabelElements | undefined => {
+  const text = document.querySelector<HTMLElement>(
+    '[data-swap="label"] [data-label-text]',
+  )
+  const sizer = document.querySelector<HTMLElement>(
+    '[data-swap="label"] [data-label-sizer]',
+  )
+  return text && sizer ? { text, sizer } : undefined
+}
 
 const getKeptPrefix = (from: string, to: string) => {
   const limit = Math.min(from.length, to.length)
@@ -12,48 +31,71 @@ const getKeptPrefix = (from: string, to: string) => {
   return shared.slice(0, shared.lastIndexOf(' ') + 1)
 }
 
-const getFrames = (from: string, to: string) => {
+const getFrames = (from: string, to: string): Frame[] => {
   const prefix = getKeptPrefix(from, to)
-  const erasing = Array.from({ length: from.length - prefix.length }, (_, index) =>
-    from.slice(0, from.length - 1 - index),
-  )
-  const typing = Array.from({ length: to.length - prefix.length }, (_, index) =>
-    to.slice(0, prefix.length + index + 1),
-  )
+  const erasing = Array.from({ length: from.length - prefix.length }, (_, index) => ({
+    text: from.slice(0, from.length - 1 - index),
+    sizer: from,
+  }))
+  const typing = Array.from({ length: to.length - prefix.length }, (_, index) => ({
+    text: to.slice(0, prefix.length + index + 1),
+    sizer: to,
+  }))
   return [...erasing, ...typing]
+}
+
+const slideFrom = (element: HTMLElement, offset: number) => {
+  element.style.transition = 'none'
+  element.style.transform = `translateX(${String(offset)}px)`
+  element.getBoundingClientRect()
+  element.style.transition = `transform ${String(SLIDE_DURATION_MS)}ms ease-out`
+  element.style.transform = ''
+}
+
+const show = ({ text, sizer }: LabelElements, frame: Frame) => {
+  const before = text.getBoundingClientRect().left
+  text.textContent = frame.text
+  if (sizer.textContent !== frame.sizer) {
+    sizer.textContent = frame.sizer
+    const offset = before - text.getBoundingClientRect().left
+    if (Math.abs(offset) > MIN_SLIDE_PX) {
+      slideFrom(text, offset)
+    }
+  }
 }
 
 let previousText: string | undefined
 let timer: ReturnType<typeof setTimeout> | undefined
 
-const play = (element: HTMLElement, frames: string[]) => {
+const play = (elements: LabelElements, frames: Frame[]) => {
   const [frame, ...rest] = frames
   if (frame === undefined) {
     return
   }
-  element.textContent = frame
+  show(elements, frame)
   timer = setTimeout(() => {
-    play(element, rest)
+    play(elements, rest)
   }, CHARACTER_DELAY_MS)
 }
 
 const sync = (shouldAnimate: boolean) => {
   clearTimeout(timer)
-  const element = getTextElement()
-  const text = element?.textContent.trim()
+  const elements = getElements()
+  const text = elements?.text.textContent.trim()
   const from = previousText
-  previousText = text ?? undefined
+  previousText = text
   const canAnimate =
     shouldAnimate && !matchMedia('(prefers-reduced-motion: reduce)').matches
   if (
-    element &&
+    elements &&
     text !== undefined &&
     from !== undefined &&
     from !== text &&
     canAnimate
   ) {
-    element.textContent = from
-    play(element, getFrames(from, text))
+    elements.text.textContent = from
+    elements.sizer.textContent = from
+    play(elements, getFrames(from, text))
   }
 }
 

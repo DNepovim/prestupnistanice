@@ -4,7 +4,6 @@ import type { CollectionEntry } from 'astro:content'
 import BookSheet from '@/components/BookSheet.astro'
 import FilterNav from '@/components/FilterNav.astro'
 import PageTitle from '@/components/PageTitle.astro'
-import Section from '@/components/Section.astro'
 import {
   CATEGORIES,
   categoriesSlugToKey,
@@ -33,9 +32,11 @@ const activeNav = activeKey ? categoryNav[activeKey] : undefined
 const activeName = activeKey ? CATEGORIES[activeKey].name : undefined
 ---
 
-<Section isWide>
+<section
+  class="mx-auto mb-12 w-full max-w-[64rem] px-[5rem] max-xl:px-[3rem] max-md:px-[0.55rem]"
+>
   <div
-    class="grid items-start gap-x-10 [--title-size:4.5rem] [--title-x-mid:calc(1.5rem+var(--title-size)*0.6)] min-lg:grid-cols-[auto_minmax(0,26rem)] min-lg:justify-between min-xl:[--title-size:6rem]"
+    class="grid items-start gap-x-10 [--title-size:3.5rem] min-lg:grid-cols-[auto_minmax(0,22rem)] min-lg:justify-between min-xl:[--title-size:4.5rem]"
   >
     <div>
       <PageTitle variant="list">
@@ -48,10 +49,15 @@ const activeName = activeKey ? CATEGORIES[activeKey].name : undefined
       <p
         data-swap="label"
         style={activeNav?.style}
-        class="font-alt mb-4 min-h-[1.25em] text-left text-3xl text-(--cat-500) min-lg:mb-0 min-lg:text-4xl"
+        class="font-alt mb-4 min-h-[1.25em] text-right text-3xl text-(--cat-500) min-lg:mb-0 min-lg:text-4xl"
       >
         {activeName && <span class="sr-only">{activeName}</span>}
-        <span aria-hidden="true" data-label-text>{activeName ?? ''}</span>
+        <span aria-hidden="true" class="inline-grid text-left" data-label>
+          <span class="invisible col-start-1 row-start-1" data-label-sizer>
+            {activeName ?? ''}
+          </span>
+          <span class="col-start-1 row-start-1" data-label-text>{activeName ?? ''}</span>
+        </span>
       </p>
     </div>
     <FilterNav
@@ -70,7 +76,7 @@ const activeName = activeKey ? CATEGORIES[activeKey].name : undefined
       })}
     />
   </div>
-</Section>
+</section>
 
 <div
   data-swap="list"

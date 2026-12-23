@@ -12,7 +12,7 @@ test('knihy: bez vybrané kategorie není nic aktivní a počty nezačínají nu
   await expect(nav.getByRole('link', { name: /pro všechny/ })).toHaveCount(0)
   await expect(nav.getByRole('link', { name: 'všechny knihy' })).toHaveCount(0)
   await expect(nav).not.toContainText(/(^|\D)0\d ks/)
-  await expect(page.locator('[data-swap="label"]')).toBeEmpty()
+  await expect(page.locator('[data-label-text]')).toHaveText('')
 })
 
 test('knihy: filtr přepne aktivní kategorii a nabídne návrat na všechny knihy', async ({
@@ -30,10 +30,11 @@ test('knihy: filtr přepne aktivní kategorii a nabídne návrat na všechny kni
 
   const all = nav.getByRole('link', { name: 'všechny knihy' })
   await expect(all).toHaveAttribute('href', '/knihy')
+  await expect(all).toHaveCSS('text-decoration-line', 'none')
   await all.click()
   await expect(page).toHaveURL(/\/knihy$/)
   await expect(nav.locator('a[aria-current="page"]')).toHaveCount(0)
-  await expect(page.locator('[data-swap="label"]')).toBeEmpty()
+  await expect(page.locator('[data-label-text]')).toHaveText('')
 })
 
 test('knihy: nadpis vrací na /knihy', async ({ page }) => {

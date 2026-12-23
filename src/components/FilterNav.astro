@@ -28,7 +28,7 @@ const hasActive = items.some(({ isActive }) => isActive)
 <nav
   data-swap="nav"
   aria-label={label}
-  class="mx-auto mb-8 w-full max-w-xl min-lg:mx-0 min-lg:mt-(--title-x-mid)"
+  class="mx-auto mb-8 w-full max-w-xl min-lg:mx-0 min-lg:mt-12"
 >
   <ol class="border-t border-dashed border-gray-300">
     {
@@ -39,7 +39,7 @@ const hasActive = items.some(({ isActive }) => isActive)
         >
           <a
             data-filter
-            class="font-head relative flex min-h-12 min-w-0 flex-1 items-baseline gap-2 py-2 text-2xl leading-tight font-bold text-black after:absolute after:inset-y-0 after:right-0 after:-left-2 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-black aria-[current=page]:font-extrabold max-md:text-xl"
+            class="group/link font-head relative flex min-h-12 min-w-0 flex-1 items-baseline gap-2 py-2 text-2xl leading-tight font-bold text-black after:absolute after:inset-y-0 after:right-0 after:-left-2 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-black aria-[current=page]:font-extrabold max-md:text-xl"
             aria-current={isActive ? 'page' : undefined}
             href={href}
           >
@@ -49,12 +49,14 @@ const hasActive = items.some(({ isActive }) => isActive)
             >
               ¶
             </span>
-            <span class="shrink-0">{itemLabel}</span>
+            <span class="inline-block shrink-0 group-aria-[current=page]/link:first-letter:uppercase">
+              {itemLabel}
+            </span>
             <span
               aria-hidden="true"
               class="h-[0.6em] min-w-3 flex-1 bg-[linear-gradient(to_right,var(--color-gray-400)_2px,transparent_2px)] bg-size-[5px_2px] bg-position-[0_calc(100%-0.21em)] bg-repeat-x"
             >
-              <span class="pointer-events-none absolute top-[calc(0.5rem+0.72em)] right-0 left-6 z-[5] h-0.5 bg-black transition-[clip-path] duration-300 ease-out [clip-path:inset(0_0_0_100%)] group-hover/row:[clip-path:inset(0)] group-has-focus-visible/row:[clip-path:inset(0)] motion-reduce:transition-none" />
+              <span class="pointer-events-none absolute top-[calc(0.5rem+0.72em-2px)] right-0 left-6 z-[5] h-0.5 bg-black transition-[clip-path] duration-300 ease-out [clip-path:inset(0_0_0_100%)] group-hover/row:[clip-path:inset(0)] group-has-focus-visible/row:[clip-path:inset(0)] motion-reduce:transition-none" />
             </span>
           </a>
           <span class="relative z-10 flex shrink-0 items-center">
@@ -97,7 +99,7 @@ const hasActive = items.some(({ isActive }) => isActive)
       <a
         data-filter
         href={routes.books.list()}
-        class="font-display mt-1 ml-2 inline-block py-2 text-sm text-black underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+        class="font-display mt-1 ml-2 inline-block py-2 pl-6 text-sm text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
       >
         {allLabel}
       </a>
