@@ -44,6 +44,8 @@ pnpm build && pnpm a11y     # axe scan of every page and interactive state, 1280
 pnpm build && pnpm test:e2e # e2e scenarios with mocked API
 ```
 
+Port is read from `E2E_PORT` (default 4540). Set it to a free port instead of editing `e2e/serve.ts`, `playwright.config.ts` or `e2e/mocks.ts`: `E2E_PORT=45871 pnpm test:e2e --workers=1`. With `E2E_PORT` set an existing server is never reused, so a foreign server on 4540 cannot be measured by mistake.
+
 `pnpm a11y` fails on any `serious`/`critical` finding missing from `e2e/a11y-baseline.json`, and on a baseline entry that no longer occurs (remove it with `pnpm a11y:baseline`). `moderate`/`minor` findings are only printed. Fix the cause rather than growing the baseline.
 
 ## How to fix

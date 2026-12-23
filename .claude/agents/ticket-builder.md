@@ -25,9 +25,13 @@ Jsi builder. Postavíš přesně jeden ticket. Vidíš jen to, co ti zadavatel n
 
 Dostaneš číslovaný seznam připomínek (produktové review, review kódu, případně uživatel). Vyřeš každou, nové commity přidej nad stávající. Hlásíš výsledek u každé zvlášť.
 
+V opravném kole pouštěj `pnpm check` a jen dotčené specy (`pnpm exec playwright test <soubor>`); plný e2e a a11y běží jednou, ve ship skriptu `scripts/ship-ticket.sh`. Rebase nepouštěj, pokud není konflikt. Port pro e2e a a11y nastav proměnnou `E2E_PORT` (volný port), soubory kvůli portu neměň.
+
+Při vizuální změně připrav do výstupu text pro sekci `## Náhled` (kde to najít a jak to otestovat, číslované kroky); soubor ticketu nečti ani neměň, jen ho vypiš v odpovědi.
+
 ## Odpověď
 
-Stručně, ve formátu:
+Report má nejvýš 15 řádků; podrobnosti (dlouhé výpisy, úvahy) ulož do souboru ve scratchpadu a uveď jeho cestu. Formát:
 
 ```
 BRANCH: <větev>

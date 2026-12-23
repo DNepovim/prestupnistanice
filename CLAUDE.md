@@ -25,7 +25,7 @@ Package manager is **pnpm**.
 | `pnpm a11y` | axe (WCAG 2.2 AA) over every built page at 1280 and 390 px plus interactive states (`pnpm build` first); findings outside `e2e/a11y-baseline.json` fail |
 | `pnpm a11y:baseline` | Regenerate `e2e/a11y-baseline.json` from the current state (the baseline should only shrink) |
 
-Tests are Playwright only (`e2e/`, `playwright.config.ts`): e2e scenarios (`*.e2e.spec.ts`) and axe accessibility scans (`*.a11y.spec.ts`) run against `dist/client` served by `e2e/serve.ts` (Node 26.15.1+), with `/api/*` and `/dekujeme` stubbed via `page.route`. Run `pnpm build && pnpm a11y` and `pnpm build && pnpm test:e2e`. CI runs them in `.github/workflows/e2e.yml`. There are no unit tests.
+Tests are Playwright only (`e2e/`, `playwright.config.ts`): e2e scenarios (`*.e2e.spec.ts`) and axe accessibility scans (`*.a11y.spec.ts`) run against `dist/client` served by `e2e/serve.ts` (Node 26.15.1+), with `/api/*` and `/dekujeme` stubbed via `page.route`. Run `pnpm build && pnpm a11y` and `pnpm build && pnpm test:e2e`; the port is read from `E2E_PORT` (default 4540), and with it set no existing server is reused, so run `E2E_PORT=<free port> pnpm test:e2e --workers=1` instead of editing the config. CI runs them in `.github/workflows/e2e.yml`. There are no unit tests.
 
 **After every task run the `check` skill (lint, Prettier, types, Knip) and fix all errors.** `pnpm check` is green on a clean tree — any failure is yours.
 
@@ -116,11 +116,11 @@ round: 2
 ### Kolo 2 · uživatel · changes
 ```
 
-Frontmatter jsou jen řádky `klíč: hodnota` (bez uvozovek, prázdná hodnota = klíč vynech). Povinné `id`, `title`, `status`; volitelné `epic`, `blocked`, `branch`, `worktree`, `round`, `size` (`size: small` = drobná úprava, viz „Drobné úpravy“; chybí = plný postup). Nový ticket: `id` = nejvyšší existující + 1, `status: queued`, uživatelova slova do `## Kontext`. `round` je číslo kola buildu: při `ready → building` se nastaví na 0, při každém `building → review` se zvýší o 1.
+Frontmatter jsou jen řádky `klíč: hodnota` (bez uvozovek, prázdná hodnota = klíč vynech). Povinné `id`, `title`, `status`; volitelné `epic`, `blocked`, `branch`, `worktree`, `round`, `review` (`review: full` = i produktové review), `size` (`size: small` = drobná úprava, viz „Drobné úpravy“; chybí = plný postup). Nový ticket: `id` = nejvyšší existující + 1, `status: queued`, uživatelova slova do `## Kontext`. `round` je číslo kola buildu: při `ready → building` se nastaví na 0, při každém `building → review` se zvýší o 1.
 
 ### Manažerská role hlavního chatu
 
-V hlavním chatu jen řídíš práci, nedělíš ji. Nic, co zabere víc než pár krátkých volání nástrojů (úpravy kódu a obsahu, build, průzkum repa, tvorba návrhů, ověřování, ship), nedělej sám: deleguj to subagentům na pozadí, rozsáhlou práci rozděl mezi víc souběžných agentů, každý s vlastními soubory a společným briefem v souboru. Díky tomu zůstáváš dostupný. Když uživatel napíše během práce agentů, hned mu odpověz a zapiš to; nečekej na agenty, jejich výsledky přijdou jako oznámení. Změny stavu zapisuj do souboru hned, jak nastanou.
+V hlavním chatu jen řídíš práci, nedělíš ji. Výjimka: skripty `scripts/preview-ticket.sh`, `scripts/preview-stop.sh` a `scripts/ship-ticket.sh` smí hlavní chat spouštět sám (na pozadí přes Bash). Nic, co zabere víc než pár krátkých volání nástrojů (úpravy kódu a obsahu, build, průzkum repa, tvorba návrhů, ověřování, ship), nedělej sám: deleguj to subagentům na pozadí, rozsáhlou práci rozděl mezi víc souběžných agentů, každý s vlastními soubory a společným briefem v souboru. Díky tomu zůstáváš dostupný. Když uživatel napíše během práce agentů, hned mu odpověz a zapiš to; nečekej na agenty, jejich výsledky přijdou jako oznámení. Změny stavu zapisuj do souboru hned, jak nastanou.
 
 ### Nové požadavky jdou do backlogu
 
@@ -186,6 +186,8 @@ Subagenti o pravidlech nevědí. **Do každého promptu** buildera, reviewerů a
 **Izolace kontextu:** každý subagent dostane jen zadání, odkaz na práci (větev, worktree, základ) a případně připomínky; nikdy ne úvahy nebo shrnutí jiného agenta. Reviewerům nepředávej výstup buildera ani druhého reviewera (ve druhém kole jen jejich vlastní předchozí připomínky), builderovi jen číslovaný seznam připomínek.
 
 **Přiřazení agenta k ticketu:** `description` každého subagenta začíná `#<id> ` (např. `#5 Build: Přidat do košíku`), aby ho cairn panel přiřadil k ticketu.
+
+Review a shipping: výchozí je jediný reviewer `ticket-code-reviewer`, který ověřuje i akceptační kritéria (produktový jen u ticketu s `review: full`, další kola jen jeho předchozí připomínky); ship běží skriptem `scripts/ship-ticket.sh`, subagent `ticket-shipper` (haiku) jen při konfliktu rebase; reporty agentů mají nejvýš 15 řádků. Tickety nad týmiž soubory dávej jednomu builderovi.
 
 Agenti (`.claude/agents/`): `ticket-builder`, `ticket-product-reviewer`, `ticket-code-reviewer`, `ticket-designer`, `ticket-shipper`.
 

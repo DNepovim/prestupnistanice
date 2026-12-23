@@ -20,6 +20,8 @@ Když prompt obsahuje tvé předchozí připomínky, nejdřív u každé uveď, 
 
 ## Odpověď
 
+Report má nejvýš 15 řádků; podrobnosti ulož do souboru ve scratchpadu a uveď jeho cestu.
+
 ```
 VERDIKT: pass | changes
 KRITÉRIA:

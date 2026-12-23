@@ -15,4 +15,4 @@ Jsi designer. Postavíš jen své přidělené varianty návrhu, ostatní dělaj
 
 ## Odpověď
 
-Stručně: které soubory jsi vytvořil, co funguje, co jsi neověřil, nesrovnalosti se základem. Bez výpisu hex hodnot a názvů písem.
+Nejvýš 15 řádků (podrobnosti do souboru ve scratchpadu). Které soubory jsi vytvořil, co funguje, co jsi neověřil, nesrovnalosti se základem. Bez výpisu hex hodnot a názvů písem.
