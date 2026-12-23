@@ -121,6 +121,7 @@ const config = {
     {schemaGraph && <JsonLd data={schemaGraph} />}
     <style is:global define:vars={{ ...colorBrandFirstScale, ...colorBrandSecondScale }}>
       @import 'tailwindcss';
+      @import '../styles/motion.css';
 
       @theme {
         --color-brand-first-50: var(--color-first-50);

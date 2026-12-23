@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/alegreya';
 @import '@fontsource-variable/alegreya/wght-italic.css';
+@import './motion.css';
 @plugin "tailwindcss-debug-screens";
 
 @layer base {
@@ -85,7 +86,7 @@
     --color-brand-first-700, --color-brand-first-900, --color-brand-second-50,
     --color-brand-second-100, --color-brand-second-200, --color-brand-second-500;
   transition-duration: 1400ms;
-  transition-timing-function: ease-in-out;
+  transition-timing-function: var(--ease-in-out);
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
@@ -152,8 +153,8 @@
       200% 100%;
     border: var(--print-line, 0) solid var(--print-front-color);
     transition-property: --print-draw;
-    transition-duration: 0.8s;
-    transition-timing-function: ease-in;
+    transition-duration: var(--duration-page);
+    transition-timing-function: var(--ease-in);
     animation-name: print-sheen;
     animation-duration: 5s;
     animation-timing-function: ease-in-out;
@@ -174,7 +175,7 @@
   @media (hover: hover) {
     &:is(:hover, :focus-visible):not([aria-disabled='true'], :disabled)::after {
       --print-draw: 100%;
-      transition-timing-function: ease-out;
+      transition-timing-function: var(--ease-hover);
     }
   }
 
@@ -183,7 +184,7 @@
     background: var(--print-back-fill, var(--print-back-color));
     border: var(--print-line, 0) solid var(--print-back-color);
     transform: translate(var(--print-offset-x, 0.25rem), var(--print-offset-y, 0.2rem));
-    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: transform var(--duration-small) var(--ease-hover);
 
     @media (prefers-reduced-motion: reduce) {
       transition: none;
@@ -364,31 +365,31 @@
 
 @utility animate-search-overlay {
   @media (prefers-reduced-motion: no-preference) {
-    animation: opacity-on-load 0.25s ease-out both;
+    animation: opacity-on-load var(--duration-small) var(--ease-out) both;
   }
 }
 
 @utility animate-search-item {
   @media (prefers-reduced-motion: no-preference) {
-    animation: search-panel-in 0.3s ease-out both;
+    animation: search-panel-in var(--duration-small) var(--ease-out) both;
     animation-delay: calc(var(--search-step, 0) * 45ms);
   }
 }
 
 @utility animate-rotate-on-load {
-  animation: rotate-on-load 0.8s ease-out forwards;
+  animation: rotate-on-load var(--duration-page) var(--ease-out) forwards;
 }
 
 @utility animate-small-rotate-on-load {
-  animation: small-rotate-on-load 0.8s ease-out forwards;
+  animation: small-rotate-on-load var(--duration-page) var(--ease-out) forwards;
 }
 
 @utility animate-opacity-on-load {
-  animation: opacity-on-load 0.8s ease-out forwards;
+  animation: opacity-on-load var(--duration-page) var(--ease-out) forwards;
 }
 
 @utility animate-slide-on-load {
-  animation: slide-on-load 0.8s ease-out forwards;
+  animation: slide-on-load var(--duration-page) var(--ease-out) forwards;
 }
 
 @utility text-outline-* {
@@ -435,11 +436,11 @@
 }
 
 @utility animate-step-pop {
-  animation: step-pop 0.5s ease-out;
+  animation: step-pop var(--duration-panel) var(--ease-out);
 }
 
 @utility animate-cart-fall {
-  animation: cart-fall 0.7s ease-out forwards;
+  animation: cart-fall var(--duration-panel) var(--ease-in) forwards;
 }
 
 @theme {
@@ -580,19 +581,21 @@
   }
 
   :root[data-slide='next']::view-transition-old(book-sheets) {
-    animation: 0.25s cubic-bezier(0.4, 0, 1, 1) both book-slide-out-left;
+    animation: var(--duration-small) var(--ease-in) both book-slide-out-left;
   }
 
   :root[data-slide='next']::view-transition-new(book-sheets) {
-    animation: 0.4s cubic-bezier(0, 0, 0.2, 1) 0.25s both book-slide-in-right;
+    animation: var(--duration-panel) var(--ease-out) var(--duration-small) both
+      book-slide-in-right;
   }
 
   :root[data-slide='prev']::view-transition-old(book-sheets) {
-    animation: 0.25s cubic-bezier(0.4, 0, 1, 1) both book-slide-out-right;
+    animation: var(--duration-small) var(--ease-in) both book-slide-out-right;
   }
 
   :root[data-slide='prev']::view-transition-new(book-sheets) {
-    animation: 0.4s cubic-bezier(0, 0, 0.2, 1) 0.25s both book-slide-in-left;
+    animation: var(--duration-panel) var(--ease-out) var(--duration-small) both
+      book-slide-in-left;
   }
 }
 
@@ -657,11 +660,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   [data-arrow-link][data-launched] [data-arrow='right'] {
-    animation: arrow-launch-right 0.34s cubic-bezier(0.5, 0, 1, 0.6) forwards;
+    animation: arrow-launch-right var(--duration-small) var(--ease-in) forwards;
   }
 
   [data-arrow-link][data-launched] [data-arrow='left'] {
-    animation: arrow-launch-left 0.34s cubic-bezier(0.5, 0, 1, 0.6) forwards;
+    animation: arrow-launch-left var(--duration-small) var(--ease-in) forwards;
   }
 }
 
@@ -676,15 +679,15 @@
 
   .reg-mark:hover {
     animation-name: reg-mark-snap;
-    animation-duration: 0.85s;
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-duration: var(--duration-page);
+    animation-timing-function: var(--ease-hover);
   }
 
   .reg-mark:hover .reg-mark-stroke {
     stroke-dasharray: 1;
     animation-name: reg-mark-redraw;
-    animation-duration: 0.7s;
-    animation-timing-function: ease-out;
+    animation-duration: var(--duration-page);
+    animation-timing-function: var(--ease-hover);
   }
 
   @keyframes reg-mark-snap {
@@ -704,4 +707,24 @@
       stroke-dashoffset: 0;
     }
   }
+}
+
+@utility duration-hover {
+  --tw-duration: var(--duration-hover);
+  transition-duration: var(--duration-hover);
+}
+
+@utility duration-small {
+  --tw-duration: var(--duration-small);
+  transition-duration: var(--duration-small);
+}
+
+@utility duration-panel {
+  --tw-duration: var(--duration-panel);
+  transition-duration: var(--duration-panel);
+}
+
+@utility duration-page {
+  --tw-duration: var(--duration-page);
+  transition-duration: var(--duration-page);
 }

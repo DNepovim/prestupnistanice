@@ -214,11 +214,25 @@ Patterns:
 
 ## Motion
 
-Restrained and purposeful: opacity and small transforms only
-(`animate-*-on-load` utilities, 0.6–0.8 s ease-out), `transition-colors` on
-links, a `duration-500` grid-rows/opacity reveal for the sticky cover. Always
-honour reduced motion (`motion-reduce:transition-none`). No parallax, no
-bouncing, no looping animation.
+Restrained and purposeful: opacity and small transforms only, no parallax,
+bouncing or looping animation. Always honour reduced motion
+(`motion-reduce:transition-none`).
+
+Curves and durations are tokens in `@theme` (`global.css`), mirrored for JS in
+`src/utils/motion.ts`:
+
+- `ease-hover` (`cubic-bezier(0.2, 0.7, 0.2, 1)`, sharp start) for hover, click
+  and anything a pointer triggers directly; it is also the default of plain
+  `transition`. Every interaction must react visibly in the first ~50 ms.
+- `ease-out` (`0.6, 0, 0.1, 1`) for entrances and overlays, `ease-in` (`0.7, 0,
+  0.4, 1`) for exits, `ease-in-out` (`0.83, 0, 0.17, 1`) for morphs and view
+  transitions.
+- Durations: `duration-hover` 160 ms (colour, opacity), `duration-small` 260 ms
+  (moves, sweeps), `duration-panel` 500 ms (panels, modals, reveals),
+  `duration-page` 750 ms (page-level and long hover tails).
+- Kept deliberately different: scroll-driven animations (`linear`), looping and
+  alternating animations (`print-sheen`, `print-busy`, wordmark wave, brand
+  hop), the stamp overshoot, `page-flip` internals.
 
 Every interaction answers at once with a visible reaction; when data has to load,
 show a loading state (dimmed region, `aria-busy`) instead of a silent click.

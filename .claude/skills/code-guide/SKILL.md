@@ -10,6 +10,15 @@ reviewing any code.
 
 ---
 
+## Motion
+
+Use the easing and duration tokens (`ease-hover`, `ease-out`,
+`duration-small`, ...) and, in JS, the constants and easing functions from
+`src/utils/motion.ts`; never hand-write `cubic-bezier(...)` or a bare
+built-in `ease-*`.
+
+---
+
 ## Reuse and consistency
 
 The site's value is that every page feels like one publication. Before writing

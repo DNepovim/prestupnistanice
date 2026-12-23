@@ -1,0 +1,12 @@
+@theme static {
+  --ease-out: cubic-bezier(0.6, 0, 0.1, 1);
+  --ease-in-out: cubic-bezier(0.83, 0, 0.17, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.4, 1);
+  --ease-hover: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-hover: 160ms;
+  --duration-small: 260ms;
+  --duration-panel: 500ms;
+  --duration-page: 750ms;
+  --default-transition-duration: var(--duration-hover);
+  --default-transition-timing-function: var(--ease-hover);
+}
