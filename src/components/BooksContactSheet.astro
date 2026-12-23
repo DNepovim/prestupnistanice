@@ -109,9 +109,7 @@ const items = await Promise.all(
                 <a
                   href={routes.books.detail(book.data.slug)}
                   class="after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-(--c1)"
-                >
-                  {tp(book.data.title)}
-                </a>
+                >{tp(book.data.title)}</a>
               </b>
               {isNonEmptyArray(coAuthorLinks) && (
                 <span class="font-alt pointer-events-none relative z-10 block text-[0.9rem] leading-[1.3] text-black italic">
@@ -130,9 +128,7 @@ const items = await Promise.all(
                         <a
                           class="pointer-events-auto transition-colors hover:text-black max-xl:py-1"
                           href={coAuthor.href}
-                        >
-                          {coAuthor.name}
-                        </a>
+                        >{coAuthor.name}</a>
                       </FloatingImage>
                     </>
                   ))}

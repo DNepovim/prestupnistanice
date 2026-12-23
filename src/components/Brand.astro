@@ -23,7 +23,7 @@ const labelLetters = Array.from('nakladatelství')
   href="/"
   lang={lang === 'cs' ? undefined : 'cs'}
   hreflang={lang === 'cs' ? undefined : 'cs'}
-  ><span class="sr-only">{label}</span>
+><span class="sr-only">{label}</span>
   <span
     aria-hidden="true"
     class:list={[
@@ -58,8 +58,7 @@ const labelLetters = Array.from('nakladatelství')
       'brand-train pointer-events-none -mt-[.28em] block h-auto w-0 min-w-[calc(100%+10px)] translate-y-[2px]',
       !isHeader && 'brand-done',
     ]}
-  /></a
->
+  /></a>
 
 <style is:global>
   .brand-link {

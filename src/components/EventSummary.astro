@@ -99,9 +99,7 @@ const detailLink = routes.events.detail(event.slug)
                 <a
                   href={routes.authors.detail(slug)}
                   class="font-semibold text-black underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
-                >
-                  {name}
-                </a>
+                >{name}</a>
                 {index < guests.length - 1 && <span class="mr-[0.25em]">,</span>}
               </span>
             ))}
@@ -121,15 +119,13 @@ const detailLink = routes.events.detail(event.slug)
           <a
             href={routes.books.detail(event.book.slug)}
             class="text-brand-first-500 group/book font-alt flex min-h-11 items-center gap-3 self-start text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
-          >
-            <Image
+          ><Image
               src={event.book.cover}
               alt=""
               width={96}
               class="duration-small h-14 w-auto shrink-0 shadow-[0.2rem_0.9rem_0.9rem_-0.6rem_rgba(0,0,0,0.3)] transition-transform group-hover/book:-rotate-3 motion-reduce:transition-none"
             />
-            <span class="underline underline-offset-4">{tp(event.book.title)}</span>
-          </a>
+            <span class="underline underline-offset-4">{tp(event.book.title)}</span></a>
         )
       }
     </div>

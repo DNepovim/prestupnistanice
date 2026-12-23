@@ -227,6 +227,8 @@ Curves and durations are tokens in `@theme` (`global.css`), mirrored for JS in
 - `ease-out` (`0.6, 0, 0.1, 1`) for entrances and overlays, `ease-in` (`0.7, 0,
   0.4, 1`) for exits, `ease-in-out` (`0.83, 0, 0.17, 1`) for morphs and view
   transitions.
+- A plain `transition` without `duration-*` or `ease-*` now defaults to 160 ms
+  and `ease-hover`.
 - Durations: `duration-hover` 160 ms (colour, opacity), `duration-small` 260 ms
   (moves, sweeps), `duration-panel` 500 ms (panels, modals, reveals),
   `duration-page` 750 ms (page-level and long hover tails).

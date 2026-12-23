@@ -15,7 +15,9 @@ reviewing any code.
 Use the easing and duration tokens (`ease-hover`, `ease-out`,
 `duration-small`, ...) and, in JS, the constants and easing functions from
 `src/utils/motion.ts`; never hand-write `cubic-bezier(...)` or a bare
-built-in `ease-*`.
+built-in `ease-*` in CSS. Exceptions: looping `ease-in-out` (`print-sheen`,
+`print-busy`, `print-icon-shake`, wordmark wave, brand hop), scroll-driven
+`sticky-ease`, the stamp overshoot and the `page-flip` library.
 
 ---
 
