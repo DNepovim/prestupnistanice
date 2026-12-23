@@ -10,7 +10,6 @@
     slug: string
     title: string
     kosmasUrl?: string
-    databazeknihUrl?: string
     price?: number
     isUpcoming?: boolean
     releaseNote?: string
@@ -20,7 +19,6 @@
     slug,
     title,
     kosmasUrl,
-    databazeknihUrl,
     price,
     isUpcoming = false,
     releaseNote,
@@ -65,9 +63,14 @@
     <p class="font-head text-[2.1rem] leading-none font-extrabold text-black">
       {formatPrice(price)}
     </p>
-    {#if saving > 0 && kosmasPrice !== undefined}
-      <p class="text-brand-first-700 text-[0.75rem] leading-snug">
-        Od {formatPrice(saving)} levněji než v distribuci
+    {#if kosmasUrl}
+      <p
+        aria-live="polite"
+        class="text-brand-first-700 min-h-[1lh] text-[0.75rem] leading-snug"
+      >
+        {#if saving > 0}
+          O {formatPrice(saving)} levněji než v distribuci
+        {/if}
       </p>
     {/if}
     <AddToCart {slug} {title} />
@@ -114,16 +117,5 @@
         <span class="sr-only">(otevře se v novém okně)</span>
       </a>
     {/if}
-  {/if}
-  {#if databazeknihUrl}
-    <a
-      href={databazeknihUrl}
-      target="_blank"
-      rel="noopener"
-      class="text-brand-first-700 relative text-[0.75rem] leading-none underline underline-offset-2 max-xl:tap-area"
-    >
-      Databáze knih
-      <span class="sr-only">(otevře se v novém okně)</span>
-    </a>
   {/if}
 </div>
