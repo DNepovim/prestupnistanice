@@ -56,7 +56,8 @@ until [ "$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:$PORT/" || t
   sleep 1
 done
 
-PID="$(lsof -tiTCP:"$PORT" -sTCP:LISTEN | head -n 1)"
+PID="$(lsof -tiTCP:"$PORT" -sTCP:LISTEN | head -n 1 || true)"
+[ -n "$PID" ] || fail "cannot find the dev server pid on port $PORT"
 echo "$PID" > "$WORKTREE/.astro-dev.pid"
 
 echo "Preview ticket $ID: http://localhost:$PORT/ (pid $PID)"

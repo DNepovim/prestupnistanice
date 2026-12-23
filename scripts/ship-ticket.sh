@@ -62,7 +62,9 @@ free_port() {
 
 rebase_onto_base() {
   if ! git -C "$WORKTREE" rebase "$BASE_BRANCH"; then
+    conflicts="$(git -C "$WORKTREE" diff --name-only --diff-filter=U)"
     git -C "$WORKTREE" rebase --abort || true
+    [ -n "$conflicts" ] && return 3
     return 1
   fi
 }
@@ -73,6 +75,7 @@ merge_ff() {
     if git -C "$MAIN_CHECKOUT" merge --ff-only "$BRANCH"; then
       return 0
     fi
+    [ "$attempt" -lt "$MAX_FF_ATTEMPTS" ] || return 1
     sleep "$FF_PAUSE"
     rebase_onto_base || return 2
     attempt=$((attempt + 1))
@@ -100,10 +103,16 @@ echo "Worktree: $WORKTREE, main checkout: $MAIN_CHECKOUT" >> "$LOG"
 step=$((step + 1))
 if [ "$DRY_RUN" -eq 1 ]; then
   say "[$step] rebase $BRANCH onto $BASE_BRANCH (dry-run: git -C $WORKTREE rebase $BASE_BRANCH)"
-elif ! { say "[$step] rebase $BRANCH onto $BASE_BRANCH"; rebase_onto_base >> "$LOG" 2>&1; }; then
-  say "CONFLICT: rebase onto $BASE_BRANCH failed and was aborted, resolve it with an agent"
-  say "Log: $LOG"
-  exit 3
+else
+  say "[$step] rebase $BRANCH onto $BASE_BRANCH"
+  rebase_status=0
+  rebase_onto_base >> "$LOG" 2>&1 || rebase_status=$?
+  if [ "$rebase_status" -eq 3 ]; then
+    say "CONFLICT: rebase onto $BASE_BRANCH was aborted, resolve it with an agent"
+    say "Log: $LOG"
+    exit 3
+  fi
+  [ "$rebase_status" -eq 0 ] || fail "rebase onto $BASE_BRANCH failed without a conflict"
 fi
 
 run "pnpm install" in_worktree pnpm install --frozen-lockfile
