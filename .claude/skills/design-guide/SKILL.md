@@ -193,7 +193,7 @@ Patterns:
   `:focus-visible` slide the back plate into register (350 ms,
   `cubic-bezier(.2,.7,.2,1)`); while hovered or focused the front gradient also drifts slowly (200 % wide, 5 s `ease-in-out` alternate, paused again on leave); there is no colour change on hover. On hover and `:focus-visible` (hover-capable devices) a 2 px frame in exactly the back-plate colour (`--print-back-color`, also in `print-outline`) is drawn around the front plate over 0.8 s (`ease-out`, once, four background strips driven by `--print-draw`), and on leave is drawn back the same way in reverse (0.8 s `ease-in`, interruptible); with reduced motion it appears instantly. An icon that is a direct `[data-icon]` child of the button shakes once (450 ms) on hover and `:focus-visible` (hover-capable devices, no reduced motion, not when disabled). `print-outline` has no gradient. Override
   colours with `--print-front`, `--print-back`, `--print-ink`, `--print-outline`;
-  `print-outline` makes both plates 1px outlines (order step buttons use
+  `print-outline` makes the front plate a 1px outline and the back plate a 2px dashed frame without fill (order step buttons use
   `--step-ink` / `--step`). Disabled is `aria-disabled="true"` (or `:disabled`):
   both plates become dashed 2px frames and a registration target replaces the
   label (the accessible name must live in `aria-label`). `prefers-reduced-motion`
