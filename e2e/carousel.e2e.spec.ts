@@ -67,3 +67,34 @@ test('karusel: návrat po navigaci vytvoří jednu funkční instanci', async ({
   )
   expect(problems).toEqual([])
 })
+
+for (const width of [320, 360, 390]) {
+  test(`karusel: kroky pod slidem jsou na ${String(width)} px v jednom řádku bez přetoku`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto('/')
+    await waitForEagerIslands(page)
+    await expect(page.locator(VIEWPORT)).toHaveAttribute('data-initialized', '')
+
+    const steps = page
+      .locator('[data-carousel-slide]')
+      .first()
+      .locator('[data-carousel-step]')
+    const boxes = await steps.evaluateAll((elements) =>
+      elements.map((element) => {
+        const { top, width: boxWidth } = element.getBoundingClientRect()
+        return { top: Math.round(top), width: boxWidth }
+      }),
+    )
+
+    expect(boxes.length).toBeGreaterThan(1)
+    expect(new Set(boxes.map((box) => box.top)).size).toBe(1)
+    expect(Math.min(...boxes.map((box) => box.width))).toBeGreaterThanOrEqual(24)
+    await expect(steps.first()).toHaveAttribute('aria-label', /.+/)
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    )
+    expect(overflow).toBe(0)
+  })
+}

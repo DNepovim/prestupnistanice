@@ -279,7 +279,8 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                 class:list={[
                   'group relative min-w-0 flex-[0_0_var(--slide-size)] border-y border-gray-200 [background-color:color-mix(in_srgb,var(--tint-bg,white)_var(--scope-tint-alpha),white)] px-[calc(var(--slide-spacing)/2)] pt-[2.6rem] pb-5 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:border-l before:border-dashed before:border-gray-300 max-sm:py-4',
                   index === 0 && 'is-snapped',
-                  index > 0 && '[[data-carousel-viewport]:not([data-initialized])_&]:invisible',
+                  index > 0 &&
+                    '[[data-carousel-viewport]:not([data-initialized])_&]:invisible',
                 ]}
                 data-carousel-slide
                 data-index={index}
@@ -369,12 +370,12 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                         to={book.data.bgColor ?? FALLBACK_COLOR_SECOND}
                       />
                     </div>
-                    <div class="flex flex-wrap justify-center gap-0.5">
+                    <div class="flex justify-center gap-0.5 max-sm:w-full sm:flex-wrap">
                       {books.map((dot, dotIndex) => (
                         <button
                           type="button"
                           class:list={[
-                            'group/dot duration-small cursor-pointer p-1 text-gray-400 transition-colors hover:text-[color-mix(in_srgb,var(--book-color)_62%,black)] focus-visible:outline-2 focus-visible:outline-gray-500 max-xl:p-[0.85rem] [&.is-active]:text-gray-800',
+                            'group/dot duration-small cursor-pointer p-1 text-gray-400 transition-colors hover:text-[color-mix(in_srgb,var(--book-color)_62%,black)] focus-visible:outline-2 focus-visible:outline-gray-500 max-xl:p-[0.85rem] max-sm:flex max-sm:max-w-[2.9rem] max-sm:min-w-6 max-sm:flex-1 max-sm:basis-0 max-sm:justify-center max-sm:px-0 [&.is-active]:text-gray-800',
                             dotIndex === 0 && 'is-active',
                           ]}
                           style={`--book-color:${dot.data.color ?? FALLBACK_COLOR_FIRST}`}
@@ -390,7 +391,7 @@ const getRowStyle = (book: CollectionEntry<'book'>) =>
                             fill="none"
                             stroke="currentColor"
                             stroke-width="0.14"
-                            class="duration-small block size-[1.2rem] overflow-visible transition-transform group-hover/dot:scale-125 motion-reduce:transition-none"
+                            class="duration-small block size-[1.2rem] shrink-0 overflow-visible transition-transform group-hover/dot:scale-125 motion-reduce:transition-none"
                           >
                             <circle cx="2" cy="2" r="0.95" />
                             <circle
