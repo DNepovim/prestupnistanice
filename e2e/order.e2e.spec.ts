@@ -66,3 +66,40 @@ test('objednávka: 409 out-of-stock zobrazí zprávu a zůstane v košíku', asy
     page.getByRole('button', { name: /Objednat s povinností platby/ }),
   ).toBeEnabled()
 })
+
+test('objednávka: během odesílání je tlačítko busy a druhý klik nic neodešle', async ({
+  page,
+}) => {
+  const { promise: released, resolve: release } = Promise.withResolvers<boolean>()
+  const requests: string[] = []
+  page.on('request', (request) => {
+    if (request.method() === 'POST' && request.url().includes('/api/objednavka')) {
+      requests.push(request.url())
+    }
+  })
+  await stubStock(page, { [ORDERED_BOOK.slug]: { skladem: 20, dostupnost: 'available' } })
+  await stubOrder(
+    page,
+    { status: 409, body: { error: 'out-of-stock', message: OUT_OF_STOCK_MESSAGE } },
+    released,
+  )
+  await openFilledOrder(page)
+  await fillOrder(page)
+  await submit(page)
+
+  const busyButton = page.getByRole('button', { name: 'Odesílám…' })
+  await expect(busyButton).toHaveAttribute('aria-busy', 'true')
+  await expect(busyButton).toHaveAttribute('aria-disabled', 'true')
+  await expect(busyButton).toHaveJSProperty('disabled', false)
+  await busyButton.focus()
+  await expect(busyButton).toBeFocused()
+  await busyButton.click({ force: true })
+  await page.keyboard.press('Enter')
+  expect(requests).toHaveLength(1)
+
+  release(true)
+  const idleButton = page.getByRole('button', { name: /Objednat s povinností platby/ })
+  await expect(idleButton).toBeVisible()
+  await expect(idleButton).not.toHaveAttribute('aria-busy', 'true')
+  await expect(idleButton).not.toHaveAttribute('aria-disabled', 'true')
+})

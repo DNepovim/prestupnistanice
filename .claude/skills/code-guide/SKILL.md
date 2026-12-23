@@ -16,7 +16,8 @@ Use the easing and duration tokens (`ease-hover`, `ease-out`,
 `duration-small`, ...) and, in JS, the constants and easing functions from
 `src/utils/motion.ts`; never hand-write `cubic-bezier(...)` or a bare
 built-in `ease-*` in CSS. Exceptions: looping `ease-in-out` (`print-sheen`,
-`print-busy`, `print-icon-shake`, wordmark wave, brand hop), scroll-driven
+`print-icon-shake`, wordmark wave, brand hop), loading orbit (`print-busy-orbit`,
+`newsletter-orbit`: `0.9s linear infinite`), scroll-driven
 `sticky-ease`, the stamp overshoot and the `page-flip` library.
 
 ---
@@ -305,6 +306,8 @@ check or adds semantic clarity.
   contrast holds, with black or white text chosen by contrast
 - Every interaction must trigger an immediate visual response; when data is being
   awaited, indicate it (loading state, e.g. `aria-busy` with a dimmed region)
+- A button waiting for the server uses `aria-disabled="true"` + `aria-busy="true"` (not
+  native `disabled`) and ignores the click in its handler
 
 ---
 

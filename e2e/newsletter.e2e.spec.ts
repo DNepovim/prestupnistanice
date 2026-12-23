@@ -134,3 +134,42 @@ test('newsletter: chyba neplatné adresy zůstává, dokud adresa není platná'
   await input.fill('abcd@example.test')
   await expect(page.locator('#newsletter-status')).toHaveText('')
 })
+
+test('newsletter: během odesílání je tlačítko busy a druhé odeslání nic neodešle', async ({
+  page,
+}) => {
+  const { promise: released, resolve: release } = Promise.withResolvers<boolean>()
+  const requests: string[] = []
+  page.on('request', (request) => {
+    if (request.method() === 'POST' && request.url().includes('/api/')) {
+      requests.push(request.url())
+    }
+  })
+  await stubNewsletter(
+    page,
+    {
+      status: 200,
+      body: { ok: true, message: 'Zkontrolujte schránku a potvrďte odběr.' },
+    },
+    released,
+  )
+  await openFooterForm(page)
+  await subscribe(page, 'ctenar@example.test')
+
+  const submitButton = page.locator('.newsletter-submit')
+  await expect(submitButton).toHaveAttribute('aria-busy', 'true')
+  await expect(submitButton).toHaveAttribute('aria-disabled', 'true')
+  await expect(submitButton).toHaveJSProperty('disabled', false)
+  await expect(page.getByRole('status').filter({ hasText: 'Odesílám…' })).toBeVisible()
+  await submitButton.focus()
+  await expect(submitButton).toBeFocused()
+  await page.keyboard.press('Enter')
+  expect(requests).toHaveLength(1)
+
+  release(true)
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Zkontrolujte schránku' }),
+  ).toBeVisible()
+  await expect(submitButton).not.toHaveAttribute('aria-busy', 'true')
+  await expect(submitButton).not.toHaveAttribute('aria-disabled', 'true')
+})

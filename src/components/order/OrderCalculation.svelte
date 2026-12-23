@@ -170,7 +170,7 @@
     type="button"
     class={[PRIMARY_BUTTON, 'w-[calc(100%-var(--print-offset-x,0.4rem))]']}
     aria-disabled={isSubmitting}
-    aria-busy={isSubmitting}
+    aria-busy={isSubmitting ? 'true' : undefined}
     aria-label={isSubmitting ? tp('Odesílám…') : tp('Objednat s povinností platby')}
     onclick={() => {
       if (!isSubmitting) onsubmit()

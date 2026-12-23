@@ -199,9 +199,10 @@
       <button
         type="submit"
         aria-label={submit}
-        disabled={status === 'sending'}
+        aria-disabled={status === 'sending' ? 'true' : undefined}
+        aria-busy={status === 'sending' ? 'true' : undefined}
         data-success={status === 'success' ? '' : undefined}
-        class="newsletter-submit text-brand-first-900 relative z-10 ml-[0.25em] grid size-[1.2em] shrink-0 cursor-pointer place-items-center rounded-full bg-white outline-none data-success:bg-green-300 disabled:cursor-progress disabled:opacity-60 motion-reduce:transition-none max-xl:size-11"
+        class="newsletter-submit text-brand-first-900 relative z-10 ml-[0.25em] grid size-[1.2em] shrink-0 cursor-pointer place-items-center rounded-full bg-white outline-none data-success:bg-green-300 aria-busy:cursor-progress motion-reduce:transition-none max-xl:size-11"
       >
         <svg
           viewBox="0 0 100 100"
@@ -365,13 +366,13 @@
   }
 
   @media (hover: hover) {
-    .newsletter-submit:not(:disabled):hover .newsletter-arrow {
+    .newsletter-submit:not([aria-disabled='true']):hover .newsletter-arrow {
       color: var(--color-brand-second-300);
     }
-    .newsletter-submit:not(:disabled):hover .newsletter-tail {
+    .newsletter-submit:not([aria-disabled='true']):hover .newsletter-tail {
       width: calc(68% + 3px);
     }
-    .newsletter-submit:not(:disabled):hover .newsletter-trace circle {
+    .newsletter-submit:not([aria-disabled='true']):hover .newsletter-trace circle {
       stroke-dashoffset: 0;
     }
   }
@@ -441,7 +442,9 @@
       transition: width var(--duration-small) var(--ease-in) 450ms;
     }
     .newsletter-trace circle {
-      transition: stroke-dashoffset var(--duration-panel) var(--ease-in-out);
+      transition:
+        stroke-dashoffset var(--duration-panel) var(--ease-in-out),
+        stroke-dasharray var(--duration-panel) var(--ease-in-out);
     }
     .newsletter-submit:focus-visible .newsletter-arrow {
       transition-delay: 0ms;
@@ -455,20 +458,43 @@
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .newsletter-submit:not(:disabled):hover .newsletter-arrow {
+    .newsletter-submit:not([aria-disabled='true']):hover .newsletter-arrow {
       transition-delay: 0ms;
     }
-    .newsletter-submit:not(:disabled):hover .newsletter-tail {
+    .newsletter-submit:not([aria-disabled='true']):hover .newsletter-tail {
       transition: width var(--duration-small) var(--ease-hover);
     }
-    .newsletter-submit:not(:disabled):hover .newsletter-trace circle {
+    .newsletter-submit:not([aria-disabled='true']):hover .newsletter-trace circle {
       transition-delay: var(--duration-small);
+    }
+  }
+
+  .newsletter-submit[aria-busy='true'] .newsletter-trace circle {
+    stroke-dasharray: 0.03125;
+    stroke-dashoffset: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .newsletter-submit[aria-busy='true'] .newsletter-trace circle {
+      animation: newsletter-orbit 0.9s linear infinite;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .newsletter-submit[aria-busy='true'] .newsletter-trace circle {
+      stroke: ButtonText;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .newsletter-rings {
       display: none;
+    }
+  }
+
+  @keyframes newsletter-orbit {
+    to {
+      stroke-dashoffset: -0.0625;
     }
   }
 

@@ -69,19 +69,23 @@ export const stubStock = async (page: Page, stock: StockMap) => {
 export const stubOrder = async (
   page: Page,
   response: { status: number; body: unknown },
+  until?: Promise<unknown>,
 ) => {
-  await page.route(`**${routes.api.order()}`, (route) =>
-    route.fulfill(asJson(response.status, response.body)),
-  )
+  await page.route(`**${routes.api.order()}`, async (route) => {
+    await until
+    await route.fulfill(asJson(response.status, response.body))
+  })
 }
 
 export const stubNewsletter = async (
   page: Page,
   response: { status: number; body: unknown },
+  until?: Promise<unknown>,
 ) => {
-  await page.route(`**${routes.api.newsletter()}`, (route) =>
-    route.fulfill(asJson(response.status, response.body)),
-  )
+  await page.route(`**${routes.api.newsletter()}`, async (route) => {
+    await until
+    await route.fulfill(asJson(response.status, response.body))
+  })
 }
 
 export const stubDefaults = async (page: Page) => {

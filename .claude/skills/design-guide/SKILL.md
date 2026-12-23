@@ -216,7 +216,9 @@ Patterns:
 
 Restrained and purposeful: opacity and small transforms only, no parallax,
 bouncing or looping animation. Always honour reduced motion
-(`motion-reduce:transition-none`).
+(`motion-reduce:transition-none`). The one exception is a repeating animation that
+signals waiting for data (loading), which must be a static state under
+`prefers-reduced-motion`.
 
 Curves and durations are tokens in `@theme` (`global.css`), mirrored for JS in
 `src/utils/motion.ts`:
@@ -233,8 +235,16 @@ Curves and durations are tokens in `@theme` (`global.css`), mirrored for JS in
   (moves, sweeps), `duration-panel` 500 ms (panels, modals, reveals),
   `duration-page` 750 ms (page-level and long hover tails).
 - Kept deliberately different: scroll-driven animations (`linear`), looping and
-  alternating animations (`print-sheen`, `print-busy`, wordmark wave, brand
-  hop), the stamp overshoot, `page-flip` internals.
+  alternating animations (`print-sheen`, wordmark wave, brand
+  hop), the stamp overshoot, `page-flip` internals, and the loading orbit (`print-busy-orbit`,
+  `newsletter-orbit`: `0.9s linear infinite`, no `--duration-*` token).
+
+Loading button: a button waiting for the server carries `aria-disabled="true"` and
+`aria-busy="true"` (never native `disabled`, so it stays focusable; the handler ignores
+clicks) and the label "Odesílám…". Its outline turns dashed and the dashes orbit the
+button continuously (`print-button`: four dashed strips on the front plate; the round
+newsletter button: the `newsletter-trace` ring); with reduced motion the dashed outline
+is static, in `forced-colors` it is drawn in `ButtonText`.
 
 Every interaction answers at once with a visible reaction; when data has to load,
 show a loading state (dimmed region, `aria-busy`) instead of a silent click.
