@@ -42,6 +42,8 @@
     'border-brand-first-300/60 min-w-2 flex-1 -translate-y-[0.2em] self-end border-b border-dotted'
   const PRICE =
     'font-head text-[0.95rem] font-bold whitespace-nowrap text-black lining-nums'
+  const VALUE = 'font-head text-[1.3rem] font-extrabold text-black lining-nums'
+  const ROW = 'flex flex-wrap items-center justify-between gap-3'
   const RULE = 'border-brand-first-300/60 border-t border-dashed'
   const LINK =
     'font-alt self-start text-[0.8rem] tracking-[0.1em] text-black uppercase underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black'
@@ -150,49 +152,37 @@
       {#if isTransfer}
         <div class="flex flex-wrap items-start gap-x-10 gap-y-6">
           <dl class="flex min-w-0 flex-1 basis-80 flex-col">
-            <div class={[RULE, 'flex flex-wrap items-center justify-between gap-3 py-3']}>
-              <div class="flex flex-col gap-1">
-                <dt class={LABEL}>{tp('Číslo účtu')}</dt>
-                <dd class="font-head text-[1.3rem] font-extrabold text-black lining-nums">
-                  {BANK_ACCOUNT}
-                </dd>
-              </div>
-              <CopyButton value={BANK_ACCOUNT} label="číslo účtu" />
+            <div class={[RULE, 'flex flex-col gap-1 py-3']}>
+              <dt class={LABEL}>{tp('Číslo účtu')}</dt>
+              <dd class={ROW}>
+                <span class={VALUE}>{BANK_ACCOUNT}</span>
+                <CopyButton value={BANK_ACCOUNT} label="číslo účtu" />
+              </dd>
             </div>
             <div class={[RULE, 'flex flex-col gap-1 py-3']}>
               <dt class={LABEL}>{tp('Částka k úhradě')}</dt>
-              <dd class="font-head text-[1.3rem] font-extrabold text-black lining-nums">
-                {formatPrice(summary.total)}
-              </dd>
+              <dd class={VALUE}>{formatPrice(summary.total)}</dd>
             </div>
             {#if variableSymbol !== undefined}
-              <div
-                class={[RULE, 'flex flex-wrap items-center justify-between gap-3 py-3']}
-              >
-                <div class="flex flex-col gap-1">
-                  <dt class={LABEL}>{tp('Variabilní symbol')}</dt>
-                  <dd
-                    class="font-head text-[1.3rem] font-extrabold text-black lining-nums"
-                  >
-                    {variableSymbol}
-                  </dd>
-                </div>
-                <CopyButton value={variableSymbol} label="variabilní symbol" />
+              <div class={[RULE, 'flex flex-col gap-1 py-3']}>
+                <dt class={LABEL}>{tp('Variabilní symbol')}</dt>
+                <dd class={ROW}>
+                  <span class={VALUE}>{variableSymbol}</span>
+                  <CopyButton value={variableSymbol} label="variabilní symbol" />
+                </dd>
               </div>
             {/if}
             <div
               class={[
                 RULE,
-                'border-brand-first-300/60 flex flex-wrap items-center justify-between gap-3 border-b py-3',
+                'border-brand-first-300/60 flex flex-col gap-1 border-b py-3',
               ]}
             >
-              <div class="flex min-w-0 flex-col gap-1">
-                <dt class={LABEL}>{tp('Zpráva pro příjemce')}</dt>
-                <dd class="font-head text-[1.1rem] font-extrabold text-black lining-nums">
-                  {paymentMessage}
-                </dd>
-              </div>
-              <CopyButton value={paymentMessage} label="zprávu pro příjemce" />
+              <dt class={LABEL}>{tp('Zpráva pro příjemce')}</dt>
+              <dd class={ROW}>
+                <span class={[VALUE, 'min-w-0 text-[1.1rem]']}>{paymentMessage}</span>
+                <CopyButton value={paymentMessage} label="zprávu pro příjemce" />
+              </dd>
             </div>
           </dl>
           <PaymentQr
@@ -202,7 +192,6 @@
               message: paymentMessage,
             })}
             description={`QR kód pro platbu: částka ${formatPrice(summary.total)}${symbolNote}`}
-            `}
           />
         </div>
       {/if}

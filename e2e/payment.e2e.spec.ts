@@ -57,7 +57,7 @@ test('poděkování: QR platba převodem nese SPAYD a jde naskenovat', async ({ 
 
   const qr = page.getByRole('img', { name: /QR kód pro platbu/ })
   await expect(qr).toHaveAttribute('data-payload', EXPECTED_PAYLOAD)
-  await expect(qr).toHaveAccessibleName(/částka 500 Kč, variabilní symbol 48213907/)
+  await expect(qr).toHaveAccessibleName(/částka 500\sKč, variabilní symbol 48213907/)
   await expect(page.getByText('Variabilní symbol')).toBeVisible()
   await expect(
     page.getByText(`PRESTUPNI STANICE ESHOP ${TRANSFER_ORDER_NUMBER}`),
