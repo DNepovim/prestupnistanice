@@ -25,6 +25,18 @@ const czechLink = lang === 'cs' ? {} : { lang: 'cs', hreflang: 'cs' }
 const HEADING =
   'font-head mb-4 max-xl:mb-3 min-xl:mb-[clamp(8px,1.6svh,14px)] text-[1.4rem] leading-none font-bold tracking-[0.02em] text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.5)]'
 const BILLING_LABEL = 'text-[0.75rem] leading-[1.9]'
+const COPY_BUTTON =
+  'group relative -my-0.5 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-white/75 hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-brand-second-200 max-xl:tap-area'
+const billingRows = [
+  { label: text.footer.billingName, lines: [BILLING.name], value: BILLING.name },
+  { label: text.footer.billingId, lines: [BILLING.ico], value: BILLING.ico },
+  {
+    label: text.footer.billingAddress,
+    lines: [BILLING.street, BILLING.city],
+    value: `${BILLING.street}, ${BILLING.city}`,
+  },
+  { label: text.footer.billingAccount, lines: [BANK_ACCOUNT], value: BANK_ACCOUNT },
+]
 const LINK = 'focus-visible:outline-2 focus-visible:outline-brand-second-200'
 const CREDIT_LINK =
   'max-xl:tap-area text-white text-[1em]! focus-visible:outline-2 focus-visible:outline-brand-second-200'
@@ -184,19 +196,45 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
             {text.footer.billingHeading}
           </h2>
           <dl
-            class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[0.875rem] leading-[1.45] text-white tabular-nums"
+            class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-[0.875rem] leading-[1.45] text-white tabular-nums"
           >
-            <dt class={BILLING_LABEL}>{text.footer.billingName}</dt>
-            <dd>{BILLING.name}</dd>
-            <dt class={BILLING_LABEL}>{text.footer.billingId}</dt>
-            <dd>{BILLING.ico}</dd>
-            <dt class={BILLING_LABEL}>{text.footer.billingAddress}</dt>
-            <dd>{BILLING.street}<br />{BILLING.city}</dd>
-            <dt class={BILLING_LABEL}>{text.footer.billingAccount}</dt>
-            <dd class="whitespace-nowrap">{BANK_ACCOUNT}</dd>
-            <dt class={BILLING_LABEL}>{text.footer.billingVat}</dt>
-            <dd>{text.footer.billingVatValue}</dd>
+            {
+              billingRows.map(({ label, lines, value }) => (
+                <>
+                  <dt class={BILLING_LABEL}>{label}</dt>
+                  <dd class="flex items-start justify-between gap-2 font-bold">
+                    <span class={value === BANK_ACCOUNT ? 'whitespace-nowrap' : ''}>
+                      {lines.map((line, index) => (
+                        <>
+                          {index > 0 && <br />}
+                          {line}
+                        </>
+                      ))}
+                    </span>
+                    <button
+                      type="button"
+                      data-copy-value={value}
+                      aria-label={`${text.footer.copyLabel} ${label}`}
+                      class={COPY_BUTTON}
+                    >
+                      <Icon name="ph:copy" class="size-4 group-data-copied:hidden" />
+                      <Icon
+                        name="ph:check"
+                        class="hidden size-4 group-data-copied:block"
+                      />
+                    </button>
+                  </dd>
+                </>
+              ))
+            }
+            <dd class="col-span-2 mt-1">{text.footer.billingVatNote}</dd>
           </dl>
+          <span
+            class="sr-only"
+            role="status"
+            aria-live="polite"
+            data-copy-status
+            data-copied-text={text.footer.copied}></span>
         </div>
 
         <div class="min-md:col-span-2 min-lg:col-span-1">
@@ -561,4 +599,67 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
     })
   })
   setup()
+</script>
+
+<script>
+  const FEEDBACK_MS = 1500
+
+  const fallbackCopy = (value: string) => {
+    const field = document.createElement('textarea')
+    field.value = value
+    field.setAttribute('readonly', '')
+    field.style.position = 'fixed'
+    field.style.opacity = '0'
+    document.body.append(field)
+    field.select()
+    const isCopied = document.execCommand('copy')
+    field.remove()
+    return isCopied
+  }
+
+  const copyText = async (value: string) => {
+    if (typeof navigator.clipboard === 'undefined') {
+      return fallbackCopy(value)
+    }
+    return navigator.clipboard.writeText(value).then(
+      () => true,
+      () => fallbackCopy(value),
+    )
+  }
+
+  const copyTimers = new WeakMap<HTMLElement, number>()
+
+  const showCopied = (button: HTMLElement) => {
+    window.clearTimeout(copyTimers.get(button))
+    button.setAttribute('data-copied', '')
+    const status = document.querySelector<HTMLElement>('[data-copy-status]')
+    if (status) {
+      status.textContent = status.dataset.copiedText ?? ''
+    }
+    copyTimers.set(
+      button,
+      window.setTimeout(() => {
+        button.removeAttribute('data-copied')
+        if (status) {
+          status.textContent = ''
+        }
+      }, FEEDBACK_MS),
+    )
+  }
+
+  document.addEventListener('click', (event) => {
+    const button =
+      event.target instanceof Element
+        ? event.target.closest<HTMLElement>('[data-copy-value]')
+        : null
+    const value = button?.dataset.copyValue
+    if (!button || value === undefined) {
+      return
+    }
+    void copyText(value).then((isCopied) => {
+      if (isCopied) {
+        showCopied(button)
+      }
+    })
+  })
 </script>

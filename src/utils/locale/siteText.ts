@@ -50,8 +50,9 @@ type SiteText = {
     billingId: string
     billingAddress: string
     billingAccount: string
-    billingVat: string
-    billingVatValue: string
+    billingVatNote: string
+    copyLabel: string
+    copied: string
     imprintHeading: string
     distributionBefore: string
     distributionAfter: string
@@ -129,8 +130,9 @@ export const siteText: Record<Lang, SiteText> = {
       billingId: 'IČO',
       billingAddress: 'Sídlo',
       billingAccount: 'č.\u00a0ú.',
-      billingVat: 'DPH',
-      billingVatValue: 'Nejsme plátci',
+      billingVatNote: 'Nejsme plátci DPH.',
+      copyLabel: 'Kopírovat',
+      copied: 'Zkopírováno',
       imprintHeading: 'Tiráž',
       distributionBefore: 'Naše knihy jsou dostupné v distribuci',
       distributionAfter: '.',
@@ -206,8 +208,9 @@ export const siteText: Record<Lang, SiteText> = {
       billingId: 'Company ID',
       billingAddress: 'Address',
       billingAccount: 'Account',
-      billingVat: 'VAT',
-      billingVatValue: 'Not a VAT payer',
+      billingVatNote: 'Not a VAT payer.',
+      copyLabel: 'Copy',
+      copied: 'Copied',
       imprintHeading: 'Imprint',
       distributionBefore: 'Our books are distributed by',
       distributionAfter: '.',
@@ -288,8 +291,9 @@ export const siteText: Record<Lang, SiteText> = {
       billingId: 'IČO',
       billingAddress: 'Sitz',
       billingAccount: 'Konto',
-      billingVat: 'USt.',
-      billingVatValue: 'Nicht umsatzsteuerpflichtig',
+      billingVatNote: 'Nicht umsatzsteuerpflichtig.',
+      copyLabel: 'Kopieren',
+      copied: 'Kopiert',
       imprintHeading: 'Impressum',
       distributionBefore: 'Unsere Bücher erhalten Sie im Vertrieb von',
       distributionAfter: '.',
