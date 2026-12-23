@@ -229,7 +229,7 @@
           ]}
         >
           <div
-            class="absolute inset-0 overflow-x-hidden overflow-y-auto opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-hover:delay-300 group-hover:duration-500 group-focus-within:opacity-100 group-focus-within:delay-300 group-focus-within:duration-500 motion-reduce:transition-none"
+            class="absolute inset-y-0 right-0 w-[calc(var(--w)-2px)] overflow-x-hidden overflow-y-auto opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-hover:delay-300 group-hover:duration-500 group-focus-within:opacity-100 group-focus-within:delay-300 group-focus-within:duration-500 motion-reduce:transition-none"
           >
             <div class="w-full px-4 pt-6 pb-3" bind:clientHeight={contentHeight}>
               <p
