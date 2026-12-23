@@ -248,7 +248,6 @@
         <PaymentQr
           payload={qrPayload}
           description={`QR kód pro platbu: ${qrAmountNote}`}
-          `}
         />
       </div>
     </section>

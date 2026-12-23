@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs'
 import jsQR from 'jsqr'
 import { PNG } from 'pngjs'
+import { parse } from 'svelte/compiler'
 
 import { BANK_ACCOUNT } from '@/consts'
 import { createOrderNumber, getVariableSymbol } from '@/utils/order/orderNumber'
@@ -81,4 +83,38 @@ test('poděkování: u hotovosti se QR nezobrazí', async ({ page }) => {
   await waitForOnlyIslands(page)
 
   await expect(page.getByRole('img', { name: /QR kód pro platbu/ })).toHaveCount(0)
+})
+
+type SvelteNode = { type: string; name?: string; attributes?: { name: string }[] }
+
+const collectPaymentQrAttributes = (node: unknown): string[][] => {
+  if (typeof node !== 'object' || node === null) {
+    return []
+  }
+  const found: string[][] = []
+  const candidate = node as SvelteNode
+  if (candidate.type === 'Component' && candidate.name === 'PaymentQr') {
+    found.push((candidate.attributes ?? []).map(({ name }) => name))
+  }
+  Object.values(node).forEach((child: unknown) => {
+    found.push(
+      ...(Array.isArray(child)
+        ? child.flatMap(collectPaymentQrAttributes)
+        : collectPaymentQrAttributes(child)),
+    )
+  })
+  return found
+}
+
+test('QR: každé použití PaymentQr předává jen payload a description', () => {
+  const sources = [
+    'src/components/order/OrderThanks.svelte',
+    'src/components/funding/FundingPanel.svelte',
+  ]
+  sources.forEach((file) => {
+    const ast = parse(readFileSync(file, 'utf8'), { modern: true })
+    expect(collectPaymentQrAttributes(ast.fragment), file).toEqual([
+      ['payload', 'description'],
+    ])
+  })
 })

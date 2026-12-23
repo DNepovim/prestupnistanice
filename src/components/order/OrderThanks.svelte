@@ -38,8 +38,10 @@
 
   const LABEL =
     'font-alt text-[0.75rem] leading-none tracking-[0.1em] text-black uppercase'
-  const LEADER =
-    'border-brand-first-300/60 min-w-2 flex-1 -translate-y-[0.2em] self-end border-b border-dotted'
+  const SUMMARY_ROW = 'grid grid-cols-[auto_1fr_auto] items-baseline gap-x-2 gap-y-1'
+  const SUMMARY_TERM =
+    "border-brand-first-300/60 col-span-2 flex items-baseline gap-2 after:min-w-2 after:flex-1 after:-translate-y-[0.2em] after:self-end after:border-b after:border-dotted after:border-inherit after:content-['']"
+  const SUMMARY_NOTE = 'col-span-3 text-[0.8rem]'
   const PRICE =
     'font-head text-[0.95rem] font-bold whitespace-nowrap text-black lining-nums'
   const VALUE = 'font-head text-[1.3rem] font-extrabold text-black lining-nums'
@@ -116,29 +118,24 @@
     </section>
 
     <dl class="font-alt flex max-w-[40rem] flex-col gap-3 text-[0.85rem] text-black">
-      <div class="flex flex-col gap-1">
-        <div class="flex items-baseline gap-2">
-          <dt>{tp('Doprava')}</dt>
-          <i class={LEADER} aria-hidden="true"></i>
-          <dd class={PRICE}>{formatPrice(summary.delivery.price)}</dd>
-        </div>
-        <p class="text-[0.8rem]">{tp(summary.delivery.name)}</p>
+      <div class={SUMMARY_ROW}>
+        <dt class={SUMMARY_TERM}>{tp('Doprava')}</dt>
+        <dd class={[PRICE, 'col-start-3']}>{formatPrice(summary.delivery.price)}</dd>
+        <dd class={SUMMARY_NOTE}>{tp(summary.delivery.name)}</dd>
         {#if summary.delivery.handover !== undefined}
-          <p class="text-[0.8rem]">{tp(summary.delivery.handover)}</p>
+          <dd class={SUMMARY_NOTE}>{tp(summary.delivery.handover)}</dd>
         {/if}
       </div>
-      <div class="flex flex-col gap-1">
-        <div class="flex items-baseline gap-2">
-          <dt>{tp('Platba')}</dt>
-          <i class={LEADER} aria-hidden="true"></i>
-          <dd class={PRICE}>{formatPrice(summary.payment.price)}</dd>
-        </div>
-        <p class="text-[0.8rem]">{tp(summary.payment.name)}</p>
+      <div class={SUMMARY_ROW}>
+        <dt class={SUMMARY_TERM}>{tp('Platba')}</dt>
+        <dd class={[PRICE, 'col-start-3']}>{formatPrice(summary.payment.price)}</dd>
+        <dd class={SUMMARY_NOTE}>{tp(summary.payment.name)}</dd>
       </div>
-      <div class="mt-3 flex items-baseline gap-2 font-bold">
-        <dt>{tp('Celkem')}</dt>
-        <i class={LEADER} aria-hidden="true"></i>
-        <dd class="font-head text-[1.5rem] font-extrabold whitespace-nowrap lining-nums">
+      <div class={[SUMMARY_ROW, 'mt-3 font-bold']}>
+        <dt class={SUMMARY_TERM}>{tp('Celkem')}</dt>
+        <dd
+          class="font-head col-start-3 text-[1.5rem] font-extrabold whitespace-nowrap lining-nums"
+        >
           {formatPrice(summary.total)}
         </dd>
       </div>

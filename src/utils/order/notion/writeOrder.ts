@@ -9,11 +9,13 @@ import {
   splitBlocks,
 } from '@/utils/order/notion/buildOrder'
 import { ITEM_PROPERTIES, ORDER_PROPERTIES } from '@/utils/order/notion/properties'
+import { createOrderNumber } from '@/utils/order/orderNumber'
 import type { PlacedOrder } from '@/utils/order/orderSchema'
 import { createOrderToken } from '@/utils/order/orderToken'
 import { fetchStockRows } from '@/utils/stock/fetchStock'
 
 const MAX_FIRST_CHUNK = 100
+const MAX_NUMBER_ATTEMPTS = 3
 
 type CreatedPage = { id: string }
 
@@ -41,15 +43,9 @@ const emptyToUndefined = (value: string) => (value === '' ? undefined : value)
 const findOrderByKey = async (
   { transport, ordersDatabaseId }: NotionConfig,
   key: string,
-  orderNumber: string,
 ): Promise<OrderPage | undefined> => {
   const [page] = await queryDatabase(transport, ordersDatabaseId, {
-    filter: {
-      or: [
-        { property: ORDER_PROPERTIES.key, rich_text: { equals: key } },
-        { property: ORDER_PROPERTIES.number, title: { equals: orderNumber } },
-      ],
-    },
+    filter: { property: ORDER_PROPERTIES.key, rich_text: { equals: key } },
     limit: 1,
   })
   return page === undefined
@@ -59,6 +55,35 @@ const findOrderByKey = async (
         orderNumber: readTitle(page, ORDER_PROPERTIES.number),
         token: emptyToUndefined(readRichText(page, ORDER_PROPERTIES.token)),
       }
+}
+
+const isOrderNumberTaken = async (
+  { transport, ordersDatabaseId }: NotionConfig,
+  orderNumber: string,
+) => {
+  const taken = await queryDatabase(transport, ordersDatabaseId, {
+    filter: { property: ORDER_PROPERTIES.number, title: { equals: orderNumber } },
+    limit: 1,
+  })
+  return taken.length > 0
+}
+
+const reserveOrderNumber = async (
+  config: NotionConfig,
+  order: PlacedOrder,
+  attempt = 1,
+): Promise<PlacedOrder> => {
+  if (!(await isOrderNumberTaken(config, order.orderNumber))) {
+    return order
+  }
+  if (attempt >= MAX_NUMBER_ATTEMPTS) {
+    throw new Error('Could not find a free order number')
+  }
+  return reserveOrderNumber(
+    config,
+    { ...order, orderNumber: createOrderNumber() },
+    attempt + 1,
+  )
 }
 
 const createPage = async (
@@ -210,15 +235,18 @@ export const writeOrder = async (
   order: PlacedOrder,
   receivedAt: Date,
 ): Promise<WrittenOrder> => {
-  const existing = await findOrderByKey(
-    config,
-    order.request.idempotencyKey,
-    order.orderNumber,
-  )
+  const existing = await findOrderByKey(config, order.request.idempotencyKey)
   if (existing !== undefined) {
-    await repairBody(config, existing.pageId, order, receivedAt)
+    await repairBody(
+      config,
+      existing.pageId,
+      { ...order, orderNumber: existing.orderNumber },
+      receivedAt,
+    )
   }
-  const page: OrderPage = existing ?? (await createNewOrder(config, order, receivedAt))
+  const page: OrderPage =
+    existing ??
+    (await createNewOrder(config, await reserveOrderNumber(config, order), receivedAt))
   await ensureItems(config, order, page.orderNumber, page.pageId)
   return { ...page, isDuplicate: existing !== undefined }
 }
