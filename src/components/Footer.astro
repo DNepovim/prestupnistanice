@@ -26,7 +26,7 @@ const HEADING =
   'font-head mb-4 max-xl:mb-3 min-xl:mb-[clamp(8px,1.6svh,14px)] text-[1.4rem] leading-none font-bold tracking-[0.02em] text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.5)]'
 const BILLING_LABEL = 'text-right text-[0.75rem] leading-[1.9] max-xl:self-center'
 const COPY_BUTTON =
-  'group -my-0.5 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-white/75 hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-brand-second-200 max-xl:my-0 max-xl:size-10'
+  'group ml-1 -my-1 inline-flex size-6 cursor-pointer items-center justify-center rounded-sm align-middle text-white/50 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-brand-second-200 motion-reduce:transition-none max-xl:size-8'
 const billingRows = [
   { label: text.footer.billingName, lines: [BILLING.name], value: BILLING.name },
   { label: text.footer.billingId, lines: [BILLING.ico], value: BILLING.ico },
@@ -201,13 +201,13 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
             {text.footer.billingHeading}
           </h2>
           <dl
-            class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-[0.875rem] leading-[1.45] text-white tabular-nums"
+            class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-[0.875rem] leading-[1.45] text-white tabular-nums max-xl:gap-y-2"
           >
             {
               billingRows.map(({ label, lines, value, nowrap }) => (
                 <>
                   <dt class={BILLING_LABEL}>{label}</dt>
-                  <dd class="flex items-start justify-between gap-2 font-bold max-xl:items-center">
+                  <dd class="font-bold">
                     <span class:list={{ 'whitespace-nowrap': nowrap }}>
                       {lines.map((line, index) => (
                         <>
@@ -220,6 +220,7 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
                       type="button"
                       data-copy-value={value}
                       aria-label={`${text.footer.copyLabel} ${label}`}
+                      title={`${text.footer.copyLabel} ${label}`}
                       class={COPY_BUTTON}
                     >
                       <Icon name="ph:copy" class="size-4 group-data-copied:hidden" />
