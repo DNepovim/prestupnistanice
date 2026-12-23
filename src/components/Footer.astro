@@ -24,9 +24,9 @@ const czechLink = lang === 'cs' ? {} : { lang: 'cs', hreflang: 'cs' }
 
 const HEADING =
   'font-head mb-4 max-xl:mb-3 min-xl:mb-[clamp(8px,1.6svh,14px)] text-[1.4rem] leading-none font-bold tracking-[0.02em] text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.5)]'
-const BILLING_LABEL = 'text-[0.75rem] leading-[1.9]'
+const BILLING_LABEL = 'text-right text-[0.75rem] leading-[1.9] max-xl:self-center'
 const COPY_BUTTON =
-  'group relative -my-0.5 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-white/75 hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-brand-second-200 max-xl:tap-area'
+  'group -my-0.5 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-white/75 hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-brand-second-200 max-xl:my-0 max-xl:size-10'
 const billingRows = [
   { label: text.footer.billingName, lines: [BILLING.name], value: BILLING.name },
   { label: text.footer.billingId, lines: [BILLING.ico], value: BILLING.ico },
@@ -35,7 +35,12 @@ const billingRows = [
     lines: [BILLING.street, BILLING.city],
     value: `${BILLING.street}, ${BILLING.city}`,
   },
-  { label: text.footer.billingAccount, lines: [BANK_ACCOUNT], value: BANK_ACCOUNT },
+  {
+    label: text.footer.billingAccount,
+    lines: [BANK_ACCOUNT],
+    value: BANK_ACCOUNT,
+    nowrap: true,
+  },
 ]
 const LINK = 'focus-visible:outline-2 focus-visible:outline-brand-second-200'
 const CREDIT_LINK =
@@ -199,11 +204,11 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
             class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-[0.875rem] leading-[1.45] text-white tabular-nums"
           >
             {
-              billingRows.map(({ label, lines, value }) => (
+              billingRows.map(({ label, lines, value, nowrap }) => (
                 <>
                   <dt class={BILLING_LABEL}>{label}</dt>
-                  <dd class="flex items-start justify-between gap-2 font-bold">
-                    <span class={value === BANK_ACCOUNT ? 'whitespace-nowrap' : ''}>
+                  <dd class="flex items-start justify-between gap-2 font-bold max-xl:items-center">
+                    <span class:list={{ 'whitespace-nowrap': nowrap }}>
                       {lines.map((line, index) => (
                         <>
                           {index > 0 && <br />}
@@ -227,8 +232,10 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
                 </>
               ))
             }
-            <dd class="col-span-2 mt-1">{text.footer.billingVatNote}</dd>
           </dl>
+          <p class="mt-1 text-[0.875rem] leading-[1.45] text-white">
+            {text.footer.billingVatNote}
+          </p>
           <span
             class="sr-only"
             role="status"
@@ -627,24 +634,30 @@ const WORDMARK_LETTERS = Array.from('Přestupní stanice').map((char) =>
     )
   }
 
-  const copyTimers = new WeakMap<HTMLElement, number>()
+  const state: { button: HTMLElement | null; timer: number | undefined } = {
+    button: null,
+    timer: undefined,
+  }
+
+  const clearCopied = () => {
+    window.clearTimeout(state.timer)
+    state.button?.removeAttribute('data-copied')
+    state.button = null
+    const status = document.querySelector<HTMLElement>('[data-copy-status]')
+    if (status) {
+      status.textContent = ''
+    }
+  }
 
   const showCopied = (button: HTMLElement) => {
-    window.clearTimeout(copyTimers.get(button))
+    clearCopied()
     button.setAttribute('data-copied', '')
     const status = document.querySelector<HTMLElement>('[data-copy-status]')
     if (status) {
       status.textContent = status.dataset.copiedText ?? ''
     }
-    copyTimers.set(
-      button,
-      window.setTimeout(() => {
-        button.removeAttribute('data-copied')
-        if (status) {
-          status.textContent = ''
-        }
-      }, FEEDBACK_MS),
-    )
+    state.button = button
+    state.timer = window.setTimeout(clearCopied, FEEDBACK_MS)
   }
 
   document.addEventListener('click', (event) => {
