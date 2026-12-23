@@ -228,7 +228,7 @@
   &::before {
     z-index: -2;
     background: var(--print-back-fill, var(--print-back-color));
-    border: var(--print-line, 0) solid var(--print-back-color);
+    border: var(--print-back-border, var(--print-line, 0) solid var(--print-back-color));
     transform: translate(var(--print-offset-x, 0.25rem), var(--print-offset-y, 0.2rem));
     transition:
       transform var(--duration-small) var(--ease-hover),
@@ -395,6 +395,7 @@
 @utility print-outline {
   --print-front-image: linear-gradient(transparent, transparent);
   --print-back-fill: transparent;
+  --print-back-border: 2px dashed var(--print-back-color);
   --print-line: 1px;
   --print-ink: var(--print-front-color);
 }
