@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const PORT = 4540
+const hasCustomPort = process.env.E2E_PORT !== undefined
+const PORT = Number(process.env.E2E_PORT ?? 4540)
 const BASE_URL = `http://localhost:${String(PORT)}`
 const isCi = Boolean(process.env.CI)
 
@@ -25,7 +26,7 @@ export default defineConfig({
   webServer: {
     command: 'node e2e/serve.ts',
     url: BASE_URL,
-    reuseExistingServer: !isCi,
+    reuseExistingServer: !isCi && !hasCustomPort,
     timeout: 30_000,
   },
   projects: [

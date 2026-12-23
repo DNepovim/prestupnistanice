@@ -8,7 +8,7 @@ import { orderResultSchema, type OrderResult } from '@/utils/order/orderSchema'
 import { stockMapSchema, type StockMap } from '@/utils/stock/types'
 
 const DIST = join(import.meta.dirname, '..', 'dist', 'client')
-const BASE_ORIGIN = 'http://localhost:4540'
+const BASE_ORIGIN = `http://localhost:${process.env.E2E_PORT ?? '4540'}`
 
 const EMPTY_SCRIPT = { status: 200, contentType: 'text/javascript', body: '' }
 
