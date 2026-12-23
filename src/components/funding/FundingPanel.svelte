@@ -9,6 +9,7 @@
   import { BANK_ACCOUNT } from '@/consts'
   import { formatPrice } from '@/utils/formatPrice'
   import type { Funding } from '@/utils/getFunding'
+  import { createSpayd } from '@/utils/payment/spayd'
   import { tp } from '@/utils/tp'
 
   import FundingCover from './FundingCover.svelte'
@@ -55,7 +56,10 @@
     preset ?? (customAmount !== undefined && customAmount > 0 ? customAmount : undefined),
   )
   const message = $derived(`${FUNDING_MESSAGE_PREFIX}: ${title}`)
-  const qrPayload = $derived(`${BANK_ACCOUNT}|${String(amount ?? 0)}|${message}`)
+  const qrPayload = $derived(createSpayd({ amount, message }))
+  const qrAmountNote = $derived(
+    amount === undefined ? 'částku zadáte v bance' : `částka ${formatPrice(amount)}`,
+  )
   const remainingLine = $derived(
     funding.isDone
       ? funding.isEnded
@@ -241,7 +245,11 @@
             <CopyButton value={message} label="zprávu pro příjemce" />
           </div>
         </dl>
-        <PaymentQr payload={qrPayload} />
+        <PaymentQr
+          payload={qrPayload}
+          description={`QR kód pro platbu: ${qrAmountNote}`}
+          `}
+        />
       </div>
     </section>
   {/if}

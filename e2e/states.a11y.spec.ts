@@ -5,6 +5,7 @@ import { expect, test } from './fixtures'
 import { waitForEagerIslands, waitForOnlyIslands } from './islands'
 import {
   buildOrderResult,
+  buildTransferOrderResult,
   ORDERED_BOOK,
   seedCart,
   seedOrderResult,
@@ -93,4 +94,13 @@ test('stav: poděkování se sessionStorage', async ({ page }) => {
   await expect(page.getByText(buildOrderResult().orderNumber).first()).toBeVisible()
 
   await expectAccessible(page, 'stav:dekujeme')
+})
+
+test('stav: poděkování s QR platbou převodem', async ({ page }) => {
+  await seedOrderResult(page, buildTransferOrderResult())
+  await page.goto('/dekujeme')
+  await waitForOnlyIslands(page)
+  await expect(page.getByRole('img', { name: /QR kód pro platbu/ })).toBeVisible()
+
+  await expectAccessible(page, 'stav:dekujeme-qr')
 })

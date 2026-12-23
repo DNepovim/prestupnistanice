@@ -47,6 +47,20 @@ export const buildOrderResult = (): OrderResult =>
     },
   })
 
+export const TRANSFER_ORDER_NUMBER = 'PS-48213907'
+
+export const buildTransferOrderResult = (): OrderResult => {
+  const result = buildOrderResult()
+  return orderResultSchema.parse({
+    ...result,
+    orderNumber: TRANSFER_ORDER_NUMBER,
+    summary: {
+      ...result.summary,
+      payment: { id: 'prevodem', name: 'Převodem na účet', price: 0 },
+    },
+  })
+}
+
 export const stubStock = async (page: Page, stock: StockMap) => {
   const body = stockMapSchema.parse(stock)
   await page.route(`**${routes.api.stock()}`, (route) => route.fulfill(asJson(200, body)))

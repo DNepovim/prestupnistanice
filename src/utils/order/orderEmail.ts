@@ -20,6 +20,7 @@ import {
   type EmailFact,
   type OrderEmailModel,
 } from '@/utils/order/orderEmailModel'
+import { getVariableSymbol } from '@/utils/order/orderNumber'
 import type { PlacedOrder } from '@/utils/order/orderSchema'
 import { buildStatusLinkSection } from '@/utils/order/orderStatusLink'
 import { tp } from '@/utils/tp'
@@ -37,10 +38,17 @@ type Section = {
 
 const PAYMENT_DUE_DAYS = 14
 
+const getReferenceLine = (orderNumber: string) => {
+  const variableSymbol = getVariableSymbol(orderNumber)
+  return variableSymbol === undefined
+    ? `Jako zprávu pro příjemce uveďte číslo objednávky ${orderNumber}.`
+    : `Jako variabilní symbol uveďte ${variableSymbol}, do zprávy pro příjemce číslo objednávky ${orderNumber}.`
+}
+
 const PAYMENT_STEPS = {
   prevodem: (model) => [
     `Zaplaťte prosím ${model.total} převodem na účet ${BANK_ACCOUNT}.`,
-    `Jako zprávu pro příjemce uveďte číslo objednávky ${model.orderNumber}.`,
+    getReferenceLine(model.orderNumber),
     `Splatnost je do ${String(PAYMENT_DUE_DAYS)} dnů od odeslání objednávky. Zásilku odešleme po připsání platby na náš účet.`,
   ],
   dobirkou: (model) => [

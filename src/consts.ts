@@ -10,6 +10,7 @@ export const SHOP_EMAIL = 'ranzir@knihyps.cz'
 export const OWNER_ALERT_EMAIL = 'jakub.skalak@knihyps.cz'
 export const DISPUTE_RESOLUTION_URL = 'https://adr.coi.cz/cs'
 export const BANK_ACCOUNT = '311384478/0300'
+export const PAYMENT_SHOP_LABEL = 'Přestupní stanice eshop'
 export const BILLING = {
   name: 'Jakub Skalák',
   ico: '04569555',

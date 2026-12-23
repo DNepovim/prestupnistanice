@@ -1,10 +1,17 @@
 <script lang="ts">
   import { ORDER_STORAGE_KEY } from '@/configs/order'
   import type { PaymentId } from '@/configs/shipping'
-  import { BANK_ACCOUNT, SHOP_EMAIL, DISPUTE_RESOLUTION_URL } from '@/consts'
+  import {
+    BANK_ACCOUNT,
+    DISPUTE_RESOLUTION_URL,
+    PAYMENT_SHOP_LABEL,
+    SHOP_EMAIL,
+  } from '@/consts'
   import { routes } from '@/routes'
   import { formatPrice } from '@/utils/formatPrice'
+  import { getVariableSymbol } from '@/utils/order/orderNumber'
   import { orderResultSchema, type OrderResult } from '@/utils/order/orderSchema'
+  import { createSpayd, toSpaydMessage } from '@/utils/payment/spayd'
   import { tp } from '@/utils/tp'
 
   import CopyButton from './CopyButton.svelte'
@@ -51,6 +58,10 @@
   {@const summary = result.summary}
   {@const orderNumber = result.orderNumber}
   {@const isTransfer = summary.payment.id === 'prevodem'}
+  {@const variableSymbol = getVariableSymbol(orderNumber)}
+  {@const symbolNote =
+    variableSymbol === undefined ? '' : `, variabilní symbol ${variableSymbol}`}
+  {@const paymentMessage = toSpaydMessage(`${PAYMENT_SHOP_LABEL} ${orderNumber}`)}
   <div class="flex flex-col gap-10">
     <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-6">
       <div class="flex flex-col gap-3">
@@ -154,23 +165,44 @@
                 {formatPrice(summary.total)}
               </dd>
             </div>
+            {#if variableSymbol !== undefined}
+              <div
+                class={[RULE, 'flex flex-wrap items-center justify-between gap-3 py-3']}
+              >
+                <div class="flex flex-col gap-1">
+                  <dt class={LABEL}>{tp('Variabilní symbol')}</dt>
+                  <dd
+                    class="font-head text-[1.3rem] font-extrabold text-black lining-nums"
+                  >
+                    {variableSymbol}
+                  </dd>
+                </div>
+                <CopyButton value={variableSymbol} label="variabilní symbol" />
+              </div>
+            {/if}
             <div
               class={[
                 RULE,
-                'border-brand-first-300/60 border-b flex flex-wrap items-center justify-between gap-3 py-3',
+                'border-brand-first-300/60 flex flex-wrap items-center justify-between gap-3 border-b py-3',
               ]}
             >
-              <div class="flex flex-col gap-1">
-                <dt class={LABEL}>{tp('Zpráva pro příjemce a číslo objednávky')}</dt>
-                <dd class="font-head text-[1.3rem] font-extrabold text-black lining-nums">
-                  {orderNumber}
+              <div class="flex min-w-0 flex-col gap-1">
+                <dt class={LABEL}>{tp('Zpráva pro příjemce')}</dt>
+                <dd class="font-head text-[1.1rem] font-extrabold text-black lining-nums">
+                  {paymentMessage}
                 </dd>
               </div>
-              <CopyButton value={orderNumber} label="číslo objednávky" />
+              <CopyButton value={paymentMessage} label="zprávu pro příjemce" />
             </div>
           </dl>
           <PaymentQr
-            payload={`${BANK_ACCOUNT}|${String(summary.total)}|${orderNumber}`}
+            payload={createSpayd({
+              amount: summary.total,
+              variableSymbol,
+              message: paymentMessage,
+            })}
+            description={`QR kód pro platbu: částka ${formatPrice(summary.total)}${symbolNote}`}
+            `}
           />
         </div>
       {/if}
