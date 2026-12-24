@@ -49,7 +49,7 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
 
 <p
   id="home-bar-heading"
-  class="font-alt mx-auto mt-8 text-black/70 max-w-[56rem] px-6 text-[0.62rem] tracking-[0.06em] max-md:text-[0.5rem]"
+  class="font-alt mx-auto mt-8 max-w-[56rem] px-6 text-[0.62rem] tracking-[0.06em] text-black max-md:text-[0.5rem]"
 >
   {tp('Co se děje v nakladatelství')}
 </p>
@@ -172,7 +172,9 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
                             href={routes.news.detail(item.slug)}
                             aria-label={`Celá novinka ${item.title}`}
                             class="font-alt flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-black underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
-                          >Celá novinka</a>
+                          >
+                            Celá novinka
+                          </a>
                         </div>
                         {item.image && (
                           <div class="border-brand-first-300/60 home-bar-photo relative mx-auto w-full max-w-[15rem] border border-dashed p-2 min-md:mx-0">
