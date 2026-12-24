@@ -47,148 +47,157 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
 })
 ---
 
-<p
-  id="home-bar-heading"
-  class="font-alt mx-auto mt-8 w-[calc(var(--slide-size)-var(--slide-spacing))] text-[0.62rem] tracking-[0.06em] text-black max-md:text-[0.5rem]"
->
-  {tp('Co se děje v nakladatelství')}
-</p>
-<section
-  aria-labelledby="home-bar-heading"
-  data-home-bar
-  class:list={[
-    className,
-    'border-brand-first-300/60 mt-2 mb-8 border-y border-dashed bg-white text-black',
-  ]}
->
-  <div class="mx-auto w-[calc(var(--slide-size)-var(--slide-spacing))]">
-    <div class="flex flex-wrap items-stretch max-[40rem]:flex-col">
-      {
-        items.map((item, index) => {
-          const colors = item.kind === 'event' ? getEventColors(item.book) : undefined
-          return (
-            <div class={CELL_CLASS}>
-              <Theme
-                keepHue
-                firstColor={colors?.firstColor}
-                secondColor={colors?.secondColor}
-              >
-                <button
-                  type="button"
-                  id={`home-bar-tab-${String(index)}`}
-                  aria-expanded="false"
-                  aria-controls={`home-bar-panel-${String(index)}`}
-                  data-home-bar-toggle
-                  class:list={[
-                    'font-alt border-brand-first-300/60 group duration-hover flex min-h-11 w-full cursor-pointer items-center gap-3 border-l border-dashed px-4 py-2 text-left text-[0.8rem] leading-snug font-semibold transition-colors motion-reduce:transition-none max-[40rem]:border-t max-[40rem]:border-l-0',
-                    'bg-brand-first-50/40 hover:bg-brand-first-50 aria-expanded:bg-brand-first-100 aria-expanded:shadow-[inset_0_-3px_0_0_black]',
-                    FOCUS_CLASS,
-                  ]}
-                >
-                  {item.kind === 'event' && (
-                    <span class="font-extrabold whitespace-nowrap [font-variant-numeric:lining-nums]">
-                      {shortDateFormat.format(item.date)}
-                      {item.time && ` · ${item.time}`}
-                    </span>
-                  )}
-                  <span class="min-w-0 flex-1 truncate">{tp(item.title)}</span>
-                  <span
-                    aria-hidden="true"
-                    class="duration-small mb-0.5 size-2 shrink-0 rotate-45 border-r-[1.5px] border-b-[1.5px] border-black transition-transform group-aria-expanded:mt-1 group-aria-expanded:-rotate-135 motion-reduce:transition-none"
-                  />
-                </button>
-              </Theme>
-            </div>
-          )
-        })
-      }
-    </div>
-  </div>
-  <div
-    data-home-bar-drawer
-    class="duration-small grid grid-rows-[0fr] transition-[grid-template-rows] data-open:grid-rows-[1fr] motion-reduce:transition-none"
-  >
-    <div class="min-h-0 overflow-hidden">
-      <div
-        class="border-brand-first-300/60 mx-auto w-[calc(var(--slide-size)-var(--slide-spacing))] border-t border-dashed"
-      >
-        <div class="grid [&>*]:col-start-1 [&>*]:row-start-1">
+<div class="overflow-x-clip">
+  <div class="origin-left -rotate-[0.5deg]">
+    <p
+      id="home-bar-heading"
+      class="font-alt mx-auto mt-8 mb-1 w-[calc(var(--slide-size)-var(--slide-spacing))] text-[0.62rem] tracking-[0.06em] text-black max-md:text-[0.5rem]"
+    >
+      {tp('Co se děje v nakladatelství')}
+    </p>
+    <section
+      aria-labelledby="home-bar-heading"
+      data-home-bar
+      class:list={[
+        className,
+        'border-brand-first-300/60 mb-8 border-y border-dashed bg-white text-black',
+      ]}
+    >
+      <div class="mx-auto w-[calc(var(--slide-size)-var(--slide-spacing))]">
+        <div
+          class="border-brand-first-300/60 flex flex-wrap items-stretch border-r border-dashed max-[40rem]:flex-col"
+        >
           {
             items.map((item, index) => {
               const colors = item.kind === 'event' ? getEventColors(item.book) : undefined
               return (
-                <Theme
-                  keepHue
-                  firstColor={colors?.firstColor}
-                  secondColor={colors?.secondColor}
-                >
-                  <div
-                    id={`home-bar-panel-${String(index)}`}
-                    role="region"
-                    aria-labelledby={`home-bar-tab-${String(index)}`}
-                    data-home-bar-panel
-                    inert
-                    class={PANEL_CLASS}
+                <div class={CELL_CLASS}>
+                  <Theme
+                    keepHue
+                    firstColor={colors?.firstColor}
+                    secondColor={colors?.secondColor}
                   >
-                    {item.kind === 'event' ? (
-                      <div>
-                        <EventSummary event={item} />
-                        <div class="flex justify-end pb-6">
-                          <EventLink href={routes.events.list()}>
-                            Všechny události
-                          </EventLink>
-                        </div>
-                      </div>
-                    ) : (
-                      <div
-                        class:list={[
-                          'grid gap-x-10 gap-y-6 py-8',
-                          item.image && 'min-md:grid-cols-[minmax(0,1fr)_15rem]',
-                        ]}
-                      >
-                        <div class="flex min-w-0 flex-col gap-3">
-                          <p class="font-alt text-xs leading-none font-semibold tracking-[0.12em] uppercase">
-                            <span class="[font-variant-numeric:lining-nums]">
-                              {newsDateFormat.format(item.date)}
-                            </span>
-                          </p>
-                          <p class="font-head text-3xl leading-[1.1] font-extrabold">
-                            {tp(item.title)}
-                          </p>
-                          <Markdown text={item.text} justify={false} />
-                        </div>
-                        {item.image && (
-                          <div class="border-brand-first-300/60 home-bar-photo relative mx-auto w-full max-w-[15rem] border border-dashed p-2 min-md:mx-0">
-                            <Image
-                              src={item.image}
-                              alt={item.imageAlt ?? ''}
-                              width={480}
-                              class="h-auto w-full"
-                            />
-                          </div>
-                        )}
-                        <div class="flex flex-wrap items-center justify-end gap-x-6 min-md:col-span-full">
-                          <a
-                            href={routes.news.detail(item.slug)}
-                            aria-label={`Celá novinka ${item.title}`}
-                            class="font-alt flex min-h-11 items-center gap-2 text-sm font-semibold text-black underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
-                          >
-                            Celá novinka
-                          </a>
-                          <EventLink href={routes.news.list()}>Všechny novinky</EventLink>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </Theme>
+                    <button
+                      type="button"
+                      id={`home-bar-tab-${String(index)}`}
+                      aria-expanded="false"
+                      aria-controls={`home-bar-panel-${String(index)}`}
+                      data-home-bar-toggle
+                      class:list={[
+                        'font-alt border-brand-first-300/60 group duration-hover flex min-h-11 w-full cursor-pointer items-center gap-3 border-l border-dashed px-4 py-2 text-left text-[0.8rem] leading-snug font-semibold transition-colors motion-reduce:transition-none max-[40rem]:border-t max-[40rem]:border-l-0',
+                        'bg-brand-first-50/40 hover:bg-brand-first-50 aria-expanded:bg-brand-first-100 aria-expanded:shadow-[inset_0_-3px_0_0_black]',
+                        FOCUS_CLASS,
+                      ]}
+                    >
+                      {item.kind === 'event' && (
+                        <span class="font-extrabold whitespace-nowrap [font-variant-numeric:lining-nums]">
+                          {shortDateFormat.format(item.date)}
+                          {item.time && ` · ${item.time}`}
+                        </span>
+                      )}
+                      <span class="min-w-0 flex-1 truncate">{tp(item.title)}</span>
+                      <span
+                        aria-hidden="true"
+                        class="duration-small mb-0.5 size-2 shrink-0 rotate-45 border-r-[1.5px] border-b-[1.5px] border-black transition-transform group-aria-expanded:mt-1 group-aria-expanded:-rotate-135 motion-reduce:transition-none"
+                      />
+                    </button>
+                  </Theme>
+                </div>
               )
             })
           }
         </div>
       </div>
-    </div>
+      <div
+        data-home-bar-drawer
+        class="duration-small grid grid-rows-[0fr] transition-[grid-template-rows] data-open:grid-rows-[1fr] motion-reduce:transition-none"
+      >
+        <div class="min-h-0 overflow-hidden">
+          <div
+            class="border-brand-first-300/60 mx-auto w-[calc(var(--slide-size)-var(--slide-spacing))] border-x border-t border-dashed"
+          >
+            <div class="grid [&>*]:col-start-1 [&>*]:row-start-1">
+              {
+                items.map((item, index) => {
+                  const colors =
+                    item.kind === 'event' ? getEventColors(item.book) : undefined
+                  return (
+                    <Theme
+                      keepHue
+                      firstColor={colors?.firstColor}
+                      secondColor={colors?.secondColor}
+                    >
+                      <div
+                        id={`home-bar-panel-${String(index)}`}
+                        role="region"
+                        aria-labelledby={`home-bar-tab-${String(index)}`}
+                        data-home-bar-panel
+                        inert
+                        class={PANEL_CLASS}
+                      >
+                        {item.kind === 'event' ? (
+                          <div>
+                            <EventSummary event={item} />
+                            <div class="flex justify-end pb-6">
+                              <EventLink href={routes.events.list()}>
+                                Všechny události
+                              </EventLink>
+                            </div>
+                          </div>
+                        ) : (
+                          <div
+                            class:list={[
+                              'grid gap-x-10 gap-y-6 py-8',
+                              item.image && 'min-md:grid-cols-[minmax(0,1fr)_15rem]',
+                            ]}
+                          >
+                            <div class="flex min-w-0 flex-col gap-3">
+                              <p class="font-alt text-xs leading-none font-semibold tracking-[0.12em] uppercase">
+                                <span class="[font-variant-numeric:lining-nums]">
+                                  {newsDateFormat.format(item.date)}
+                                </span>
+                              </p>
+                              <p class="font-head text-3xl leading-[1.1] font-extrabold">
+                                {tp(item.title)}
+                              </p>
+                              <Markdown text={item.text} justify={false} />
+                            </div>
+                            {item.image && (
+                              <div class="border-brand-first-300/60 home-bar-photo relative mx-auto w-full max-w-[15rem] border border-dashed p-2 min-md:mx-0">
+                                <Image
+                                  src={item.image}
+                                  alt={item.imageAlt ?? ''}
+                                  width={480}
+                                  class="h-auto w-full"
+                                />
+                              </div>
+                            )}
+                            <div class="flex flex-wrap items-center justify-end gap-x-6 min-md:col-span-full">
+                              <a
+                                href={routes.news.detail(item.slug)}
+                                aria-label={`Celá novinka ${item.title}`}
+                                class="font-alt flex min-h-11 items-center gap-2 text-sm font-semibold text-black underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                              >
+                                Celá novinka
+                              </a>
+                              <EventLink href={routes.news.list()}>
+                                Všechny novinky
+                              </EventLink>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </Theme>
+                  )
+                })
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
-</section>
+</div>
 
 <style>
   @media (prefers-reduced-motion: no-preference) {
