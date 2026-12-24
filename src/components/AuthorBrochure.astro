@@ -1,0 +1,98 @@
+---
+import ArrowLink from '@/components/ArrowLink.astro'
+import { NEW_WINDOW_NOTE } from '@/consts'
+import {
+  splitParagraphs,
+  type BrochureTranslation,
+} from '@/utils/author/brochureTranslation'
+import { CLOSE_BUTTON, DIALOG } from '@/utils/dialogClasses'
+
+type Props = {
+  brochure: BrochureTranslation
+  class?: string
+}
+
+const { brochure, class: className } = Astro.props
+
+const DIALOG_ID = 'brochure-translation'
+---
+
+<div class:list={['flex flex-col items-start gap-4', className]}>
+  <ArrowLink
+    tone="first"
+    isSmall
+    data-brochure-open={DIALOG_ID}
+    aria-haspopup="dialog"
+    class="cursor-pointer"
+  >
+    Překlad této brožury
+  </ArrowLink>
+  <div class="flex flex-col gap-1">
+    <ArrowLink
+      href={brochure.originalUrl}
+      target="_blank"
+      rel="noopener"
+      tone="first"
+      isSmall
+      aria-describedby="brochure-original-source"
+    >
+      Původní brožura<span class="sr-only">{NEW_WINDOW_NOTE}</span>
+    </ArrowLink>
+    <span id="brochure-original-source" class="font-alt text-[0.9rem] leading-snug">
+      {brochure.originalLabel}
+    </span>
+  </div>
+  <dialog
+    id={DIALOG_ID}
+    data-brochure-dialog
+    aria-labelledby={`${DIALOG_ID}-title`}
+    class={[DIALOG, 'w-[min(42rem,calc(100%-2rem))]'].join(' ')}
+  >
+    <div class="flex shrink-0 items-center justify-between gap-4 pl-8 max-sm:pl-5">
+      <h2
+        id={`${DIALOG_ID}-title`}
+        class="font-head text-[1.1rem] leading-[1.2] font-bold"
+      >
+        {brochure.title}
+      </h2>
+      <form method="dialog">
+        <button type="submit" aria-label="Zavřít překlad" class={CLOSE_BUTTON}>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </form>
+    </div>
+    <div
+      data-brochure-text
+      class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-8 pt-2 pb-8 text-[1rem] leading-[1.5] break-words max-sm:px-5"
+    >
+      {
+        splitParagraphs(brochure.text).map((paragraph) => (
+          <p class="whitespace-pre-line">{paragraph}</p>
+        ))
+      }
+    </div>
+  </dialog>
+</div>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const { target } = event
+    if (!(target instanceof Element)) {
+      return
+    }
+    const opener = target.closest<HTMLElement>('[data-brochure-open]')
+    if (opener) {
+      const dialog = document.getElementById(opener.dataset['brochureOpen'] ?? '')
+      if (dialog instanceof HTMLDialogElement) {
+        dialog.showModal()
+      }
+      return
+    }
+    if (
+      target instanceof HTMLDialogElement &&
+      target.hasAttribute('data-brochure-dialog')
+    ) {
+      target.close()
+    }
+  })
+</script>

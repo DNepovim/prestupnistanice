@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content'
 import { getCollection, getEntry } from 'astro:content'
 import { isDefined, isNonEmptyArray, isNonEmptyString } from 'narrowland'
 
+import AuthorBrochure from '@/components/AuthorBrochure.astro'
 import AuthorRoleSentence from '@/components/AuthorRoleSentence.svelte'
 import BooksContactSheet from '@/components/BooksContactSheet.astro'
 import CmykBar from '@/components/CmykBar.astro'
@@ -14,6 +15,7 @@ import PrintSheet from '@/components/PrintSheet.astro'
 import { FALLBACK_COLOR_FIRST, FALLBACK_COLOR_SECOND, SOFT_TINT_ALPHA } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
 import { routes } from '@/routes'
+import { getBrochureTranslation } from '@/utils/author/brochureTranslation'
 import { getCoAuthorLine } from '@/utils/author/coAuthorLine'
 import { groupBooksByRole } from '@/utils/author/roleBooks'
 import { getRoleHeading, getRoleSentence } from '@/utils/author/roleSentence'
@@ -71,6 +73,8 @@ const entry = await getEntry('author', slug)
 if (!entry) {
   return
 }
+
+const brochure = getBrochureTranslation(slug)
 
 const { data: author } = entry
 
@@ -356,6 +360,7 @@ const sideSlug = [
             )
           }
           {entry.body && <Markdown showMarks class="text-[1rem]" text={entry.body} />}
+          {brochure && <AuthorBrochure brochure={brochure} class="mt-6" />}
         </div>
       </div>
     </PrintSheet>
