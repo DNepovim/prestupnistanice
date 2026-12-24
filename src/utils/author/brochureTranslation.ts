@@ -19,5 +19,3 @@ const TRANSLATIONS: Partial<Record<string, BrochureTranslation>> = {
 }
 
 export const getBrochureTranslation = (authorSlug: string) => TRANSLATIONS[authorSlug]
-
-export const splitParagraphs = (text: string) => text.split('\n\n')

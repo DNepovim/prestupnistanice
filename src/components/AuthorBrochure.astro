@@ -1,10 +1,8 @@
 ---
 import ArrowLink from '@/components/ArrowLink.astro'
 import { NEW_WINDOW_NOTE } from '@/consts'
-import {
-  splitParagraphs,
-  type BrochureTranslation,
-} from '@/utils/author/brochureTranslation'
+import type { BrochureTranslation } from '@/utils/author/brochureTranslation'
+import { splitParagraphs } from '@/utils/author/splitParagraphs'
 import { CLOSE_BUTTON, DIALOG } from '@/utils/dialogClasses'
 
 type Props = {
