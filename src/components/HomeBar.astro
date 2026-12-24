@@ -47,21 +47,22 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
 })
 ---
 
+<p
+  id="home-bar-heading"
+  class="font-alt text-brand-second-200 mx-auto mt-8 max-w-[56rem] px-6 text-[0.62rem] tracking-[0.06em] max-md:text-[0.5rem]"
+>
+  {tp('Co se děje v nakladatelství')}
+</p>
 <section
-  aria-label="Dění"
+  aria-labelledby="home-bar-heading"
   data-home-bar
   class:list={[
     className,
-    'border-brand-first-300/60 my-8 border-y border-dashed bg-white text-black',
+    'border-brand-first-300/60 mt-2 mb-8 border-y border-dashed bg-white text-black',
   ]}
 >
   <div class="mx-auto max-w-[56rem] px-6">
     <div class="flex flex-wrap items-stretch max-[40rem]:flex-col">
-      <p
-        class="font-alt flex min-h-11 items-center pr-5 text-xs leading-none font-semibold tracking-[0.12em] uppercase max-[40rem]:pt-2"
-      >
-        Dění
-      </p>
       {
         items.map((item, index) => {
           const colors = item.kind === 'event' ? getEventColors(item.book) : undefined
@@ -80,8 +81,7 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
                   data-home-bar-toggle
                   class:list={[
                     'font-alt border-brand-first-300/60 group duration-hover flex min-h-11 w-full cursor-pointer items-center gap-3 border-l border-dashed px-4 py-2 text-left text-[0.8rem] leading-snug font-semibold transition-colors motion-reduce:transition-none max-[40rem]:border-t max-[40rem]:border-l-0',
-                    'aria-expanded:bg-brand-first-100 aria-expanded:shadow-[inset_0_-3px_0_0_black]',
-                    colors ? 'hover:bg-brand-first-500/10' : 'hover:bg-black/5',
+                    'bg-brand-first-50 hover:bg-brand-first-100 aria-expanded:bg-brand-first-100 aria-expanded:shadow-[inset_0_-3px_0_0_black]',
                     FOCUS_CLASS,
                   ]}
                 >
@@ -172,7 +172,9 @@ const shortDateFormat = new Intl.DateTimeFormat('cs-CZ', {
                             href={routes.news.detail(item.slug)}
                             aria-label={`Celá novinka ${item.title}`}
                             class="font-alt flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-black underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
-                          >Celá novinka</a>
+                          >
+                            Celá novinka
+                          </a>
                         </div>
                         {item.image && (
                           <div class="border-brand-first-300/60 home-bar-photo relative mx-auto w-full max-w-[15rem] border border-dashed p-2 min-md:mx-0">
